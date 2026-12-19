@@ -1,0 +1,90 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-1190",
+ "vessel_name": "Vema",
+ "source_index_sha256": "1e184cfbcaa2974308ec0104d66aea11026b0f2a64e2efe1252ee07868acfb26",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "V3607",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "V3608",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "V3613",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "V3614",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "V3618",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  }
+ ]
+}

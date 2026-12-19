@@ -1,0 +1,1679 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0741",
+ "vessel_name": "Oceanus",
+ "source_index_sha256": "bc83957a946f033a77a8c471849251ee43778f33cd4da1a20d429846b7aef730",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "OC1203A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1204A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1204B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1205A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1206A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1207B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1207C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1208A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1208B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1209A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1209B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1210A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1210B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1210C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1303A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1303XA",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1303XB",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1304A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1304B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1304C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1305B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1305C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1306A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1306B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1307A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1307C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1308A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1308B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1309A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1309B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1310A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1310B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1401A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1404A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1404B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1404C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1404D",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1405A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1405B",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1406A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1406B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1407A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1407B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1408A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1408B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1408C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1409A",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1409B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1409C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1410A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1410B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1411A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1412XA",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1503A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1503B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1503C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1503D",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1503E",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1504A",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1505A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1506A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1506B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1507A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1507B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1508A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1508B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1508C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1509B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1510A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1510B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1511A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1601A",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1602A",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1603B",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1603C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1604B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1605A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1605B",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1605X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1606A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1606X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1607A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1608A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1608B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1608X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1609A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1609B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1609X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1610A",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1610X-1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1610X-2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1611A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1611B",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1701A",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1701B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1703A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1703B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1704A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1705A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1705B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1706A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1706B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1707A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1707B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1708A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1709A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1709B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1710A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1711C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1712A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1801A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1802A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1802B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1803A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1804A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1804B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1804C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1805B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1805C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1806A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1807A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1807B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1808A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1808B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1808C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1808X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1809A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1809B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1809X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1810A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1810B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1901A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1901X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1904A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1904B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1904X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1905A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1905B",
+   "activity_groups": [
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1905C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1906A",
+   "activity_groups": [
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1907A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1907B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1907X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1907X2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1908B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1908C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1909A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1909B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1909X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1910A",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC1910X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1910X2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1911A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC1911X",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2003A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2003B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2006A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2009B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2010A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2102A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2104A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2105A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2106A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2107A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2108A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2108C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2109A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2109B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC2111A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC270",
+   "activity_groups": [
+    {
+     "group": "seismic",
+     "code": "seismic",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC358",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC359-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC359-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC360",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC361",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC362",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC365-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC365-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC365-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC365-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC365-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC366",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC367",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC369-02",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": false
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC370",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC371",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC373",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC374",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC375",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC376-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC378",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC379",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC380-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC380-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC380-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC381",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC382",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC383",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC385-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC385-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC385-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC385-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC387-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC387-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC388",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC389",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC390",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC391",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC392",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC393",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC394",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC395-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC395-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC396",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC397",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC398",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC399-03",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC399-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC400",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC401",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC402",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC403",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC404-01",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC404-04",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC406-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC406-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC406-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC406-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC407",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC408-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC408-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC409",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC410",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC411",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC412",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC413",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC415-01",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC415-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC415-03",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC415-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC416",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC417",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC418",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC419",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC420",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC421",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC422",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC424-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC425",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC426",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC427",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC428",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC429",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC430",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC431",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC432",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC433",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC434",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC436",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC437-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC437-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC437-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC437-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC437-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC437-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC439",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC440",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC442",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC443",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC445",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC446",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC447",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC448",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC449-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC449-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC449-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC449-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC451",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC452",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC453",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC454-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC454-02",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC454-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC455",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC456",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC457-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC457-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC457-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC458",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC459-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC459-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC459-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC460",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC461",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC462",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC463",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC464",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC465",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC466",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC467",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC468-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC468-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC468-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC469-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC469-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC469-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC470-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC470-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC470-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC470-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC471-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC471-02",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": false
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC471-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC471-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC472",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC473",
+   "activity_groups": [
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "OC474",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC475",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC476-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC476-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC476-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC477",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OC478",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "OCNSF19",
+   "activity_groups": []
+  }
+ ]
+}

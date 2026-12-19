@@ -1,0 +1,125 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0889",
+ "vessel_name": "Robert C. Seamans",
+ "source_index_sha256": "6a8e56acbbe96221acf0bb0f08171329b107fc5485c9c469ef55354296bf1a80",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "S221",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "S222",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "S223",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "S224",
+   "activity_groups": [
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "S225",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "S226",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "S229",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "S243",
+   "activity_groups": []
+  }
+ ]
+}

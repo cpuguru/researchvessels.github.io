@@ -1,0 +1,397 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0894",
+ "vessel_name": "Ronald H. Brown",
+ "source_index_sha256": "cd3bbbe6560521771cb6d48745a8da781d996981b454f069f6368dc41c1e9b7c",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "RB0801",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0802",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "floats and drifters",
+     "code": "floats-and-drifters",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB0803",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0806",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0807",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB0901",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0902",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0903",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB0904",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB0905",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1001",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1002",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1003",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1007",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1008",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "vehicles",
+     "code": "vehicles",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor mapping",
+     "code": "seafloor-mapping",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1009",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1101",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1102",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1103",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1202",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1203",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "underway",
+     "code": "underway",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": false
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1204",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1301",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1302",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1303",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1304",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1305",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1306",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1307",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1401",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1402",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1403",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1404",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1405",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1406",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1501",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "RB1502",
+   "activity_groups": [
+    {
+     "group": "moorings",
+     "code": "moorings",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1503",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "RB1504",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  }
+ ]
+}

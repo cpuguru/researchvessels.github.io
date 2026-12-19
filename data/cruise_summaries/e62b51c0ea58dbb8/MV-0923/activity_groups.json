@@ -1,0 +1,1753 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0923",
+ "vessel_name": "Savannah",
+ "source_index_sha256": "01510b5a26d1a41137c22fbcafa57b7e7b87c196c817fe964fea5612dabb0f74",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "SAV-09-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-09-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-35",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-37",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-38",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-40",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-10-41",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-35",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-37",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-38",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-39",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-40",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-41",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-42",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-43",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-11-44",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-12-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-35",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-13-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-14-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-18",
+   "activity_groups": [
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "SAV-15-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-15-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-16",
+   "activity_groups": [
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "SAV-16-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-35",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-37",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-38",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-39",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-16-40",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-15",
+   "activity_groups": [
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "SAV-17-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-17-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-18-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-19-NSF",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-07",
+   "activity_groups": [
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "SAV-20-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-20-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-21-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-22-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-23-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-24-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "SAV-25-13",
+   "activity_groups": []
+  }
+ ]
+}

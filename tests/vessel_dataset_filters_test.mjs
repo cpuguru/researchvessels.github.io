@@ -1,0 +1,302 @@
+/* Stage 4B vessel dataset filters. Activity starts off. Archive and Data type stay usable. */
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
+const checks = [];
+const ok = (name, pass, info) => checks.push({name, pass: !!pass, info: info ?? null});
+const DASH = /\u2013|\u2014/;
+const RELEASE = 'e62b51c0ea58dbb8';
+const ZERO_CHOICE = ['MV-0113', 'MV-0215', 'MV-0324', 'MV-0751', 'MV-1193'];
+const PINNED = {
+  'MV-0051': '091b39c3a826f35d8db1f5fe53833ff30b24fa6a6e07eda46cb84888213a2d79',
+  'MV-0052': 'ba67ee6ba146949afbbcd6c7d5a43f1bb31f828a4cfc48292b8d37ca8784dd27',
+  'MV-0110': '134278b35e185a827449e9ca6dc5340d4399173e0fdb16d003a83bf4a695f4fd',
+  'MV-0112': '3ce254cdb8f58e6ef11aaa14ebc0ccc353ea3e0cf78ef0c2eac068b046cbecfe',
+  'MV-0113': '89e5b7eb14ab3ca840c5837a28254260312626a4cc18e7657594c13c879c104b',
+  'MV-0152': '57e5a2df25339f7d4cebcc2f6ceba247b2a51b140d8d3cfc84a7796362375b38',
+  'MV-0177': '529b0d3f3de233b4c19e8f90ed44a18181c7a41c44516f169366608878349d2e',
+  'MV-0215': '508cb4af1389f4f100e703c35d8a3594634e871b9916575db92906f8f9372a5b',
+  'MV-0233': '6c2dc5d66db624ab5f83ffaedb7f809c76065b58e6f216fbb63cfb696ab21131',
+  'MV-0295': '942287e4eeb802a7bb1c81b4c8fdaeaecc744ae9f5292df611472aeaa1166117',
+  'MV-0309': 'c501718fcfcdd0de0b0e1c618fc4ffebd36185e862bddc2a1b8de87b00f0c680',
+  'MV-0311': '15247fb7f3f3667db0625d4a5bee08aa2d4a6ac095c5dd85915fe33a08d08eb9',
+  'MV-0312': 'a39c891e1c728a2ad2fc13bb60eef89a3b912f1a37d79051bf8d9fe9b612c651',
+  'MV-0324': '637a6ae784b16f2ee0161ffa72aeea525fd1223e0e848b06eb6b093f89e43c27',
+  'MV-0398': 'd0f44c36037b77723dea707f8bf489f95ebad3d8306e2e4c3bb6b939a79fc76d',
+  'MV-0423': 'e8431ec73e382fbccd12a384d957807e00fc469c364d2d314e20e2713d0586a9',
+  'MV-0497': '29f470e03ee13580f2d6582a830dc1255e0c873d7e5ea32b3d15ff480a5439db',
+  'MV-0523': 'bcc9ed91582f141b88e0ef81aa433e32aca653a6630319f70ed79ae1cbd369c2',
+  'MV-0524': '7322da29185888df59213de6e31d7914bcc3fbd478ae860f53245887522bc172',
+  'MV-0527': '9184cb64ffad178ba504a589bf776abde9a8b352210ad0969792ac99f348a717',
+  'MV-0560': '8a5b22530441fb08eccd56ec52b62727f4ac653385186ebefc0348c19d803382',
+  'MV-0600': 'a621bb7aeb6458ad627fb759fafebc1af84f397c29cb3d9de8d354ecf6d6a210',
+  'MV-0611': '16142239d9b381a278121b2b6074f8206e09852d241872c4c44a4411fea62a6a',
+  'MV-0620': '01bc1978e01497c222261a8d507696c279094db7efaf36ee66ab504bf6e3a5cd',
+  'MV-0677': 'f2f4b1ccf713cc6b73b3154bb45e482c8c75216f956d9967b0a1af4db3624c8c',
+  'MV-0680': '460f9cd27986115e3281210b48f4fadcf69516f37a294be9c9618abe32509876',
+  'MV-0690': 'b3bc97fddc3c960682b80ab8bb4cec791d40ce267dd30d14a637e2608d7ee6f5',
+  'MV-0695': 'f34485350497718ca24cd61baa5c60ec5aff7146784bc9cccc891491d64347ef',
+  'MV-0741': '415f7b319fccdacb64bdc363abf4f0624f14cd2c822dead1cd1e3c12da48cc6e',
+  'MV-0751': '7f709b020d86e62cdcee9761bea3d3f8ecb665f253450b82b9ace1a1a91b66ac',
+  'MV-0789': 'b3dcf87b44224759cdca111cd5e0fbcb728a2ec58c4bc67c323baa9060ee831e',
+  'MV-0812': 'ba82bae29ac2bdd6c0e80bcfb28b92952b8d2d1cc8789ec6d6a1f6e6997c3914',
+  'MV-0817': '3fc6a1694f0601fd07e3ca55404d89fb80d49713435d1568b8d5b61f52d0c9e9',
+  'MV-0874': 'd123b843e5728d4c18eacd8da7b672767f59aa5cbe2edf75a61ed63ecabcbd80',
+  'MV-0889': '210210eb778493727f24f3818bfb7167e013f319d34817425b1e4b3354178f65',
+  'MV-0890': '728a24626f9f84356bbaf3310fcb9ad9867906ce35d3e3c2b210ccaec67f46d8',
+  'MV-0893': 'bef130f6a2c3c0aa4531f521f804ab4039f018f67c2bda760c37e38feceb1bbd',
+  'MV-0894': '70611ba8fb7cadbfb8f339a84d6ffaf6245ed60d26392756177d372196721c02',
+  'MV-0913': 'baaa19f7351f6a9b82053bc2dba3a8b0b452325fbf3d9e34b7e9a79cd0459750',
+  'MV-0923': 'cc17d0493b83bec70f6e106661b1085f9b4da8f098ad3f74498c01be833c5d8e',
+  'MV-0988': 'e0c9e55e407047dbf07e7733ea2b014dd07e51844e18dd26b9ca269e7643481c',
+  'MV-1063': '9aa4a78152f3f9414050c3557e0139a9579a798c3b638eafc178b55c07664a35',
+  'MV-1065': 'fa3c85f4241443e4a33e3a7ee639210dfc07bce1219091a59495715d303994cd',
+  'MV-1083': '5371c7ec8e8382ffa42a8e324e764befc4b928e5e3db62d4d5349514f6bf85c9',
+  'MV-1134': 'a15c874e62c2eb50d4dbb8df3267cb0caabbbe51698d2c06e5d747a7ed0eb5d2',
+  'MV-1190': 'be4fd9cf5f7414b023dd65cc46244e5c42e88c02d1aaa514f0eb66d78dce26d7',
+  'MV-1191': 'cf2b70ea7788f182c2aa4300a442a06b96300b0b09c2bfef12233408259b7c2f',
+  'MV-1192': 'f6a3894bfd5127375cb059e4c073a9bf325c94aea7625d5f344e16a7325fc558',
+  'MV-1193': '483b2ba8f94f10e782aa9897898e747704036429473d95b47d53fc61f1f58ded'
+};
+
+const sandbox = {window: {}, URL, URLSearchParams, Map, Set, Promise, console, encodeURIComponent, decodeURIComponent};
+vm.createContext(sandbox);
+vm.runInContext(read('assets/cruise_records.js'), sandbox, {filename: 'assets/cruise_records.js'});
+const CR = sandbox.window.RV_CRUISE_RECORDS;
+const src = read('assets/cruise_records.js');
+const page = read('vessel.html');
+const map = read('map.html');
+
+ok('Activity starts off and the vessel dataset switch starts on',
+  CR.getDatasetFlags().activity === false && CR.getDatasetFlags().master === true);
+ok('no query field is read as a switch', !src.includes('searchParams.get(\'activity\'') && !src.includes('searchParams.get("dsActivityOn"'));
+ok('new dataset text has no em or en dash', !DASH.test(src.slice(src.indexOf('Stage 4B vessel dataset filters'))) && !DASH.test(read('assets/style.css').slice(read('assets/style.css').indexOf('Vessel dataset filters'))));
+ok('map page is not part of this vessel filter', !map.includes('ds-host') && !map.includes('dsActivity') && !map.includes('activity_groups.json'));
+ok('vessel page hosts the disclosure and keeps one cruise record script',
+  page.includes('id="ds-host"') && page.split('assets/cruise_records.js').length === 2 && page.includes('datasetKeep') && page.includes('datasetBlock'));
+
+const ids = Object.keys(PINNED).sort();
+ok('pinned set is the 49 fleet vessels', ids.length === 49 && JSON.stringify(ids) === JSON.stringify(CR.PILOT.slice().sort()));
+let hashMiss = [];
+let choiceMiss = [];
+let zeroMask = [];
+for (const id of ids) {
+  const file = path.join(root, 'data/cruise_summaries', RELEASE, id, 'activity_groups.json');
+  const raw = fs.readFileSync(file);
+  const digest = crypto.createHash('sha256').update(raw).digest('hex');
+  if (digest !== PINNED[id]) hashMiss.push(id);
+  const index = CR.validateIndex(JSON.parse(read(path.join('data/cruise_summaries', RELEASE, id, 'index.json'))), {vesselId: id, release: RELEASE});
+  const side = CR.validateSidecar(JSON.parse(raw.toString('utf8')), index);
+  if (!side) choiceMiss.push(id + ':invalid');
+  else {
+    const codes = new Set();
+    side.rows.forEach(row => row.codes.forEach(code => codes.add(code)));
+    if (codes.has('underway')) choiceMiss.push(id + ':underway');
+    const empty = codes.size === 0;
+    if (empty !== ZERO_CHOICE.includes(id)) choiceMiss.push(id + ':' + (empty ? 'empty' : 'choices'));
+    index.rows.forEach(row => {
+      const act = side.byId.get(row.cruise_id);
+      if (row.f === 0 && act && act.codes.length) zeroMask.push(id + ' ' + row.cruise_id);
+    });
+  }
+}
+ok('all 49 compact activity files match the pinned SHA-256', hashMiss.length === 0, hashMiss.join(','));
+ok('zero-choice vessels are exactly the five reviewed ids and underway is not a choice', choiceMiss.length === 0, choiceMiss.join(','));
+ok('a valid zero mask can still carry a selectable activity', zeroMask.length >= 18 && zeroMask.some(row => row.startsWith('MV-0890 ')), String(zeroMask.length));
+
+function href(q) { return 'https://researchvessels.org/vessel.html?' + q; }
+function parsed(q, vessel) { return CR.parseDatasetHref(href(q), {vesselId: vessel || 'MV-9001'}); }
+
+ok('activity off blocks every dsActivity value before validation',
+  ['dsV=1&dsActivity=seismic', 'dsV=1&dsActivity=underway', 'dsV=1&dsActivity=', 'dsV=1&dsActivity=seismic&dsActivity=seismic', 'dsV=1&dsDevice=ctd&dsActivity=seismic']
+    .every(q => parsed('id=MV-0112&' + q, 'MV-0112').state === 'unavailable' && parsed('id=MV-0112&' + q, 'MV-0112').reason === 'activity-off'));
+ok('activity off still accepts an archive or device link',
+  parsed('id=MV-0112&dsV=1&dsDevice=ctd', 'MV-0112').state === 'ok'
+  && parsed('id=MV-0112&dsV=1&dsArchive=bco-dmo', 'MV-0112').state === 'ok');
+ok('unknown vessel id is not guessed', parsed('id=MV-9999&dsV=1&dsDevice=ctd', 'MV-9999').state === 'scope-error');
+ok('a misspelled dataset key stays blocked beside CTD', parsed('id=MV-0112&ref=a+b&dsV=1&dsDevice=ctd&dsActivty=seismic', 'MV-0112').state === 'bad-ds');
+
+CR.setDatasetFlags({activity: true});
+ok('turning Activity on is explicit and still ignores the URL', CR.getDatasetFlags().activity === true);
+const reversed = parsed('id=MV-0112&dsV=1&dsActivity=seismic%2Cwater-column', 'MV-0112');
+ok('incoming reversed activity order stays valid', reversed.state === 'ok' && reversed.selection.activity.join(',') === 'water-column,seismic');
+const copied = CR.serializeDatasetHref(href('id=MV-0112&dsV=1&dsActivity=seismic%2Cwater-column'), reversed.selection, {vesselId: 'MV-0112'});
+ok('outgoing activity order follows the choice list', copied.endsWith('dsV=1&dsActivity=water-column%2Cseismic'));
+ok('underway is rejected when Activity is on', parsed('id=MV-0112&dsV=1&dsActivity=underway', 'MV-0112').state === 'bad-ds');
+ok('a device code in dsActivity is rejected', parsed('id=MV-0112&dsV=1&dsActivity=ctd', 'MV-0112').state === 'bad-ds');
+ok('an activity code in dsDevice is rejected', parsed('id=MV-0112&dsV=1&dsDevice=seismic', 'MV-0112').state === 'bad-ds');
+ok('a missing version is rejected', parsed('id=MV-0112&dsActivity=seismic', 'MV-0112').state === 'bad-ds');
+ok('unrelated fields survive a canonical copy',
+  CR.serializeDatasetHref(href('id=MV-0112&note=a%20b&x=1&x=2&dsDevice=ctd%2Cmultibeam%2Cctd&dsV=1'), {archive: [], device: ['multibeam', 'ctd'], activity: []}, {vesselId: 'MV-0112'})
+    .includes('note=a%20b&x=1&x=2&dsV=1&dsDevice=multibeam%2Cctd'));
+const messy = parsed('id=MV-0112&dsV=1&dsArchive=ncei%2Cr2r&dsDevice=adcp%2Cmultibeam', 'MV-0112');
+ok('incoming archive and device codes are accepted out of bit order',
+  messy.state === 'ok' && messy.selection.archive.join(',') === 'r2r,ncei' && messy.selection.device.join(',') === 'multibeam,adcp');
+ok('outgoing archive and device codes follow bit order',
+  CR.serializeDatasetHref(href('id=MV-0112&dsV=1&dsArchive=ncei%2Cr2r&dsDevice=adcp%2Cmultibeam'), messy.selection, {vesselId: 'MV-0112'})
+    .includes('dsArchive=r2r%2Cncei&dsDevice=multibeam%2Cadcp'));
+ok('malformed dataset keys stay blocked',
+  ['d%73Activty%ZZ=seismic', '%64sActivty%FF=seismic', '%64%73Activity%=seismic', 'dsActivty%ZZ=seismic']
+    .every(q => parsed('id=MV-0112&ref=a+b&ref%23tail=x&' + q, 'MV-0112').state === 'bad-ds'
+      && parsed('id=MV-0112&ref=a+b&ref%23tail=x&dsV=1&dsDevice=ctd&' + q, 'MV-0112').state === 'bad-ds'));
+ok('a duplicated year stays a raw pair beside a dataset key',
+  parsed('id=MV-0112&year=2023&year=2024&dsV=1&dsDevice=ctd', 'MV-0112').yearTokens.length === 2);
+ok('a non-canonical year spelling stays distinct from its decoded year',
+  parsed('id=MV-0112&year=19%399&dsV=1&dsDevice=ctd', 'MV-0112').yearTokens[0].rawValue === '19%399'
+  && parsed('id=MV-0112&year=19%399&dsV=1&dsDevice=ctd', 'MV-0112').yearTokens[0].value === '1999');
+
+const atlIndex = CR.validateIndex(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0112/index.json')), {vesselId: 'MV-0112', release: RELEASE});
+const atlSide = CR.validateSidecar(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0112/activity_groups.json')), atlIndex);
+const seismic = CR.matchingCruiseIds(atlIndex, atlSide, {archive: [], device: [], activity: ['seismic']}, true);
+ok('Atlantis seismic matches the three reviewed cruises', JSON.stringify(seismic) === JSON.stringify(['AT15-42', 'AT15-47', 'AT26-02']), seismic.join(','));
+const sharpIndex = CR.validateIndex(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0423/index.json')), {vesselId: 'MV-0423', release: RELEASE});
+const sharpSide = CR.validateSidecar(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0423/activity_groups.json')), sharpIndex);
+ok('Sharp has no seismic choice rows', CR.matchingCruiseIds(sharpIndex, sharpSide, {archive: [], device: [], activity: ['seismic']}, true).length === 0);
+
+const zero = atlIndex.rows.find(row => row.f === 0);
+const zeroSide = {cruise_id: zero.cruise_id, codes: ['seismic']};
+ok('zero mask fails a selected archive and passes activity alone',
+  !!zero
+  && CR.cruiseMatches(zero, zeroSide, {archive: [], device: [], activity: ['seismic']}, true)
+  && !CR.cruiseMatches(zero, zeroSide, {archive: ['r2r'], device: [], activity: ['seismic']}, true)
+  && !CR.cruiseMatches(zero, zeroSide, {archive: [], device: ['ctd'], activity: []}, false));
+
+function broken(mutate) {
+  const doc = JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0112/activity_groups.json'));
+  mutate(doc);
+  return CR.validateSidecar(doc, atlIndex) == null;
+}
+ok('an incomplete activity file is rejected as a unit',
+  broken(doc => doc.rows.pop())
+  && broken(doc => doc.rows.push({cruise_id: 'EXTRA', activity_groups: []}))
+  && broken(doc => { const a = doc.rows[0].cruise_id; doc.rows[0].cruise_id = doc.rows[1].cruise_id; doc.rows[1].cruise_id = a; })
+  && broken(doc => { doc.rows[0].activity_groups = [{group: 'seismic', code: ['seismic'], evidence_levels: ['documented'], filter_choice: true}]; })
+  && broken(doc => { doc.rows[0].activity_groups = [{group: 'underway', code: 'underway', evidence_levels: ['documented'], filter_choice: true}]; })
+  && broken(doc => { doc.rows[0].activity_groups = [{group: 'seismic', code: 'seismic', evidence_levels: [], filter_choice: true}]; })
+  && broken(doc => { doc.schema = 'other'; }));
+
+const emptyIndex = CR.validateIndex(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0113/index.json')), {vesselId: 'MV-0113', release: RELEASE});
+const emptySide = CR.validateSidecar(JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0113/activity_groups.json')), emptyIndex);
+ok('a zero-choice file is valid and matches nothing',
+  !!emptySide && CR.matchingCruiseIds(emptyIndex, emptySide, {archive: [], device: [], activity: ['seismic']}, true).length === 0);
+
+CR.setDatasetFlags({master: false, activity: true});
+ok('master off blocks a device link and adds no activity request by itself',
+  parsed('id=MV-0112&dsV=1&dsDevice=ctd', 'MV-0112').state === 'unavailable'
+  && parsed('id=MV-0112', 'MV-0112').state === 'ok' && parsed('id=MV-0112', 'MV-0112').hasDatasetKey === false);
+CR.setDatasetFlags({master: true, activity: false, activityVessels: null});
+ok('flags return to the release defaults', CR.getDatasetFlags().master === true && CR.getDatasetFlags().activity === false);
+
+if (process.env.BASE) {
+  const {start} = await import('./lib.mjs');
+  const ui = await start({base: process.env.BASE, shots: process.env.SHOTS || ''});
+  await ui.nav('/vessel.html?id=MV-0112', 1200);
+  const idle = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-trigger');
+    const flags = window.RV_CRUISE_RECORDS && RV_CRUISE_RECORDS.getDatasetFlags();
+    if (!btn || !flags) return null;
+    return {text: btn.textContent, expanded: btn.getAttribute('aria-expanded'), activity: flags.activity, master: flags.master, activityGroup: !!document.getElementById('ds-activity-group')};
+  })()`, {timeout: 20000});
+  ok('Atlantis shows Datasets with Activity off',
+    idle && idle.text === 'Datasets' && idle.expanded === 'false' && idle.master === true && idle.activity === false && idle.activityGroup === false,
+    JSON.stringify(idle));
+  const opened = await ui.ev(`(() => {
+    document.getElementById('ds-trigger').click();
+    const chooser = document.getElementById('ds-chooser');
+    return {
+      open: chooser && !chooser.hidden,
+      legends: [...document.querySelectorAll('#ds-chooser legend')].map(el => el.textContent),
+      underway: !!document.querySelector('#ds-chooser input[data-ds-code="underway"]'),
+      ctd: !!document.getElementById('ds-choice-ctd'),
+      water: !!document.getElementById('ds-choice-water-column')
+    };
+  })()`);
+  const counted = await ui.waitEv(`(() => {
+    const n = document.getElementById('ds-num-r2r');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!n || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    return n.textContent;
+  })()`, {timeout: 20000});
+  ok('choice counts refresh after cruise tracks load', counted && counted !== '0 cruises' && / cruises$/.test(counted), String(counted));
+  ok('Archive and Data type open while Activity stays hidden',
+    opened && opened.open && opened.legends.join('|') === 'Archive|Data type' && opened.ctd && !opened.water && !opened.underway,
+    JSON.stringify(opened));
+  const applied = await ui.ev(`(() => {
+    document.getElementById('ds-choice-ctd').checked = true;
+    document.getElementById('ds-choice-ctd').dispatchEvent(new Event('change'));
+    document.getElementById('ds-apply').click();
+    const url = new URL(location.href);
+    return {device: url.searchParams.get('dsDevice'), version: url.searchParams.get('dsV'), activity: url.searchParams.get('dsActivity'), trigger: document.getElementById('ds-trigger').textContent};
+  })()`);
+  ok('Apply CTD writes only the device group',
+    applied && applied.device === 'ctd' && applied.version === '1' && applied.activity == null && applied.trigger === 'Datasets (1)',
+    JSON.stringify(applied));
+  const sidecarBefore = await ui.ev(`performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))`);
+  ok('Activity off makes no sidecar request', sidecarBefore === false, String(sidecarBefore));
+
+  await ui.nav('/vessel.html?id=MV-0112&year=2023&year=2024&dsV=1&dsDevice=ctd&dsActivty=seismic', 800);
+  const dupBlocked = await ui.waitEv(`document.body.innerText.includes('Check the dataset filters in this link') ? location.search : null`, {timeout: 20000});
+  const dupCleared = await ui.ev(`(() => {
+    const btn = document.getElementById('ds-clear-guard');
+    if (!btn) return {missing: true};
+    btn.click();
+    return {search: location.search, text: document.body.innerText};
+  })()`);
+  ok('Clear datasets keeps both year tokens and reports the year',
+    typeof dupBlocked === 'string' && dupBlocked.includes('year=2023') && dupBlocked.includes('year=2024')
+    && dupCleared && dupCleared.search.includes('year=2023') && dupCleared.search.includes('year=2024')
+    && !dupCleared.search.includes('dsV') && !dupCleared.search.includes('dsActivty')
+    && dupCleared.text.includes('Check the year in this link'),
+    JSON.stringify({dupBlocked: dupBlocked, dupCleared: dupCleared}));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd&dsActivity=seismic', 1000);
+  const blocked = await ui.waitEv(`(() => {
+    const text = document.body.innerText || '';
+    if (!text.includes('Dataset filters unavailable')) return null;
+    return {
+      retry: !!document.getElementById('ds-retry-activity'),
+      clearAct: !!document.getElementById('ds-clear-activity'),
+      clear: !!document.getElementById('ds-clear-guard'),
+      group: !!document.getElementById('ds-activity-group'),
+      sidecar: performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))
+    };
+  })()`, {timeout: 20000});
+  ok('a mixed activity link stays blocked and offers Clear datasets only',
+    blocked && blocked.clear && !blocked.retry && !blocked.clearAct && !blocked.group && blocked.sidecar === false,
+    JSON.stringify(blocked));
+
+  const enabled = await ui.ev(`(() => {
+    RV_CRUISE_RECORDS.setDatasetFlags({activity: true});
+    return new Promise(resolve => setTimeout(() => {
+      const chips = [...document.querySelectorAll('#ds-active [aria-label]')].map(el => el.getAttribute('aria-label'));
+      resolve({
+        chips,
+        status: (document.getElementById('ds-status') || {}).textContent || '',
+        sidecar: performance.getEntriesByType('resource').filter(e => e.name.includes('/MV-0112/activity_groups.json')).length,
+        url: location.search
+      });
+    }, 800));
+  })()`);
+  ok('enabling Activity for the test loads the sidecar and keeps both groups',
+    enabled && enabled.sidecar >= 1 && enabled.url.includes('dsActivity=seismic') && enabled.url.includes('dsDevice=ctd'),
+    JSON.stringify(enabled));
+
+  await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
+  const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
+  ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);
+
+  await ui.viewport(390, 844, true);
+  await ui.nav('/vessel.html?id=MV-0423', 1200);
+  const phone = await ui.waitEv(`document.getElementById('ds-trigger') ? document.getElementById('ds-trigger').textContent : null`, {timeout: 20000});
+  ok('Datasets stays available at a phone width', phone === 'Datasets', String(phone));
+  ui.close();
+}
+
+const fails = checks.filter(c => !c.pass);
+console.log(JSON.stringify(fails, null, 1));
+console.log('VESSEL DATASET FILTERS SUMMARY: ' + (checks.length - fails.length) + '/' + checks.length + ' passed' + (fails.length ? '; FAILED: ' + fails.map(f => f.name).join(' | ') : ''));
+process.exit(fails.length ? 1 : 0);

@@ -1,0 +1,2907 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0789",
+ "vessel_name": "Pelican",
+ "source_index_sha256": "19abbda1a1dbda93f07544ec9a08379a589f1c6bec61cfd6b68198e2fbeac86b",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "PE08-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-35",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-40",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-41",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-44",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-45",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-46",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-47",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-48",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-49",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-50",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-51",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-52",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-53",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-54",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-55",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-56",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-58",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE08-60",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-05",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "biological",
+     "code": "biological",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "vehicles",
+     "code": "vehicles",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE09-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-34",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-37",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-39",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-40",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-41",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-42",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE09-43",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-36",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-37",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE10-38",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-06",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE11-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE11-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE12-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-15",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "documented"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE13-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-29",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-32",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE13-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-09T",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-10B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-10C",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-10D",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-18A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-18B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE14-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE15-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-07A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-07B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-09A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-09B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-19A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-19B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE16-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-05A",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-05B",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE17-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-28",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-31",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE18-33",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-06",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-08",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-09",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-10",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-11",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-13",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-15",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE19-18",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-19",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-20A",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-21",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-22",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-23",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-24",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-25",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-26",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-27",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE19-28",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE20-02",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-03",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE20-05",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-06",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-07",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-08",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE20-10",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-11",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-12",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-13",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE20-15",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE20-17",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-18",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-24",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE20-25",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE21-02",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-03",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-04",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-05",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-07",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE21-09",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE21-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE21-12",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-13",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-14",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE21-17",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-18",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-20",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-21",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE21-22",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-02",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-03",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-04",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-05",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "seafloor sampling",
+     "code": "seafloor-sampling",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-06",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-13",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-15",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-19",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-20",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE22-23",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-24",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-25",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-26",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-27",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-28",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-29",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE22-30",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE23-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE23-02",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-03",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-04",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-05",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-06",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-07",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-08",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-09",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-10",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-11",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-12",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-13",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE23-20",
+   "activity_groups": [
+    {
+     "group": "water column",
+     "code": "water-column",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    },
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-22",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-23",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-24",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-25",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE23-26",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-01",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-02",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-04",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-06",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-08",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-09",
+   "activity_groups": [
+    {
+     "group": "meteorology",
+     "code": "meteorology",
+     "evidence_levels": [
+      "archived dataset"
+     ],
+     "filter_choice": true
+    }
+   ]
+  },
+  {
+   "cruise_id": "PE24-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE24-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE25-27",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-11",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-12",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-13",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-14",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-15",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-16",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-17",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-18",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-19",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-20",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-21",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-22",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-23",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-24",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-25",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE26-26",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-01",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-02",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-03",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-04",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-05",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-06",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-07",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-08",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-09",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-10",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "PE27-11",
+   "activity_groups": []
+  }
+ ]
+}
