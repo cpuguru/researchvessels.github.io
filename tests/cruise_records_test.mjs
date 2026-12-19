@@ -152,6 +152,21 @@ const tampered = JSON.parse(read('data/cruise_summaries/' + RELEASE + '/MV-0112/
 tampered.cruises.forEach(c => { if (c.cruise_id === 'AT18-04') c.archived_datasets.pop(); });
 ok('a fileset count mismatch fails closed', CR.validatePart(tampered, {vesselId: 'MV-0112', release: RELEASE, part: 5, rows: atlIndex.byId}) == null);
 
+let protoParse = null;
+let protoErr = '';
+try {
+  protoParse = CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&constructor=x&toString=y&__proto__=z&valueOf=1&hasOwnProperty=1', {vesselId: 'MV-0112'});
+} catch (err) { protoErr = String(err && err.message || err); }
+ok('prototype query keys parse without throwing',
+  !protoErr && protoParse && protoParse.state === 'ok' && protoParse.hasDatasetKey === false
+    && protoParse.unrelated.some(tok => tok.name === 'constructor')
+    && protoParse.unrelated.some(tok => tok.name === 'toString'),
+  JSON.stringify({protoErr: protoErr, state: protoParse && protoParse.state, hasDatasetKey: protoParse && protoParse.hasDatasetKey}));
+ok('prototype names are rejected as archive and activity codes',
+  CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsArchive=constructor', {vesselId: 'MV-0112'}).state === 'bad-ds'
+  && CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsDevice=toString', {vesselId: 'MV-0112'}).state === 'bad-ds'
+  && CR.parseDatasetHref('https://researchvessels.org/vessel.html?id=MV-0112&dsV=1&dsActivity=toString', {vesselId: 'MV-0112'}).state === 'unavailable');
+
 if (process.env.BASE) {
   const {start} = await import('./lib.mjs');
   const shots = process.env.SHOTS || '';
@@ -169,6 +184,40 @@ if (process.env.BASE) {
     return {label:a.textContent, href:a.getAttribute('href'), expanded:a.getAttribute('aria-expanded'), badge:badge?badge.textContent:'', plain:!!plain.querySelector('[data-cruise-open]'), parts:performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/cruise_summaries\\/[^/]+\\/MV-\\d+\\/\\d{4}\\.json/.test(n)).length, index:performance.getEntriesByType('resource').some(e=>e.name.includes('/MV-0112/index.json'))};
   })()`, {timeout: 25000});
   ok('Atlantis list loads the index and no detail part', idle && !idle.__err && idle.label === 'View record' && idle.expanded === 'false' && idle.parts === 0 && idle.index && idle.plain === false && idle.badge === 'Limited archive record', JSON.stringify(idle));
+
+  await ui.nav('/vessel.html?id=MV-0112&constructor=x&toString=y', 800);
+  const protoPage = await ui.waitEv(`(()=>{
+    const CR=window.RV_CRUISE_RECORDS;
+    const a=document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]');
+    const url=new URL(location.href);
+    if(!CR||typeof CR.mountVessel!=='function'||!a)return null;
+    return {ready:true, constructor:url.searchParams.get('constructor'), toString:url.searchParams.get('toString'), label:a.textContent};
+  })()`, {timeout: 25000});
+  ok('prototype query keys leave cruise records initialized',
+    protoPage && protoPage.ready && protoPage.constructor === 'x' && protoPage.toString === 'y' && protoPage.label === 'View record',
+    JSON.stringify(protoPage));
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsArchive=constructor', 800);
+  const protoArchive = await ui.waitEv(`(()=>{
+    const CR=window.RV_CRUISE_RECORDS;
+    const text=document.body.innerText||'';
+    if(!CR||typeof CR.mountVessel!=='function')return null;
+    if(!text.includes('Check the dataset filters in this link'))return null;
+    return {ready:true, blocked:true};
+  })()`, {timeout: 20000});
+  ok('an archive value of constructor stays an invalid dataset filter',
+    protoArchive && protoArchive.ready && protoArchive.blocked, JSON.stringify(protoArchive));
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=toString', 800);
+  const protoActivity = await ui.waitEv(`(()=>{
+    const CR=window.RV_CRUISE_RECORDS;
+    const text=document.body.innerText||'';
+    if(!CR||typeof CR.mountVessel!=='function')return null;
+    if(!text.includes('Activity filters unavailable')&&!text.includes('Dataset filters unavailable'))return null;
+    return {ready:true, blocked:true};
+  })()`, {timeout: 20000});
+  ok('an activity value of toString stays blocked while Activity is off',
+    protoActivity && protoActivity.ready && protoActivity.blocked, JSON.stringify(protoActivity));
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 25000});
   const card = await ui.waitEv(`(()=>{
     const a=document.querySelector('#rv-schedule a[href*="cruise="]');
     if(!a)return null;

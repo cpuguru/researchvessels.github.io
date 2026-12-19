@@ -1,0 +1,149 @@
+{
+ "schema": "rv-cruise-activity-groups/1",
+ "release": "e62b51c0ea58dbb8",
+ "as_of": "2026-12-17",
+ "vessel_id": "MV-0751",
+ "vessel_name": "Okeanos Explorer",
+ "source_index_sha256": "9530a302f306bac82543cbb9a7ffd5aabc899e58126e62c37506a0a49a45e166",
+ "groups": [
+  "water column",
+  "meteorology",
+  "underway",
+  "seismic",
+  "biological",
+  "vehicles",
+  "seafloor mapping",
+  "seafloor sampling",
+  "moorings",
+  "floats and drifters"
+ ],
+ "filter_excluded_groups": [
+  "underway"
+ ],
+ "rows": [
+  {
+   "cruise_id": "EX1201",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1202L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1202L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1202L3",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1203",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1204",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1205L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1205L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1206",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1301",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1302",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1303",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1304L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1304L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1305",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1306",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1401",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1402L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1402L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1402L3",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1403",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1404L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1404L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1404L3",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1405",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1501",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1502L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1502L2",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1502L3",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1503L1",
+   "activity_groups": []
+  },
+  {
+   "cruise_id": "EX1503L2",
+   "activity_groups": []
+  }
+ ]
+}

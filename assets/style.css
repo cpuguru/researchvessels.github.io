@@ -476,3 +476,21 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 @media (prefers-reduced-motion:reduce){
  .rv-id-copy,.rv-id-copy::before,.rv-id-copy::after,.rv-id-help,.rv-id-fallback{transition:none;animation:none;scroll-behavior:auto}
 }
+/* Vessel dataset filters. Uses the page theme tokens. */
+.rv-ds{margin-top:.75rem}
+.rv-ds-trigger{min-height:44px}
+.rv-ds-chooser{margin-top:.75rem;padding:.75rem;border:1px solid var(--bs-border-color);border-radius:.375rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
+.rv-ds-chooser fieldset{margin:0 0 .75rem;padding:0;border:0}
+.rv-ds-chooser legend{float:none;width:auto;font-size:1rem;font-weight:600;margin-bottom:.35rem}
+.rv-ds-choice{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem;margin:.2rem 0}
+.rv-ds-choice label{margin:0}
+.rv-ds-count{color:var(--bs-secondary-color);font-size:.875rem}
+.rv-ds-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.rv-ds-actions .btn{min-height:44px}
+.rv-ds-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.rv-ds-chip{display:inline-flex;align-items:center;gap:.35rem;max-width:100%}
+.rv-ds-note,.rv-ds-status,.rv-ds-recovery{margin-top:.5rem;overflow-wrap:anywhere}
+.rv-ds-row-note{display:block;font-size:.8125rem;color:var(--bs-secondary-color)}
+@media (max-width:420px){
+ .rv-ds-chooser,.rv-ds-chips,.rv-ds-actions{max-width:100%}
+}
