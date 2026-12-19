@@ -2386,9 +2386,19 @@
     return tracks || (typeof window !== 'undefined' ? window.RV_VESSEL_TRACKS : null);
   }
 
+  function trackLoadFailed() {
+    const tk = trackModel();
+    return !!(tk && tk.tracksFailed);
+  }
+
   function tracksPending() {
     const tk = trackModel();
-    return !!(tk && tk.byId && !tk.tracksReady);
+    if (!tk || !tk.byId || tk.tracksFailed) return false;
+    return !tk.tracksReady;
+  }
+
+  function trackCountsReady() {
+    return !tracksPending() && !trackLoadFailed();
   }
 
   let dsApplyDepth = 0;
@@ -2428,6 +2438,7 @@
   function baseEligibleIds() {
     const tk = trackModel();
     const ids = new Set();
+    if (trackLoadFailed()) return ids;
     if (!tk || !tk.byId || !tk.tracksReady) {
       const index = indexDoc.get(vesselId);
       if (index) index.rows.forEach(row => ids.add(row.cruise_id));
@@ -2517,7 +2528,7 @@
       if (!secondaryOnly && group === 'device' && DS_PRIMARY_DEVICES.indexOf(code) === -1) return;
       const selected = draft[group].indexOf(code) !== -1;
       let count = '';
-      if (index && !tracksPending()) count = String(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
+      if (index && trackCountsReady()) count = String(optionCount(index, sidecar, draftWithout(draft, group), group, code, baseIds));
       if (code === 'xbt' && !selected && count === '0') return;
       field.append(choiceRow(code, item.label, selected, count, group));
     });
@@ -2536,7 +2547,7 @@
     DS_DEVICES.forEach(item => {
       if (DS_PRIMARY_DEVICES.indexOf(item.id) === -1) return;
       const selected = draft.device.indexOf(item.id) !== -1;
-      const count = index && !tracksPending() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
+      const count = index && trackCountsReady() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
       field.append(choiceRow(item.id, item.label, selected, count, 'device'));
     });
     const more = h('details', {id: 'ds-more-types'});
@@ -2546,7 +2557,7 @@
     DS_DEVICES.forEach(item => {
       if (DS_PRIMARY_DEVICES.indexOf(item.id) !== -1) return;
       const selected = draft.device.indexOf(item.id) !== -1;
-      const count = index && !tracksPending() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
+      const count = index && trackCountsReady() ? String(optionCount(index, sidecar, draftWithout(draft, 'device'), 'device', item.id, baseIds)) : '';
       if (item.id === 'xbt' && !selected && count === '0') return;
       more.append(choiceRow(item.id, item.label, selected, count, 'device'));
     });
@@ -2571,7 +2582,7 @@
     field.setAttribute('aria-describedby', 'ds-activity-note');
     DS_ACTIVITIES.forEach(item => {
       const selected = draft.activity.indexOf(item.code) !== -1;
-      const count = sidecar && index && !tracksPending() ? String(optionCount(index, sidecar, draftWithout(draft, 'activity'), 'activity', item.code, baseIds)) : '';
+      const count = sidecar && index && trackCountsReady() ? String(optionCount(index, sidecar, draftWithout(draft, 'activity'), 'activity', item.code, baseIds)) : '';
       field.append(choiceRow(item.code, item.label, selected, count, 'activity'));
     });
     return field;
@@ -2746,6 +2757,13 @@
     const el = document.getElementById('ds-preview');
     if (!el) return;
     const index = indexDoc.get(vesselId);
+    if (trackLoadFailed()) {
+      if (dsLastPreview !== '') {
+        dsLastPreview = '';
+        el.textContent = '';
+      }
+      return;
+    }
     if (tracksPending()) {
       if (dsLastPreview !== 'Loading cruise tracks') {
         dsLastPreview = 'Loading cruise tracks';
@@ -2869,6 +2887,7 @@
       const type = typeControl();
       if (type) type.value = '';
     }
+    restoreSavedFilters();
     settleDataset(false);
   }
 
@@ -3037,6 +3056,15 @@
     if (!selectionCount(dsCommitted)) {
       dsView = 'idle';
       dsMatchIds = null;
+      applyTrackMembership();
+      renderDatasetUi();
+      annotateDatasetRows();
+      announceDataset();
+      return;
+    }
+    if (trackLoadFailed()) {
+      dsView = 'unavailable';
+      dsMatchIds = new Set();
       applyTrackMembership();
       renderDatasetUi();
       annotateDatasetRows();
