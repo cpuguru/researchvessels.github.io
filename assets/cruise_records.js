@@ -3316,6 +3316,15 @@
       renderDatasetUi();
       return;
     }
+    if (dsCommitted.activity.length && activityEnabledFor(vesselId) && !sidecar) {
+      dsView = dsSidecarState === 'failed' ? 'unavailable' : 'wait';
+      dsMatchIds = new Set();
+      applyTrackMembership();
+      renderDatasetUi();
+      annotateDatasetRows();
+      announceDataset();
+      return;
+    }
     const ids = matchingCruiseIds(index, sidecar, dsCommitted, dsCommitted.activity.length > 0);
     const base = baseEligibleIds();
     const kept = ids.filter(id => base.has(id));

@@ -710,25 +710,32 @@ if (process.env.BASE) {
       held: typeof window.__releaseSidecar === 'function'
     };
   })()`, {timeout: 10000});
+  await ui.ev(`document.getElementById('ds-apply').click()`);
+  const pendingApply = await ui.waitEv(`(() => {
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (status !== 'Loading dataset filters') return null;
+    return {
+      status: status,
+      empty: status === 'No cruise tracks match these filters.' || status === '0 cruises matched',
+      activity: new URL(location.href).searchParams.get('dsActivity')
+    };
+  })()`, {timeout: 10000});
   await ui.ev(`(() => {
     if (typeof window.__releaseSidecar === 'function') window.__releaseSidecar();
     return true;
   })()`);
-  const loadedPreview = await ui.waitEv(`(() => {
-    const preview = document.getElementById('ds-preview');
-    const text = preview ? preview.textContent : '';
-    if (!/cruises? would match/.test(text) || text === '0 cruises would match') return null;
-    return text;
+  const loadedApply = await ui.waitEv(`(() => {
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!/cruises? matched/.test(status) || status === '0 cruises matched') return null;
+    return status;
   })()`, {timeout: 15000});
   ok('an activity preview waits for the sidecar instead of reporting zero matches',
     pendingPreview && pendingPreview.loading && pendingPreview.zero === false && pendingPreview.sidecar === false
-      && pendingPreview.held && typeof loadedPreview === 'string' && /cruises? would match/.test(loadedPreview),
-    JSON.stringify({pendingPreview: pendingPreview, loadedPreview: loadedPreview}));
-  await ui.ev(`(() => {
-    const seismic = document.getElementById('ds-choice-seismic');
-    if (seismic && seismic.checked) { seismic.checked = false; seismic.dispatchEvent(new Event('change')); }
-    return true;
-  })()`);
+      && pendingPreview.held && pendingApply && pendingApply.empty === false && pendingApply.activity === 'seismic'
+      && typeof loadedApply === 'string' && /cruises? matched/.test(loadedApply),
+    JSON.stringify({pendingPreview: pendingPreview, pendingApply: pendingApply, loadedApply: loadedApply}));
+  await ui.ev(`document.getElementById('ds-clear').click()`);
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
   await ui.waitEv(`(() => {
     const preview = document.getElementById('ds-preview');
     const ctd = document.getElementById('ds-num-ctd');
@@ -801,6 +808,57 @@ if (process.env.BASE) {
       && countAfterDevice && countAfterDevice.archive !== countAfterArchive.archive && countAfterDevice.moreOpen
       && countAfterDevice.focus === 'ds-choice-ctd' && countAfterDevice.chooserOpen,
     JSON.stringify({countBefore: countBefore, countAfterArchive: countAfterArchive, countAfterDevice: countAfterDevice}));
+  await ui.ev(`document.getElementById('ds-cancel').click()`);
+
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  await ui.waitEv(`document.getElementById('ds-trigger') && window.RV_VESSEL_TRACKS && RV_VESSEL_TRACKS.tracksReady && RV_VESSEL_TRACKS.byId && RV_VESSEL_TRACKS.byId.size > 10`, {timeout: 20000});
+  await ui.ev(`(() => {
+    const orig = window.fetch.bind(window);
+    window.__failSidecar = null;
+    window.fetch = (input, init) => {
+      const url = String(input && input.url || input || '');
+      if (url.includes('activity_groups.json')) {
+        return new Promise((resolve, reject) => {
+          window.__failSidecar = () => reject(new Error('sidecar'));
+        });
+      }
+      return orig(input, init);
+    };
+    return true;
+  })()`);
+  await ui.ev(`document.getElementById('ds-trigger').click()`);
+  await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = preview ? preview.textContent : '';
+    if (!document.getElementById('ds-choice-seismic') || !tk || !tk.tracksReady) return null;
+    if (!/cruises? would match/.test(text) || typeof window.__failSidecar !== 'function') return null;
+    return text;
+  })()`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const seismic = document.getElementById('ds-choice-seismic');
+    if (seismic) { seismic.checked = true; seismic.dispatchEvent(new Event('change')); }
+    return !!(seismic && seismic.checked);
+  })()`);
+  await ui.waitEv(`document.getElementById('ds-preview') && document.getElementById('ds-preview').textContent === 'Loading activity filters' ? true : null`, {timeout: 10000});
+  await ui.ev(`(() => {
+    if (typeof window.__failSidecar === 'function') window.__failSidecar();
+    return true;
+  })()`);
+  const failedPreview = await ui.waitEv(`(() => {
+    const preview = document.getElementById('ds-preview');
+    const text = preview ? preview.textContent : '';
+    if (text !== 'Activity choices unavailable') return null;
+    return {
+      text: text,
+      zero: text === '0 cruises would match',
+      match: /cruises? would match/.test(text)
+    };
+  })()`, {timeout: 10000});
+  ok('a failed activity sidecar does not report zero preview matches',
+    failedPreview && failedPreview.zero === false && failedPreview.match === false
+      && failedPreview.text === 'Activity choices unavailable',
+    JSON.stringify(failedPreview));
   await ui.ev(`document.getElementById('ds-cancel').click()`);
 
   await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd', 800);
