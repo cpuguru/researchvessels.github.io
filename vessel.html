@@ -68,7 +68,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const loadScript=(src,done)=>new Promise(res=>{if(!src)return res(null);const s=document.createElement('script');s.src=src;s.addEventListener('load',()=>res(done()));s.addEventListener('error',()=>res(null));document.head.append(s)});
  const tracksReady=(async()=>{
   const base=trackFile?await loadScript(trackFile,()=>RV.tracksFor(id)):null;
-  /* A missing file is an empty result. A listed file that does not load is a failure unless supplemental tracks arrive. */
+  /* A missing file is an empty result. A listed file that does not load stays a failure even when supplemental tracks arrive. */
   const scriptFailed=!!trackFile&&!base;
   const feats=base&&base.features?base.features.map(f=>({type:'Feature',geometry:f.geometry,properties:Object.assign({},f.properties,{src:trackSrc==='ncei'?'ncei':'r2r'})})):[];
   if(window.RV_JASADCP&&RV_JASADCP.hasShip(id)){
@@ -76,7 +76,9 @@ document.addEventListener('DOMContentLoaded',()=>{
    extra.forEach(f=>feats.push(f));
   }
   if(scriptFailed&&!feats.length)return null;
-  return {type:'FeatureCollection',features:feats};
+  const fc={type:'FeatureCollection',features:feats};
+  if(scriptFailed)fc.primaryFailed=true;
+  return fc;
  })();
  const expReady=loadScript(trackFile&&TMETA.list,()=>RV.expeditionsFor(id));
  /* Shared between the R2R cruise table and the map: current filter, selected cruise, and hooks the map fills in. */
@@ -718,6 +720,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   map.on('load',()=>{
    tracksReady.then(fc=>{
     try{
+     if(fc&&fc.primaryFailed)TK.tracksFailed=true;
      if(fc&&fc.features&&fc.features.length)addTracks(map,fc,tools);
      else if(!fc)TK.tracksFailed=true;
     }catch(err){

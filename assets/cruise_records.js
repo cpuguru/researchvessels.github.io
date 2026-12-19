@@ -1171,18 +1171,31 @@
 
   let mapYearWatch = null;
 
+  function baseFilterBlocked() {
+    const parsed = parseDatasetHref(currentHref(), {vesselId: vesselId});
+    const persistent = typeof persistentBaseProblem === 'function' ? persistentBaseProblem(parsed) : '';
+    const typed = typeof yearTypeProblem === 'function' ? yearTypeProblem(parsed) : '';
+    return persistent || typed === 'bad-year' || typed === 'bad-type';
+  }
+
   function settleTrackYear() {
     const choice = savedFilterChoice();
     const type = currentFilters().type;
-    if (!choice.year || optionValue(yearControl(), choice.year)) {
-      if (choice.year && yearControl() && yearControl().value !== choice.year) {
-        restoreFilters({year: choice.year, type: type});
+    const blocked = baseFilterBlocked();
+    if (blocked) restoringBaseFilters = true;
+    try {
+      if (!choice.year || optionValue(yearControl(), choice.year)) {
+        if (choice.year && yearControl() && yearControl().value !== choice.year) {
+          restoreFilters({year: choice.year, type: blocked ? currentFilters().type : type});
+        }
+        return;
       }
-      return;
+      const year = resolvedYear(choice.year);
+      if (year) restoreFilters({year: year, type: blocked ? currentFilters().type : type});
+      else if (!yearStillLoading(choice.year) && !blocked) syncFilterUrl();
+    } finally {
+      if (blocked) restoringBaseFilters = false;
     }
-    const year = resolvedYear(choice.year);
-    if (year) restoreFilters({year: year, type: type});
-    else if (!yearStillLoading(choice.year)) syncFilterUrl();
   }
 
   function watchMapYear() {
@@ -1203,9 +1216,30 @@
   }
 
   function restoreSavedFilters() {
-    if (typeof persistentBaseProblem === 'function' && persistentBaseProblem(parseDatasetHref(currentHref(), {vesselId: vesselId}))) return;
+    const parsed = parseDatasetHref(currentHref(), {vesselId: vesselId});
+    const persistent = typeof persistentBaseProblem === 'function' ? persistentBaseProblem(parsed) : '';
+    const typed = typeof yearTypeProblem === 'function' ? yearTypeProblem(parsed) : '';
+    const blocked = persistent || ((typed === 'bad-year' || typed === 'bad-type') ? typed : '');
     const choice = savedFilterChoice();
     const type = optionValue(typeControl(), choice.type);
+    if (blocked === 'bad-year' || blocked === 'bad-type') {
+      /* Keep the blocked query in the address. Restore only the other valid field
+         so a later correction does not drop it from the controls or the URL. */
+      restoringBaseFilters = true;
+      try {
+        if (blocked === 'bad-year' && type) restoreFilters({type: type});
+        if (blocked === 'bad-type') {
+          if (yearStillLoading(choice.year)) watchMapYear();
+          else {
+            const year = resolvedYear(choice.year);
+            if (year) restoreFilters({year: year});
+          }
+        }
+      } finally {
+        restoringBaseFilters = false;
+      }
+      return;
+    }
     if (yearStillLoading(choice.year)) {
       restoreFilters({year: yearControl() ? yearControl().value : '', type: type});
       if ((choice.type || '') !== type) syncFilterUrl();
@@ -1273,12 +1307,14 @@
   }
 
   let filterUrlBound = false;
+  let restoringBaseFilters = false;
 
   function onFilterInput(ev) {
     const t = ev.target;
     if (!t) return;
     const id = t.id;
     if (id !== 'r2ryr' && id !== 'r2rtype' && id !== 'r2rlinkyr') return;
+    if (restoringBaseFilters) return;
     syncFilterUrl({replaceBlocked: true});
   }
 
