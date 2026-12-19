@@ -13,29 +13,6 @@ html,body{margin:0;height:100%;background:#000}
 <body>
 <div id="viewer" role="img" aria-label="Zoomable photo of Space Shuttle Endeavour on the launch pad"><img id="fallback" src="preview.jpg" alt="Space Shuttle Endeavour on the launch pad"></div>
 <script src="vendor/openseadragon/openseadragon.min.js"></script>
-<script>
-// If the viewer library cannot load, the plain preview picture stays in place.
-if (window.OpenSeadragon) {
-  document.getElementById("fallback").remove();
-  OpenSeadragon({
-    id: "viewer",
-    prefixUrl: "vendor/openseadragon/images/",
-    drawer: "canvas",
-    showNavigator: true,
-    maxZoomPixelRatio: 2,
-    // Same values as endeavour.dzi, written here so the page also opens by double-click.
-    tileSources: {
-      Image: {
-        xmlns: "http://schemas.microsoft.com/deepzoom/2008",
-        Url: "endeavour_files/",
-        Format: "jpg",
-        Overlap: "1",
-        TileSize: "254",
-        Size: { Width: "4983", Height: "7564" }
-      }
-    }
-  });
-}
-</script>
+<script src="viewer.js"></script>
 </body>
 </html>
