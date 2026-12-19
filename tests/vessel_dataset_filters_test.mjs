@@ -1485,6 +1485,76 @@ if (process.env.BASE) {
       && dupTypeCleared && dupTypeCleared.trackType === '' && dupTypeCleared.types > 1 && dupTypeCleared.kept > 0,
     JSON.stringify({dupTypeReady: dupTypeReady, dupTypePicked: dupTypePicked, dupTypeCleared: dupTypeCleared}));
 
+  await ui.nav('/vessel.html?id=MV-0112&year=2023&year=2024&dsV=1&dsDevice=ctd', 600);
+  const repeatClearReady = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-clear-year');
+    const yearEl = document.getElementById('r2ryr');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!btn || !yearEl || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (tk.datasetBlock !== true || !(document.body.innerText || '').includes('Check the year in this link')) return null;
+    if (![...yearEl.options].some(o => o.value === '2024')) return null;
+    return {ready: true};
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    const yearEl = document.getElementById('r2ryr');
+    if (!yearEl) return false;
+    yearEl.value = '2024';
+    yearEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return yearEl.value;
+  })()`);
+  const repeatClearPicked = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || tk.y !== '2024' || tk.datasetBlock !== true) return null;
+    if (url.searchParams.getAll('year').join(',') !== '2023,2024') return null;
+    return {trackYear: tk.y};
+  })()`, {timeout: 15000});
+  await ui.ev(`document.getElementById('ds-clear-year').click()`);
+  const repeatClearFirst = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || tk.datasetBlock || tk.y || url.searchParams.has('year')) return null;
+    return {trackYear: tk.y || ''};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const repeatClearBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const btn = document.getElementById('ds-clear-year');
+    const url = new URL(location.href);
+    if (!tk || !btn || tk.datasetBlock !== true) return null;
+    if (url.searchParams.getAll('year').join(',') !== '2023,2024') return null;
+    if (!(document.body.innerText || '').includes('Check the year in this link')) return null;
+    return {years: url.searchParams.getAll('year'), saved: history.state && history.state.rvFilters};
+  })()`, {timeout: 15000});
+  await ui.ev(`document.getElementById('ds-clear-year').click()`);
+  const repeatClearAgain = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const saved = history.state && history.state.rvFilters;
+    if (!tk || !yearEl || tk.datasetBlock || tk.y || yearEl.value) return null;
+    if (url.searchParams.has('year') || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if (!saved || saved.year) return null;
+    if ((document.body.innerText || '').includes('Check the year in this link')) return null;
+    const keptYears = new Set();
+    let kept = 0;
+    tk.byId.forEach(f => {
+      if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) {
+        kept += 1;
+        const y = String(f.properties && f.properties.year || '');
+        if (y) keptYears.add(y);
+      }
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!kept || keptYears.size < 2 || status.indexOf(String(kept)) < 0) return null;
+    return {trackYear: tk.y || '', savedYear: saved.year || '', kept: kept, years: keptYears.size, status: status};
+  })()`, {timeout: 15000});
+  ok('Clear year after Back keeps the year cleared',
+    repeatClearReady && repeatClearPicked && repeatClearFirst && repeatClearBack
+      && repeatClearAgain && repeatClearAgain.trackYear === '' && repeatClearAgain.savedYear === ''
+      && repeatClearAgain.years > 1 && repeatClearAgain.kept > 0,
+    JSON.stringify({repeatClearReady: repeatClearReady, repeatClearPicked: repeatClearPicked, repeatClearFirst: repeatClearFirst, repeatClearBack: repeatClearBack, repeatClearAgain: repeatClearAgain}));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);

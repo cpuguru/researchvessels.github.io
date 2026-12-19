@@ -2976,7 +2976,9 @@
   function pushDatasetHistory(state, url) {
     snapshotOutgoingFilters();
     const next = state || {};
-    if (!next.rvFilters) next.rvFilters = filtersFromHref(url);
+    /* The copied state can still hold the outgoing year or type after Back.
+       The new entry must describe its own URL. */
+    next.rvFilters = filtersFromHref(url);
     if (openId) {
       next.rvPushed = false;
       pushed = false;
