@@ -621,6 +621,99 @@ if (process.env.BASE) {
       && failedTracks.status === 'Dataset filters unavailable' && failedTracks.count !== '0 cruises',
     JSON.stringify(failedTracks));
 
+  await ui.nav('/vessel.html?id=MV-0178&dsV=1&dsDevice=ctd', 800);
+  const guardOn = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    if (!tk || !tk.tracksReady || !tk.byId || !tk.byId.size) return null;
+    if (!text.includes('Dataset filters unavailable') || !document.getElementById('ds-clear-guard')) return null;
+    if (tk.datasetBlock !== true) return null;
+    const shown = (document.getElementById('maptools') || document.body).innerText || '';
+    return {
+      blocked: tk.datasetBlock === true,
+      device: new URL(location.href).searchParams.get('dsDevice'),
+      zero: /(?:^|\\s)0 of \\d+ tracks/.test(shown) || shown.includes('0 of ')
+    };
+  })()`, {timeout: 20000});
+  await ui.ev(`document.getElementById('ds-clear-guard').click()`);
+  const guardCleared = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    const url = new URL(location.href);
+    if (!tk || url.searchParams.has('dsDevice') || url.searchParams.has('dsV')) return null;
+    if (text.includes('Dataset filters unavailable') || tk.datasetBlock) return null;
+    return {blocked: !!tk.datasetBlock, device: url.searchParams.get('dsDevice')};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const guardBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    const url = new URL(location.href);
+    if (!tk || url.searchParams.get('dsDevice') !== 'ctd' || url.searchParams.get('dsV') !== '1') return null;
+    if (!text.includes('Dataset filters unavailable') || tk.datasetBlock !== true) return null;
+    return {blocked: tk.datasetBlock === true, device: url.searchParams.get('dsDevice'), guard: true};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.forward()`);
+  const guardForward = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    const url = new URL(location.href);
+    if (!tk || url.searchParams.has('dsDevice') || url.searchParams.has('dsV')) return null;
+    if (text.includes('Dataset filters unavailable') || tk.datasetBlock) return null;
+    return {blocked: !!tk.datasetBlock, device: url.searchParams.get('dsDevice')};
+  })()`, {timeout: 15000});
+  ok('Back restores the non-pilot dataset guard after Clear datasets',
+    guardOn && guardOn.blocked && guardOn.device === 'ctd' && guardOn.zero
+      && guardCleared && guardCleared.blocked === false
+      && guardBack && guardBack.blocked && guardBack.device === 'ctd' && guardBack.guard
+      && guardForward && guardForward.blocked === false,
+    JSON.stringify({guardOn: guardOn, guardCleared: guardCleared, guardBack: guardBack, guardForward: guardForward}));
+
+  await ui.nav('/vessel.html?id=MV-0112', 800);
+  const openCruiseId = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || !tk.tracksReady || !document.getElementById('ds-trigger')) return null;
+    const link = document.querySelector('#r2r-cr a[data-cruise-open]');
+    return link ? link.getAttribute('data-cruise-open') : null;
+  })()`, {timeout: 20000});
+  await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open=${JSON.stringify(openCruiseId)}]').click()`);
+  const cruiseOpen = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const heading = document.getElementById('rv-cruise-heading');
+    const want = ${JSON.stringify(openCruiseId)};
+    if (!panel || panel.hidden || !heading || heading.textContent !== want || panel.getAttribute('aria-busy') !== 'false') return null;
+    return {cruise: new URL(location.href).searchParams.get('cruise'), pushed: !!(history.state && history.state.rvPushed)};
+  })()`, {timeout: 20000});
+  await ui.ev(`(() => {
+    document.getElementById('ds-trigger').click();
+    const ctd = document.getElementById('ds-choice-ctd');
+    if (ctd) { ctd.checked = true; ctd.dispatchEvent(new Event('change')); }
+    const apply = document.getElementById('ds-apply');
+    if (apply) apply.click();
+    return true;
+  })()`);
+  const filteredOpen = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const url = new URL(location.href);
+    const want = ${JSON.stringify(openCruiseId)};
+    if (!panel || panel.hidden || url.searchParams.get('cruise') !== want || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    return {cruise: url.searchParams.get('cruise'), device: url.searchParams.get('dsDevice'), pushed: !!(history.state && history.state.rvPushed)};
+  })()`, {timeout: 15000});
+  await ui.ev(`document.querySelector('#rv-cruise-record [data-cruise-close]').click()`);
+  const closedAfterFilter = await ui.waitEv(`(() => {
+    const panel = document.getElementById('rv-cruise-record');
+    const url = new URL(location.href);
+    if (!panel || !panel.hidden || url.searchParams.get('cruise')) return null;
+    if (url.searchParams.get('dsDevice') !== 'ctd') return null;
+    return {hidden: true, cruise: url.searchParams.get('cruise'), device: url.searchParams.get('dsDevice'), path: location.pathname};
+  })()`, {timeout: 15000});
+  ok('Close dismisses a cruise after a dataset change while it is open',
+    typeof openCruiseId === 'string' && cruiseOpen && cruiseOpen.cruise === openCruiseId && cruiseOpen.pushed
+      && filteredOpen && filteredOpen.cruise === openCruiseId && filteredOpen.device === 'ctd' && filteredOpen.pushed === false
+      && closedAfterFilter && closedAfterFilter.hidden && closedAfterFilter.cruise == null && closedAfterFilter.device === 'ctd'
+      && /vessel\.html$/.test(closedAfterFilter.path),
+    JSON.stringify({openCruiseId: openCruiseId, cruiseOpen: cruiseOpen, filteredOpen: filteredOpen, closedAfterFilter: closedAfterFilter}));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);

@@ -1713,6 +1713,10 @@
       if (typeof parseDatasetHref === 'function' && parseDatasetHref(location.href, {}).hasDatasetKey) {
         vesselId = String(id || '');
         mountDatasetFilters();
+        if (!dsPopBound) {
+          dsPopBound = true;
+          window.addEventListener('popstate', onDatasetGuardPop);
+        }
       }
       return;
     }
@@ -1865,6 +1869,7 @@
   const sidecarDoc = new Map();
   const sidecarP = new Map();
   let dsBound = false;
+  let dsPopBound = false;
   let dsRevision = 0;
   let dsOpen = false;
   let dsDraft = null;
@@ -2821,9 +2826,24 @@
       state.rvCruise = extra.cruise || '';
       state.rvScroll = scroll;
       state.rvPushed = mode === 'push';
+    } else if (mode === 'push' && openId) {
+      /* A dataset change while a cruise is open keeps that cruise in the new
+         entry. Close must replace this entry, not Back into the previous one
+         that still has the same cruise. */
+      state.rvPushed = false;
+      pushed = false;
     }
     if (mode === 'push') history.pushState(state, '', abs);
     else history.replaceState(state, '', abs);
+  }
+
+  function pushDatasetHistory(state, url) {
+    const next = state || {};
+    if (openId) {
+      next.rvPushed = false;
+      pushed = false;
+    }
+    history.pushState(next, '', url);
   }
 
   function applyDraft() {
@@ -2860,7 +2880,7 @@
     const href = currentHref();
     const next = stripDatasetNamespace(href, {vesselId: vesselId, keepBase: true});
     const abs = new URL(next, href);
-    history.pushState(stateCopy(), '', abs);
+    pushDatasetHistory(stateCopy(), abs);
     dsCommitted = emptySelection();
     dsDraft = null;
     dsOpen = false;
@@ -2897,7 +2917,7 @@
   function clearBaseField(field) {
     const url = new URL(location.href);
     url.searchParams.delete(field);
-    history.pushState(stateCopy(), '', url);
+    pushDatasetHistory(stateCopy(), url);
     if (field === 'year') {
       const year = yearControl();
       const mapyr = mapYearControl();
@@ -3157,6 +3177,10 @@
     dsOpen = false;
     dsDraft = null;
     settleDataset(false);
+  }
+
+  function onDatasetGuardPop() {
+    dsOnPop();
   }
 
   function dsHandleWrite(cid, mode) {
