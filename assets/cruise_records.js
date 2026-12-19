@@ -2390,11 +2390,38 @@
     return !!(tk && tk.byId && !tk.tracksReady);
   }
 
+  let dsApplyDepth = 0;
+
+  function datasetViewBlocked() {
+    return dsView === 'bad-ds' || dsView === 'bad-year' || dsView === 'bad-type' || dsView === 'unavailable' || dsView === 'scope-error' || dsView === 'wait';
+  }
+
+  function hookTrackApply() {
+    const tk = trackModel();
+    if (!tk || typeof tk.apply !== 'function' || tk.apply.__dsWrapped) return;
+    const orig = tk.apply;
+    function wrapped() {
+      const result = orig.apply(tk, arguments);
+      if (dsApplyDepth) return result;
+      if (!(selectionCount(dsCommitted) && (dsView === 'ready' || dsView === 'none'))) return result;
+      dsApplyDepth += 1;
+      try { finishMatch(); } finally { dsApplyDepth -= 1; }
+      return result;
+    }
+    wrapped.__dsWrapped = true;
+    tk.apply = wrapped;
+  }
+
   function refreshDatasetForTracks() {
     const tk = trackModel();
     if (tk) tracks = tk;
+    hookTrackApply();
+    if (datasetViewBlocked()) {
+      settleDataset(false);
+      return;
+    }
     if (dsOpen) renderDatasetUi();
-    if (selectionCount(dsCommitted) || dsView === 'wait' || dsView === 'unavailable' || dsView === 'bad-ds' || dsView === 'ready' || dsView === 'none') finishMatch();
+    if (selectionCount(dsCommitted) || dsView === 'ready' || dsView === 'none') finishMatch();
   }
 
   function baseEligibleIds() {
@@ -3133,6 +3160,7 @@
     settleDataset(false);
     const tk = tracks || window.RV_VESSEL_TRACKS;
     if (tk && typeof tk.onTracks !== 'function') tk.onTracks = refreshDatasetForTracks;
+    hookTrackApply();
     if (!dsHostWatch && document.getElementById('maptools')) {
       dsHostWatch = new MutationObserver(() => {
         if (dsAnnotating) return;

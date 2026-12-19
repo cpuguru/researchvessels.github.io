@@ -235,6 +235,59 @@ if (process.env.BASE) {
   ok('Apply CTD writes only the device group',
     applied && applied.device === 'ctd' && applied.version === '1' && applied.activity == null && applied.trigger === 'Datasets (1)',
     JSON.stringify(applied));
+  const yearShift = await ui.ev(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const mapyr = document.getElementById('mapyr');
+    if (!tk || !tk.tracksReady || typeof tk.datasetKeep !== 'function' || !mapyr) return {error: 'tracks'};
+    const years = {};
+    tk.byId.forEach(f => {
+      if (!tk.datasetKeep(f)) return;
+      const y = String(f.properties && f.properties.year || '');
+      if (!/^\\d{4}$/.test(y)) return;
+      years[y] = (years[y] || 0) + 1;
+    });
+    const picks = Object.keys(years).filter(y => years[y] > 0 && [...mapyr.options].some(o => o.value === y)).sort();
+    if (picks.length < 2) return {error: 'years', n: picks.length};
+    mapyr.value = picks[0];
+    mapyr.dispatchEvent(new Event('input', {bubbles: true}));
+    return {first: picks[0], second: picks[1]};
+  })()`);
+  const firstYear = await ui.waitEv(`(() => {
+    const want = ${JSON.stringify(yearShift && yearShift.first || '')};
+    if (!want) return {missing: true};
+    const tk = window.RV_VESSEL_TRACKS;
+    const year = new URL(location.href).searchParams.get('year');
+    if (!tk || year !== want || tk.y !== want) return null;
+    let kept = 0;
+    tk.byId.forEach(f => {
+      if (String(f.properties && f.properties.year) === want && typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1;
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!kept || status.indexOf(String(kept)) < 0) return null;
+    return {year: year, kept: kept, status: status};
+  })()`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const mapyr = document.getElementById('mapyr');
+    mapyr.value = ${JSON.stringify(yearShift && yearShift.second || '')};
+    mapyr.dispatchEvent(new Event('input', {bubbles: true}));
+    return mapyr.value;
+  })()`);
+  const secondYear = await ui.waitEv(`(() => {
+    const want = ${JSON.stringify(yearShift && yearShift.second || '')};
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || url.searchParams.get('year') !== want || tk.y !== want || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    let kept = 0;
+    tk.byId.forEach(f => {
+      if (String(f.properties && f.properties.year) === want && typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1;
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!kept || status.indexOf(String(kept)) < 0) return null;
+    return {year: want, kept: kept, status: status};
+  })()`, {timeout: 15000});
+  ok('a year change recomputes dataset membership',
+    firstYear && secondYear && firstYear.kept > 0 && secondYear.kept > 0 && secondYear.kept !== firstYear.kept && secondYear.year === yearShift.second,
+    JSON.stringify({yearShift: yearShift, firstYear: firstYear, secondYear: secondYear}));
   const sidecarBefore = await ui.ev(`performance.getEntriesByType('resource').some(e => e.name.includes('activity_groups.json'))`);
   ok('Activity off makes no sidecar request', sidecarBefore === false, String(sidecarBefore));
 
@@ -284,6 +337,22 @@ if (process.env.BASE) {
   ok('enabling Activity for the test loads the sidecar and keeps both groups',
     enabled && enabled.sidecar >= 1 && enabled.url.includes('dsActivity=seismic') && enabled.url.includes('dsDevice=ctd'),
     JSON.stringify(enabled));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 200);
+  const held = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    const text = document.body.innerText || '';
+    return {
+      blocked: text.includes('Dataset filters unavailable'),
+      clear: !!document.getElementById('ds-clear-guard'),
+      block: !!tk.datasetBlock,
+      activity: new URL(location.href).searchParams.get('dsActivity')
+    };
+  })()`, {timeout: 20000});
+  ok('a blocked activity link stays blocked after tracks load',
+    held && held.blocked && held.clear && held.block === true && held.activity === 'seismic',
+    JSON.stringify(held));
 
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
