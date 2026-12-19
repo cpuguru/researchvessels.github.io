@@ -1155,17 +1155,27 @@
     return mode === 'push';
   }
 
+  let restoringBaseFilters = false;
+
   function restoreFilters(filters) {
     if (!filters) return;
     const year = yearControl();
     const type = typeControl();
-    if (year && filters.year != null && year.value !== String(filters.year)) {
-      year.value = String(filters.year);
-      year.dispatchEvent(new Event('input'));
-    }
-    if (type && filters.type != null && type.value !== String(filters.type)) {
-      type.value = String(filters.type);
-      type.dispatchEvent(new Event('input'));
+    /* Programmatic restore must not look like a user correction. The capture
+       listener would otherwise replace a blocked year or type still in the URL. */
+    const wasRestoring = restoringBaseFilters;
+    restoringBaseFilters = true;
+    try {
+      if (year && filters.year != null && year.value !== String(filters.year)) {
+        year.value = String(filters.year);
+        year.dispatchEvent(new Event('input'));
+      }
+      if (type && filters.type != null && type.value !== String(filters.type)) {
+        type.value = String(filters.type);
+        type.dispatchEvent(new Event('input'));
+      }
+    } finally {
+      restoringBaseFilters = wasRestoring;
     }
   }
 
@@ -1307,7 +1317,6 @@
   }
 
   let filterUrlBound = false;
-  let restoringBaseFilters = false;
 
   function onFilterInput(ev) {
     const t = ev.target;
@@ -1641,14 +1650,19 @@
     const saved = st.rvFilters && typeof st.rvFilters === 'object' ? st.rvFilters : filtersFromHref(location.href);
     const yearChoice = saved.year == null ? '' : String(saved.year);
     const typeChoice = saved.type == null ? '' : String(saved.type);
-    if (yearStillLoading(yearChoice)) {
-      restoreFilters({year: yearControl() ? yearControl().value : '', type: optionValue(typeControl(), typeChoice)});
-      watchMapYear();
-    } else {
-      restoreFilters({
-        year: resolvedYear(yearChoice),
-        type: optionValue(typeControl(), typeChoice)
-      });
+    restoringBaseFilters = true;
+    try {
+      if (yearStillLoading(yearChoice)) {
+        restoreFilters({year: yearControl() ? yearControl().value : '', type: optionValue(typeControl(), typeChoice)});
+        watchMapYear();
+      } else {
+        restoreFilters({
+          year: resolvedYear(yearChoice),
+          type: optionValue(typeControl(), typeChoice)
+        });
+      }
+    } finally {
+      restoringBaseFilters = false;
     }
     if (!cid) {
       hide({focus: false});

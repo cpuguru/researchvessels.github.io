@@ -1281,6 +1281,109 @@ if (process.env.BASE) {
       && typeKeepsYear && typeKeepsYear.year === '2024' && typeKeepsYear.urlYear === '2024' && typeKeepsYear.kept > 0,
     JSON.stringify({blockedOopsType: blockedOopsType, typeKeepsYear: typeKeepsYear}));
 
+  await ui.nav('/vessel.html?id=MV-0112&year=oops&dsV=1&dsDevice=ctd', 600);
+  const blockedYearBack = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-clear-year');
+    const yearEl = document.getElementById('r2ryr');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!btn || !yearEl || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (tk.datasetBlock !== true || !(document.body.innerText || '').includes('Check the year in this link')) return null;
+    const years = [...yearEl.options].map(o => o.value).filter(v => /^\\d{4}$/.test(v));
+    if (!years.length) return null;
+    return {pick: years.includes('2024') ? '2024' : years[0]};
+  })()`, {timeout: 20000});
+  await ui.ev(`document.getElementById('ds-clear-year').click()`);
+  const clearedYearBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || tk.datasetBlock || url.searchParams.has('year') || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if ((document.body.innerText || '').includes('Check the year in this link')) return null;
+    return {year: url.searchParams.get('year')};
+  })()`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const yearEl = document.getElementById('r2ryr');
+    const pick = ${JSON.stringify(blockedYearBack && blockedYearBack.pick || '')};
+    if (!yearEl || !pick) return false;
+    yearEl.value = pick;
+    yearEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return yearEl.value;
+  })()`);
+  const chosenYearBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const pick = ${JSON.stringify(blockedYearBack && blockedYearBack.pick || '')};
+    if (!tk || !yearEl || !pick || tk.datasetBlock || yearEl.value !== pick || tk.y !== pick) return null;
+    if (url.searchParams.get('year') !== pick || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    return {year: yearEl.value};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const restoredYearBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const text = document.body.innerText || '';
+    const shown = ((document.getElementById('maptools') || document.body).innerText || '').match(/(\\d+) of (\\d+) tracks/);
+    if (!tk || !yearEl || url.searchParams.get('year') !== 'oops' || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if (!text.includes('Check the year in this link') || tk.datasetBlock !== true) return null;
+    if (shown && Number(shown[1]) !== 0) return null;
+    return {year: url.searchParams.get('year'), control: yearEl.value || '', blocked: !!tk.datasetBlock, shown: shown ? Number(shown[1]) : 0, status: true};
+  })()`, {timeout: 15000});
+  ok('Back restores a blocked year after Clear year and a valid year',
+    blockedYearBack && clearedYearBack && chosenYearBack
+      && restoredYearBack && restoredYearBack.year === 'oops' && restoredYearBack.blocked && restoredYearBack.shown === 0 && restoredYearBack.status,
+    JSON.stringify({blockedYearBack: blockedYearBack, clearedYearBack: clearedYearBack, chosenYearBack: chosenYearBack, restoredYearBack: restoredYearBack}));
+
+  await ui.nav('/vessel.html?id=MV-0112&year=2024&type=oops&dsV=1&dsDevice=ctd', 600);
+  const blockedTypeBack = await ui.waitEv(`(() => {
+    const btn = document.getElementById('ds-clear-type');
+    const typeEl = document.getElementById('r2rtype');
+    const tk = window.RV_VESSEL_TRACKS;
+    if (!btn || !typeEl || !tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (tk.datasetBlock !== true || !(document.body.innerText || '').includes('Check the type in this link')) return null;
+    if (![...typeEl.options].some(o => o.value === 'op_science')) return null;
+    return {ready: true};
+  })()`, {timeout: 20000});
+  await ui.ev(`document.getElementById('ds-clear-type').click()`);
+  const clearedTypeBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const url = new URL(location.href);
+    if (!tk || tk.datasetBlock || url.searchParams.has('type') || url.searchParams.get('year') !== '2024' || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if ((document.body.innerText || '').includes('Check the type in this link')) return null;
+    return {year: url.searchParams.get('year')};
+  })()`, {timeout: 15000});
+  await ui.ev(`(() => {
+    const typeEl = document.getElementById('r2rtype');
+    if (!typeEl) return false;
+    typeEl.value = 'op_science';
+    typeEl.dispatchEvent(new Event('input', {bubbles: true}));
+    return typeEl.value;
+  })()`);
+  const chosenTypeBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const typeEl = document.getElementById('r2rtype');
+    const url = new URL(location.href);
+    if (!tk || !typeEl || tk.datasetBlock || typeEl.value !== 'op_science' || tk.t !== 'op_science') return null;
+    if (url.searchParams.get('type') !== 'op_science' || url.searchParams.get('year') !== '2024' || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    return {type: typeEl.value};
+  })()`, {timeout: 15000});
+  await ui.ev(`history.back()`);
+  const restoredTypeBack = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const typeEl = document.getElementById('r2rtype');
+    const url = new URL(location.href);
+    const text = document.body.innerText || '';
+    const shown = ((document.getElementById('maptools') || document.body).innerText || '').match(/(\\d+) of (\\d+) tracks/);
+    if (!tk || !typeEl || url.searchParams.get('type') !== 'oops' || url.searchParams.get('year') !== '2024' || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if (!text.includes('Check the type in this link') || tk.datasetBlock !== true) return null;
+    if (shown && Number(shown[1]) !== 0) return null;
+    return {type: url.searchParams.get('type'), year: url.searchParams.get('year'), control: typeEl.value || '', blocked: !!tk.datasetBlock, shown: shown ? Number(shown[1]) : 0, status: true};
+  })()`, {timeout: 15000});
+  ok('Back restores a blocked type after Clear type and a valid type',
+    blockedTypeBack && clearedTypeBack && chosenTypeBack
+      && restoredTypeBack && restoredTypeBack.type === 'oops' && restoredTypeBack.year === '2024' && restoredTypeBack.blocked && restoredTypeBack.shown === 0 && restoredTypeBack.status,
+    JSON.stringify({blockedTypeBack: blockedTypeBack, clearedTypeBack: clearedTypeBack, chosenTypeBack: chosenTypeBack, restoredTypeBack: restoredTypeBack}));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);
