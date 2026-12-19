@@ -713,6 +713,79 @@ if (process.env.BASE) {
       && partialTracks.status === 'Dataset filters unavailable',
     JSON.stringify({supplementalOnly: supplementalOnly, partialTracks: partialTracks}));
 
+  await ui.send('Network.setBlockedURLs', {urls: ['*tracks_MV-0112.js*']});
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsDevice=ctd', 500);
+  const retryBlocked = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const btn = document.getElementById('ds-retry-index');
+    if (!tk || !tk.tracksFailed || !btn) return null;
+    const text = document.body.innerText || '';
+    if (!text.includes('Dataset filters unavailable')) return null;
+    return {failed: true, retry: true, status: (document.getElementById('ds-status') || {}).textContent || ''};
+  })()`, {timeout: 20000});
+  await ui.ev(`document.getElementById('ds-retry-index').click()`);
+  const retryStillFailed = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    if (!tk || !tk.tracksFailed || !text.includes('Dataset filters unavailable')) return null;
+    if (text.includes('No cruise tracks match these filters')) return null;
+    return {failed: !!tk.tracksFailed, status: (document.getElementById('ds-status') || {}).textContent || ''};
+  })()`, {timeout: 15000});
+  await ui.send('Network.setBlockedURLs', {urls: []});
+  await ui.ev(`document.getElementById('ds-retry-index').click()`);
+  const retryRecovered = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    if (!tk || tk.tracksFailed || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (text.includes('Dataset filters unavailable') || tk.datasetBlock) return null;
+    let kept = 0;
+    tk.byId.forEach(f => { if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1; });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!kept || status.indexOf(String(kept)) < 0) return null;
+    return {failed: !!tk.tracksFailed, kept: kept, status: status, device: new URL(location.href).searchParams.get('dsDevice')};
+  })()`, {timeout: 20000});
+  ok('Retry reloads a failed track file and restores dataset filtering',
+    retryBlocked && retryBlocked.failed && retryStillFailed && retryStillFailed.failed
+      && retryRecovered && retryRecovered.failed === false && retryRecovered.kept > 0 && retryRecovered.device === 'ctd',
+    JSON.stringify({retryBlocked: retryBlocked, retryStillFailed: retryStillFailed, retryRecovered: retryRecovered}));
+
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 400);
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: true})`);
+  await ui.send('Network.setBlockedURLs', {urls: ['*tracks_MV-0112.js*']});
+  await ui.nav('/vessel.html?id=MV-0112&dsV=1&dsActivity=seismic', 400);
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: true})`);
+  const activityRetryBlocked = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const btn = document.getElementById('ds-retry-activity');
+    if (!tk || !tk.tracksFailed || !btn) return null;
+    const text = document.body.innerText || '';
+    if (!text.includes('Activity filters unavailable') && !text.includes('Dataset filters unavailable')) return null;
+    return {failed: true, retry: true, status: (document.getElementById('ds-status') || {}).textContent || ''};
+  })()`, {timeout: 20000});
+  await ui.send('Network.setBlockedURLs', {urls: []});
+  await ui.ev(`(() => {
+    const btn = document.getElementById('ds-retry-activity') || document.getElementById('ds-retry-index');
+    if (btn) btn.click();
+    return !!btn;
+  })()`);
+  const activityRetryRecovered = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const text = document.body.innerText || '';
+    if (!tk || tk.tracksFailed || !tk.tracksReady || !tk.byId || tk.byId.size < 10) return null;
+    if (text.includes('Dataset filters unavailable') || text.includes('Activity filters unavailable') || tk.datasetBlock) return null;
+    let kept = 0;
+    tk.byId.forEach(f => { if (typeof tk.datasetKeep === 'function' && tk.datasetKeep(f)) kept += 1; });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    if (!kept) return null;
+    return {failed: !!tk.tracksFailed, kept: kept, status: status, activity: new URL(location.href).searchParams.get('dsActivity')};
+  })()`, {timeout: 20000});
+  await ui.ev(`RV_CRUISE_RECORDS.setDatasetFlags({activity: false})`);
+  ok('Retry activities reloads a failed track file when an activity filter is active',
+    activityRetryBlocked && activityRetryBlocked.failed
+      && activityRetryRecovered && activityRetryRecovered.failed === false && activityRetryRecovered.kept > 0
+      && activityRetryRecovered.activity === 'seismic',
+    JSON.stringify({activityRetryBlocked: activityRetryBlocked, activityRetryRecovered: activityRetryRecovered}));
+
   await ui.nav('/vessel.html?id=MV-0178&dsV=1&dsDevice=ctd', 800);
   const guardOn = await ui.waitEv(`(() => {
     const tk = window.RV_VESSEL_TRACKS;

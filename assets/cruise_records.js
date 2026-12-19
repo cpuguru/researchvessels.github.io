@@ -2820,7 +2820,7 @@
     const edit = host.querySelector('#ds-edit');
     if (edit) edit.addEventListener('click', () => { dsDraft = emptySelection(); openChooser(true); });
     const retryIndex = host.querySelector('#ds-retry-index');
-    if (retryIndex) retryIndex.addEventListener('click', () => settleDataset(true));
+    if (retryIndex) retryIndex.addEventListener('click', retryDatasetLoad);
     const retryAct = host.querySelector('#ds-retry-activity');
     if (retryAct) retryAct.addEventListener('click', retryActivities);
     const clearAct = host.querySelector('#ds-clear-activity');
@@ -3025,17 +3025,31 @@
     if (trigger && trigger.focus) trigger.focus();
   }
 
+  function retryFailedTracks() {
+    const tk = trackModel();
+    if (!trackLoadFailed() || !tk || typeof tk.retryTracks !== 'function') return Promise.resolve(!trackLoadFailed());
+    return Promise.resolve(tk.retryTracks()).then(() => !trackLoadFailed(), () => false);
+  }
+
+  function retryDatasetLoad() {
+    retryFailedTracks().then(() => settleDataset(true), () => settleDataset(true));
+  }
+
   function retryActivities() {
-    dsSidecarState = 'pending';
-    loadSidecar(vesselId, true).then(() => {
-      dsSidecarState = 'ready';
-      settleDataset(false);
-      const first = document.getElementById('ds-choice-water-column');
-      if (first && first.focus) first.focus();
-    }).catch(() => {
-      dsSidecarState = 'failed';
-      settleDataset(false);
-    });
+    const resume = () => {
+      dsSidecarState = 'pending';
+      loadSidecar(vesselId, true).then(() => {
+        dsSidecarState = 'ready';
+        settleDataset(false);
+        const first = document.getElementById('ds-choice-water-column');
+        if (first && first.focus) first.focus();
+      }).catch(() => {
+        dsSidecarState = 'failed';
+        settleDataset(false);
+      });
+    };
+    if (trackLoadFailed()) retryFailedTracks().then(resume, resume);
+    else resume();
   }
 
   function clearBaseField(field) {
