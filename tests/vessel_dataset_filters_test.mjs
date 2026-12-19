@@ -1015,6 +1015,62 @@ if (process.env.BASE) {
       && /vessel\.html$/.test(yearRecovered.path),
     JSON.stringify({blockedUnknownYear: blockedUnknownYear, recoveredYear: recoveredYear, yearRecovered: yearRecovered}));
 
+  await ui.nav('/vessel.html?id=MV-0112&year=oops&dsV=1&dsDevice=ctd', 600);
+  const blockedYearBar = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const years = {};
+    tk && tk.byId && tk.byId.forEach(f => {
+      const y = String(f.properties && f.properties.year || '');
+      if (/^\\d{4}$/.test(y)) years[y] = (years[y] || 0) + 1;
+    });
+    const bar = [...document.querySelectorAll('#r2r-cr .rv-ybar')].find(b => !b.disabled && years[b.getAttribute('data-y') || ''] > 0 && ['2024', '2018', '2015'].includes(b.getAttribute('data-y')));
+    if (!tk || !tk.tracksReady || !tk.byId || tk.byId.size < 10 || !bar) return null;
+    if (tk.datasetBlock !== true) return null;
+    if (!(document.body.innerText || '').includes('Check the year in this link')) return null;
+    return {blocked: true, pick: bar.getAttribute('data-y'), status: true};
+  })()`, {timeout: 20000});
+  const yearBarClick = await ui.ev(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const pick = ${JSON.stringify(blockedYearBar && blockedYearBar.pick || '')};
+    const bar = pick && document.querySelector('#r2r-cr .rv-ybar[data-y="' + pick + '"]');
+    if (!tk || !bar) return {missing: true};
+    let calls = 0;
+    const inner = tk.apply;
+    tk.apply = function () {
+      calls += 1;
+      if (calls > 25) throw new Error('dataset apply loop');
+      return inner.apply(this, arguments);
+    };
+    bar.click();
+    return {calls: calls, pick: pick, year: new URL(location.href).searchParams.get('year')};
+  })()`);
+  const yearBarRecovered = await ui.waitEv(`(() => {
+    const tk = window.RV_VESSEL_TRACKS;
+    const yearEl = document.getElementById('r2ryr');
+    const url = new URL(location.href);
+    const pick = ${JSON.stringify(blockedYearBar && blockedYearBar.pick || '')};
+    if (!tk || !yearEl || !pick || tk.datasetBlock || tk.y !== pick || yearEl.value !== pick) return null;
+    if (url.searchParams.get('year') !== pick || url.searchParams.get('dsDevice') !== 'ctd') return null;
+    if ((document.body.innerText || '').includes('Check the year in this link')) return null;
+    let yearKept = 0, otherKept = 0;
+    tk.byId.forEach(f => {
+      const y = String(f.properties && f.properties.year || '');
+      const keep = typeof tk.datasetKeep === 'function' && tk.datasetKeep(f);
+      if (y === pick) { if (keep) yearKept += 1; }
+      else if (keep) otherKept += 1;
+    });
+    const status = (document.getElementById('ds-status') || {}).textContent || '';
+    const cards = document.querySelectorAll('#r2r-cr tbody tr').length;
+    if (!yearKept || status.indexOf(String(yearKept)) < 0 || !cards) return null;
+    return {blocked: !!tk.datasetBlock, yearKept: yearKept, otherKept: otherKept, status: status, cards: cards, year: pick, path: location.pathname};
+  })()`, {timeout: 15000});
+  ok('clicking a valid year bar clears a blocked dataset year without reload',
+    blockedYearBar && blockedYearBar.blocked && blockedYearBar.status
+      && yearBarClick && yearBarClick.calls > 0 && yearBarClick.calls <= 25 && yearBarClick.year === blockedYearBar.pick
+      && yearBarRecovered && yearBarRecovered.blocked === false && yearBarRecovered.yearKept > 0 && yearBarRecovered.otherKept === 0
+      && yearBarRecovered.cards > 0 && /vessel\.html$/.test(yearBarRecovered.path),
+    JSON.stringify({blockedYearBar: blockedYearBar, yearBarClick: yearBarClick, yearBarRecovered: yearBarRecovered}));
+
   await ui.nav('/vessel.html?id=MV-9999&dsV=1&dsDevice=ctd', 800);
   const unknown = await ui.waitEv(`document.body.innerText.includes('Dataset filters unavailable') || document.body.innerText.includes('Vessel not found') ? document.body.innerText.slice(0, 240) : null`, {timeout: 15000});
   ok('an unknown id is not given another vessel file', typeof unknown === 'string' && !unknown.includes('activity_groups'), unknown);

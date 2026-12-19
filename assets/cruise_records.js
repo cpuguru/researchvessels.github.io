@@ -1282,11 +1282,21 @@
     syncFilterUrl({replaceBlocked: true});
   }
 
+  function resettleAfterBaseFilter() {
+    /* Year bars update the select and redraw before this bubble handler rewrites
+       the URL. Dropdown input is captured first, so it does not need this.
+       Settle again after the URL changes, and keep apply from settling twice. */
+    if (dsApplyDepth) return;
+    dsApplyDepth += 1;
+    try { settleDataset(false); } finally { dsApplyDepth -= 1; }
+  }
+
   function onYearBarClick(ev) {
     const b = ev.target && ev.target.closest && ev.target.closest('.rv-ybar');
     const host = document.getElementById('r2r-cr');
     if (!b || b.disabled || !host || !host.contains(b)) return;
     syncFilterUrl({replaceBlocked: true});
+    resettleAfterBaseFilter();
   }
 
   function bindFilterUrl() {
