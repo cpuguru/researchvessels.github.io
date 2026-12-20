@@ -14,7 +14,7 @@ timestamp, or a .js/.json mismatch. --strict exits 2 when stale.
     python3 tools/check_uncrewed_freshness.py --strict
     python3 tools/check_uncrewed_freshness.py --self-test
 
-Stdlib only. Does not fetch IOOS, Argo, or AOML. Does not write site files.
+Stdlib only. Does not fetch IOOS, Argo, AOML, or PMEL. Does not write site files.
 """
 from __future__ import annotations
 
@@ -139,6 +139,7 @@ def check_snapshot(json_path, js_path=None, now=None, max_age_days=DEFAULT_MAX_A
     gliders = item_count(payload, "gliders")
     argo = item_count(payload, "argo")
     drifters = item_count(payload, "drifters")
+    saildrones = item_count(payload, "saildrones")
     js_file, js_required = resolve_js_path(json_path, js_path)
     if js_required and (js_file is None or not js_file.is_file()):
         raise CheckError("missing js twin: " + str(js_path))
@@ -152,22 +153,23 @@ def check_snapshot(json_path, js_path=None, now=None, max_age_days=DEFAULT_MAX_A
         twin_gliders = item_count(twin, "gliders")
         twin_argo = item_count(twin, "argo")
         twin_drifters = item_count(twin, "drifters")
-        if twin_gliders != gliders or twin_argo != argo or twin_drifters != drifters:
+        twin_saildrones = item_count(twin, "saildrones")
+        if twin_gliders != gliders or twin_argo != argo or twin_drifters != drifters or twin_saildrones != saildrones:
             raise CheckError(
-                "js/json count mismatch: json gliders {0} argo {1} drifters {2}; js gliders {3} argo {4} drifters {5}".format(
-                    gliders, argo, drifters, twin_gliders, twin_argo, twin_drifters
+                "js/json count mismatch: json gliders {0} argo {1} drifters {2} saildrones {3}; js gliders {4} argo {5} drifters {6} saildrones {7}".format(
+                    gliders, argo, drifters, saildrones, twin_gliders, twin_argo, twin_drifters, twin_saildrones
                 )
             )
     age = age_days(generated, now)
     stale = age > float(max_age_days)
     stamp = str(generated_raw)
     if stale:
-        line = "WARNING: uncrewed snapshot is {0:.1f} days old (max {1:g}); generated {2}; gliders {3}; argo {4}; drifters {5}".format(
-            age, float(max_age_days), stamp, gliders, argo, drifters
+        line = "WARNING: uncrewed snapshot is {0:.1f} days old (max {1:g}); generated {2}; gliders {3}; argo {4}; drifters {5}; saildrones {6}".format(
+            age, float(max_age_days), stamp, gliders, argo, drifters, saildrones
         )
         return (2 if strict else 0), line, True
-    line = "OK age_days={0:.3f} max_age_days={1:g} generated={2} gliders={3} argo={4} drifters={5}".format(
-        age, float(max_age_days), stamp, gliders, argo, drifters
+    line = "OK age_days={0:.3f} max_age_days={1:g} generated={2} gliders={3} argo={4} drifters={5} saildrones={6}".format(
+        age, float(max_age_days), stamp, gliders, argo, drifters, saildrones
     )
     return 0, line, False
 
@@ -182,6 +184,8 @@ def write_pair(
     js_argo_n=None,
     drifter_n=4,
     js_drifter_n=None,
+    saildrone_n=2,
+    js_saildrone_n=None,
 ):
     dest = Path(directory)
     dest.mkdir(parents=True, exist_ok=True)
@@ -194,7 +198,11 @@ def write_pair(
         "source": "test",
         "items": [["11{0:05d}".format(i), 0, 0, "2026-12-01T00:00:00Z", 3] for i in range(drifter_n)],
     }
-    payload = {"generated": generated, "gliders": gliders, "argo": argo, "drifters": drifters}
+    saildrones = {
+        "source": "test",
+        "items": [{"id": "sd{0}".format(i)} for i in range(saildrone_n)],
+    }
+    payload = {"generated": generated, "gliders": gliders, "argo": argo, "drifters": drifters, "saildrones": saildrones}
     json_path = dest / "uncrewed_deployments.json"
     js_path = dest / "uncrewed_deployments.js"
     json_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -214,6 +222,10 @@ def write_pair(
                 ["11{0:05d}".format(i), 0, 0, "2026-12-01T00:00:00Z", 3]
                 for i in range(drifter_n if js_drifter_n is None else js_drifter_n)
             ],
+        },
+        "saildrones": {
+            "source": "test",
+            "items": [{"id": "sd{0}".format(i)} for i in range(saildrone_n if js_saildrone_n is None else js_saildrone_n)],
         },
     }
     js_path.write_text(
@@ -312,8 +324,31 @@ def self_test():
         code, out, err = run_check(["--path", str(missing_drifters_json), "--now", now])
         check("missing drifters", code == 1 and "drifters" in (err + out))
 
+        saildrone_count_dir = tmp_path / "saildrone-count-mismatch"
+        saildrone_count_json, _saildrone_count_js = write_pair(
+            saildrone_count_dir, "2026-12-20T12:00:00Z", 3, 5, js_saildrone_n=1
+        )
+        code, out, err = run_check(["--path", str(saildrone_count_json), "--now", now])
+        check("js json saildrone count mismatch", code == 1 and "mismatch" in (err + out) and "saildrones" in (err + out))
+
+        missing_saildrones_dir = tmp_path / "missing-saildrones"
+        missing_saildrones_json, _missing_saildrones_js = write_pair(missing_saildrones_dir, "2026-12-20T12:00:00Z", 3, 5)
+        payload = json.loads(missing_saildrones_json.read_text(encoding="utf-8"))
+        del payload["saildrones"]
+        missing_saildrones_json.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+        code, out, err = run_check(["--path", str(missing_saildrones_json), "--now", now])
+        check("missing saildrones", code == 1 and "saildrones" in (err + out))
+
+        empty_saildrones_dir = tmp_path / "empty-saildrones"
+        empty_saildrones_json, _empty_saildrones_js = write_pair(
+            empty_saildrones_dir, "2026-12-20T12:00:00Z", 3, 5, saildrone_n=0
+        )
+        code, out, err = run_check(["--path", str(empty_saildrones_json), "--now", now])
+        check("empty saildrones list is valid", code == 0 and "saildrones=0" in out)
+
         code, out, err = run_check(["--path", str(fresh_json), "--now", now])
         check("fresh line includes drifters", code == 0 and "drifters=4" in out)
+        check("fresh line includes saildrones", code == 0 and "saildrones=2" in out)
 
         code, out, err = run_check(["--path", str(tmp_path / "no-such.json"), "--now", now])
         check("missing file", code == 1)
