@@ -42,6 +42,8 @@ const omittedDeadConcept=(id,kind,row)=>{
  if(kind==='sources'&&DEAD_C17.has(code)&&!row.url)return true;
  // Kaharoa II call sign was cited only from the dead 61KK concept page.
  if(id==='MV-0492'&&kind==='identifiers'&&row.label==='Call sign'&&row.value==='ZMNW'&&!row.source_url)return true;
+ // Kaharoa II IMO 9968372: data/review/vesselconnect_existing_apply.json kept the value and dropped source_url (PR #147).
+ if(id==='MV-0492'&&kind==='identifiers'&&row.label==='IMO number'&&row.value==='9968372'&&!Object.hasOwn(row,'source_url'))return true;
  return false;
 };
 const bad=[];

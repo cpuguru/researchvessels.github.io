@@ -6,8 +6,10 @@ These are browser tests for the static site. They are not part of the site: no p
 
 - python3 (to serve the site and build the hostile-data copy)
 - Node 18 or newer (uses built-in `fetch` and `WebSocket`)
+- `timeout` from GNU coreutils (each suite is wrapped with a time limit)
 - `axe-core` for `a11y_test.mjs` only. It is a dev dependency in `tests/package.json` (`npm install` inside `tests/`). `run_all.sh` installs it if `tests/node_modules/axe-core` is missing. It is not loaded by any site page.
-- google-chrome (run headless through the DevTools protocol)
+- google-chrome (run headless through the DevTools protocol). Local-file checks need permission to open `file://` pages.
+- Network access for the live checks: `unpkg.com` (pinned MapLibre), `cdn.jsdelivr.net` (Bootstrap and other pinned files), `tiles.openfreemap.org` (classic and vessel maps), `gibs.earthdata.nasa.gov` (prototype map imagery), `static.cloudflareinsights.com` (beacon asset), and `gliders.ioos.us` (IOOS glider layer). Hosts that cannot reach the prototype basemap can set `RV_RELAY_BASEMAP=1`.
 
 ## Run everything
 
@@ -15,7 +17,9 @@ These are browser tests for the static site. They are not part of the site: no p
 bash tests/run_all.sh [tag]
 ```
 
-The runner picks two free local ports. It serves the repo on one, and on the other it serves a temporary copy with hostile data injected (`tests/tools/inject_*.py`, under `/tmp`, removed afterwards). It then runs each suite and writes `tests/out/<tag>_status.txt`, one log per suite, and screenshots under `tests/out/shots/`. `tests/out/` is git-ignored. A full run takes about 45 minutes.
+The runner picks two free local ports. It serves the repo on one, and on the other it serves a temporary copy with hostile data injected (`tests/tools/inject_*.py`, under `/tmp`, removed afterwards). Before the generator checks it runs a short preflight: required tools, the hosts listed above, and whether headless Chrome can dump a local `file://` page. Preflight results are printed and copied into `tests/out/<tag>_status.txt`. A missing host or blocked local file is reported there. Later suites still run, and suite pass or fail results stay as the suites recorded them. It then runs each suite and writes `tests/out/<tag>_status.txt`, one log per suite, and screenshots under `tests/out/shots/`. `tests/out/` is git-ignored. A full run takes about 45 minutes.
+
+Each suite exit status is recorded, including `timeout` status 124. The runner continues after a failed or timed-out suite, prints the full status file, and exits nonzero if any suite failed or timed out. Generator `--self-test` and `--check` failures still stop the run immediately.
 
 Chrome DevTools ports are also chosen at run time (`free_port()` in `lib.mjs`, used by `start()` and the phase1 suites) so two suites or two `run_all.sh` processes cannot collide on a hardcoded port.
 
