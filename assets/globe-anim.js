@@ -488,11 +488,19 @@
     const headings=Object.create(null);
     const api={model:null,map:null,reduce,isPlaying:()=>playing,getDay:()=>dayFloat};
 
+    function canPlay(){
+      return !!(model&&!mapFailed);
+    }
     function setBtn(){
       if(!btn)return;
-      btn.disabled=!model;
+      btn.disabled=!canPlay();
       btn.setAttribute('aria-pressed',playing?'true':'false');
       btn.textContent=playing?'Pause':'Play';
+    }
+    function setPlaybackEnabled(on){
+      if(speedEl)speedEl.disabled=!on;
+      if(slider)slider.disabled=!on;
+      setBtn();
     }
     function pause(){
       playing=false;userSet=true;setBtn();
@@ -500,7 +508,7 @@
       lastTs=0;
     }
     function play(){
-      if(!model)return;
+      if(!canPlay())return;
       playing=true;userSet=true;autoStarted=true;setBtn();
       lastTs=0;
       if(!raf)raf=requestAnimationFrame(tick);
@@ -527,12 +535,17 @@
     }
     function showFallback(msg){
       mapFailed=true;
+      playing=false;
+      if(raf){cancelAnimationFrame(raf);raf=0}
+      lastTs=0;
       if(fallback){
         fallback.hidden=false;
         const m=fallback.querySelector('[data-anim-msg]');
         if(m&&msg)m.textContent=msg;
       }
       if(globeEl)globeEl.setAttribute('aria-hidden','true');
+      setPlaybackEnabled(false);
+      if(model)setStatus('Daily positions loaded. The interactive globe cannot be shown.');
     }
     function draw(at){
       if(!mapReady||!map||!model||!map.getSource)return;
@@ -596,21 +609,19 @@
         const block=document.getElementById('anim-ships-block');
         if(block)block.hidden=false;
       }
-      if(btn)btn.disabled=false;
-      if(speedEl)speedEl.disabled=false;
-      if(slider)slider.disabled=false;
+      setPlaybackEnabled(canPlay());
       dayFloat=reduce()?Math.min(model.days-0.001,model.still+0.5):0;
       updateDate(Math.floor(dayFloat),false);
       if(mapReady&&map)addShipIcons(map,model.vessels);
       draw(dayFloat);
-      setStatus(reduce()?'Daily positions loaded. Playback is paused.':'Daily positions loaded.');
-      setBtn();
+      if(mapFailed)setStatus('Daily positions loaded. The interactive globe cannot be shown.');
+      else setStatus(reduce()?'Daily positions loaded. Playback is paused.':'Daily positions loaded.');
       maybeAutoplay();
     }
 
-    if(btn)btn.addEventListener('click',()=>{if(!model)return;playing?pause():play()});
+    if(btn)btn.addEventListener('click',()=>{if(!canPlay())return;playing?pause():play()});
     if(slider)slider.addEventListener('input',()=>{
-      if(!model)return;
+      if(!canPlay())return;
       pause();
       let day=Math.round(Number(slider.value));
       if(!Number.isFinite(day))day=0;
@@ -759,9 +770,11 @@
     function begin(){
       if(begin.done)return;
       begin.done=true;
-      const go=()=>{startMap();load()};
-      if(window.maplibregl&&maplibregl.Map)go();
-      else ensureMapLibre().then(go).catch(()=>showFallback('The globe library could not load (offline or blocked).'));
+      /* Daily positions do not need the map library. Keep this call inside
+         begin() so a lazy home globe still waits until it is near the viewport. */
+      load();
+      if(window.maplibregl&&maplibregl.Map)startMap();
+      else ensureMapLibre().then(()=>startMap()).catch(()=>showFallback('The globe library could not load (offline or blocked).'));
     }
     setBtn();
     if(opts.lazy){

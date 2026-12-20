@@ -138,7 +138,7 @@ ok('the legend links each ship to its vessel page and the nav does not link here
 
 const reqs=await ev(`performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/data/ais'))`);
 ok('the page requests the daily file and not the per-vessel tracks or the other AIS files',
-  Array.isArray(reqs)&&reqs.some(n=>n.includes('/data/ais_tracks/daily.json'))&&reqs.every(n=>!n.includes('/data/ais_tracks/tracks/'))&&reqs.every(n=>!n.includes('/data/ais/')),
+  Array.isArray(reqs)&&reqs.filter(n=>n.includes('/data/ais_tracks/daily.json')).length===1&&reqs.every(n=>!n.includes('/data/ais_tracks/tracks/'))&&reqs.every(n=>!n.includes('/data/ais/')),
   reqs);
 
 let view=null;
@@ -297,6 +297,77 @@ const homeLater=await ev(`document.getElementById('anim-date').textContent`);
 ok('the home globe stays paused when reduced motion is requested',
   homeStill&&homeStill.reduce===true&&homeStill.pressed==='false'&&homeStill.label==='Play'&&homeLater===homeDate,
   {homeStill,homeDate,homeLater});
+
+await send('Network.setBlockedURLs',{urls:['*unpkg.com*']});
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+await viewport(1280,900,false);
+await nav('globe-anim.html',1200);
+
+async function waitFallback(){
+ let info=null;
+ for(let i=0;i<50;i++){
+  info=await ev(`(()=>{const a=window.__rvAnim;const fb=document.getElementById('anim-fallback');const msg=fb&&fb.querySelector('[data-anim-msg]');const play=document.getElementById('anim-play');const speed=document.getElementById('anim-speed');const day=document.getElementById('anim-day');const names=[...document.querySelectorAll('#anim-legend a')].map(n=>n.textContent);const daily=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.includes('/data/ais_tracks/daily.json'));return {model:!!(a&&a.model),map:!!(a&&a.map),fb:!!(fb&&!fb.hidden),msg:msg&&msg.textContent,st:document.getElementById('anim-status')&&document.getElementById('anim-status').textContent,playDis:!!(play&&play.disabled),speedDis:!!(speed&&speed.disabled),dayDis:!!(day&&day.disabled),pressed:play&&play.getAttribute('aria-pressed'),label:play&&play.textContent,n:names.length,agulhas:names.includes('S.A. Agulhas'),daily:daily.length,playing:!!(a&&a.isPlaying&&a.isPlaying())}})()`);
+  if(info&&info.model&&info.fb&&info.n===26)break;
+  await sleep(400);
+ }
+ return info;
+}
+const fallback=await waitFallback();
+ok('MapLibre failure still fetches the daily file once and lists the ships',
+  fallback&&fallback.model&&fallback.fb&&fallback.map===false&&fallback.daily===1&&fallback.n===26&&fallback.agulhas===true
+  &&/globe library could not load/.test(fallback.msg||'')&&/interactive globe cannot be shown/.test(fallback.st||''),
+  fallback);
+ok('MapLibre failure leaves playback controls disabled and paused',
+  fallback&&fallback.playDis===true&&fallback.speedDis===true&&fallback.dayDis===true&&fallback.pressed==='false'&&fallback.label==='Play'&&fallback.playing===false,
+  fallback);
+await ev(`document.getElementById('anim-play').focus()`);
+await key(' ');
+await sleep(300);
+const fallbackKey=await ev(`(()=>{const a=window.__rvAnim;const play=document.getElementById('anim-play');return {pressed:play&&play.getAttribute('aria-pressed'),label:play&&play.textContent,dis:!!(play&&play.disabled),playing:!!(a&&a.isPlaying&&a.isPlaying()),date:document.getElementById('anim-date')&&document.getElementById('anim-date').textContent}})()`);
+await sleep(800);
+const fallbackHeld=await ev(`document.getElementById('anim-date').textContent`);
+ok('Space does not start playback when MapLibre is unavailable',
+  fallbackKey&&fallbackKey.pressed==='false'&&fallbackKey.label==='Play'&&fallbackKey.dis===true&&fallbackKey.playing===false&&fallbackHeld===fallbackKey.date,
+  {fallbackKey,fallbackHeld});
+
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+await nav('globe-anim.html',1000);
+let fallbackStill=null;
+for(let i=0;i<50;i++){
+ fallbackStill=await ev(`(()=>{const A=window.RV_GLOBE_ANIM,a=window.__rvAnim;const play=document.getElementById('anim-play');const names=[...document.querySelectorAll('#anim-legend a')];if(!a||!a.model)return null;return {pressed:play&&play.getAttribute('aria-pressed'),label:play&&play.textContent,dis:!!(play&&play.disabled),date:document.getElementById('anim-date').textContent,expect:A.dateLabel(a.model.t0,a.model.still),reduce:a.reduce(),n:names.length,playing:!!(a.isPlaying&&a.isPlaying())}})()`);
+ if(fallbackStill)break;
+ await sleep(400);
+}
+const fallbackStillDate=fallbackStill&&fallbackStill.date;
+await sleep(1000);
+const fallbackStillLater=await ev(`document.getElementById('anim-date').textContent`);
+ok('reduced motion with MapLibre blocked still lists ships and stays paused',
+  fallbackStill&&fallbackStill.reduce===true&&fallbackStill.pressed==='false'&&fallbackStill.label==='Play'&&fallbackStill.dis===true
+  &&fallbackStill.playing===false&&fallbackStill.n===26&&fallbackStill.date===fallbackStill.expect&&fallbackStillLater===fallbackStillDate,
+  {fallbackStill,fallbackStillLater});
+
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+const parkedFallback=await send('Page.addScriptToEvaluateOnNewDocument',{source:"document.addEventListener('DOMContentLoaded',function(){var n=document.getElementById('home-anim');if(n)n.style.cssText='position:absolute;top:400vh;left:0;width:100%';});"});
+await nav('index.html',1600);
+const earlyFallback=await ev(`(()=>{const urls=performance.getEntriesByType('resource').map(e=>e.name);return {daily:urls.filter(u=>u.indexOf('daily.json')>=0).length,ml:urls.some(u=>u.indexOf('maplibre')>=0),model:!!(window.__rvAnim&&window.__rvAnim.model)}})()`);
+ok('a home globe below the fold still skips the daily file when MapLibre is blocked',
+  earlyFallback&&earlyFallback.daily===0&&earlyFallback.ml===false&&earlyFallback.model===false,
+  earlyFallback);
+await ev(`(()=>{const n=document.getElementById('home-anim');n.style.cssText='';n.scrollIntoView({block:'center'});return true})()`);
+let homeFallback=null;
+for(let i=0;i<50;i++){
+ homeFallback=await ev(`(()=>{const a=window.__rvAnim;const play=document.getElementById('anim-play');const speed=document.getElementById('anim-speed');const day=document.getElementById('anim-day');const fb=document.getElementById('anim-fallback');const msg=fb&&fb.querySelector('[data-anim-msg]');const names=[...document.querySelectorAll('#anim-legend a')].map(n=>n.textContent);const daily=performance.getEntriesByType('resource').map(e=>e.name).filter(u=>u.indexOf('daily.json')>=0);const ships=document.getElementById('anim-ships');return {model:!!(a&&a.model),map:!!(a&&a.map),daily:daily.length,n:names.length,agulhas:names.includes('S.A. Agulhas'),shipsHidden:!!(ships&&ships.hidden),playDis:!!(play&&play.disabled),speedDis:!!(speed&&speed.disabled),dayDis:!!(day&&day.disabled),pressed:play&&play.getAttribute('aria-pressed'),msg:msg&&msg.textContent,st:document.getElementById('anim-status')&&document.getElementById('anim-status').textContent,playing:!!(a&&a.isPlaying&&a.isPlaying())}})()`);
+ if(homeFallback&&homeFallback.model&&homeFallback.n===26)break;
+ await sleep(400);
+}
+ok('the visible home globe still loads the daily file once and lists ships when MapLibre is blocked',
+  homeFallback&&homeFallback.model&&homeFallback.map===false&&homeFallback.daily===1&&homeFallback.n===26&&homeFallback.agulhas===true
+  &&homeFallback.shipsHidden===false&&homeFallback.playDis===true&&homeFallback.speedDis===true&&homeFallback.dayDis===true
+  &&homeFallback.pressed==='false'&&homeFallback.playing===false&&/globe library could not load/.test(homeFallback.msg||'')
+  &&/interactive globe cannot be shown/.test(homeFallback.st||''),
+  homeFallback);
+if(parkedFallback&&parkedFallback.result&&parkedFallback.result.identifier)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:parkedFallback.result.identifier});
+await send('Network.setBlockedURLs',{urls:[]});
 
 const fails=t.done('globe_anim');
 t.close();
