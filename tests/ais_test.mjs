@@ -207,13 +207,37 @@ await nav('vessel.html?id=MV-0001',2500);
 const none=await ev(`(()=>{const el=document.getElementById('ais-tracks');const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais/20')>=0);return {hid:!!(el&&el.hidden),txt:el?el.textContent.length:null,reqs:reqs.length,has:!!el}})()`);
 ok('a vessel with no AIS rows keeps the section hidden and does not fetch a track',none&&none.hid&&!none.txt&&none.reqs===0,none);
 
-/* file:// : controls hidden, cruise-track switch still present. */
-const fileHtml=await new Promise(resolve=>{
-  const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--virtual-time-budget=6000','--dump-dom','file://'+path.join(__ROOT,'map_classic.html')],{stdio:['ignore','pipe','pipe']});
-  let out='';chrome.stdout.on('data',d=>out+=d);chrome.on('close',()=>resolve(out));
-  setTimeout(()=>{try{chrome.kill()}catch(e){}},20000);
+/* file:// : controls hidden, cruise-track switch still present. Capture dump-dom exit, timeout and stderr so a blocked local-file navigation is distinct from a loaded DOM with the wrong controls. */
+function dumpLocalDom(fileUrl,budgetMs){
+  return new Promise(resolve=>{
+    const ud=path.join('/tmp','rv-ais-file-'+process.pid+'-'+Date.now());
+    fs.mkdirSync(ud,{recursive:true});
+    let html='',stderr='',timedOut=false,settled=false,timer=null;
+    const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--user-data-dir='+ud,'--virtual-time-budget='+budgetMs,'--dump-dom',fileUrl],{stdio:['ignore','pipe','pipe']});
+    chrome.stdout.on('data',d=>{html+=d});
+    chrome.stderr.on('data',d=>{stderr+=d});
+    const finish=(exitCode,signal)=>{
+      if(settled)return;settled=true;clearTimeout(timer);
+      try{fs.rmSync(ud,{recursive:true,force:true})}catch(e){}
+      const text=html+'\n'+stderr;
+      const blocked=/ERR_BLOCKED_BY_ADMINISTRATOR|ERR_ACCESS_DENIED|Not allowed to load local resource/i.test(text);
+      const loaded=/<html[\s>]/i.test(html);
+      resolve({html,stderr,exitCode,signal,timedOut,blocked,loaded});
+    };
+    chrome.on('error',err=>{stderr+=String(err&&err.message||err);finish(null,'spawn-error')});
+    chrome.on('close',(code,signal)=>finish(code,signal));
+    timer=setTimeout(()=>{timedOut=true;try{chrome.kill('SIGKILL')}catch(e){}},20000);
+  });
+}
+const fileDump=await dumpLocalDom('file://'+path.join(__ROOT,'map_classic.html'),6000);
+const fileHtml=fileDump.html;
+const fileControls=/opened as a local file/.test(fileHtml)&&/id="trk-on"/.test(fileHtml)&&/id="ais-controls"[^>]*hidden/.test(fileHtml);
+ok('file:// map hides the AIS controls and keeps the cruise-track switch',fileDump.loaded&&!fileDump.blocked&&fileControls,{
+  timedOut:fileDump.timedOut,exitCode:fileDump.exitCode,signal:fileDump.signal,blocked:fileDump.blocked,loaded:fileDump.loaded,htmlLength:fileHtml.length,
+  stderr:String(fileDump.stderr||'').slice(-1200),
+  reason:fileDump.blocked||!fileDump.loaded?(fileDump.timedOut?'file:// navigation timed out or was blocked':'file:// navigation did not load the page DOM'):(fileControls?null:'loaded DOM did not hide AIS controls or keep the cruise-track switch'),
+  snippet:fileDump.blocked||!fileDump.loaded?String(fileDump.stderr||fileHtml).slice(0,500):fileHtml.slice(Math.max(0,fileHtml.indexOf('ais-panel')),fileHtml.indexOf('ais-panel')+500)
 });
-ok('file:// map hides the AIS controls and keeps the cruise-track switch',/opened as a local file/.test(fileHtml)&&/id="trk-on"/.test(fileHtml)&&/id="ais-controls"[^>]*hidden/.test(fileHtml),fileHtml.slice(fileHtml.indexOf('ais-panel'),fileHtml.indexOf('ais-panel')+500));
 
 const fails=t.done('AIS');
 fs.writeFileSync(path.join(__OUT,'ais_test_out.json'),JSON.stringify(t.R,null,1));

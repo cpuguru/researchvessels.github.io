@@ -1,10 +1,62 @@
 #!/bin/bash
 # Dev-only test runner for the ResearchVessels.org static site. Not part of the site; nothing here is linked from it.
-# Needs: python3, node 18+ (global fetch/WebSocket), google-chrome. Usage: bash tests/run_all.sh [tag]
+# Needs: python3, node 18+ (global fetch/WebSocket), google-chrome, timeout. Usage: bash tests/run_all.sh [tag]
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; ROOT="$(dirname "$HERE")"; TAG=${1:-run}
 OUT="$HERE/out"; mkdir -p "$OUT/shots/phase1"
+ANY_FAIL=0
 free_port(){ python3 -c 'import socket;s=socket.socket();s.bind(("127.0.0.1",0));print(s.getsockname()[1]);s.close()'; }
+# Report required hosts and browser capabilities. Do not skip suites or change suite results.
+preflight(){
+  local report="$OUT/${TAG}_preflight.txt" html ud dump err st
+  : > "$report"
+  note(){ echo "$1" | tee -a "$report"; }
+  note "preflight start"
+  for tool in python3 node google-chrome timeout; do
+    if command -v "$tool" >/dev/null 2>&1; then note "preflight tool $tool ok"; else note "preflight tool $tool missing"; fi
+  done
+  probe_url(){
+    python3 - "$1" <<'PY'
+import sys, urllib.request
+url=sys.argv[1]
+for method in ("HEAD","GET"):
+    try:
+        req=urllib.request.Request(url, method=method, headers={"User-Agent":"ResearchVessels-test-preflight"})
+        urllib.request.urlopen(req, timeout=8)
+        sys.exit(0)
+    except Exception:
+        pass
+sys.exit(1)
+PY
+  }
+  while read -r host url; do
+    [ -n "$host" ] || continue
+    if probe_url "$url"; then note "preflight host $host ok"; else note "preflight host $host unreachable"; fi
+  done <<'HOSTS'
+unpkg.com https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js
+cdn.jsdelivr.net https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css
+tiles.openfreemap.org https://tiles.openfreemap.org/styles/liberty
+gibs.earthdata.nasa.gov https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/GoogleMapsCompatible_Level8/0/0/0.jpg
+static.cloudflareinsights.com https://static.cloudflareinsights.com/beacon.min.js
+gliders.ioos.us https://gliders.ioos.us/erddap/index.html
+HOSTS
+  html=$(mktemp /tmp/rv_preflight_XXXXXX.html)
+  ud=$(mktemp -d /tmp/rv_preflight_ud_XXXXXX)
+  dump="$OUT/${TAG}_preflight_file.html"
+  err="$OUT/${TAG}_preflight_file.err"
+  printf '%s\n' '<!DOCTYPE html><html><body id="rv-preflight">ok</body></html>' > "$html"
+  timeout 15 google-chrome --headless=new --no-sandbox --allow-file-access-from-files --user-data-dir="$ud" --dump-dom "file://$html" >"$dump" 2>"$err"
+  st=$?
+  if grep -q 'id="rv-preflight"' "$dump" 2>/dev/null; then
+    note "preflight file:// navigation ok (chrome exit $st)"
+  elif grep -Eqi 'ERR_BLOCKED_BY_ADMINISTRATOR|ERR_ACCESS_DENIED|Not allowed to load local resource' "$dump" "$err" 2>/dev/null; then
+    note "preflight file:// navigation blocked (chrome exit $st)"
+  else
+    note "preflight file:// navigation failed (chrome exit $st)"
+  fi
+  rm -rf "$html" "$ud"
+  note "preflight done"
+}
 if [ ! -d "$HERE/node_modules/axe-core" ] || [ ! -d "$HERE/node_modules/jspdf" ] || [ ! -d "$HERE/node_modules/jspdf-autotable" ]; then npm install --prefix "$HERE" --no-fund --no-audit || { echo "test dependency install failed"; exit 1; }; fi
 P1=$(free_port); P2=$(free_port); XSS=$(mktemp -d /tmp/rv_xss_XXXX)
 python3 "$HERE/tools/inject_xss_phase2.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_review.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_where.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_noaa.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_au_nz.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_japan.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_moorings.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_fleet.py" "$XSS/site" >/dev/null && python3 "$HERE/tools/inject_core.py" "$XSS/site" >/dev/null || { echo "injection failed"; exit 1; }
@@ -13,7 +65,15 @@ python3 "$HERE/tools/ghp_server.py" "$XSS/site" $P2 & S2=$!
 trap 'kill $S1 $S2 2>/dev/null; rm -rf "$XSS"' EXIT
 sleep 1; B=http://127.0.0.1:$P1/; X=http://127.0.0.1:$P2/
 echo "site $B  xss clone $X" > "$OUT/${TAG}_status.txt"
-run(){ name=$1; shift; env "$@" > "$OUT/${TAG}_$name.txt" 2>&1; echo "$name exit $? : $(grep -ahE 'SUMMARY|RESOURCES SMOKE' "$OUT/${TAG}_$name.txt" | tail -1 | cut -c1-400)" >> "$OUT/${TAG}_status.txt"; }
+preflight
+cat "$OUT/${TAG}_preflight.txt" >> "$OUT/${TAG}_status.txt"
+run(){
+  name=$1; shift
+  env "$@" > "$OUT/${TAG}_$name.txt" 2>&1
+  status=$?
+  echo "$name exit $status : $(grep -ahE 'SUMMARY|RESOURCES SMOKE' "$OUT/${TAG}_$name.txt" | tail -1 | cut -c1-400)" >> "$OUT/${TAG}_status.txt"
+  if [ "$status" -ne 0 ]; then ANY_FAIL=1; fi
+}
 cd "$ROOT"
 python3 tools/merge_unols_wayback.py --self-test && python3 tools/merge_unols_wayback.py --check || { echo "unols merge check failed"; exit 1; }
 python3 tools/build_adcp_cruises.py --self-test || { echo "adcp cruise self-test failed"; exit 1; }
@@ -145,3 +205,5 @@ run map_geometry_test timeout 60 node --test tests/map_geometry_test.mjs
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
 run uncrewed_stage1_test BASE=$B timeout 300 node tests/uncrewed_stage1_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
+if [ "$ANY_FAIL" -ne 0 ]; then exit 1; fi
+exit 0

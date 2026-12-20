@@ -350,12 +350,37 @@ await nav('vessel.html?id=MV-0001',1500);
 const none=await ev(`(()=>{const el=document.getElementById('ais-span');const reqs=performance.getEntriesByType('resource').map(r=>r.name).filter(n=>n.indexOf('/data/ais_tracks/tracks/')>=0);return {hid:!!(el&&el.hidden),txt:el?el.textContent.trim():null,reqs}})()`);
 ok('a vessel that is not in the manifest keeps the section hidden and does not fetch a track file',none&&none.hid&&!none.txt&&none.reqs.length===0,none);
 
-const fileHtml=await new Promise(resolve=>{
-  const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--virtual-time-budget=8000','--dump-dom','file://'+path.join(__ROOT,'vessel.html')+'?id=MV-0988'],{stdio:['ignore','pipe','pipe']});
-  let out='';chrome.stdout.on('data',d=>out+=d);chrome.on('close',()=>resolve(out));
-  setTimeout(()=>{try{chrome.kill()}catch(e){}},20000);
+/* Capture dump-dom exit, timeout and stderr so a blocked local-file navigation is distinct from a loaded DOM with the wrong controls. */
+function dumpLocalDom(fileUrl,budgetMs){
+  return new Promise(resolve=>{
+    const ud=path.join('/tmp','rv-ais-tracks-file-'+process.pid+'-'+Date.now());
+    fs.mkdirSync(ud,{recursive:true});
+    let html='',stderr='',timedOut=false,settled=false,timer=null;
+    const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--user-data-dir='+ud,'--virtual-time-budget='+budgetMs,'--dump-dom',fileUrl],{stdio:['ignore','pipe','pipe']});
+    chrome.stdout.on('data',d=>{html+=d});
+    chrome.stderr.on('data',d=>{stderr+=d});
+    const finish=(exitCode,signal)=>{
+      if(settled)return;settled=true;clearTimeout(timer);
+      try{fs.rmSync(ud,{recursive:true,force:true})}catch(e){}
+      const text=html+'\n'+stderr;
+      const blocked=/ERR_BLOCKED_BY_ADMINISTRATOR|ERR_ACCESS_DENIED|Not allowed to load local resource/i.test(text);
+      const loaded=/<html[\s>]/i.test(html);
+      resolve({html,stderr,exitCode,signal,timedOut,blocked,loaded});
+    };
+    chrome.on('error',err=>{stderr+=String(err&&err.message||err);finish(null,'spawn-error')});
+    chrome.on('close',(code,signal)=>finish(code,signal));
+    timer=setTimeout(()=>{timedOut=true;try{chrome.kill('SIGKILL')}catch(e){}},20000);
+  });
+}
+const fileDump=await dumpLocalDom('file://'+path.join(__ROOT,'vessel.html')+'?id=MV-0988',8000);
+const fileHtml=fileDump.html;
+const fileHidden=/id="ais-span"[^>]*hidden/.test(fileHtml);
+ok('file:// vessel page leaves the 2021 to 2025 section hidden',fileDump.loaded&&!fileDump.blocked&&fileHidden,{
+  timedOut:fileDump.timedOut,exitCode:fileDump.exitCode,signal:fileDump.signal,blocked:fileDump.blocked,loaded:fileDump.loaded,htmlLength:fileHtml.length,
+  stderr:String(fileDump.stderr||'').slice(-1200),
+  reason:fileDump.blocked||!fileDump.loaded?(fileDump.timedOut?'file:// navigation timed out or was blocked':'file:// navigation did not load the page DOM'):(fileHidden?null:'loaded DOM did not leave the 2021 to 2025 section hidden'),
+  snippet:fileDump.blocked||!fileDump.loaded?String(fileDump.stderr||fileHtml).slice(0,500):fileHtml.slice(Math.max(0,fileHtml.indexOf('ais-span')),fileHtml.indexOf('ais-span')+180)
 });
-ok('file:// vessel page leaves the 2021 to 2025 section hidden',/id="ais-span"[^>]*hidden/.test(fileHtml),fileHtml.slice(fileHtml.indexOf('ais-span'),fileHtml.indexOf('ais-span')+180));
 
 const fails=t.done('AIS tracks 2021-2025');
 fs.mkdirSync(__OUT,{recursive:true});
