@@ -2078,19 +2078,19 @@
   },
   "MV-0760": {
    "vessel_id": "MV-0760",
-   "institution_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "institution_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
    "source": "vessel_status schedule URL",
    "checked": "2026-11-30",
    "http_status": 200,
-   "note": "Copied from the schedule field after HTTP 200. Final URL https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.omao.noaa.gov/marine-operations/ships/oregon-ii"
   },
   "MV-0876": {
    "vessel_id": "MV-0876",
-   "institution_url": "https://omao.noaa.gov/marine-operations/ships/rainier",
+   "institution_url": "https://www.omao.noaa.gov/marine-operations/ships/rainier",
    "source": "vessel_status schedule URL",
    "checked": "2026-11-30",
    "http_status": 200,
-   "note": "Copied from the schedule field after HTTP 200. Final URL https://omao.noaa.gov/marine-operations/ships/rainier"
+   "note": "Copied from the schedule field after HTTP 200. Final URL https://www.omao.noaa.gov/marine-operations/ships/rainier"
   },
   "MV-0890": {
    "vessel_id": "MV-0890",
