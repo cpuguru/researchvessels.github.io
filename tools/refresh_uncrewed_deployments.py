@@ -13,22 +13,23 @@ The script writes only those two snapshot files, unless --out-dir names
 another directory. Review the diff, then commit and push yourself. Nothing
 here publishes anything.
 
-Before writing, the script refuses a snapshot when either source returns
-0 rows, when glider or Argo counts drop sharply against the baseline
-snapshot, or when the generated .js payload does not parse to the same
-object as the .json payload. Pass --allow-large-drop only after a reviewed
-count swing. --dry-run runs the fetch, sanity checks, and diff summary
-without writing the snapshot files.
+Before writing, the script refuses a snapshot when any source returns
+0 rows, when glider, Argo, or drifter counts drop sharply against the
+baseline snapshot, or when the generated .js payload does not parse to the
+same object as the .json payload. Pass --allow-large-drop only after a
+reviewed count swing. --dry-run runs the fetch, sanity checks, and diff
+summary without writing the snapshot files.
 
 map.html (Ship map) reads this static repo snapshot when Uncrewed platforms
-is turned on. The Ship map does not fetch IOOS or Argo ERDDAP from the
-browser. Uncrewed platforms starts off. Gliders start checked and Argo
-floats start unchecked.
+is turned on. The Ship map does not fetch IOOS, Argo, or AOML ERDDAP from
+the browser. Uncrewed platforms starts off. Gliders start checked. Argo
+floats and surface drifters start unchecked.
 
 map_classic.html (the previous map) still tries a live IOOS Glider DAC
 fetch and falls back to this snapshot. Argo positions on that page always
 come from this snapshot, because the Argo ERDDAP server sends no CORS
-header.
+header. That page ignores the drifters block, so adding it keeps the
+previous map compatible.
 
 Sources (public, no keys):
  - IOOS Glider DAC ERDDAP (https://gliders.ioos.us/erddap/): datasets whose
@@ -41,6 +42,13 @@ Sources (public, no keys):
    position of each float with a profile in the last 12 days. Rows whose
    report timestamp is later than the UTC generation time, or whose
    coordinates are missing or invalid, are dropped.
+ - Surface drifters from the NOAA AOML Physical Oceanography Division
+   near-real-time ERDDAP table
+   (https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE).
+   The last 10 days of reports are reduced to the latest valid point per
+   platform_name. The AOML type field is a sensor code (0 pressure and
+   wave, 1 pressure, 2 wave, 3 neither), not drogue status. Platform IDs
+   are stored as AOML reports them.
 
 Positions are rounded to 0.01 degrees (about 1 km), which is plenty for a
 world map and keeps the file small.
@@ -62,15 +70,33 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "researchvessels.org snapshot script (contact ships@oceandata.org)"
-GLIDER_DAYS, ARGO_DAYS = 3, 12
+GLIDER_DAYS, ARGO_DAYS, DRIFTER_DAYS = 3, 12, 10
 DELAYED_SUFFIX = "-delayed"
 JSON_NAME = "uncrewed_deployments.json"
 JS_NAME = "uncrewed_deployments.js"
 DEFAULT_JSON = ROOT / "data" / JSON_NAME
 GLIDER_DROP_MIN_BASELINE = 6
 ARGO_DROP_MIN_BASELINE = 100
+DRIFTER_DROP_MIN_BASELINE = 400
 GLIDER_DROP_RATIO = 0.50
 ARGO_DROP_RATIO = 0.35
+DRIFTER_DROP_RATIO = 0.35
+DRIFTER_TABLE = (
+    "https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE.json"
+)
+DRIFTER_QUERY = DRIFTER_TABLE + "?platform_name,time,latitude,longitude,type"
+DRIFTER_PAGE = (
+    "https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE.html"
+)
+DRIFTER_SOURCE = (
+    "Drifter positions: NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), "
+    "Physical Oceanography Division, Global Drifter Program."
+)
+DRIFTER_LICENSE = "Data may be used and redistributed for free; not intended for legal use"
+DRIFTER_TYPE_NOTE = (
+    "The AOML type field describes sensors (0 = pressure and wave, 1 = pressure, "
+    "2 = wave, 3 = neither), not drogue status."
+)
 JS_MARKER = "window.RV_DEPLOYMENTS="
 JS_HEADER = (
     "/* Generated from data/uncrewed_deployments.json by tools/refresh_uncrewed_deployments.py. Do not edit. */\n"
@@ -194,6 +220,93 @@ def collect_gliders(fetch, now):
     return gl, {"coords": dropped_coords, "delayed": dropped_delayed}
 
 
+def table_columns(payload):
+    table = payload.get("table") if isinstance(payload, dict) else None
+    names = table.get("columnNames") if isinstance(table, dict) else None
+    if isinstance(names, list) and names:
+        return [str(name) for name in names]
+    return []
+
+
+def row_map(columns, row):
+    if not isinstance(row, (list, tuple)):
+        return {}
+    if columns:
+        out = {}
+        for i, name in enumerate(columns):
+            if i < len(row):
+                out[name] = row[i]
+        return out
+    if len(row) >= 5:
+        return {
+            "platform_name": row[0],
+            "time": row[1],
+            "latitude": row[2],
+            "longitude": row[3],
+            "type": row[4],
+        }
+    return {}
+
+
+def sensor_type(value):
+    n = finite_number(value)
+    if n is None:
+        return None
+    code = int(n)
+    if code != n or code not in (0, 1, 2, 3):
+        return None
+    return code
+
+
+def collect_drifters(fetch, now):
+    payload = fetch(DRIFTER_QUERY)
+    columns = table_columns(payload)
+    latest = {}
+    dropped_future = []
+    dropped_coords = []
+    dropped_time = []
+    dropped_id = []
+    for row in rows(payload):
+        rec = row_map(columns, row)
+        pid = str(rec.get("platform_name") or "").strip()
+        if not pid:
+            dropped_id.append("")
+            continue
+        lat = rec.get("latitude")
+        lon = rec.get("longitude")
+        if not valid_coords(lat, lon):
+            dropped_coords.append(pid)
+            continue
+        stamp = parse_utc(rec.get("time"))
+        if stamp is None:
+            dropped_time.append(pid)
+            continue
+        if stamp > now:
+            dropped_future.append(pid)
+            continue
+        prev = latest.get(pid)
+        if prev is not None and stamp <= prev[0]:
+            continue
+        item = [
+            pid,
+            round(float(lat), 2),
+            round(float(lon), 2),
+            stamp.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        ]
+        code = sensor_type(rec.get("type"))
+        if code is not None:
+            item.append(code)
+        latest[pid] = (stamp, item)
+    items = [pair[1] for pair in latest.values()]
+    items.sort(key=lambda x: x[0])
+    return items, {
+        "future": dropped_future,
+        "coords": dropped_coords,
+        "time": dropped_time,
+        "id": dropped_id,
+    }
+
+
 def collect_argo(fetch, now):
     aq = (
         "https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-"
@@ -221,7 +334,8 @@ def collect_argo(fetch, now):
     return ar, {"future": dropped_future, "coords": dropped_coords, "time": dropped_time}
 
 
-def snapshot_payload(gl, ar, stamp):
+def snapshot_payload(gl, ar, stamp, dr=None):
+    drifters = [] if dr is None else dr
     return {
         "about": "Snapshot of active uncrewed deployments for the map layer on map.html. Generated by tools/refresh_uncrewed_deployments.py. Positions are the latest reported, rounded to 0.01 degrees. Not a navigation aid.",
         "generated": stamp,
@@ -239,6 +353,24 @@ def snapshot_payload(gl, ar, stamp):
             "window_days": ARGO_DAYS,
             "fields": ["wmo", "lat", "lon", "last_profile_date"],
             "items": ar,
+        },
+        "drifters": {
+            "source": DRIFTER_SOURCE,
+            "url": DRIFTER_PAGE,
+            "license": DRIFTER_LICENSE,
+            "as_of": stamp,
+            "window_days": DRIFTER_DAYS,
+            "fields": ["id", "lat", "lon", "time", "type"],
+            "type_note": DRIFTER_TYPE_NOTE,
+            "items": drifters,
+        },
+        "sources": {
+            "drifters": {
+                "attribution": DRIFTER_SOURCE,
+                "url": DRIFTER_PAGE,
+                "dataset": DRIFTER_TABLE,
+                "license": DRIFTER_LICENSE,
+            }
         },
     }
 
@@ -329,15 +461,19 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
     errors = []
     gliders = item_count(out, "gliders")
     argo = item_count(out, "argo")
-    zero_rows = gliders == 0 or argo == 0
+    drifters = item_count(out, "drifters")
+    zero_rows = gliders == 0 or argo == 0 or drifters == 0
     if gliders == 0:
         errors.append("gliders count is 0; refusing to write snapshot")
     if argo == 0:
         errors.append("argo count is 0; refusing to write snapshot")
+    if drifters == 0:
+        errors.append("drifters count is 0; refusing to write snapshot")
     large_drop = False
     if baseline is not None:
         old_gliders = item_count(baseline, "gliders")
         old_argo = item_count(baseline, "argo")
+        old_drifters = item_count(baseline, "drifters")
         if sharp_drop(old_gliders, gliders, GLIDER_DROP_MIN_BASELINE, GLIDER_DROP_RATIO):
             large_drop = True
             if not allow_large_drop:
@@ -354,6 +490,14 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
                         old_argo, argo
                     )
                 )
+        if sharp_drop(old_drifters, drifters, DRIFTER_DROP_MIN_BASELINE, DRIFTER_DROP_RATIO):
+            large_drop = True
+            if not allow_large_drop:
+                errors.append(
+                    "drifters dropped from {0} to {1} (more than 35%); pass --allow-large-drop to override".format(
+                        old_drifters, drifters
+                    )
+                )
     parity = payloads_match(json_text, js_text)
     if not parity:
         errors.append("generated .js payload does not parse identically to the .json payload")
@@ -368,18 +512,21 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
     return status
 
 
-def build_summary(out, baseline, gl_drop, ar_drop, sanity):
+def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sanity):
     new_gliders = item_count(out, "gliders")
     new_argo = item_count(out, "argo")
+    new_drifters = item_count(out, "drifters")
     old_generated = None
     old_gliders = None
     old_argo = None
+    old_drifters = None
     added = []
     removed = []
     if baseline is not None:
         old_generated = baseline.get("generated")
         old_gliders = item_count(baseline, "gliders")
         old_argo = item_count(baseline, "argo")
+        old_drifters = item_count(baseline, "drifters")
         old_ids = set(glider_ids(baseline))
         new_ids = set(glider_ids(out))
         added = sorted(new_ids - old_ids)
@@ -393,6 +540,9 @@ def build_summary(out, baseline, gl_drop, ar_drop, sanity):
         "old_argo": old_argo,
         "new_argo": new_argo,
         "argo_delta": None if old_argo is None else new_argo - old_argo,
+        "old_drifters": old_drifters,
+        "new_drifters": new_drifters,
+        "drifter_delta": None if old_drifters is None else new_drifters - old_drifters,
         "added_glider_ids": added,
         "removed_glider_ids": removed,
         "dropped": {
@@ -401,24 +551,35 @@ def build_summary(out, baseline, gl_drop, ar_drop, sanity):
             "argo_future": len(ar_drop["future"]),
             "argo_coords": len(ar_drop["coords"]),
             "argo_time": len(ar_drop["time"]),
+            "drifter_future": len(dr_drop["future"]),
+            "drifter_coords": len(dr_drop["coords"]),
+            "drifter_time": len(dr_drop["time"]),
+            "drifter_id": len(dr_drop["id"]),
         },
         "sanity": sanity,
     }
 
 
-def print_diff_summary(summary, gl_drop, ar_drop, dry_run, out_dir):
+def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, out_dir):
     stamp = summary["new_generated"]
     if summary["old_gliders"] is None:
-        print("gliders {0}  argo floats {1}  as of {2}".format(summary["new_gliders"], summary["new_argo"], stamp))
+        print(
+            "gliders {0}  argo floats {1}  surface drifters {2}  as of {3}".format(
+                summary["new_gliders"], summary["new_argo"], summary["new_drifters"], stamp
+            )
+        )
     else:
         print(
-            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  as of {6}".format(
+            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  surface drifters {6} -> {7} ({8:+d})  as of {9}".format(
                 summary["old_gliders"],
                 summary["new_gliders"],
                 summary["glider_delta"],
                 summary["old_argo"],
                 summary["new_argo"],
                 summary["argo_delta"],
+                summary["old_drifters"],
+                summary["new_drifters"],
+                summary["drifter_delta"],
                 stamp,
             )
         )
@@ -429,18 +590,24 @@ def print_diff_summary(summary, gl_drop, ar_drop, dry_run, out_dir):
         if summary["removed_glider_ids"]:
             print("removed glider ids: " + ", ".join(summary["removed_glider_ids"]))
     print(
-        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}".format(
+        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}  dropped drifter future {5}  dropped drifter coords {6}  dropped drifter time {7}  dropped drifter id {8}".format(
             len(gl_drop["delayed"]),
             len(gl_drop["coords"]),
             len(ar_drop["future"]),
             len(ar_drop["coords"]),
             len(ar_drop["time"]),
+            len(dr_drop["future"]),
+            len(dr_drop["coords"]),
+            len(dr_drop["time"]),
+            len(dr_drop["id"]),
         )
     )
     if gl_drop["delayed"]:
         print("delayed glider ids dropped: " + ", ".join(gl_drop["delayed"]))
     if ar_drop["future"]:
         print("future argo ids dropped: " + ", ".join(ar_drop["future"]))
+    if dr_drop["future"]:
+        print("future drifter ids dropped: " + ", ".join(dr_drop["future"]))
     if dry_run:
         print("dry-run: no snapshot files written")
     elif out_dir is not None:
@@ -476,23 +643,24 @@ def refresh(
     now = now or datetime.datetime.now(datetime.timezone.utc)
     gl, gl_drop = collect_gliders(fetch, now)
     ar, ar_drop = collect_argo(fetch, now)
+    dr, dr_drop = collect_drifters(fetch, now)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = snapshot_payload(gl, ar, stamp)
+    out = snapshot_payload(gl, ar, stamp, dr)
     json_text = snapshot_json_text(out)
     js_text = snapshot_js_text(out)
     baseline_path = resolve_baseline_path(baseline)
     baseline_payload = load_baseline(baseline_path) if baseline_path is not None else None
     sanity = sanity_check(out, baseline_payload, allow_large_drop, json_text, js_text)
-    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, sanity)
+    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sanity)
     dest = Path(out_dir) if out_dir else (ROOT / "data")
-    print_diff_summary(summary, gl_drop, ar_drop, dry_run, dest if out_dir else None)
+    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, dest if out_dir else None)
     if summary_json:
         write_summary_json(summary_json, summary)
     if not sanity["ok"]:
         raise RefreshError("; ".join(sanity["errors"]))
     if not dry_run:
         write_snapshot(out, dest)
-    return out, gl_drop, ar_drop, summary
+    return out, gl_drop, ar_drop, dr_drop, summary
 
 
 def self_test():
@@ -561,6 +729,22 @@ def self_test():
                 ]
             }
         },
+        DRIFTER_QUERY: {
+            "table": {
+                "columnNames": ["platform_name", "time", "latitude", "longitude", "type"],
+                "rows": [
+                    ["1101570", "2026-12-18T10:00:00Z", 10.126, 20.124, 0],
+                    ["1101570", "2026-12-19T11:00:00Z", 10.555, 20.444, 1],
+                    ["1101571", "2026-12-20T00:00:00Z", 2.0, 45.0, 2],
+                    ["1101572", "2026-12-18T00:00:00Z", None, 45.0, 3],
+                    ["1101573", "2026-12-18T00:00:00Z", 2.0, 200.0, 3],
+                    ["1101574", "not-a-time", 2.0, 45.0, 3],
+                    ["", "2026-12-18T00:00:00Z", 2.0, 45.0, 3],
+                    ["1101575", "2026-12-19T12:00:00Z", -10.555, -20.444, 3],
+                    ["1101576", "2026-12-19T09:00:00Z", 1.0, 2.0, 9],
+                ],
+            }
+        },
     }
 
     def fake_fetch(url):
@@ -570,8 +754,10 @@ def self_test():
 
     gl, gl_drop = collect_gliders(fake_fetch, now)
     ar, ar_drop = collect_argo(fake_fetch, now)
+    dr, dr_drop = collect_drifters(fake_fetch, now)
     gl_ids = [g["id"] for g in gl]
     ar_ids = [a[0] for a in ar]
+    dr_ids = [d[0] for d in dr]
     check("collect drops delayed pair", gl_ids == ["only-delayed-delayed", "rt-1"])
     check("collect drops bad glider coords", gl_drop["coords"] == ["bad-ll"])
     check("collect delayed drop list", gl_drop["delayed"] == ["rt-1-delayed"])
@@ -581,8 +767,16 @@ def self_test():
     check("collect drops bad argo time", ar_drop["time"] == ["1900005"])
     check("argo date stays YYYY-MM-DD", ar[0][3] == "2026-12-18" and ar[1][3] == "2026-12-19")
     check("glider coords rounded", gl[1]["lat"] == 10.13 and gl[1]["lon"] == 20.12)
+    check("collect keeps latest valid drifter", dr_ids == ["1101570", "1101575", "1101576"])
+    check("collect keeps latest drifter point", dr[0][1] == 10.55 and dr[0][2] == 20.44 and dr[0][3] == "2026-12-19T11:00:00Z" and dr[0][4] == 1)
+    check("collect drops future drifter", dr_drop["future"] == ["1101571"])
+    check("collect drops bad drifter coords", dr_drop["coords"] == ["1101572", "1101573"])
+    check("collect drops bad drifter time", dr_drop["time"] == ["1101574"])
+    check("collect drops empty drifter id", dr_drop["id"] == [""])
+    check("unknown sensor type is omitted", len(dr[2]) == 4)
+    check("equal stamp drifter kept", dr[1][0] == "1101575" and dr[1][4] == 3)
 
-    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z")
+    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z", dr)
     json_text = snapshot_json_text(sample)
     js_text = snapshot_js_text(sample)
     check("js json parity", payloads_match(json_text, js_text))
@@ -593,6 +787,9 @@ def self_test():
         "2026-12-19T12:00:00Z",
     )
     check("js json parity survives escaped slash", payloads_match(snapshot_json_text(slash_sample), snapshot_js_text(slash_sample)))
+    check("snapshot stores AOML attribution", sample["sources"]["drifters"]["attribution"] == DRIFTER_SOURCE)
+    check("snapshot stores AOML license summary", sample["drifters"]["license"] == DRIFTER_LICENSE)
+    check("snapshot type note is not drogue status", "drogue" in sample["drifters"]["type_note"] and "not drogue status" in sample["drifters"]["type_note"])
 
     def fetch_from(cat):
         def _fetch(url):
@@ -601,13 +798,19 @@ def self_test():
             return cat[url]
         return _fetch
 
-    def catalog_with(glider_rows, argo_rows, extra=None):
+    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None):
         cat = {
             "https://gliders.ioos.us/erddap/tabledap/allDatasets.json?datasetID,title,institution,minTime,maxTime&maxTime%3E=now-3days": {
                 "table": {"rows": glider_rows}
             },
             'https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-12days&orderByMax(%22platform_number,time%22)': {
                 "table": {"rows": argo_rows}
+            },
+            DRIFTER_QUERY: {
+                "table": {
+                    "columnNames": ["platform_name", "time", "latitude", "longitude", "type"],
+                    "rows": [] if drifter_rows is None else drifter_rows,
+                }
             },
         }
         if extra:
@@ -630,11 +833,16 @@ def self_test():
         ["1900101", "2026-12-18T13:23:06Z", 1.5, 44.5],
         ["1900102", "2026-12-18T14:00:00Z", 2.5, 45.5],
     ]
-    healthy = catalog_with(healthy_gliders, healthy_argo, healthy_extra)
-    empty_gliders = catalog_with([], healthy_argo)
-    empty_argo = catalog_with(healthy_gliders, [], healthy_extra)
+    healthy_drifters = [
+        ["1101570", "2026-12-19T11:00:00Z", 10.5, 20.5, 1],
+        ["1101575", "2026-12-19T12:00:00Z", -10.5, -20.5, 3],
+    ]
+    healthy = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters)
+    empty_gliders = catalog_with([], healthy_argo, None, healthy_drifters)
+    empty_argo = catalog_with(healthy_gliders, [], healthy_extra, healthy_drifters)
+    empty_drifters = catalog_with(healthy_gliders, healthy_argo, healthy_extra, [])
 
-    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z"):
+    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0):
         gl_items = [
             {
                 "id": "base-g{0}".format(i),
@@ -648,7 +856,8 @@ def self_test():
             for i in range(glider_n)
         ]
         ar_items = [["19{0:05d}".format(i), 1.0, 2.0, "2026-12-01"] for i in range(argo_n)]
-        return snapshot_payload(gl_items, ar_items, stamp)
+        dr_items = [["11{0:05d}".format(i), 1.0, 2.0, "2026-12-01T00:00:00Z", 3] for i in range(drifter_n)]
+        return snapshot_payload(gl_items, ar_items, stamp, dr_items)
 
     data_json = ROOT / "data" / JSON_NAME
     data_js = ROOT / "data" / JS_NAME
@@ -683,8 +892,15 @@ def self_test():
         check("zero argo rows rejected", code != 0 and "argo count is 0" in err)
         check("zero argo rows wrote no snapshot", not (out_dir / JSON_NAME).exists())
 
+        code, _out, err = run_main(
+            ["--out-dir", str(out_dir), "--baseline", str(baseline_path)],
+            fetch_from(empty_drifters),
+        )
+        check("zero drifter rows rejected", code != 0 and "drifters count is 0" in err)
+        check("zero drifter rows wrote no snapshot", not (out_dir / JSON_NAME).exists())
+
         drop_baseline = tmp_path / "drop-baseline.json"
-        drop_baseline.write_text(json.dumps(baseline_payload(10, 200), ensure_ascii=False) + "\n", encoding="utf-8")
+        drop_baseline.write_text(json.dumps(baseline_payload(10, 200, drifter_n=1400), ensure_ascii=False) + "\n", encoding="utf-8")
         code, _out, err = run_main(
             ["--out-dir", str(out_dir), "--baseline", str(drop_baseline)],
             fetch_from(healthy),
@@ -713,12 +929,12 @@ def self_test():
         check("out-dir left data json unchanged", (data_json.read_bytes() if data_json.is_file() else None) == before_json)
         check("out-dir left data js unchanged", (data_js.read_bytes() if data_js.is_file() else None) == before_js)
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
-        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2)
-        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200)
-        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198)
+        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2 and summary.get("new_drifters") == 2)
+        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200 and summary.get("old_drifters") == 1400)
+        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198 and summary.get("drifter_delta") == -1398)
         check("summary json sanity ok", summary.get("sanity", {}).get("ok") is True)
         check("summary json large drop recorded", summary.get("sanity", {}).get("large_drop") is True)
-        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out)
+        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out and "surface drifters 1400 -> 2" in out)
 
         dry_dir = tmp_path / "dry"
         dry_summary = tmp_path / "dry-summary.json"
@@ -742,7 +958,7 @@ def self_test():
         check("dry-run printed notice", "dry-run: no snapshot files written" in out)
 
         mild_baseline = tmp_path / "mild-baseline.json"
-        mild_baseline.write_text(json.dumps(baseline_payload(2, 2), ensure_ascii=False) + "\n", encoding="utf-8")
+        mild_baseline.write_text(json.dumps(baseline_payload(2, 2, drifter_n=2), ensure_ascii=False) + "\n", encoding="utf-8")
         mild_dir = tmp_path / "mild"
         code, _out, err = run_main(
             ["--out-dir", str(mild_dir), "--baseline", str(mild_baseline)],
@@ -766,7 +982,7 @@ def main(argv=None, fetch=get):
     ap.add_argument("--baseline", metavar="PATH", help="baseline JSON for count-swing checks and the diff summary")
     ap.add_argument("--dry-run", action="store_true", help="fetch, sanity-check, and summarize without writing snapshot files")
     ap.add_argument("--summary-json", metavar="PATH", help="write a JSON diff summary to PATH")
-    ap.add_argument("--allow-large-drop", action="store_true", help="allow a sharp glider or Argo count drop")
+    ap.add_argument("--allow-large-drop", action="store_true", help="allow a sharp glider, Argo, or drifter count drop")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()

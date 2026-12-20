@@ -5,6 +5,7 @@
    and follows the selected year. All years uses the whole daily file. A year with no days in that
    file does not play. Playback icons point along the course made good. Latest position icons do not rotate.
    Uncrewed platforms load when that layer is on, including from ?layer=uncrewed.
+   Gliders start checked. Argo floats and surface drifters start unchecked.
    Share links this page can apply: ?layer=tracks, ?layer=uncrewed, ?tracks=on, ?tracks=off,
    ?uncrewed=on, ?uncrewed=off, ?year=YYYY, ?year=all, ?ship=MV-####, ?vessel=MV-####, ?day=YYYY-MM-DD,
    ?box=west,south,east,north, and ?fleet=id or ?fleet=id,id. Fleet ids come from data/fleet_memberships.js.
@@ -143,7 +144,7 @@
 
   /* ---------- state ---------- */
   const S={rows:[],byId:Object.create(null),meta:null,map:null,styleReady:false,
-    showShips:false,showHome:false,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,
+    showShips:false,showHome:false,showRetired:false,depth:false,tracks:true,ais:true,plat:false,gl:true,ar:false,dr:false,
     globe:false,spin:false,selected:-1,area:null,drawing:false,
     box:null,boxHits:null,boxLive:false,boxBad:false,boxPendingFit:false,boxAnnounce:false,panelKind:'',
     boxResult:null,boxScan:null,boxJob:0,boxSort:'newest',boxShown:25,boxHold:null,
@@ -169,6 +170,8 @@
     else if(kind==='dh'){ctx.beginPath();ctx.moveTo(c,s*0.06);ctx.lineTo(s*0.80,s*0.46);ctx.lineTo(s*0.64,s*0.90);ctx.lineTo(s*0.36,s*0.90);ctx.lineTo(s*0.20,s*0.46);ctx.closePath();ctx.fillStyle='#5b2a86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
     else if(kind==='g'){ctx.fillStyle='#6a3d9a';ctx.strokeStyle='#ffffff';ctx.lineWidth=s*0.1;ctx.fillRect(s*0.2,s*0.2,s*0.6,s*0.6);ctx.strokeRect(s*0.2,s*0.2,s*0.6,s*0.6)}
     else if(kind==='a'){ctx.beginPath();ctx.arc(c,c,s*0.22,0,Math.PI*2);ctx.fillStyle='#0e7c86';ctx.fill();ctx.lineWidth=s*0.08;ctx.strokeStyle='#ffffff';ctx.stroke()}
+    /* Surface drifter: plus sign, distinct from the square glider, round Argo float, and daily AIS chevron. */
+    else if(kind==='dr'){ctx.fillStyle='#c45c26';ctx.strokeStyle='#ffffff';ctx.lineWidth=s*0.08;ctx.fillRect(s*0.38,s*0.12,s*0.24,s*0.76);ctx.fillRect(s*0.12,s*0.38,s*0.76,s*0.24);ctx.strokeRect(s*0.38,s*0.12,s*0.24,s*0.76);ctx.strokeRect(s*0.12,s*0.38,s*0.76,s*0.24)}
   }
   function iconData(kind,px){
     const cv=document.createElement('canvas');cv.width=cv.height=px;
@@ -398,7 +401,7 @@
 
   /* ---------- map layers (re-added after every style load, e.g. a theme switch) ---------- */
   function addIcons(map){
-    for(const k of ['r','s','n','d','dh','g','a'])if(!map.hasImage('ic-'+k))map.addImage('ic-'+k,iconData(k,44),{pixelRatio:2});
+    for(const k of ['r','s','n','d','dh','g','a','dr'])if(!map.hasImage('ic-'+k))map.addImage('ic-'+k,iconData(k,44),{pixelRatio:2});
   }
   function firstSymbol(map){const L=map.getStyle().layers||[];const x=L.find(l=>l.type==='symbol');return x?x.id:undefined}
   function addLayers(){
@@ -444,7 +447,7 @@
       const vis=S.plat?'visible':'none';
       map.addLayer({id:'plat-cl',type:'circle',source:'plat',filter:['has','point_count'],layout:{visibility:vis},paint:{'circle-color':'#0e7c86','circle-opacity':0.75,'circle-radius':['step',['get','point_count'],11,50,15,300,20],'circle-stroke-color':'#ffffff','circle-stroke-width':1.5}});
       map.addLayer({id:'plat-cl-n',type:'symbol',source:'plat',filter:['has','point_count'],layout:{visibility:vis,'text-field':['get','point_count_abbreviated'],'text-font':FONT,'text-size':11,'text-allow-overlap':true},paint:{'text-color':'#ffffff'}});
-      map.addLayer({id:'plat-pt',type:'symbol',source:'plat',filter:['!',['has','point_count']],layout:{visibility:vis,'icon-image':['match',['get','k'],'g','ic-g','ic-a'],'icon-allow-overlap':true}});
+      map.addLayer({id:'plat-pt',type:'symbol',source:'plat',filter:['!',['has','point_count']],layout:{visibility:vis,'icon-image':['match',['get','k'],'g','ic-g','a','ic-a','d','ic-dr','ic-dr'],'icon-allow-overlap':true}});
     }
     if(!map.getSource('ships')){
       map.addSource('ships',{type:'geojson',data:shipFC(),cluster:true,clusterRadius:42,clusterMaxZoom:11,
@@ -520,7 +523,7 @@
     if(S.ais)parts.push('AIS tracks');
     if(S.depth)parts.push('Ocean depth');
     if(S.tracks)parts.push('Cruise tracks');
-    if(S.plat){const t=[S.gl?'gliders':'',S.ar?'Argo floats':''].filter(Boolean).join(' and ');parts.push('Uncrewed platforms'+(t?' ('+t+')':''))}
+    if(S.plat){const t=[S.gl?'gliders':'',S.ar?'Argo floats':'',S.dr?'surface drifters':''].filter(Boolean);const label=t.length<=1?t.join(''):t.slice(0,-1).join(', ')+' and '+t[t.length-1];parts.push('Uncrewed platforms'+(label?' ('+label+')':''))}
     if(S.area)parts.push('Area box');
     const fleetLabel=fleetChipText();
     if(fleetLabel)parts.push(fleetLabel);
@@ -1598,7 +1601,7 @@
     const t=$('ly-tracks'),a=$('ly-ais');
     if(t)t.checked=true;if(a)a.checked=true;
     if(S.depth){S.depth=false;const d=$('ly-depth');if(d)d.checked=false;setVis(['gebco'],false)}
-    if(S.plat){S.plat=false;const p=$('ly-plat');if(p)p.checked=false;setVis(['plat-cl','plat-cl-n','plat-pt'],false);const gl=$('ly-gl'),ar=$('ly-ar');if(gl)gl.disabled=true;if(ar)ar.disabled=true;hidePlatCredit()}
+    if(S.plat){S.plat=false;const p=$('ly-plat');if(p)p.checked=false;setVis(['plat-cl','plat-cl-n','plat-pt'],false);const gl=$('ly-gl'),ar=$('ly-ar'),dr=$('ly-dr');if(gl)gl.disabled=true;if(ar)ar.disabled=true;if(dr)dr.disabled=true;hidePlatCredit()}
     applyTracksVis();
     if(S.day<0)commitQuery({history:'replace',day:'clear'});
     if(S.allYears)return goAllYears({history:'replace'});
@@ -2341,6 +2344,9 @@
 
   const GLIDER_ID=/^[A-Za-z0-9_.-]{1,80}$/;
   const ARGO_WMO=/^[0-9A-Za-z]{4,12}$/;
+  const DRIFTER_ID=/^[0-9A-Za-z._-]{1,16}$/;
+  const DRIFTER_TYPE={0:'Pressure and wave',1:'Pressure',2:'Wave',3:'Neither pressure nor wave'};
+  const DRIFTER_PAGE='https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE.html';
   const PLAT_STALE_MS=14*24*60*60*1000;
   function snapshotStale(generated,nowMs){
     const t=Date.parse(String(generated||''));
@@ -2358,6 +2364,7 @@
     if(!rec)return '';
     if(rec.k==='g'&&GLIDER_ID.test(rec.id||''))return 'https://gliders.ioos.us/erddap/tabledap/'+encodeURIComponent(rec.id)+'.html';
     if(rec.k==='a'&&ARGO_WMO.test(rec.id||''))return 'https://fleetmonitoring.euro-argo.eu/float/'+encodeURIComponent(rec.id);
+    if(rec.k==='d'&&DRIFTER_ID.test(rec.id||''))return DRIFTER_PAGE;
     return '';
   }
   function platLink(href,label){
@@ -2388,6 +2395,15 @@
     if(gl)src.append(gl);else src.append(document.createTextNode('IOOS Glider DAC'));
     src.append(document.createTextNode(' and Argo (Ifremer / Coriolis GDAC).'));
     host.append(src);
+    if(S.dr){
+      const aoml=document.createElement('p');
+      aoml.className='mb-1';
+      aoml.append(document.createTextNode('Drifter positions: NOAA Atlantic Oceanographic and Meteorological Laboratory (AOML), Physical Oceanography Division, '));
+      const gdp=platLink(DRIFTER_PAGE,'Global Drifter Program');
+      if(gdp)aoml.append(gdp);else aoml.append(document.createTextNode('Global Drifter Program'));
+      aoml.append(document.createTextNode('.'));
+      host.append(aoml);
+    }
     const note=document.createElement('p');
     note.className='mb-1';
     note.textContent='Last reported positions, independent of cruise year.';
@@ -2425,18 +2441,22 @@
     S.panelMin=false;
     S.panelKind='plat';
     const body=[];
-    body.push(platField('Platform type',rec.k==='g'?'Glider':'Argo float'));
+    const kind=rec.k==='g'?'Glider':rec.k==='a'?'Argo float':'Surface drifter';
+    body.push(platField('Platform type',kind));
+    if(rec.k==='d')body.push(platField('Drifter ID',rec.id||''));
+    if(rec.k==='d'&&rec.sensor)body.push(platField('Sensor type',rec.sensor));
     if(rec.inst)body.push(platField('Operator or institution',rec.inst));
     const when=fmtPlatUtc(rec.time||rec.day);
     if(when)body.push(platField('Last report time',when));
     const href=platHref(rec);
-    const link=href?platLink(href,rec.k==='g'?'Open in the Glider DAC':'Open in Euro-Argo fleet monitoring'):null;
+    const linkLabel=rec.k==='g'?'Open in the Glider DAC':rec.k==='a'?'Open in Euro-Argo fleet monitoring':'Open the AOML drifter table';
+    const link=href?platLink(href,linkLabel):null;
     if(link)body.push(platField('Source',link));
     const nav=document.createElement('p');
     nav.className='small mb-0';
     nav.textContent='Not a navigation aid.';
     body.push(nav);
-    openPanel(rec.name||(rec.k==='g'?'Glider':'Argo float'),body);
+    openPanel(rec.name||kind,body);
   }
   async function ensurePlat(){
     if(S.platFC){paintPlatCredit();return}
@@ -2457,13 +2477,32 @@
       const day=DAY.test(String(a[3]))?String(a[3]):(String(a[3]||'').slice(0,10));
       S.platRecs.push({k:'a',id:id,name:'Argo float '+id,inst:'',day:DAY.test(day)?day:'',time:plain(a[3],30)||'',lon:a[2],lat:a[1]});
     }
+    const dr=raw&&raw.drifters&&Array.isArray(raw.drifters.items)?raw.drifters.items.slice(0,5000):[];
+    for(const d of dr){
+      const row=Array.isArray(d)?d:null;
+      if(!row||!okLL(row[2],row[1]))continue;
+      const id=plain(row[0],16);
+      if(!DRIFTER_ID.test(id))continue;
+      const stamp=plain(row[3],30);
+      const day=DAY.test(stamp.slice(0,10))?stamp.slice(0,10):'';
+      const code=Number.isInteger(row[4])?row[4]:null;
+      const sensor=code!=null&&Object.prototype.hasOwnProperty.call(DRIFTER_TYPE,code)?DRIFTER_TYPE[code]+' ('+code+')':'';
+      S.platRecs.push({k:'d',id:id,name:'Surface drifter '+id,inst:'',day:day,time:stamp,sensor:sensor,lon:row[2],lat:row[1]});
+    }
     platData();
     const n=k=>S.platRecs.filter(x=>x.k===k).length.toLocaleString('en-US');
-    $('mp-layer-status').textContent=n('g')+' gliders and '+n('a')+' Argo floats (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 145 registry platforms have no coordinates yet.';
+    $('mp-layer-status').textContent=n('g')+' gliders, '+n('a')+' Argo floats, and '+n('d')+' surface drifters (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 145 registry platforms have no coordinates yet.';
     paintPlatCredit();
   }
+  function platOn(rec){
+    if(!rec)return false;
+    if(rec.k==='g')return !!S.gl;
+    if(rec.k==='a')return !!S.ar;
+    if(rec.k==='d')return !!S.dr;
+    return false;
+  }
   function platData(){
-    S.platFC={type:'FeatureCollection',features:S.platRecs.filter(x=>x.k==='g'?S.gl:S.ar).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
+    S.platFC={type:'FeatureCollection',features:S.platRecs.filter(platOn).map(x=>({type:'Feature',properties:{j:S.platRecs.indexOf(x),k:x.k},geometry:{type:'Point',coordinates:[x.lon,x.lat]}}))};
     const src=S.map&&S.map.getSource('plat');if(src)src.setData(S.platFC);
   }
   /* Cruise tracks hide AIS for ships that already have an annual track. Turning tracks off has to rebuild that view, or those ships disappear until reload. */
@@ -2489,7 +2528,7 @@
   function applyOptional(k){
     if(k==='depth')setVis(['gebco'],S.depth);
     if(k==='tracks')applyTracksVis();
-    if(k==='plat'){setVis(['plat-cl','plat-cl-n','plat-pt'],S.plat);$('ly-gl').disabled=$('ly-ar').disabled=!S.plat;if(S.plat)paintPlatCredit();else hidePlatCredit()}
+    if(k==='plat'){setVis(['plat-cl','plat-cl-n','plat-pt'],S.plat);$('ly-gl').disabled=$('ly-ar').disabled=$('ly-dr').disabled=!S.plat;if(S.plat)paintPlatCredit();else hidePlatCredit()}
     if(k==='depth'&&S.depth){paintAisNote();updateActive();return}
     if(k==='plat'&&S.plat&&!S.tracks){paintAisNote();updateActive();return}
     renderStatus();
@@ -2497,8 +2536,8 @@
   }
   function bindLayers(){
     $('ly-tracks').checked=!!S.tracks;$('ly-ais').checked=!!S.ais;$('ly-plat').checked=!!S.plat;
-    $('ly-gl').checked=!!S.gl;$('ly-ar').checked=!!S.ar;
-    $('ly-gl').disabled=$('ly-ar').disabled=!S.plat;
+    $('ly-gl').checked=!!S.gl;$('ly-ar').checked=!!S.ar;$('ly-dr').checked=!!S.dr;
+    $('ly-gl').disabled=$('ly-ar').disabled=$('ly-dr').disabled=!S.plat;
     $('ly-ships').addEventListener('change',ev=>{S.showShips=ev.target.checked;syncShipsUi()});
     $('ly-home').addEventListener('change',ev=>{S.showHome=ev.target.checked;refreshShips();syncShipsUi()});
     $('ly-retired').addEventListener('change',ev=>{S.showRetired=ev.target.checked;refreshShips()});
@@ -2533,6 +2572,7 @@
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.';hidePlatCredit()})}else hidePlatCredit();applyOptional('plat')});
     $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
+    $('ly-dr').addEventListener('change',ev=>{S.dr=ev.target.checked;platData();paintPlatCredit();updateActive()});
     $('mp-layers-toggle').addEventListener('click',()=>applyLayers($('mp-layers-toggle').getAttribute('aria-expanded')!=='true',true));
     $('mp-layers-min').addEventListener('click',()=>applyLayers($('mp-layers-min').getAttribute('aria-expanded')!=='true',false));
     $('mp-legend-toggle').addEventListener('click',()=>applyLegend($('mp-legend-toggle').getAttribute('aria-expanded')!=='true',true));
@@ -3740,7 +3780,7 @@
     bindTrkLayer('trk-join');
     map.on('mousemove','aisg',e=>{const f=e.features&&e.features[0];const p=f&&f.properties;if(!p)return;const o=S.byId[p.v];ptr(true);
       showTip(e.point,[o?o.n:'Research ship','AIS position data',fmtDay(p.a)+(p.b&&p.b!==p.a?' to '+fmtDay(p.b):'')])});
-    map.on('mousemove','plat-pt',e=>{const f=e.features&&e.features[0];const x=f&&S.platRecs[f.properties.j];if(!x)return;ptr(true);showTip(e.point,[x.name,(x.k==='g'?'Glider':'Argo float')+(x.day?', last report '+fmtDay(x.day.slice(0,10)):'')])});
+    map.on('mousemove','plat-pt',e=>{const f=e.features&&e.features[0];const x=f&&S.platRecs[f.properties.j];if(!x)return;ptr(true);showTip(e.point,[x.name,(x.k==='g'?'Glider':x.k==='a'?'Argo float':'Surface drifter')+(x.day?', last report '+fmtDay(x.day.slice(0,10)):'')])});
     map.on('mousemove','plat-cl',e=>{const f=e.features&&e.features[0];if(!f)return;ptr(true);showTip(e.point,[f.properties.point_count+' uncrewed platforms','Click to zoom in'])});
     for(const id of ['pt','cl','day-pt','tracks','aisg','plat-pt','plat-cl'])map.on('mouseleave',id,()=>{ptr(false);hideTip()});
     map.on('click','pt',e=>{const f=e.features&&e.features[0];if(f)openShip(f.properties.i)});
