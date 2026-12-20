@@ -296,6 +296,12 @@ def catalog_table_rows(payload, label):
     return table["rows"]
 
 
+def catalog_row_fields(row, label):
+    if not isinstance(row, (list, tuple)) or len(row) < 5:
+        raise RefreshError(label + " query returned invalid data")
+    return row[0], row[1], row[2], row[3], row[4]
+
+
 def fetch_required(fetch, url, label):
     try:
         return fetch(url)
@@ -389,11 +395,13 @@ def collect_saildrones(fetch, now):
     dropped_time = []
     dropped_stale = []
     for row in catalog_rows:
-        if not isinstance(row, (list, tuple)) or len(row) < 5:
-            continue
-        did, title, inst, t0, t1 = row[0], row[1], row[2], row[3], row[4]
+        did, title, inst, t0, t1 = catalog_row_fields(row, "PMEL allDatasets catalog")
         if not is_saildrone_mission(did, title, inst):
             continue
+        if parse_utc(t1) is None:
+            raise RefreshError(
+                "PMEL catalog maxTime is missing or invalid for " + str(did)
+            )
         if not recent_max_time(t1, now, SAILDRONE_DAYS):
             dropped_stale.append(str(did))
             continue
@@ -1142,6 +1150,30 @@ def self_test():
     empty_saildrones = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, [], None)
     invalid_saildrone_catalog = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     invalid_saildrone_catalog[PMEL_CATALOG] = {"table": {"rows": "bad"}}
+    truncated_saildrone_catalog = catalog_with(
+        healthy_gliders,
+        healthy_argo,
+        healthy_extra,
+        healthy_drifters,
+        [["sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL"]],
+        healthy_saildrone_extra,
+    )
+    missing_saildrone_maxtime = catalog_with(
+        healthy_gliders,
+        healthy_argo,
+        healthy_extra,
+        healthy_drifters,
+        [["sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL", "2026-08-22T16:01:00Z", None]],
+        healthy_saildrone_extra,
+    )
+    invalid_saildrone_maxtime = catalog_with(
+        healthy_gliders,
+        healthy_argo,
+        healthy_extra,
+        healthy_drifters,
+        [["sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL", "2026-08-22T16:01:00Z", "not-a-time"]],
+        healthy_saildrone_extra,
+    )
     failing_saildrone_dataset = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, None)
 
     def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0, saildrone_n=0):
@@ -1231,6 +1263,30 @@ def self_test():
         )
         check("invalid saildrone catalog rejected", code != 0 and "invalid data" in err)
         check("invalid saildrone catalog wrote no snapshot", not (bad_catalog_dir / JSON_NAME).exists())
+
+        truncated_catalog_dir = tmp_path / "truncated-sd-catalog"
+        code, _out, err = run_main(
+            ["--out-dir", str(truncated_catalog_dir), "--baseline", str(baseline_path)],
+            fetch_from(truncated_saildrone_catalog),
+        )
+        check("truncated saildrone catalog row rejected", code != 0 and "invalid data" in err)
+        check("truncated saildrone catalog row wrote no snapshot", not (truncated_catalog_dir / JSON_NAME).exists())
+
+        missing_maxtime_dir = tmp_path / "missing-sd-maxtime"
+        code, _out, err = run_main(
+            ["--out-dir", str(missing_maxtime_dir), "--baseline", str(baseline_path)],
+            fetch_from(missing_saildrone_maxtime),
+        )
+        check("missing saildrone maxTime rejected", code != 0 and "maxTime is missing or invalid" in err)
+        check("missing saildrone maxTime wrote no snapshot", not (missing_maxtime_dir / JSON_NAME).exists())
+
+        invalid_maxtime_dir = tmp_path / "invalid-sd-maxtime"
+        code, _out, err = run_main(
+            ["--out-dir", str(invalid_maxtime_dir), "--baseline", str(baseline_path)],
+            fetch_from(invalid_saildrone_maxtime),
+        )
+        check("invalid saildrone maxTime rejected", code != 0 and "maxTime is missing or invalid" in err)
+        check("invalid saildrone maxTime wrote no snapshot", not (invalid_maxtime_dir / JSON_NAME).exists())
 
         fail_sd_dir = tmp_path / "fail-sd-dataset"
         code, _out, err = run_main(
