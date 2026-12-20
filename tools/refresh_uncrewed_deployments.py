@@ -13,27 +13,31 @@ The script writes only those two snapshot files, unless --out-dir names
 another directory. Review the diff, then commit and push yourself. Nothing
 here publishes anything.
 
-Before writing, the script refuses a snapshot when gliders, Argo, or
-drifters return 0 rows, when those counts drop sharply against the
-baseline snapshot, or when the generated .js payload does not parse to the
-same object as the .json payload. NOAA Saildrone missions can drop to 0
-between field seasons, so a successful catalog query that finds no recent
-missions is recorded as 0 and does not fail the refresh. The refresh does
-fail when the PMEL allDatasets catalog query fails or returns invalid
-data, or when an active Saildrone dataset query fails unexpectedly. Pass
+Before writing, the script refuses a snapshot when gliders, Argo,
+drifters, or NDBC offshore buoys return 0 rows, when those counts drop
+sharply against the baseline snapshot, or when the generated .js payload
+does not parse to the same object as the .json payload. NOAA Saildrone
+missions can drop to 0 between field seasons, so a successful catalog
+query that finds no recent missions is recorded as 0 and does not fail
+the refresh. The refresh does fail when the PMEL allDatasets catalog
+query fails or returns invalid data, when an active Saildrone dataset
+query fails unexpectedly, or when the NDBC activestations.xml or
+latest_obs.txt fetch fails, is empty, or is malformed or truncated. Pass
 --allow-large-drop only after a reviewed count swing. --dry-run runs the
 fetch, sanity checks, and diff summary without writing the snapshot files.
 
 map.html (Ship map) reads this static repo snapshot when Uncrewed platforms
 is turned on. The Ship map does not fetch IOOS, Argo, AOML, or PMEL ERDDAP
-from the browser. Uncrewed platforms starts off. Gliders start checked.
-Argo floats, surface drifters, and Saildrone missions start unchecked.
+from the browser, and it does not fetch NDBC station files from the
+browser. Uncrewed platforms starts off. Gliders start checked.
+Argo floats, surface drifters, Saildrone missions, and NDBC offshore
+buoys start unchecked.
 
 map_classic.html (the previous map) still tries a live IOOS Glider DAC
 fetch and falls back to this snapshot. Argo positions on that page always
 come from this snapshot, because the Argo ERDDAP server sends no CORS
-header. That page ignores the drifters and saildrones blocks, so adding
-them keeps the previous map compatible.
+header. That page ignores the drifters, saildrones, and buoys blocks, so
+adding them keeps the previous map compatible.
 
 Sources (public, no keys):
  - IOOS Glider DAC ERDDAP (https://gliders.ioos.us/erddap/): datasets whose
@@ -45,7 +49,9 @@ Sources (public, no keys):
    (https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats): latest profile
    position of each float with a profile in the last 12 days. Rows whose
    report timestamp is later than the UTC generation time, or whose
-   coordinates are missing or invalid, are dropped.
+   coordinates are missing or invalid, are dropped. If that dataset query
+   fails, the same Ifremer ERDDAP ArgoFloats-index table is reduced to the
+   latest valid profile per float.
  - Surface drifters from the NOAA AOML Physical Oceanography Division
    near-real-time ERDDAP table
    (https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE).
@@ -59,6 +65,15 @@ Sources (public, no keys):
    institution. Collection, sensor-only, delayed, and non-NOAA copies are
    left out. Only missions whose maxTime is within the last 3 days are
    kept. The latest valid position of each remaining dataset is stored.
+ - NOAA NDBC offshore buoys and moorings from
+   https://www.ndbc.noaa.gov/activestations.xml and
+   https://www.ndbc.noaa.gov/data/latest_obs/latest_obs.txt.
+   Only station types buoy, tao, and dart are kept. Coastal fixed
+   stations, oilrig, other, usv, and remaining types are left out.
+   A station is kept only when it appears in latest_obs.txt with a valid
+   observation timestamp that is not later than the UTC generation time.
+   Station IDs are matched without regard to letter case. Positions come
+   from the latest observation and are rounded to 0.01 degrees.
 
 Positions are rounded to 0.01 degrees (about 1 km), which is plenty for a
 world map and keeps the file small.
@@ -76,6 +91,7 @@ import tempfile
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 
@@ -89,9 +105,11 @@ DEFAULT_JSON = ROOT / "data" / JSON_NAME
 GLIDER_DROP_MIN_BASELINE = 6
 ARGO_DROP_MIN_BASELINE = 100
 DRIFTER_DROP_MIN_BASELINE = 400
+BUOY_DROP_MIN_BASELINE = 50
 GLIDER_DROP_RATIO = 0.50
 ARGO_DROP_RATIO = 0.35
 DRIFTER_DROP_RATIO = 0.35
+BUOY_DROP_RATIO = 0.35
 DRIFTER_TABLE = (
     "https://cwcgom.aoml.noaa.gov/erddap/tabledap/DRIFTERS_LAST_10_DAYS_LOCATIONS_TYPE.json"
 )
@@ -127,6 +145,31 @@ SAILDRONE_NOTE = (
 )
 SAILDRONE_MISSION_ID = re.compile(r"^sd\d+[A-Za-z0-9_.-]*$", re.I)
 SAILDRONE_SKIP_MARKERS = ("_lwr", "_adcp", "sbe56", "template", "delayed")
+ARGO_FLOATS_QUERY = (
+    "https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-"
+    + str(ARGO_DAYS)
+    + 'days&orderByMax(%22platform_number,time%22)'
+)
+ARGO_INDEX_QUERY = (
+    "https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats-index.json?file,date,latitude,longitude&date%3E=now-"
+    + str(ARGO_DAYS)
+    + "days"
+)
+ARGO_WMO = re.compile(r"^[0-9]{5,12}$")
+NDBC_XML = "https://www.ndbc.noaa.gov/activestations.xml"
+NDBC_OBS = "https://www.ndbc.noaa.gov/data/latest_obs/latest_obs.txt"
+NDBC_PAGE = "https://www.ndbc.noaa.gov/"
+NDBC_SOURCE = (
+    "Station positions and latest observations: NOAA National Data Buoy Center (NDBC)."
+)
+NDBC_LICENSE = "NOAA, public information"
+NDBC_NOTE = (
+    "Only NDBC station types buoy, tao, and dart are included. "
+    "Coastal fixed stations and other station types are left out. "
+    "A station is kept when latest_obs.txt has a valid observation timestamp."
+)
+NDBC_KEEP_TYPES = frozenset({"buoy", "tao", "dart"})
+NDBC_STATION_ID = re.compile(r"^[A-Za-z0-9]{3,12}$")
 JS_MARKER = "window.RV_DEPLOYMENTS="
 JS_HEADER = (
     "/* Generated from data/uncrewed_deployments.json by tools/refresh_uncrewed_deployments.py. Do not edit. */\n"
@@ -137,7 +180,24 @@ class RefreshError(Exception):
     """Raised when a sanity check refuses to write the snapshot."""
 
 
+def get_text(url, tries=3, timeout=180):
+    err = None
+    for _ in range(tries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            raw = urllib.request.urlopen(req, timeout=timeout).read()
+            if not raw:
+                raise ValueError("empty response")
+            return raw.decode("utf-8")
+        except Exception as e:
+            err = e
+            time.sleep(3)
+    raise SystemExit(f"fetch failed: {url}: {err}")
+
+
 def get(url, tries=3, timeout=180):
+    if url in (NDBC_XML, NDBC_OBS):
+        return get_text(url, tries=tries, timeout=timeout)
     err = None
     for _ in range(tries):
         try:
@@ -461,6 +521,149 @@ def collect_saildrones(fetch, now):
     }
 
 
+def ndbc_text(payload, label):
+    if payload is None:
+        raise RefreshError(label + " is empty")
+    if not isinstance(payload, str):
+        raise RefreshError(label + " returned invalid data")
+    text = payload.strip()
+    if not text:
+        raise RefreshError(label + " is empty")
+    return payload
+
+
+def parse_ndbc_stations(text):
+    raw = ndbc_text(text, "NDBC activestations.xml")
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError as e:
+        raise RefreshError("NDBC activestations.xml is malformed or truncated: " + str(e)) from e
+    if root.tag != "stations":
+        raise RefreshError("NDBC activestations.xml is malformed or truncated")
+    stations = list(root.findall("station"))
+    if not stations:
+        raise RefreshError("NDBC activestations.xml is empty")
+    count_raw = root.get("count")
+    if count_raw is not None:
+        try:
+            expected = int(str(count_raw).strip())
+        except ValueError as e:
+            raise RefreshError("NDBC activestations.xml is malformed or truncated") from e
+        if expected != len(stations):
+            raise RefreshError("NDBC activestations.xml is malformed or truncated")
+    items = []
+    for station in stations:
+        sid = str(station.get("id") or "").strip()
+        stype = str(station.get("type") or "").strip().lower()
+        if not sid or not NDBC_STATION_ID.match(sid):
+            raise RefreshError("NDBC activestations.xml is malformed or truncated")
+        items.append(
+            {
+                "id": sid,
+                "type": stype,
+                "name": str(station.get("name") or "").strip(),
+                "owner": str(station.get("owner") or "").strip(),
+                "lat": station.get("lat"),
+                "lon": station.get("lon"),
+            }
+        )
+    return items
+
+
+def parse_ndbc_obs_time(year, month, day, hour, minute):
+    try:
+        stamp = datetime.datetime(
+            int(year), int(month), int(day), int(hour), int(minute), tzinfo=datetime.timezone.utc
+        )
+    except (TypeError, ValueError):
+        return None
+    return stamp
+
+
+def parse_ndbc_latest_obs(text):
+    raw = ndbc_text(text, "NDBC latest_obs.txt")
+    lines = raw.splitlines()
+    if not lines or not any(line.startswith("#STN") for line in lines[:4]):
+        raise RefreshError("NDBC latest_obs.txt is malformed or truncated")
+    items = {}
+    data_rows = 0
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = stripped.split()
+        if len(parts) < 8:
+            raise RefreshError("NDBC latest_obs.txt is malformed or truncated")
+        sid = parts[0].strip()
+        if not sid or not NDBC_STATION_ID.match(sid):
+            raise RefreshError("NDBC latest_obs.txt is malformed or truncated")
+        data_rows += 1
+        items[sid.lower()] = {
+            "id": sid,
+            "lat": parts[1],
+            "lon": parts[2],
+            "time": parse_ndbc_obs_time(parts[3], parts[4], parts[5], parts[6], parts[7]),
+        }
+    if data_rows == 0:
+        raise RefreshError("NDBC latest_obs.txt is empty")
+    return items
+
+
+def collect_buoys(fetch, now):
+    xml_text = fetch_required(fetch, NDBC_XML, "NDBC activestations.xml fetch failed")
+    obs_text = fetch_required(fetch, NDBC_OBS, "NDBC latest_obs.txt fetch failed")
+    stations = parse_ndbc_stations(xml_text)
+    observations = parse_ndbc_latest_obs(obs_text)
+    items = []
+    dropped_type = []
+    dropped_missing = []
+    dropped_coords = []
+    dropped_future = []
+    dropped_time = []
+    for station in stations:
+        sid = station["id"]
+        stype = station["type"]
+        if stype not in NDBC_KEEP_TYPES:
+            dropped_type.append(sid)
+            continue
+        obs = observations.get(sid.lower())
+        if obs is None:
+            dropped_missing.append(sid)
+            continue
+        lat = obs.get("lat")
+        lon = obs.get("lon")
+        if not valid_coords(lat, lon):
+            dropped_coords.append(sid)
+            continue
+        stamp = obs.get("time")
+        if stamp is None:
+            dropped_time.append(sid)
+            continue
+        if stamp > now:
+            dropped_future.append(sid)
+            continue
+        item = {
+            "id": sid,
+            "type": stype,
+            "lat": round(float(lat), 2),
+            "lon": round(float(lon), 2),
+            "time": stamp.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        if station["name"]:
+            item["name"] = station["name"]
+        if station["owner"]:
+            item["owner"] = station["owner"]
+        items.append(item)
+    items.sort(key=lambda x: x["id"].lower())
+    return items, {
+        "type": dropped_type,
+        "missing": dropped_missing,
+        "coords": dropped_coords,
+        "future": dropped_future,
+        "time": dropped_time,
+    }
+
+
 def collect_drifters(fetch, now):
     payload = fetch(DRIFTER_QUERY)
     columns = table_columns(payload)
@@ -510,18 +713,42 @@ def collect_drifters(fetch, now):
     }
 
 
+def argo_wmo_from_index_file(path):
+    parts = str(path or "").strip().split("/")
+    if len(parts) < 2:
+        return None
+    wmo = parts[1].strip()
+    if not ARGO_WMO.match(wmo):
+        return None
+    return wmo
+
+
+def fetch_argo_rows(fetch):
+    try:
+        return "floats", rows(fetch(ARGO_FLOATS_QUERY))
+    except (SystemExit, Exception):
+        payload = fetch(ARGO_INDEX_QUERY)
+        return "index", rows(payload)
+
+
 def collect_argo(fetch, now):
-    aq = (
-        "https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-"
-        + str(ARGO_DAYS)
-        + 'days&orderByMax(%22platform_number,time%22)'
-    )
-    ar = []
+    source, raw_rows = fetch_argo_rows(fetch)
     dropped_future = []
     dropped_coords = []
     dropped_time = []
-    for wmo, t, lat, lon in rows(fetch(aq)):
-        wid = str(wmo)
+    parsed = []
+    if source == "floats":
+        for wmo, t, lat, lon in raw_rows:
+            parsed.append((str(wmo), t, lat, lon))
+    else:
+        for file_path, t, lat, lon in raw_rows:
+            wid = argo_wmo_from_index_file(file_path)
+            if not wid:
+                dropped_time.append(str(file_path or ""))
+                continue
+            parsed.append((wid, t, lat, lon))
+    latest = {}
+    for wid, t, lat, lon in parsed:
         if not valid_coords(lat, lon):
             dropped_coords.append(wid)
             continue
@@ -532,14 +759,18 @@ def collect_argo(fetch, now):
         if stamp > now:
             dropped_future.append(wid)
             continue
-        ar.append([wid, round(float(lat), 2), round(float(lon), 2), str(t)[:10]])
+        prev = latest.get(wid)
+        if prev is None or stamp > prev[0]:
+            latest[wid] = (stamp, [wid, round(float(lat), 2), round(float(lon), 2), str(t)[:10]])
+    ar = [pair[1] for pair in latest.values()]
     ar.sort(key=lambda x: x[0])
     return ar, {"future": dropped_future, "coords": dropped_coords, "time": dropped_time}
 
 
-def snapshot_payload(gl, ar, stamp, dr=None, sd=None):
+def snapshot_payload(gl, ar, stamp, dr=None, sd=None, bu=None):
     drifters = [] if dr is None else dr
     saildrones = [] if sd is None else sd
+    buoys = [] if bu is None else bu
     return {
         "about": "Snapshot of active uncrewed deployments for the map layer on map.html. Generated by tools/refresh_uncrewed_deployments.py. Positions are the latest reported, rounded to 0.01 degrees. Not a navigation aid.",
         "generated": stamp,
@@ -577,6 +808,15 @@ def snapshot_payload(gl, ar, stamp, dr=None, sd=None):
             "window_days": SAILDRONE_DAYS,
             "items": saildrones,
         },
+        "buoys": {
+            "source": NDBC_SOURCE,
+            "url": NDBC_PAGE,
+            "license": NDBC_LICENSE,
+            "note": NDBC_NOTE,
+            "as_of": stamp,
+            "fields": ["id", "type", "lat", "lon", "time", "name", "owner"],
+            "items": buoys,
+        },
         "sources": {
             "drifters": {
                 "attribution": DRIFTER_SOURCE,
@@ -590,6 +830,14 @@ def snapshot_payload(gl, ar, stamp, dr=None, sd=None):
                 "dataset": PMEL_CATALOG,
                 "license": SAILDRONE_LICENSE,
                 "note": SAILDRONE_NOTE,
+            },
+            "buoys": {
+                "attribution": NDBC_SOURCE,
+                "url": NDBC_PAGE,
+                "dataset": NDBC_XML,
+                "observations": NDBC_OBS,
+                "license": NDBC_LICENSE,
+                "note": NDBC_NOTE,
             },
         },
     }
@@ -683,20 +931,26 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
     argo = item_count(out, "argo")
     drifters = item_count(out, "drifters")
     saildrones = item_count(out, "saildrones")
-    zero_rows = gliders == 0 or argo == 0 or drifters == 0
+    buoys = item_count(out, "buoys")
+    zero_rows = gliders == 0 or argo == 0 or drifters == 0 or buoys == 0
     if gliders == 0:
         errors.append("gliders count is 0; refusing to write snapshot")
     if argo == 0:
         errors.append("argo count is 0; refusing to write snapshot")
     if drifters == 0:
         errors.append("drifters count is 0; refusing to write snapshot")
+    if buoys == 0:
+        errors.append("buoys count is 0; refusing to write snapshot")
     if not isinstance(out.get("saildrones"), dict) or not isinstance((out.get("saildrones") or {}).get("items"), list):
         errors.append("saildrones block is missing; refusing to write snapshot")
+    if not isinstance(out.get("buoys"), dict) or not isinstance((out.get("buoys") or {}).get("items"), list):
+        errors.append("buoys block is missing; refusing to write snapshot")
     large_drop = False
     if baseline is not None:
         old_gliders = item_count(baseline, "gliders")
         old_argo = item_count(baseline, "argo")
         old_drifters = item_count(baseline, "drifters")
+        old_buoys = item_count(baseline, "buoys")
         if sharp_drop(old_gliders, gliders, GLIDER_DROP_MIN_BASELINE, GLIDER_DROP_RATIO):
             large_drop = True
             if not allow_large_drop:
@@ -721,6 +975,14 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
                         old_drifters, drifters
                     )
                 )
+        if sharp_drop(old_buoys, buoys, BUOY_DROP_MIN_BASELINE, BUOY_DROP_RATIO):
+            large_drop = True
+            if not allow_large_drop:
+                errors.append(
+                    "buoys dropped from {0} to {1} (more than 35%); pass --allow-large-drop to override".format(
+                        old_buoys, buoys
+                    )
+                )
     parity = payloads_match(json_text, js_text)
     if not parity:
         errors.append("generated .js payload does not parse identically to the .json payload")
@@ -731,21 +993,24 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
         "allow_large_drop": bool(allow_large_drop),
         "js_json_parity": parity,
         "saildrones": saildrones,
+        "buoys": buoys,
         "errors": errors,
     }
     return status
 
 
-def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, sanity):
+def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity):
     new_gliders = item_count(out, "gliders")
     new_argo = item_count(out, "argo")
     new_drifters = item_count(out, "drifters")
     new_saildrones = item_count(out, "saildrones")
+    new_buoys = item_count(out, "buoys")
     old_generated = None
     old_gliders = None
     old_argo = None
     old_drifters = None
     old_saildrones = None
+    old_buoys = None
     added = []
     removed = []
     if baseline is not None:
@@ -754,6 +1019,7 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, sanity):
         old_argo = item_count(baseline, "argo")
         old_drifters = item_count(baseline, "drifters")
         old_saildrones = item_count(baseline, "saildrones")
+        old_buoys = item_count(baseline, "buoys")
         old_ids = set(glider_ids(baseline))
         new_ids = set(glider_ids(out))
         added = sorted(new_ids - old_ids)
@@ -773,6 +1039,9 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, sanity):
         "old_saildrones": old_saildrones,
         "new_saildrones": new_saildrones,
         "saildrone_delta": None if old_saildrones is None else new_saildrones - old_saildrones,
+        "old_buoys": old_buoys,
+        "new_buoys": new_buoys,
+        "buoy_delta": None if old_buoys is None else new_buoys - old_buoys,
         "added_glider_ids": added,
         "removed_glider_ids": removed,
         "dropped": {
@@ -789,22 +1058,27 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, sanity):
             "saildrone_future": len(sd_drop["future"]),
             "saildrone_time": len(sd_drop["time"]),
             "saildrone_stale": len(sd_drop["stale"]),
+            "buoy_type": len(bu_drop["type"]),
+            "buoy_missing": len(bu_drop["missing"]),
+            "buoy_coords": len(bu_drop["coords"]),
+            "buoy_future": len(bu_drop["future"]),
+            "buoy_time": len(bu_drop["time"]),
         },
         "sanity": sanity,
     }
 
 
-def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, out_dir):
+def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, out_dir):
     stamp = summary["new_generated"]
     if summary["old_gliders"] is None:
         print(
-            "gliders {0}  argo floats {1}  surface drifters {2}  saildrones {3}  as of {4}".format(
-                summary["new_gliders"], summary["new_argo"], summary["new_drifters"], summary["new_saildrones"], stamp
+            "gliders {0}  argo floats {1}  surface drifters {2}  saildrones {3}  offshore buoys {4}  as of {5}".format(
+                summary["new_gliders"], summary["new_argo"], summary["new_drifters"], summary["new_saildrones"], summary["new_buoys"], stamp
             )
         )
     else:
         print(
-            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  surface drifters {6} -> {7} ({8:+d})  saildrones {9} -> {10} ({11:+d})  as of {12}".format(
+            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  surface drifters {6} -> {7} ({8:+d})  saildrones {9} -> {10} ({11:+d})  offshore buoys {12} -> {13} ({14:+d})  as of {15}".format(
                 summary["old_gliders"],
                 summary["new_gliders"],
                 summary["glider_delta"],
@@ -817,6 +1091,9 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, out
                 summary["old_saildrones"],
                 summary["new_saildrones"],
                 summary["saildrone_delta"],
+                summary["old_buoys"],
+                summary["new_buoys"],
+                summary["buoy_delta"],
                 stamp,
             )
         )
@@ -827,7 +1104,7 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, out
         if summary["removed_glider_ids"]:
             print("removed glider ids: " + ", ".join(summary["removed_glider_ids"]))
     print(
-        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}  dropped drifter future {5}  dropped drifter coords {6}  dropped drifter time {7}  dropped drifter id {8}  dropped saildrone coords {9}  dropped saildrone future {10}  dropped saildrone time {11}  dropped saildrone stale {12}".format(
+        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}  dropped drifter future {5}  dropped drifter coords {6}  dropped drifter time {7}  dropped drifter id {8}  dropped saildrone coords {9}  dropped saildrone future {10}  dropped saildrone time {11}  dropped saildrone stale {12}  dropped buoy type {13}  dropped buoy missing {14}  dropped buoy coords {15}  dropped buoy future {16}  dropped buoy time {17}".format(
             len(gl_drop["delayed"]),
             len(gl_drop["coords"]),
             len(ar_drop["future"]),
@@ -841,6 +1118,11 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, out
             len(sd_drop["future"]),
             len(sd_drop["time"]),
             len(sd_drop["stale"]),
+            len(bu_drop["type"]),
+            len(bu_drop["missing"]),
+            len(bu_drop["coords"]),
+            len(bu_drop["future"]),
+            len(bu_drop["time"]),
         )
     )
     if gl_drop["delayed"]:
@@ -886,23 +1168,24 @@ def refresh(
     ar, ar_drop = collect_argo(fetch, now)
     dr, dr_drop = collect_drifters(fetch, now)
     sd, sd_drop = collect_saildrones(fetch, now)
+    bu, bu_drop = collect_buoys(fetch, now)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = snapshot_payload(gl, ar, stamp, dr, sd)
+    out = snapshot_payload(gl, ar, stamp, dr, sd, bu)
     json_text = snapshot_json_text(out)
     js_text = snapshot_js_text(out)
     baseline_path = resolve_baseline_path(baseline)
     baseline_payload = load_baseline(baseline_path) if baseline_path is not None else None
     sanity = sanity_check(out, baseline_payload, allow_large_drop, json_text, js_text)
-    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sd_drop, sanity)
+    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity)
     dest = Path(out_dir) if out_dir else (ROOT / "data")
-    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, dest if out_dir else None)
+    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, dest if out_dir else None)
     if summary_json:
         write_summary_json(summary_json, summary)
     if not sanity["ok"]:
         raise RefreshError("; ".join(sanity["errors"]))
     if not dry_run:
         write_snapshot(out, dest)
-    return out, gl_drop, ar_drop, dr_drop, sd_drop, summary
+    return out, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, summary
 
 
 def self_test():
@@ -959,7 +1242,7 @@ def self_test():
         "https://gliders.ioos.us/erddap/tabledap/bad-ll.json?time,latitude,longitude&orderByMax(%22time%22)": {
             "table": {"rows": [["2026-12-19T03:00:00Z", None, 21.0]]}
         },
-        'https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-12days&orderByMax(%22platform_number,time%22)': {
+        ARGO_FLOATS_QUERY: {
             "table": {
                 "rows": [
                     ["1900001", "2026-12-18T13:23:06Z", 1.619, 44.627],
@@ -1034,6 +1317,31 @@ def self_test():
                 "rows": [["not-a-time", 1.0, 2.0]],
             }
         },
+        NDBC_XML: """<?xml version="1.0" encoding="utf-8"?><stations created="2026-12-19T12:00:00UTC" count="10">
+  <station id="41001" lat="34.7" lon="-72.7" name="EAST HATTERAS" owner="NDBC" type="buoy"/>
+  <station id="32303" lat="5" lon="-95" name="5N 95W" owner="NDBC" type="tao"/>
+  <station id="21413" lat="32.3" lon="145.3" name="SOUTHEAST TOKYO" owner="NDBC" type="dart"/>
+  <station id="ssbn7" lat="33.838" lon="-78.484" name="Sunset Beach" owner="CORMP" type="buoy"/>
+  <station id="44009" lat="38.46" lon="-74.70" name="DELAWARE BAY" owner="NDBC" type="fixed"/>
+  <station id="42001" lat="25.9" lon="-89.7" name="bad time" owner="NDBC" type="buoy"/>
+  <station id="42002" lat="25.8" lon="-93.6" name="future" owner="NDBC" type="buoy"/>
+  <station id="42003" lat="25.9" lon="-85.9" name="bad coords" owner="NDBC" type="buoy"/>
+  <station id="51001" lat="23.4" lon="-162.3" name="missing obs" owner="NDBC" type="buoy"/>
+  <station id="oil1" lat="28.0" lon="-90.0" name="rig" owner="Private" type="oilrig"/>
+</stations>
+""",
+        NDBC_OBS: """#STN       LAT      LON  YYYY MM DD hh mm WDIR WSPD   GST WVHT  DPD APD MWD   PRES  PTDY  ATMP  WTMP  DEWP  VIS   TIDE
+#text      deg      deg   yr mo day hr mn degT  m/s   m/s   m   sec sec degT   hPa   hPa  degC  degC  degC  nmi     ft
+41001    34.726  -72.731 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+32303     5.012  -95.024 2026 12 19 10 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+21413    32.302  145.334 2026 12 19 09 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+SSBN7    33.838  -78.484 2026 12 19 12 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+44009    38.461  -74.703 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+42001    25.900  -89.700 2026 12 xx 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+42002    25.800  -93.600 2026 12 20 00 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+42003    91.000    0.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+""",
     }
 
     def fake_fetch(url):
@@ -1045,10 +1353,12 @@ def self_test():
     ar, ar_drop = collect_argo(fake_fetch, now)
     dr, dr_drop = collect_drifters(fake_fetch, now)
     sd, sd_drop = collect_saildrones(fake_fetch, now)
+    bu, bu_drop = collect_buoys(fake_fetch, now)
     gl_ids = [g["id"] for g in gl]
     ar_ids = [a[0] for a in ar]
     dr_ids = [d[0] for d in dr]
     sd_ids = [s["id"] for s in sd]
+    bu_ids = [b["id"] for b in bu]
     check("collect drops delayed pair", gl_ids == ["only-delayed-delayed", "rt-1"])
     check("collect drops bad glider coords", gl_drop["coords"] == ["bad-ll"])
     check("collect delayed drop list", gl_drop["delayed"] == ["rt-1-delayed"])
@@ -1078,8 +1388,42 @@ def self_test():
     check("mission id helper rejects ECMWF", not is_saildrone_mission("sd1090_ecmwf_ags_2021", "ECMWF Atlantic Gulf Stream 2021 NRT Saildrone 1090", "European Centre for Medium-Range Weather Forecasts"))
     check("3 day window keeps recent maxTime", recent_max_time("2026-12-19T10:00:00Z", now, SAILDRONE_DAYS))
     check("3 day window drops older maxTime", not recent_max_time("2026-12-10T06:00:00Z", now, SAILDRONE_DAYS))
+    check("collect keeps offshore buoy tao and dart", bu_ids == ["21413", "32303", "41001", "ssbn7"])
+    check("buoy coords rounded", bu[2]["lat"] == 34.73 and bu[2]["lon"] == -72.73)
+    check("collect matches station ids without regard to case", "ssbn7" in bu_ids)
+    check("collect drops coastal fixed station", "44009" not in bu_ids and "44009" in bu_drop["type"])
+    check("collect drops oilrig station", "oil1" not in bu_ids and "oil1" in bu_drop["type"])
+    check("collect drops buoy missing from latest obs", bu_drop["missing"] == ["51001"])
+    check("collect drops future buoy", bu_drop["future"] == ["42002"])
+    check("collect drops bad buoy coords", bu_drop["coords"] == ["42003"])
+    check("collect drops bad buoy time", bu_drop["time"] == ["42001"])
+    check("equal stamp buoy kept", bu[3]["id"] == "ssbn7" and bu[3]["time"] == "2026-12-19T12:00:00Z")
 
-    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z", dr, sd)
+    def argo_index_fetch(url):
+        if url == ARGO_FLOATS_QUERY:
+            raise SystemExit("fetch failed: ArgoFloats")
+        if url == ARGO_INDEX_QUERY:
+            return {
+                "table": {
+                    "rows": [
+                        ["aoml/1900001/profiles/R1900001_001.nc", "2026-12-18T13:23:06Z", 1.619, 44.627],
+                        ["aoml/1900001/profiles/R1900001_002.nc", "2026-12-19T01:00:00Z", 1.700, 44.700],
+                        ["aoml/1900002/profiles/R1900002_001.nc", "2026-12-20T00:00:00Z", 2.0, 45.0],
+                        ["aoml/1900003/profiles/R1900003_001.nc", "2026-12-18T00:00:00Z", None, 45.0],
+                        ["aoml/1900006/profiles/R1900006_001.nc", "2026-12-19T12:00:00Z", -10.555, -20.444],
+                        ["bad-path", "2026-12-18T00:00:00Z", 1.0, 2.0],
+                    ]
+                }
+            }
+        raise AssertionError("unexpected url " + url)
+
+    ar_fb, ar_fb_drop = collect_argo(argo_index_fetch, now)
+    check("argo index fallback keeps latest valid profile", [a[0] for a in ar_fb] == ["1900001", "1900006"] and ar_fb[0][1] == 1.7 and ar_fb[0][3] == "2026-12-19")
+    check("argo index fallback drops future profile", ar_fb_drop["future"] == ["1900002"])
+    check("argo index fallback drops bad coords", ar_fb_drop["coords"] == ["1900003"])
+    check("argo index fallback drops unreadable file path", "bad-path" in ar_fb_drop["time"])
+
+    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z", dr, sd, bu)
     json_text = snapshot_json_text(sample)
     js_text = snapshot_js_text(sample)
     check("js json parity", payloads_match(json_text, js_text))
@@ -1097,6 +1441,9 @@ def self_test():
     check("snapshot stores saildrone license summary", sample["saildrones"]["license"] == SAILDRONE_LICENSE)
     check("snapshot saildrone note names NOAA-funded PMEL missions", "NOAA-funded" in sample["saildrones"]["note"] and "PMEL ERDDAP" in sample["saildrones"]["note"])
     check("snapshot saildrone window is 3 days", sample["saildrones"]["window_days"] == 3)
+    check("snapshot stores NDBC attribution", sample["sources"]["buoys"]["attribution"] == NDBC_SOURCE)
+    check("snapshot stores NDBC license summary", sample["buoys"]["license"] == NDBC_LICENSE)
+    check("snapshot buoy note names offshore types", "buoy, tao, and dart" in sample["buoys"]["note"] and "Coastal fixed" in sample["buoys"]["note"])
 
     def fetch_from(cat):
         def _fetch(url):
@@ -1105,12 +1452,25 @@ def self_test():
             return cat[url]
         return _fetch
 
-    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None, saildrone_rows=None, saildrone_extra=None):
+    healthy_ndbc_xml = """<?xml version="1.0" encoding="utf-8"?><stations created="2026-12-19T12:00:00UTC" count="3">
+  <station id="41001" lat="34.7" lon="-72.7" name="EAST HATTERAS" owner="NDBC" type="buoy"/>
+  <station id="32303" lat="5" lon="-95" name="5N 95W" owner="NDBC" type="tao"/>
+  <station id="44009" lat="38.46" lon="-74.70" name="DELAWARE BAY" owner="NDBC" type="fixed"/>
+</stations>
+"""
+    healthy_ndbc_obs = """#STN       LAT      LON  YYYY MM DD hh mm WDIR WSPD   GST WVHT  DPD APD MWD   PRES  PTDY  ATMP  WTMP  DEWP  VIS   TIDE
+#text      deg      deg   yr mo day hr mn degT  m/s   m/s   m   sec sec degT   hPa   hPa  degC  degC  degC  nmi     ft
+41001    34.726  -72.731 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+32303     5.012  -95.024 2026 12 19 10 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+44009    38.461  -74.703 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+"""
+
+    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None, saildrone_rows=None, saildrone_extra=None, ndbc_xml=None, ndbc_obs=None):
         cat = {
             "https://gliders.ioos.us/erddap/tabledap/allDatasets.json?datasetID,title,institution,minTime,maxTime&maxTime%3E=now-3days": {
                 "table": {"rows": glider_rows}
             },
-            'https://erddap.ifremer.fr/erddap/tabledap/ArgoFloats.json?platform_number,time,latitude,longitude&time%3E=now-12days&orderByMax(%22platform_number,time%22)': {
+            ARGO_FLOATS_QUERY: {
                 "table": {"rows": argo_rows}
             },
             DRIFTER_QUERY: {
@@ -1125,6 +1485,8 @@ def self_test():
                     "rows": [] if saildrone_rows is None else saildrone_rows,
                 }
             },
+            NDBC_XML: healthy_ndbc_xml if ndbc_xml is None else ndbc_xml,
+            NDBC_OBS: healthy_ndbc_obs if ndbc_obs is None else ndbc_obs,
         }
         if extra:
             cat.update(extra)
@@ -1211,8 +1573,37 @@ def self_test():
         healthy_saildrone_extra,
     )
     failing_saildrone_dataset = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, None)
+    empty_ndbc_xml = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra, ndbc_xml="")
+    malformed_ndbc_xml = catalog_with(
+        healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra,
+        ndbc_xml="<?xml version='1.0'?><stations><station id='41001'",
+    )
+    truncated_ndbc_xml = catalog_with(
+        healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra,
+        ndbc_xml='<?xml version="1.0" encoding="utf-8"?><stations created="2026-12-19T12:00:00UTC" count="3"><station id="41001" lat="34.7" lon="-72.7" name="EAST HATTERAS" owner="NDBC" type="buoy"/>',
+    )
+    empty_ndbc_obs = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra, ndbc_obs="")
+    malformed_ndbc_obs = catalog_with(
+        healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra,
+        ndbc_obs="not a latest obs table\n41001 34.7\n",
+    )
+    truncated_ndbc_obs = catalog_with(
+        healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra,
+        ndbc_obs="#STN LAT LON YYYY MM DD hh mm\n#text deg deg yr mo day hr mn\n41001 34.726 -72.731 2026 12\n",
+    )
+    coastal_only_ndbc = catalog_with(
+        healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra,
+        ndbc_xml="""<?xml version="1.0" encoding="utf-8"?><stations created="2026-12-19T12:00:00UTC" count="1">
+  <station id="44009" lat="38.46" lon="-74.70" name="DELAWARE BAY" owner="NDBC" type="fixed"/>
+</stations>
+""",
+        ndbc_obs="""#STN       LAT      LON  YYYY MM DD hh mm WDIR WSPD   GST WVHT  DPD APD MWD   PRES  PTDY  ATMP  WTMP  DEWP  VIS   TIDE
+#text      deg      deg   yr mo day hr mn degT  m/s   m/s   m   sec sec degT   hPa   hPa  degC  degC  degC  nmi     ft
+44009    38.461  -74.703 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
+""",
+    )
 
-    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0, saildrone_n=0):
+    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0, saildrone_n=0, buoy_n=0):
         gl_items = [
             {
                 "id": "base-g{0}".format(i),
@@ -1239,7 +1630,19 @@ def self_test():
             }
             for i in range(saildrone_n)
         ]
-        return snapshot_payload(gl_items, ar_items, stamp, dr_items, sd_items)
+        bu_items = [
+            {
+                "id": "41{0:03d}".format(i),
+                "type": "buoy",
+                "lat": 1.0,
+                "lon": 2.0,
+                "time": "2026-12-01T00:00:00Z",
+                "name": "base buoy {0}".format(i),
+                "owner": "NDBC",
+            }
+            for i in range(buoy_n)
+        ]
+        return snapshot_payload(gl_items, ar_items, stamp, dr_items, sd_items, bu_items)
 
     data_json = ROOT / "data" / JSON_NAME
     data_js = ROOT / "data" / JS_NAME
@@ -1349,6 +1752,62 @@ def self_test():
         check("failed saildrone dataset query rejected", code != 0 and "saildrone dataset query failed" in err)
         check("failed saildrone dataset query wrote no snapshot", not (fail_sd_dir / JSON_NAME).exists())
 
+        empty_xml_dir = tmp_path / "empty-ndbc-xml"
+        code, _out, err = run_main(
+            ["--out-dir", str(empty_xml_dir), "--baseline", str(baseline_path)],
+            fetch_from(empty_ndbc_xml),
+        )
+        check("empty NDBC xml rejected", code != 0 and "activestations.xml is empty" in err)
+        check("empty NDBC xml wrote no snapshot", not (empty_xml_dir / JSON_NAME).exists())
+
+        bad_xml_dir = tmp_path / "bad-ndbc-xml"
+        code, _out, err = run_main(
+            ["--out-dir", str(bad_xml_dir), "--baseline", str(baseline_path)],
+            fetch_from(malformed_ndbc_xml),
+        )
+        check("malformed NDBC xml rejected", code != 0 and "malformed or truncated" in err)
+        check("malformed NDBC xml wrote no snapshot", not (bad_xml_dir / JSON_NAME).exists())
+
+        truncated_xml_dir = tmp_path / "truncated-ndbc-xml"
+        code, _out, err = run_main(
+            ["--out-dir", str(truncated_xml_dir), "--baseline", str(baseline_path)],
+            fetch_from(truncated_ndbc_xml),
+        )
+        check("truncated NDBC xml rejected", code != 0 and "malformed or truncated" in err)
+        check("truncated NDBC xml wrote no snapshot", not (truncated_xml_dir / JSON_NAME).exists())
+
+        empty_obs_dir = tmp_path / "empty-ndbc-obs"
+        code, _out, err = run_main(
+            ["--out-dir", str(empty_obs_dir), "--baseline", str(baseline_path)],
+            fetch_from(empty_ndbc_obs),
+        )
+        check("empty NDBC obs rejected", code != 0 and "latest_obs.txt is empty" in err)
+        check("empty NDBC obs wrote no snapshot", not (empty_obs_dir / JSON_NAME).exists())
+
+        bad_obs_dir = tmp_path / "bad-ndbc-obs"
+        code, _out, err = run_main(
+            ["--out-dir", str(bad_obs_dir), "--baseline", str(baseline_path)],
+            fetch_from(malformed_ndbc_obs),
+        )
+        check("malformed NDBC obs rejected", code != 0 and "malformed or truncated" in err)
+        check("malformed NDBC obs wrote no snapshot", not (bad_obs_dir / JSON_NAME).exists())
+
+        truncated_obs_dir = tmp_path / "truncated-ndbc-obs"
+        code, _out, err = run_main(
+            ["--out-dir", str(truncated_obs_dir), "--baseline", str(baseline_path)],
+            fetch_from(truncated_ndbc_obs),
+        )
+        check("truncated NDBC obs rejected", code != 0 and "malformed or truncated" in err)
+        check("truncated NDBC obs wrote no snapshot", not (truncated_obs_dir / JSON_NAME).exists())
+
+        coastal_dir = tmp_path / "coastal-ndbc"
+        code, _out, err = run_main(
+            ["--out-dir", str(coastal_dir), "--baseline", str(baseline_path)],
+            fetch_from(coastal_only_ndbc),
+        )
+        check("coastal only NDBC stations rejected", code != 0 and "buoys count is 0" in err)
+        check("coastal only NDBC stations wrote no snapshot", not (coastal_dir / JSON_NAME).exists())
+
         drop_baseline = tmp_path / "drop-baseline.json"
         drop_baseline.write_text(json.dumps(baseline_payload(10, 200, drifter_n=1400), ensure_ascii=False) + "\n", encoding="utf-8")
         code, _out, err = run_main(
@@ -1379,12 +1838,12 @@ def self_test():
         check("out-dir left data json unchanged", (data_json.read_bytes() if data_json.is_file() else None) == before_json)
         check("out-dir left data js unchanged", (data_js.read_bytes() if data_js.is_file() else None) == before_js)
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
-        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2 and summary.get("new_drifters") == 2 and summary.get("new_saildrones") == 2)
-        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200 and summary.get("old_drifters") == 1400 and summary.get("old_saildrones") == 0)
-        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198 and summary.get("drifter_delta") == -1398 and summary.get("saildrone_delta") == 2)
+        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2 and summary.get("new_drifters") == 2 and summary.get("new_saildrones") == 2 and summary.get("new_buoys") == 2)
+        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200 and summary.get("old_drifters") == 1400 and summary.get("old_saildrones") == 0 and summary.get("old_buoys") == 0)
+        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198 and summary.get("drifter_delta") == -1398 and summary.get("saildrone_delta") == 2 and summary.get("buoy_delta") == 2)
         check("summary json sanity ok", summary.get("sanity", {}).get("ok") is True)
         check("summary json large drop recorded", summary.get("sanity", {}).get("large_drop") is True)
-        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out and "surface drifters 1400 -> 2" in out and "saildrones 0 -> 2" in out)
+        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out and "surface drifters 1400 -> 2" in out and "saildrones 0 -> 2" in out and "offshore buoys 0 -> 2" in out)
 
         dry_dir = tmp_path / "dry"
         dry_summary = tmp_path / "dry-summary.json"
@@ -1432,7 +1891,7 @@ def main(argv=None, fetch=get):
     ap.add_argument("--baseline", metavar="PATH", help="baseline JSON for count-swing checks and the diff summary")
     ap.add_argument("--dry-run", action="store_true", help="fetch, sanity-check, and summarize without writing snapshot files")
     ap.add_argument("--summary-json", metavar="PATH", help="write a JSON diff summary to PATH")
-    ap.add_argument("--allow-large-drop", action="store_true", help="allow a sharp glider, Argo, or drifter count drop")
+    ap.add_argument("--allow-large-drop", action="store_true", help="allow a sharp glider, Argo, drifter, or buoy count drop")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
