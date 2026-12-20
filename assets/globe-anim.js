@@ -640,8 +640,11 @@
     function setupLayers(){
       if(mapReady)return;
       mapReady=true;
-      if(fallback&&fallback.hasAttribute('data-anim-poster'))fallback.hidden=true;
+      mapFailed=false;
+      if(fallback)fallback.hidden=true;
       if(globeEl)globeEl.removeAttribute('aria-hidden');
+      setPlaybackEnabled(canPlay());
+      if(model)setStatus(reduce()?'Daily positions loaded. Playback is paused.':'Daily positions loaded.');
       try{if(map.setSky)map.setSky({'sky-color':'#06182b','horizon-color':'#2a5b8c','atmosphere-blend':['interpolate',['linear'],['zoom'],0,1,5,1,7,0]})}catch(e){}
       map.addSource('anim-trails',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
       map.addSource('anim-ships',{type:'geojson',data:{type:'FeatureCollection',features:[]}});

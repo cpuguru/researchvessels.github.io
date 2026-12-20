@@ -369,6 +369,41 @@ ok('the visible home globe still loads the daily file once and lists ships when 
 if(parkedFallback&&parkedFallback.result&&parkedFallback.result.identifier)await send('Page.removeScriptToEvaluateOnNewDocument',{identifier:parkedFallback.result.identifier});
 await send('Network.setBlockedURLs',{urls:[]});
 
+await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+await viewport(1280,900,false);
+const heldStyle=[];
+let holdStyle=true;
+t.T.handlers.push(m=>{
+ if(m.method!=='Fetch.requestPaused')return;
+ if(holdStyle)heldStyle.push(m.params.requestId);
+ else send('Fetch.continueRequest',{requestId:m.params.requestId});
+});
+await send('Fetch.enable',{patterns:[{urlPattern:'*tiles.openfreemap.org/styles/positron*',requestStage:'Request'}]});
+await nav('globe-anim.html',1200);
+let timedOut=null;
+for(let i=0;i<60;i++){
+ timedOut=await ev(`(()=>{const a=window.__rvAnim;const fb=document.getElementById('anim-fallback');const msg=fb&&fb.querySelector('[data-anim-msg]');const play=document.getElementById('anim-play');const speed=document.getElementById('anim-speed');const day=document.getElementById('anim-day');return {model:!!(a&&a.model),src:!!(a&&a.map&&a.map.getSource&&a.map.getSource('anim-ships')),fb:!!(fb&&!fb.hidden),msg:msg&&msg.textContent,playDis:!!(play&&play.disabled),speedDis:!!(speed&&speed.disabled),dayDis:!!(day&&day.disabled),held:true}})()`);
+ if(timedOut&&timedOut.fb&&/style did not load/.test(timedOut.msg||''))break;
+ await sleep(500);
+}
+ok('a slow map style shows the fallback and disables playback while the daily list is loaded',
+  timedOut&&timedOut.model&&timedOut.fb&&timedOut.src===false&&timedOut.playDis===true&&timedOut.speedDis===true&&timedOut.dayDis===true
+  &&/style did not load/.test(timedOut.msg||''),
+  timedOut);
+holdStyle=false;
+for(const id of heldStyle.splice(0))await send('Fetch.continueRequest',{requestId:id});
+await send('Fetch.disable');
+let recovered=null;
+for(let i=0;i<40;i++){
+ recovered=await ev(`(()=>{const a=window.__rvAnim;const fb=document.getElementById('anim-fallback');const play=document.getElementById('anim-play');const speed=document.getElementById('anim-speed');const day=document.getElementById('anim-day');return {src:!!(a&&a.map&&a.map.getSource&&a.map.getSource('anim-ships')),fb:!!(fb&&!fb.hidden),playDis:!!(play&&play.disabled),speedDis:!!(speed&&speed.disabled),dayDis:!!(day&&day.disabled),pressed:play&&play.getAttribute('aria-pressed'),st:document.getElementById('anim-status')&&document.getElementById('anim-status').textContent}})()`);
+ if(recovered&&recovered.src&&recovered.playDis===false)break;
+ await sleep(400);
+}
+ok('playback returns when a timed-out map style later loads',
+  recovered&&recovered.src&&recovered.fb===false&&recovered.playDis===false&&recovered.speedDis===false&&recovered.dayDis===false
+  &&recovered.st==='Daily positions loaded.',
+  recovered);
+
 const fails=t.done('globe_anim');
 t.close();
 process.exit(fails?1:0);
