@@ -259,6 +259,16 @@
       "group": "Shipboard technology",
       "items": [
         {
+          "title": "OceanBytes",
+          "url": "https://oceanbytes.org/",
+          "desc": "Shipboard technology and marine technician articles, including serial communications, fiber optics, Wi-Fi at sea, and internet at sea, plus the Equipment Index",
+          "check": {
+            "result": "live",
+            "status": 200,
+            "date": "2026-12-20"
+          }
+        },
+        {
           "title": "HiSeasNet",
           "url": "https://hiseasnet.ucsd.edu/",
           "desc": "Satellite internet for U.S. academic research vessels",
