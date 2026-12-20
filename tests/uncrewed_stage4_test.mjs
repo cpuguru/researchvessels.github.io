@@ -61,14 +61,16 @@ if(process.env.BASE){
   };
   const findIcon=async kind=>ev(`(()=>{const m=${P}.S.map;const fs=m.queryRenderedFeatures({layers:['plat-pt']}).filter(f=>f.properties.k===${JSON.stringify(kind)});for(const f of fs){const p=m.project(f.geometry.coordinates);const top=(m.queryRenderedFeatures([p.x,p.y],{layers:['plat-pt']})||[])[0];if(!top||top.properties.k!==${JSON.stringify(kind)})continue;const rec=${P}.S.platRecs[f.properties.j];if(rec)return {j:f.properties.j,c:f.geometry.coordinates,name:rec.name,k:rec.k,time:rec.time,day:rec.day,id:rec.id,inst:rec.inst}}return null})()`);
   const zoomToIcon=async kind=>{
-    for(const z of [1.4,2.5,3.5,4.5,5.5,6.5]){
-      const recs=await ev(`${P}.S.platRecs.filter(x=>x.k===${JSON.stringify(kind)})`);
-      if(!recs||!recs.length)return null;
-      const sample=recs[Math.min(0,recs.length-1)];
-      await ev(`void ${P}.S.map.jumpTo({center:[${sample.lon},${sample.lat}],zoom:${z}})`);
-      await idle();
-      const hit=await findIcon(kind);
-      if(hit)return hit;
+    const recs=await ev(`${P}.S.platRecs.filter(x=>x.k===${JSON.stringify(kind)})`);
+    if(!recs||!recs.length)return null;
+    /* Nearby TPOS missions can stay clustered through zoom 6.5 on a phone-sized map. */
+    for(const sample of recs){
+      for(const z of [1.4,2.5,3.5,4.5,5.5,6.5,7.5,8.5]){
+        await ev(`void ${P}.S.map.jumpTo({center:[${sample.lon},${sample.lat}],zoom:${z}})`);
+        await idle();
+        const hit=await findIcon(kind);
+        if(hit)return hit;
+      }
     }
     return findIcon(kind);
   };
