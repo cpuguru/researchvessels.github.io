@@ -65,6 +65,14 @@ ok('lab vans section mentions named laboratory containers from other programs',
 ok('resources section mentions uncrewed vehicle programmes and catalogs with AUVSI',
   html.includes('Uncrewed platforms: vehicle programmes and catalogs')
   &&html.includes('AUVSI'));
+ok('technicians section has an OceanBytes card with same-tab sister-site links',
+  html.includes('id="technicians"')
+  &&html.includes('OceanBytes shipboard technology articles')
+  &&/<h3 id="g-ob-h" class="h5 card-title"><a href="https:\/\/oceanbytes\.org\/">OceanBytes<\/a><\/h3>/.test(html)
+  &&html.includes('serial communications, fiber optics, Wi-Fi at sea, and internet at sea')
+  &&html.includes('href="https://oceanbytes.org/equipment-index/"')
+  &&!/oceanbytes\.org[^"]*"[^>]*target="_blank"/.test(html)
+  &&!/href="https:\/\/oceanbytes\.org\/[^"]*"[^>]*>[^<]*<span class="visually-hidden/.test(html));
 const mapSec=html.slice(html.indexOf('id="map"'),html.indexOf('id="schedules"'));
 ok('map section describes the Ship map, fleet filter, layers, playback, and deep links',
   mapSec.includes('The page is the')

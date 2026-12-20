@@ -123,6 +123,7 @@ run nav_test BASE=$B timeout 600 node tests/nav_test.mjs
 run theme_test BASE=$B timeout 600 node tests/theme_test.mjs
 run ship_time_test timeout 60 node tests/ship_time_test.mjs
 run guide_test BASE=$B timeout 180 node tests/guide_test.mjs
+run oceanbytes_test BASE=$B timeout 180 node tests/oceanbytes_test.mjs
 run data_freshness_test timeout 60 node tests/data_freshness_test.mjs
 run home_fallback_test timeout 60 node tests/home_fallback_test.mjs
 run cruise_match_test timeout 60 node tests/cruise_match_test.mjs
