@@ -358,7 +358,7 @@ def build():
         rows.append(row)
 
     rows.sort(key=lambda r: r["id"])
-    dep_counts = {k: len((deps.get(k) or {}).get("items") or []) for k in ("gliders", "argo", "drifters") if isinstance(deps.get(k), dict)}
+    dep_counts = {k: len((deps.get(k) or {}).get("items") or []) for k in ("gliders", "argo", "drifters", "saildrones") if isinstance(deps.get(k), dict)}
     meta = {
         "generated_from": "data/vessels.json, data/vessel_status.json, data/ais_tracks, data/ais, data/positions.json, data/berths.json, data/ports.json, data/r2r.js, data/schedules.json",
         "note": "PROTOTYPE. Latest published simplified position per ship. Not live and not for navigation. Raw AIS is not included.",
@@ -568,6 +568,7 @@ def render_html(data) -> str:
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-ar" disabled><label class="form-check-label" for="ly-ar">Argo floats</label></div>
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-dr" disabled><label class="form-check-label" for="ly-dr">Surface drifters</label></div>
+    <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-sd" disabled><label class="form-check-label" for="ly-sd">Saildrone (NOAA missions)</label></div>
    </div>
    <div class="small mt-1" id="mp-plat-credit" hidden></div>
    <p class="small text-body-secondary mb-0 mt-1" id="mp-layer-status" aria-live="polite"></p>
@@ -705,6 +706,7 @@ def self_test() -> int:
     check("area box fields", 'id="mp-box-n"' in page and 'id="mp-box-s"' in page and 'id="mp-box-e"' in page and 'id="mp-box-w"' in page and "West greater than East" in page and 'id="mp-tools-body"' in page and 'id="mp-latlon"' in page and 'aria-controls="mp-box-form"' in page and "Enter Lat/Lon" in page and 'id="mp-box-form" class="mp-box-form mp-min mp-min-open" aria-labelledby="mp-box-h" hidden' in page and 'id="mp-box-fields"' in page)
     check("argo checkbox starts unchecked", 'id="ly-ar"' in page and 'id="ly-ar" checked' not in page)
     check("surface drifters checkbox starts unchecked", 'id="ly-dr"' in page and 'id="ly-dr" checked' not in page and 'id="ly-dr" disabled' in page)
+    check("saildrone checkbox starts unchecked", 'id="ly-sd"' in page and 'id="ly-sd" checked' not in page and 'id="ly-sd" disabled' in page)
     check("uncrewed credit host stays hidden until the layer is on", 'id="mp-plat-credit" hidden' in page)
     check("uncrewed platforms start off", 'id="ly-plat"' in page and 'id="ly-plat" checked' not in page)
     check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS tracks, Cruise tracks' in page)

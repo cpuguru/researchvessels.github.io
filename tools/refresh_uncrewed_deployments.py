@@ -13,23 +13,27 @@ The script writes only those two snapshot files, unless --out-dir names
 another directory. Review the diff, then commit and push yourself. Nothing
 here publishes anything.
 
-Before writing, the script refuses a snapshot when any source returns
-0 rows, when glider, Argo, or drifter counts drop sharply against the
+Before writing, the script refuses a snapshot when gliders, Argo, or
+drifters return 0 rows, when those counts drop sharply against the
 baseline snapshot, or when the generated .js payload does not parse to the
-same object as the .json payload. Pass --allow-large-drop only after a
-reviewed count swing. --dry-run runs the fetch, sanity checks, and diff
-summary without writing the snapshot files.
+same object as the .json payload. NOAA Saildrone missions can drop to 0
+between field seasons, so a successful catalog query that finds no recent
+missions is recorded as 0 and does not fail the refresh. The refresh does
+fail when the PMEL allDatasets catalog query fails or returns invalid
+data, or when an active Saildrone dataset query fails unexpectedly. Pass
+--allow-large-drop only after a reviewed count swing. --dry-run runs the
+fetch, sanity checks, and diff summary without writing the snapshot files.
 
 map.html (Ship map) reads this static repo snapshot when Uncrewed platforms
-is turned on. The Ship map does not fetch IOOS, Argo, or AOML ERDDAP from
-the browser. Uncrewed platforms starts off. Gliders start checked. Argo
-floats and surface drifters start unchecked.
+is turned on. The Ship map does not fetch IOOS, Argo, AOML, or PMEL ERDDAP
+from the browser. Uncrewed platforms starts off. Gliders start checked.
+Argo floats, surface drifters, and Saildrone missions start unchecked.
 
 map_classic.html (the previous map) still tries a live IOOS Glider DAC
 fetch and falls back to this snapshot. Argo positions on that page always
 come from this snapshot, because the Argo ERDDAP server sends no CORS
-header. That page ignores the drifters block, so adding it keeps the
-previous map compatible.
+header. That page ignores the drifters and saildrones blocks, so adding
+them keeps the previous map compatible.
 
 Sources (public, no keys):
  - IOOS Glider DAC ERDDAP (https://gliders.ioos.us/erddap/): datasets whose
@@ -49,6 +53,12 @@ Sources (public, no keys):
    platform_name. The AOML type field is a sensor code (0 pressure and
    wave, 1 pressure, 2 wave, 3 neither), not drogue status. Platform IDs
    are stored as AOML reports them.
+ - NOAA-funded Saildrone missions from NOAA PMEL ERDDAP
+   (https://data.pmel.noaa.gov/pmel/erddap/tabledap/allDatasets.json).
+   Mission datasets are identified on each run from datasetID, title, and
+   institution. Collection, sensor-only, delayed, and non-NOAA copies are
+   left out. Only missions whose maxTime is within the last 3 days are
+   kept. The latest valid position of each remaining dataset is stored.
 
 Positions are rounded to 0.01 degrees (about 1 km), which is plenty for a
 world map and keeps the file small.
@@ -60,6 +70,7 @@ import datetime
 import io
 import json
 import math
+import re
 import sys
 import tempfile
 import time
@@ -70,7 +81,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = "researchvessels.org snapshot script (contact ships@oceandata.org)"
-GLIDER_DAYS, ARGO_DAYS, DRIFTER_DAYS = 3, 12, 10
+GLIDER_DAYS, ARGO_DAYS, DRIFTER_DAYS, SAILDRONE_DAYS = 3, 12, 10, 3
 DELAYED_SUFFIX = "-delayed"
 JSON_NAME = "uncrewed_deployments.json"
 JS_NAME = "uncrewed_deployments.js"
@@ -97,6 +108,24 @@ DRIFTER_TYPE_NOTE = (
     "The AOML type field describes sensors (0 = pressure and wave, 1 = pressure, "
     "2 = wave, 3 = neither), not drogue status."
 )
+PMEL_CATALOG = (
+    "https://data.pmel.noaa.gov/pmel/erddap/tabledap/allDatasets.json"
+    "?datasetID,title,institution,minTime,maxTime"
+)
+PMEL_CATALOG_PAGE = "https://data.pmel.noaa.gov/pmel/erddap/tabledap/allDatasets.html"
+PMEL_TABLEDAP = "https://data.pmel.noaa.gov/pmel/erddap/tabledap/"
+SAILDRONE_SOURCE = (
+    "Saildrone positions: NOAA Pacific Marine Environmental Laboratory (PMEL) ERDDAP, "
+    "NOAA-funded missions."
+)
+SAILDRONE_LICENSE = "NOAA, CC0 1.0 public domain dedication"
+SAILDRONE_NOTE = (
+    "Only NOAA-funded Saildrone missions published on NOAA PMEL ERDDAP are included. "
+    "A mission is kept when its catalog maxTime is within the last 3 days. "
+    "A count of 0 is valid between field seasons."
+)
+SAILDRONE_MISSION_ID = re.compile(r"^sd\d+[A-Za-z0-9_.-]*$", re.I)
+SAILDRONE_SKIP_MARKERS = ("_lwr", "_adcp", "sbe56", "template", "delayed")
 JS_MARKER = "window.RV_DEPLOYMENTS="
 JS_HEADER = (
     "/* Generated from data/uncrewed_deployments.json by tools/refresh_uncrewed_deployments.py. Do not edit. */\n"
@@ -258,6 +287,151 @@ def sensor_type(value):
     return code
 
 
+def catalog_table_rows(payload, label):
+    if not isinstance(payload, dict):
+        raise RefreshError(label + " query returned invalid data")
+    table = payload.get("table")
+    if not isinstance(table, dict) or not isinstance(table.get("rows"), list):
+        raise RefreshError(label + " query returned invalid data")
+    return table["rows"]
+
+
+def fetch_required(fetch, url, label):
+    try:
+        return fetch(url)
+    except RefreshError:
+        raise
+    except SystemExit as e:
+        raise RefreshError(label + ": " + str(e)) from e
+    except Exception as e:
+        raise RefreshError(label + ": " + str(e)) from e
+
+
+def is_saildrone_mission(dataset_id, title, institution):
+    did = str(dataset_id or "").strip()
+    title_s = str(title or "")
+    inst_s = str(institution or "")
+    if not SAILDRONE_MISSION_ID.match(did):
+        return False
+    low_id = did.lower()
+    if any(marker in low_id for marker in SAILDRONE_SKIP_MARKERS):
+        return False
+    blob = (did + " " + title_s).lower()
+    if "saildrone" not in blob:
+        return False
+    return "noaa" in (inst_s + " " + title_s).lower()
+
+
+def recent_max_time(max_time, now, days):
+    stamp = parse_utc(max_time)
+    if stamp is None:
+        return False
+    age_days = (now - stamp).total_seconds() / 86400.0
+    return age_days <= float(days)
+
+
+def saildrone_position_query(dataset_id, lat_name, lon_name):
+    return (
+        PMEL_TABLEDAP
+        + urllib.parse.quote(str(dataset_id))
+        + ".json?time,"
+        + lat_name
+        + ","
+        + lon_name
+        + '&orderByMax(%22time%22)'
+    )
+
+
+def latest_saildrone_position(fetch, dataset_id):
+    queries = (
+        saildrone_position_query(dataset_id, "latitude", "longitude"),
+        saildrone_position_query(dataset_id, "lat", "lon"),
+    )
+    last_error = None
+    for url in queries:
+        try:
+            payload = fetch_required(fetch, url, "saildrone dataset query failed for " + str(dataset_id))
+        except RefreshError as e:
+            last_error = e
+            continue
+        try:
+            data_rows = catalog_table_rows(payload, "saildrone dataset " + str(dataset_id))
+        except RefreshError as e:
+            last_error = e
+            continue
+        columns = [name.lower() for name in table_columns(payload)]
+        if not data_rows:
+            return None
+        row = data_rows[0]
+        rec = {}
+        if columns:
+            for i, name in enumerate(columns):
+                if i < len(row):
+                    rec[name] = row[i]
+        elif isinstance(row, (list, tuple)) and len(row) >= 3:
+            rec = {"time": row[0], "latitude": row[1], "longitude": row[2]}
+        lat = rec.get("latitude", rec.get("lat"))
+        lon = rec.get("longitude", rec.get("lon"))
+        if lat is None and lon is None and last_error is None and url == queries[0]:
+            continue
+        return rec.get("time"), lat, lon
+    if last_error is not None:
+        raise last_error
+    raise RefreshError("saildrone dataset query failed for " + str(dataset_id))
+
+
+def collect_saildrones(fetch, now):
+    payload = fetch_required(fetch, PMEL_CATALOG, "PMEL allDatasets catalog query failed")
+    catalog_rows = catalog_table_rows(payload, "PMEL allDatasets catalog")
+    items = []
+    dropped_coords = []
+    dropped_future = []
+    dropped_time = []
+    dropped_stale = []
+    for row in catalog_rows:
+        if not isinstance(row, (list, tuple)) or len(row) < 5:
+            continue
+        did, title, inst, t0, t1 = row[0], row[1], row[2], row[3], row[4]
+        if not is_saildrone_mission(did, title, inst):
+            continue
+        if not recent_max_time(t1, now, SAILDRONE_DAYS):
+            dropped_stale.append(str(did))
+            continue
+        last = latest_saildrone_position(fetch, did)
+        if last is None:
+            dropped_coords.append(str(did))
+            continue
+        t, lat, lon = last
+        if not valid_coords(lat, lon):
+            dropped_coords.append(str(did))
+            continue
+        stamp = parse_utc(t)
+        if stamp is None:
+            dropped_time.append(str(did))
+            continue
+        if stamp > now:
+            dropped_future.append(str(did))
+            continue
+        items.append(
+            {
+                "id": str(did),
+                "title": title,
+                "institution": inst,
+                "start": t0,
+                "time": t,
+                "lat": round(float(lat), 2),
+                "lon": round(float(lon), 2),
+            }
+        )
+    items.sort(key=lambda x: x["id"])
+    return items, {
+        "coords": dropped_coords,
+        "future": dropped_future,
+        "time": dropped_time,
+        "stale": dropped_stale,
+    }
+
+
 def collect_drifters(fetch, now):
     payload = fetch(DRIFTER_QUERY)
     columns = table_columns(payload)
@@ -334,8 +508,9 @@ def collect_argo(fetch, now):
     return ar, {"future": dropped_future, "coords": dropped_coords, "time": dropped_time}
 
 
-def snapshot_payload(gl, ar, stamp, dr=None):
+def snapshot_payload(gl, ar, stamp, dr=None, sd=None):
     drifters = [] if dr is None else dr
+    saildrones = [] if sd is None else sd
     return {
         "about": "Snapshot of active uncrewed deployments for the map layer on map.html. Generated by tools/refresh_uncrewed_deployments.py. Positions are the latest reported, rounded to 0.01 degrees. Not a navigation aid.",
         "generated": stamp,
@@ -364,13 +539,29 @@ def snapshot_payload(gl, ar, stamp, dr=None):
             "type_note": DRIFTER_TYPE_NOTE,
             "items": drifters,
         },
+        "saildrones": {
+            "source": SAILDRONE_SOURCE,
+            "url": PMEL_CATALOG_PAGE,
+            "license": SAILDRONE_LICENSE,
+            "note": SAILDRONE_NOTE,
+            "as_of": stamp,
+            "window_days": SAILDRONE_DAYS,
+            "items": saildrones,
+        },
         "sources": {
             "drifters": {
                 "attribution": DRIFTER_SOURCE,
                 "url": DRIFTER_PAGE,
                 "dataset": DRIFTER_TABLE,
                 "license": DRIFTER_LICENSE,
-            }
+            },
+            "saildrones": {
+                "attribution": SAILDRONE_SOURCE,
+                "url": PMEL_CATALOG_PAGE,
+                "dataset": PMEL_CATALOG,
+                "license": SAILDRONE_LICENSE,
+                "note": SAILDRONE_NOTE,
+            },
         },
     }
 
@@ -462,6 +653,7 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
     gliders = item_count(out, "gliders")
     argo = item_count(out, "argo")
     drifters = item_count(out, "drifters")
+    saildrones = item_count(out, "saildrones")
     zero_rows = gliders == 0 or argo == 0 or drifters == 0
     if gliders == 0:
         errors.append("gliders count is 0; refusing to write snapshot")
@@ -469,6 +661,8 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
         errors.append("argo count is 0; refusing to write snapshot")
     if drifters == 0:
         errors.append("drifters count is 0; refusing to write snapshot")
+    if not isinstance(out.get("saildrones"), dict) or not isinstance((out.get("saildrones") or {}).get("items"), list):
+        errors.append("saildrones block is missing; refusing to write snapshot")
     large_drop = False
     if baseline is not None:
         old_gliders = item_count(baseline, "gliders")
@@ -507,19 +701,22 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
         "large_drop": large_drop,
         "allow_large_drop": bool(allow_large_drop),
         "js_json_parity": parity,
+        "saildrones": saildrones,
         "errors": errors,
     }
     return status
 
 
-def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sanity):
+def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, sanity):
     new_gliders = item_count(out, "gliders")
     new_argo = item_count(out, "argo")
     new_drifters = item_count(out, "drifters")
+    new_saildrones = item_count(out, "saildrones")
     old_generated = None
     old_gliders = None
     old_argo = None
     old_drifters = None
+    old_saildrones = None
     added = []
     removed = []
     if baseline is not None:
@@ -527,6 +724,7 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sanity):
         old_gliders = item_count(baseline, "gliders")
         old_argo = item_count(baseline, "argo")
         old_drifters = item_count(baseline, "drifters")
+        old_saildrones = item_count(baseline, "saildrones")
         old_ids = set(glider_ids(baseline))
         new_ids = set(glider_ids(out))
         added = sorted(new_ids - old_ids)
@@ -543,6 +741,9 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sanity):
         "old_drifters": old_drifters,
         "new_drifters": new_drifters,
         "drifter_delta": None if old_drifters is None else new_drifters - old_drifters,
+        "old_saildrones": old_saildrones,
+        "new_saildrones": new_saildrones,
+        "saildrone_delta": None if old_saildrones is None else new_saildrones - old_saildrones,
         "added_glider_ids": added,
         "removed_glider_ids": removed,
         "dropped": {
@@ -555,22 +756,26 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sanity):
             "drifter_coords": len(dr_drop["coords"]),
             "drifter_time": len(dr_drop["time"]),
             "drifter_id": len(dr_drop["id"]),
+            "saildrone_coords": len(sd_drop["coords"]),
+            "saildrone_future": len(sd_drop["future"]),
+            "saildrone_time": len(sd_drop["time"]),
+            "saildrone_stale": len(sd_drop["stale"]),
         },
         "sanity": sanity,
     }
 
 
-def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, out_dir):
+def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, out_dir):
     stamp = summary["new_generated"]
     if summary["old_gliders"] is None:
         print(
-            "gliders {0}  argo floats {1}  surface drifters {2}  as of {3}".format(
-                summary["new_gliders"], summary["new_argo"], summary["new_drifters"], stamp
+            "gliders {0}  argo floats {1}  surface drifters {2}  saildrones {3}  as of {4}".format(
+                summary["new_gliders"], summary["new_argo"], summary["new_drifters"], summary["new_saildrones"], stamp
             )
         )
     else:
         print(
-            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  surface drifters {6} -> {7} ({8:+d})  as of {9}".format(
+            "gliders {0} -> {1} ({2:+d})  argo floats {3} -> {4} ({5:+d})  surface drifters {6} -> {7} ({8:+d})  saildrones {9} -> {10} ({11:+d})  as of {12}".format(
                 summary["old_gliders"],
                 summary["new_gliders"],
                 summary["glider_delta"],
@@ -580,6 +785,9 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, out_dir):
                 summary["old_drifters"],
                 summary["new_drifters"],
                 summary["drifter_delta"],
+                summary["old_saildrones"],
+                summary["new_saildrones"],
+                summary["saildrone_delta"],
                 stamp,
             )
         )
@@ -590,7 +798,7 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, out_dir):
         if summary["removed_glider_ids"]:
             print("removed glider ids: " + ", ".join(summary["removed_glider_ids"]))
     print(
-        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}  dropped drifter future {5}  dropped drifter coords {6}  dropped drifter time {7}  dropped drifter id {8}".format(
+        "dropped glider delayed {0}  dropped glider coords {1}  dropped argo future {2}  dropped argo coords {3}  dropped argo time {4}  dropped drifter future {5}  dropped drifter coords {6}  dropped drifter time {7}  dropped drifter id {8}  dropped saildrone coords {9}  dropped saildrone future {10}  dropped saildrone time {11}  dropped saildrone stale {12}".format(
             len(gl_drop["delayed"]),
             len(gl_drop["coords"]),
             len(ar_drop["future"]),
@@ -600,6 +808,10 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, out_dir):
             len(dr_drop["coords"]),
             len(dr_drop["time"]),
             len(dr_drop["id"]),
+            len(sd_drop["coords"]),
+            len(sd_drop["future"]),
+            len(sd_drop["time"]),
+            len(sd_drop["stale"]),
         )
     )
     if gl_drop["delayed"]:
@@ -644,23 +856,24 @@ def refresh(
     gl, gl_drop = collect_gliders(fetch, now)
     ar, ar_drop = collect_argo(fetch, now)
     dr, dr_drop = collect_drifters(fetch, now)
+    sd, sd_drop = collect_saildrones(fetch, now)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = snapshot_payload(gl, ar, stamp, dr)
+    out = snapshot_payload(gl, ar, stamp, dr, sd)
     json_text = snapshot_json_text(out)
     js_text = snapshot_js_text(out)
     baseline_path = resolve_baseline_path(baseline)
     baseline_payload = load_baseline(baseline_path) if baseline_path is not None else None
     sanity = sanity_check(out, baseline_payload, allow_large_drop, json_text, js_text)
-    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sanity)
+    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sd_drop, sanity)
     dest = Path(out_dir) if out_dir else (ROOT / "data")
-    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, dry_run, dest if out_dir else None)
+    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, dry_run, dest if out_dir else None)
     if summary_json:
         write_summary_json(summary_json, summary)
     if not sanity["ok"]:
         raise RefreshError("; ".join(sanity["errors"]))
     if not dry_run:
         write_snapshot(out, dest)
-    return out, gl_drop, ar_drop, dr_drop, summary
+    return out, gl_drop, ar_drop, dr_drop, sd_drop, summary
 
 
 def self_test():
@@ -745,6 +958,53 @@ def self_test():
                 ],
             }
         },
+        PMEL_CATALOG: {
+            "table": {
+                "columnNames": ["datasetID", "title", "institution", "minTime", "maxTime"],
+                "rows": [
+                    ["sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL", "2026-08-22T16:01:00Z", "2026-12-19T10:00:00Z"],
+                    ["sd1092_coco2_2026", "NOAA PMEL COCO2 2026 Saildrone 1092", "NOAA PMEL", "2026-09-22T13:01:00Z", "2026-12-19T11:00:00Z"],
+                    ["sd1080_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1080", "NOAA PMEL", "2026-08-19T03:01:00Z", "2026-12-10T06:00:00Z"],
+                    ["sd1090_ecmwf_ags_2021", "ECMWF Atlantic Gulf Stream 2021 NRT Saildrone 1090", "European Centre for Medium-Range Weather Forecasts", "2021-12-09T16:00:00Z", "2026-12-19T09:00:00Z"],
+                    ["all_swfsc_2023", "NOAA SWFSC 2023 Collection Saildrone", "NOAA Southwest Fisheries Science Center", "2023-07-20T12:00:00Z", "2026-12-19T09:00:00Z"],
+                    ["sd1033_tpos_2024_LWR", "NOAA PMEL TPOS 2024 Saildrone SD1033 1-minute Kipp and Zonen LWR", "NOAA/PMEL", "2024-10-28T00:00:00Z", "2026-12-19T09:00:00Z"],
+                    ["sd1040_hurricane_2026", "NOAA AOML PMEL Hurricane Monitoring 2026 Saildrone 1040", "NOAA Atlantic Oceanographic and Meteorological Laboratory, NOAA PMEL", "2026-07-21T00:00:00Z", "2026-12-19T08:00:00Z"],
+                    ["sd1077_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1077", "NOAA PMEL", "2026-08-19T01:01:00Z", "2026-12-19T07:00:00Z"],
+                    ["sd1088_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1088", "NOAA PMEL", "2026-08-19T01:01:00Z", "2026-12-19T07:00:00Z"],
+                    ["osmc_rt_60", "OSMC 60-day Real-time Data", "Observing System Monitoring Center", "2026-10-21T00:00:00Z", "2026-12-19T12:00:00Z"],
+                ],
+            }
+        },
+        saildrone_position_query("sd1033_tpos_2026", "latitude", "longitude"): {
+            "table": {
+                "columnNames": ["time", "latitude", "longitude"],
+                "rows": [["2026-12-19T10:00:00.000Z", 0.0383198, -141.1831296]],
+            }
+        },
+        saildrone_position_query("sd1092_coco2_2026", "latitude", "longitude"): {
+            "table": {
+                "columnNames": ["time", "latitude", "longitude"],
+                "rows": [["2026-12-19T11:00:00.000Z", -45.7191008, -30.8782432]],
+            }
+        },
+        saildrone_position_query("sd1040_hurricane_2026", "latitude", "longitude"): {
+            "table": {
+                "columnNames": ["time", "latitude", "longitude"],
+                "rows": [["2026-12-20T00:00:00.000Z", 12.0, -40.0]],
+            }
+        },
+        saildrone_position_query("sd1077_tpos_2026", "latitude", "longitude"): {
+            "table": {
+                "columnNames": ["time", "latitude", "longitude"],
+                "rows": [["2026-12-19T07:00:00.000Z", None, -141.0]],
+            }
+        },
+        saildrone_position_query("sd1088_tpos_2026", "latitude", "longitude"): {
+            "table": {
+                "columnNames": ["time", "lat", "lon"],
+                "rows": [["not-a-time", 1.0, 2.0]],
+            }
+        },
     }
 
     def fake_fetch(url):
@@ -755,9 +1015,11 @@ def self_test():
     gl, gl_drop = collect_gliders(fake_fetch, now)
     ar, ar_drop = collect_argo(fake_fetch, now)
     dr, dr_drop = collect_drifters(fake_fetch, now)
+    sd, sd_drop = collect_saildrones(fake_fetch, now)
     gl_ids = [g["id"] for g in gl]
     ar_ids = [a[0] for a in ar]
     dr_ids = [d[0] for d in dr]
+    sd_ids = [s["id"] for s in sd]
     check("collect drops delayed pair", gl_ids == ["only-delayed-delayed", "rt-1"])
     check("collect drops bad glider coords", gl_drop["coords"] == ["bad-ll"])
     check("collect delayed drop list", gl_drop["delayed"] == ["rt-1-delayed"])
@@ -775,8 +1037,20 @@ def self_test():
     check("collect drops empty drifter id", dr_drop["id"] == [""])
     check("unknown sensor type is omitted", len(dr[2]) == 4)
     check("equal stamp drifter kept", dr[1][0] == "1101575" and dr[1][4] == 3)
+    check("collect keeps recent NOAA saildrones", sd_ids == ["sd1033_tpos_2026", "sd1092_coco2_2026"])
+    check("saildrone coords rounded", sd[0]["lat"] == 0.04 and sd[0]["lon"] == -141.18)
+    check("collect drops stale saildrone", "sd1080_tpos_2026" in sd_drop["stale"])
+    check("collect drops non NOAA saildrone", "sd1090_ecmwf_ags_2021" not in sd_ids)
+    check("collect drops collection and sensor copies", "all_swfsc_2023" not in sd_ids and "sd1033_tpos_2024_LWR" not in sd_ids)
+    check("collect drops future saildrone", sd_drop["future"] == ["sd1040_hurricane_2026"])
+    check("collect drops bad saildrone coords", sd_drop["coords"] == ["sd1077_tpos_2026"])
+    check("collect drops bad saildrone time", sd_drop["time"] == ["sd1088_tpos_2026"])
+    check("mission id helper keeps NOAA mission", is_saildrone_mission("sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL"))
+    check("mission id helper rejects ECMWF", not is_saildrone_mission("sd1090_ecmwf_ags_2021", "ECMWF Atlantic Gulf Stream 2021 NRT Saildrone 1090", "European Centre for Medium-Range Weather Forecasts"))
+    check("3 day window keeps recent maxTime", recent_max_time("2026-12-19T10:00:00Z", now, SAILDRONE_DAYS))
+    check("3 day window drops older maxTime", not recent_max_time("2026-12-10T06:00:00Z", now, SAILDRONE_DAYS))
 
-    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z", dr)
+    sample = snapshot_payload(gl, ar, "2026-12-19T12:00:00Z", dr, sd)
     json_text = snapshot_json_text(sample)
     js_text = snapshot_js_text(sample)
     check("js json parity", payloads_match(json_text, js_text))
@@ -790,6 +1064,10 @@ def self_test():
     check("snapshot stores AOML attribution", sample["sources"]["drifters"]["attribution"] == DRIFTER_SOURCE)
     check("snapshot stores AOML license summary", sample["drifters"]["license"] == DRIFTER_LICENSE)
     check("snapshot type note is not drogue status", "drogue" in sample["drifters"]["type_note"] and "not drogue status" in sample["drifters"]["type_note"])
+    check("snapshot stores PMEL saildrone attribution", sample["sources"]["saildrones"]["attribution"] == SAILDRONE_SOURCE)
+    check("snapshot stores saildrone license summary", sample["saildrones"]["license"] == SAILDRONE_LICENSE)
+    check("snapshot saildrone note names NOAA-funded PMEL missions", "NOAA-funded" in sample["saildrones"]["note"] and "PMEL ERDDAP" in sample["saildrones"]["note"])
+    check("snapshot saildrone window is 3 days", sample["saildrones"]["window_days"] == 3)
 
     def fetch_from(cat):
         def _fetch(url):
@@ -798,7 +1076,7 @@ def self_test():
             return cat[url]
         return _fetch
 
-    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None):
+    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None, saildrone_rows=None, saildrone_extra=None):
         cat = {
             "https://gliders.ioos.us/erddap/tabledap/allDatasets.json?datasetID,title,institution,minTime,maxTime&maxTime%3E=now-3days": {
                 "table": {"rows": glider_rows}
@@ -812,9 +1090,17 @@ def self_test():
                     "rows": [] if drifter_rows is None else drifter_rows,
                 }
             },
+            PMEL_CATALOG: {
+                "table": {
+                    "columnNames": ["datasetID", "title", "institution", "minTime", "maxTime"],
+                    "rows": [] if saildrone_rows is None else saildrone_rows,
+                }
+            },
         }
         if extra:
             cat.update(extra)
+        if saildrone_extra:
+            cat.update(saildrone_extra)
         return cat
 
     healthy_gliders = [
@@ -837,12 +1123,28 @@ def self_test():
         ["1101570", "2026-12-19T11:00:00Z", 10.5, 20.5, 1],
         ["1101575", "2026-12-19T12:00:00Z", -10.5, -20.5, 3],
     ]
-    healthy = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters)
-    empty_gliders = catalog_with([], healthy_argo, None, healthy_drifters)
-    empty_argo = catalog_with(healthy_gliders, [], healthy_extra, healthy_drifters)
-    empty_drifters = catalog_with(healthy_gliders, healthy_argo, healthy_extra, [])
+    healthy_saildrones = [
+        ["sd1033_tpos_2026", "NOAA PMEL TPOS 2026 Saildrone 1033", "NOAA PMEL", "2026-08-22T16:01:00Z", "2026-12-19T10:00:00Z"],
+        ["sd1092_coco2_2026", "NOAA PMEL COCO2 2026 Saildrone 1092", "NOAA PMEL", "2026-09-22T13:01:00Z", "2026-12-19T11:00:00Z"],
+    ]
+    healthy_saildrone_extra = {
+        saildrone_position_query("sd1033_tpos_2026", "latitude", "longitude"): {
+            "table": {"columnNames": ["time", "latitude", "longitude"], "rows": [["2026-12-19T10:00:00Z", 0.04, -141.18]]}
+        },
+        saildrone_position_query("sd1092_coco2_2026", "latitude", "longitude"): {
+            "table": {"columnNames": ["time", "latitude", "longitude"], "rows": [["2026-12-19T11:00:00Z", -45.72, -30.88]]}
+        },
+    }
+    healthy = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
+    empty_gliders = catalog_with([], healthy_argo, None, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
+    empty_argo = catalog_with(healthy_gliders, [], healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
+    empty_drifters = catalog_with(healthy_gliders, healthy_argo, healthy_extra, [], healthy_saildrones, healthy_saildrone_extra)
+    empty_saildrones = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, [], None)
+    invalid_saildrone_catalog = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
+    invalid_saildrone_catalog[PMEL_CATALOG] = {"table": {"rows": "bad"}}
+    failing_saildrone_dataset = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, None)
 
-    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0):
+    def baseline_payload(glider_n, argo_n, stamp="2026-12-01T00:00:00Z", drifter_n=0, saildrone_n=0):
         gl_items = [
             {
                 "id": "base-g{0}".format(i),
@@ -857,7 +1159,19 @@ def self_test():
         ]
         ar_items = [["19{0:05d}".format(i), 1.0, 2.0, "2026-12-01"] for i in range(argo_n)]
         dr_items = [["11{0:05d}".format(i), 1.0, 2.0, "2026-12-01T00:00:00Z", 3] for i in range(drifter_n)]
-        return snapshot_payload(gl_items, ar_items, stamp, dr_items)
+        sd_items = [
+            {
+                "id": "sd-base-{0}".format(i),
+                "title": "base saildrone {0}".format(i),
+                "institution": "NOAA PMEL",
+                "start": "2026-11-01T00:00:00Z",
+                "time": "2026-12-01T00:00:00Z",
+                "lat": 1.0,
+                "lon": 2.0,
+            }
+            for i in range(saildrone_n)
+        ]
+        return snapshot_payload(gl_items, ar_items, stamp, dr_items, sd_items)
 
     data_json = ROOT / "data" / JSON_NAME
     data_js = ROOT / "data" / JS_NAME
@@ -899,6 +1213,33 @@ def self_test():
         check("zero drifter rows rejected", code != 0 and "drifters count is 0" in err)
         check("zero drifter rows wrote no snapshot", not (out_dir / JSON_NAME).exists())
 
+        zero_sd_dir = tmp_path / "zero-sd"
+        zero_sd_baseline = tmp_path / "zero-sd-baseline.json"
+        zero_sd_baseline.write_text(json.dumps(baseline_payload(2, 2, drifter_n=2), ensure_ascii=False) + "\n", encoding="utf-8")
+        code, out, err = run_main(
+            ["--out-dir", str(zero_sd_dir), "--baseline", str(zero_sd_baseline)],
+            fetch_from(empty_saildrones),
+        )
+        check("zero saildrone rows accepted", code == 0 and (zero_sd_dir / JSON_NAME).is_file())
+        zero_sd_payload = json.loads((zero_sd_dir / JSON_NAME).read_text(encoding="utf-8"))
+        check("zero saildrone snapshot records 0", isinstance(zero_sd_payload.get("saildrones"), dict) and zero_sd_payload["saildrones"]["items"] == [])
+
+        bad_catalog_dir = tmp_path / "bad-sd-catalog"
+        code, _out, err = run_main(
+            ["--out-dir", str(bad_catalog_dir), "--baseline", str(baseline_path)],
+            fetch_from(invalid_saildrone_catalog),
+        )
+        check("invalid saildrone catalog rejected", code != 0 and "invalid data" in err)
+        check("invalid saildrone catalog wrote no snapshot", not (bad_catalog_dir / JSON_NAME).exists())
+
+        fail_sd_dir = tmp_path / "fail-sd-dataset"
+        code, _out, err = run_main(
+            ["--out-dir", str(fail_sd_dir), "--baseline", str(baseline_path)],
+            fetch_from(failing_saildrone_dataset),
+        )
+        check("failed saildrone dataset query rejected", code != 0 and "saildrone dataset query failed" in err)
+        check("failed saildrone dataset query wrote no snapshot", not (fail_sd_dir / JSON_NAME).exists())
+
         drop_baseline = tmp_path / "drop-baseline.json"
         drop_baseline.write_text(json.dumps(baseline_payload(10, 200, drifter_n=1400), ensure_ascii=False) + "\n", encoding="utf-8")
         code, _out, err = run_main(
@@ -929,12 +1270,12 @@ def self_test():
         check("out-dir left data json unchanged", (data_json.read_bytes() if data_json.is_file() else None) == before_json)
         check("out-dir left data js unchanged", (data_js.read_bytes() if data_js.is_file() else None) == before_js)
         summary = json.loads(summary_path.read_text(encoding="utf-8"))
-        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2 and summary.get("new_drifters") == 2)
-        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200 and summary.get("old_drifters") == 1400)
-        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198 and summary.get("drifter_delta") == -1398)
+        check("summary json new counts", summary.get("new_gliders") == 2 and summary.get("new_argo") == 2 and summary.get("new_drifters") == 2 and summary.get("new_saildrones") == 2)
+        check("summary json old counts", summary.get("old_gliders") == 10 and summary.get("old_argo") == 200 and summary.get("old_drifters") == 1400 and summary.get("old_saildrones") == 0)
+        check("summary json deltas", summary.get("glider_delta") == -8 and summary.get("argo_delta") == -198 and summary.get("drifter_delta") == -1398 and summary.get("saildrone_delta") == 2)
         check("summary json sanity ok", summary.get("sanity", {}).get("ok") is True)
         check("summary json large drop recorded", summary.get("sanity", {}).get("large_drop") is True)
-        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out and "surface drifters 1400 -> 2" in out)
+        check("diff summary printed", "gliders 10 -> 2" in out and "argo floats 200 -> 2" in out and "surface drifters 1400 -> 2" in out and "saildrones 0 -> 2" in out)
 
         dry_dir = tmp_path / "dry"
         dry_summary = tmp_path / "dry-summary.json"
