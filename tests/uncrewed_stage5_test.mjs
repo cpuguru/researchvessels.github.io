@@ -155,6 +155,7 @@ if(process.env.BASE){
     const tapped=await tapIcon(mBuoy,true);
     const panel=tapped.panel;
     ok('mobile: tapping an offshore buoy opens #mp-panel',panel&&!panel.hidden&&panel.kind==='plat'&&panel.title===tapped.hit.name&&/Station type/.test(panel.text)&&/Not a navigation aid\./.test(panel.text),panel);
+    ok('mobile: tapping an offshore buoy hides the hover tooltip',await ev(`document.getElementById('mp-tip').hidden===true`));
   }
 
   await viewport(1280,800,false);

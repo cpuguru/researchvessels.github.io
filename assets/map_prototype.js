@@ -579,6 +579,7 @@
     stage.classList.toggle('mp-panel-collapsed',!!shown&&!expanded);
   }
   function openPanel(title,body,keepFocus){
+    hideTip();
     const p=$('mp-panel');
     const stay=!!S.panelMin&&S.panelKind==='box'&&!p.hidden;
     if(p.hidden&&!keepFocus)S.lastFocus=document.activeElement;
