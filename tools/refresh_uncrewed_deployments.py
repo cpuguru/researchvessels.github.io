@@ -114,6 +114,7 @@ PMEL_CATALOG = (
 )
 PMEL_CATALOG_PAGE = "https://data.pmel.noaa.gov/pmel/erddap/tabledap/allDatasets.html"
 PMEL_TABLEDAP = "https://data.pmel.noaa.gov/pmel/erddap/tabledap/"
+PMEL_CATALOG_COLUMNS = ("datasetID", "title", "institution", "minTime", "maxTime")
 SAILDRONE_SOURCE = (
     "Saildrone positions: NOAA Pacific Marine Environmental Laboratory (PMEL) ERDDAP, "
     "NOAA-funded missions."
@@ -296,10 +297,30 @@ def catalog_table_rows(payload, label):
     return table["rows"]
 
 
-def catalog_row_fields(row, label):
+def catalog_row_fields(row, label, columns=None):
     if not isinstance(row, (list, tuple)) or len(row) < 5:
         raise RefreshError(label + " query returned invalid data")
+    if columns:
+        rec = {}
+        for i, name in enumerate(columns):
+            if i < len(row):
+                rec[str(name)] = row[i]
+        missing = [name for name in PMEL_CATALOG_COLUMNS if name not in rec]
+        if missing:
+            raise RefreshError(label + " query returned invalid data")
+        return tuple(rec[name] for name in PMEL_CATALOG_COLUMNS)
     return row[0], row[1], row[2], row[3], row[4]
+
+
+def pmel_catalog_rows(payload):
+    label = "PMEL allDatasets catalog"
+    rows = catalog_table_rows(payload, label)
+    names = payload.get("table", {}).get("columnNames") if isinstance(payload, dict) else None
+    if not isinstance(names, list) or [str(name) for name in names] != list(PMEL_CATALOG_COLUMNS):
+        raise RefreshError(label + " query returned invalid data")
+    if not rows:
+        raise RefreshError(label + " query returned invalid data")
+    return rows, [str(name) for name in names]
 
 
 def fetch_required(fetch, url, label):
@@ -388,14 +409,14 @@ def latest_saildrone_position(fetch, dataset_id):
 
 def collect_saildrones(fetch, now):
     payload = fetch_required(fetch, PMEL_CATALOG, "PMEL allDatasets catalog query failed")
-    catalog_rows = catalog_table_rows(payload, "PMEL allDatasets catalog")
+    catalog_rows, catalog_columns = pmel_catalog_rows(payload)
     items = []
     dropped_coords = []
     dropped_future = []
     dropped_time = []
     dropped_stale = []
     for row in catalog_rows:
-        did, title, inst, t0, t1 = catalog_row_fields(row, "PMEL allDatasets catalog")
+        did, title, inst, t0, t1 = catalog_row_fields(row, "PMEL allDatasets catalog", catalog_columns)
         if not is_saildrone_mission(did, title, inst):
             continue
         if parse_utc(t1) is None:
@@ -1147,7 +1168,22 @@ def self_test():
     empty_gliders = catalog_with([], healthy_argo, None, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     empty_argo = catalog_with(healthy_gliders, [], healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     empty_drifters = catalog_with(healthy_gliders, healthy_argo, healthy_extra, [], healthy_saildrones, healthy_saildrone_extra)
-    empty_saildrones = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, [], None)
+    empty_saildrones = catalog_with(
+        healthy_gliders,
+        healthy_argo,
+        healthy_extra,
+        healthy_drifters,
+        [["osmc_rt_60", "OSMC 60-day Real-time Data", "Observing System Monitoring Center", None, None]],
+        None,
+    )
+    empty_pmel_catalog = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, [], None)
+    wrong_pmel_columns = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
+    wrong_pmel_columns[PMEL_CATALOG] = {
+        "table": {
+            "columnNames": ["datasetID", "title", "institution"],
+            "rows": healthy_saildrones,
+        }
+    }
     invalid_saildrone_catalog = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     invalid_saildrone_catalog[PMEL_CATALOG] = {"table": {"rows": "bad"}}
     truncated_saildrone_catalog = catalog_with(
@@ -1255,6 +1291,23 @@ def self_test():
         check("zero saildrone rows accepted", code == 0 and (zero_sd_dir / JSON_NAME).is_file())
         zero_sd_payload = json.loads((zero_sd_dir / JSON_NAME).read_text(encoding="utf-8"))
         check("zero saildrone snapshot records 0", isinstance(zero_sd_payload.get("saildrones"), dict) and zero_sd_payload["saildrones"]["items"] == [])
+        check("non Saildrone catalog row without maxTime is ignored", code == 0)
+
+        empty_catalog_dir = tmp_path / "empty-sd-catalog"
+        code, _out, err = run_main(
+            ["--out-dir", str(empty_catalog_dir), "--baseline", str(baseline_path)],
+            fetch_from(empty_pmel_catalog),
+        )
+        check("empty PMEL catalog rejected", code != 0 and "invalid data" in err)
+        check("empty PMEL catalog wrote no snapshot", not (empty_catalog_dir / JSON_NAME).exists())
+
+        wrong_columns_dir = tmp_path / "wrong-sd-columns"
+        code, _out, err = run_main(
+            ["--out-dir", str(wrong_columns_dir), "--baseline", str(baseline_path)],
+            fetch_from(wrong_pmel_columns),
+        )
+        check("PMEL catalog missing expected columns rejected", code != 0 and "invalid data" in err)
+        check("PMEL catalog missing expected columns wrote no snapshot", not (wrong_columns_dir / JSON_NAME).exists())
 
         bad_catalog_dir = tmp_path / "bad-sd-catalog"
         code, _out, err = run_main(
