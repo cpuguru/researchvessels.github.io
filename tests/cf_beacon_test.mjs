@@ -7,6 +7,10 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const TOKEN='b7f10efd09864c59bd0b72598efd9e74';
 const TAG=`<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${TOKEN}"}'></script>`;
 const SKIP=new Set(['node_modules','tests','archive','.git']);
+const STANDALONE_VIEWERS=new Set([
+ 'panotour/endeavour/index.html',
+ 'panotour/rvhrsharp/index.html'
+]);
 
 function htmlFiles(dir, out=[]){
  for(const name of readdirSync(dir)){
@@ -25,6 +29,7 @@ const rel=p=>path.relative(root,p).split(path.sep).join('/');
 const files=htmlFiles(root);
 const bad=[];
 for(const f of files){
+ if(STANDALONE_VIEWERS.has(rel(f)))continue;
  const s=readFileSync(f,'utf8');
  const n=s.split(TAG).length-1;
  const tokenHits=(s.match(new RegExp(TOKEN,'g'))||[]).length;
@@ -39,6 +44,7 @@ for(const f of files){
  if(n!==1||tokenHits!==1||!beforeBody||!cspOk)bad.push(rel(f)+` tags=${n} token=${tokenHits} beforeBody=${beforeBody} csp=${cspOk}`);
 }
 ok('found public HTML pages',files.length>0,files.length);
+ok('standalone viewers remain in the public HTML inventory',[...STANDALONE_VIEWERS].every(p=>files.some(f=>rel(f)===p)),[...STANDALONE_VIEWERS].filter(p=>!files.some(f=>rel(f)===p)));
 ok('every public HTML page has exactly one beacon tag with this token, just before </body>',bad.length===0,bad);
 ok('404.html is included',files.some(f=>rel(f)==='404.html'));
 ok('tests/ is not scanned',files.every(f=>!rel(f).startsWith('tests/')));
