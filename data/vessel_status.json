@@ -6266,7 +6266,7 @@
     "label": "operator page",
     "url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer"
    },
-   "status_url": "https://omao.noaa.gov/marine-operations/ships/okeanos-explorer"
+   "status_url": "https://www.omao.noaa.gov/marine-operations/ships/okeanos-explorer"
   },
   "MV-0752": {
    "legacy_status": "active",
@@ -6342,11 +6342,11 @@
    "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
    "status_date": "2026-11-28",
    "status_source": "NOAA OMAO ship page",
-   "status_url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii",
+   "status_url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
-    "url": "https://omao.noaa.gov/marine-operations/ships/oregon-ii"
+    "url": "https://www.omao.noaa.gov/marine-operations/ships/oregon-ii"
    }
   },
   "MV-0761": {
@@ -7295,11 +7295,11 @@
    "status_basis": "The operator's page for this vessel was found online with the vessel named on it (checked 2026-11-28); no dated use checked.",
    "status_date": "2026-11-28",
    "status_source": "NOAA OMAO ship page",
-   "status_url": "https://omao.noaa.gov/marine-operations/ships/rainier",
+   "status_url": "https://www.omao.noaa.gov/marine-operations/ships/rainier",
    "schedule": {
     "kind": "operator",
     "label": "operator page",
-    "url": "https://omao.noaa.gov/marine-operations/ships/rainier"
+    "url": "https://www.omao.noaa.gov/marine-operations/ships/rainier"
    }
   },
   "MV-0877": {

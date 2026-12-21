@@ -51,7 +51,7 @@ Those terms are not replaced by CC BY 4.0:
 
 The dataset descends from the University of Delaware OCEANIC research
 vessel database, which was exported around 2007 for the
-[POGO](https://pogo-ocean.org/)/[EurOcean](https://www.eurocean.org/)
+[POGO](https://pogo-ocean.org/)/[EurOcean](https://eurocean.org/)
 vessel directory. The historical cruise schedules and vessel list also
 draw on the original researchvessels.org database and on public sources
 including GMSO, Wikipedia/Wikidata, and Sailwx.info (Hal Mueller). The
