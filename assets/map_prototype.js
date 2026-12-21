@@ -1691,6 +1691,7 @@
     S.trkRecs=pack.recs.slice();
     S.yearVids=pack.vids.slice();
     S.yearFail=false;
+    refreshMatchedLines();
     if(S.box)finishSingleBox();
   }
   function failYear(reason){
@@ -1886,6 +1887,13 @@
     const features=feats.filter(keep);
     S.tracksRecs=recs.slice();
     return {type:'FeatureCollection',features:features};
+  }
+  /* Cached matched lines can be filtered while the year records are still empty.
+     A dataset filter or Only this ship then drops every line. Rebuild them once
+     those records are in. Tracks that are off stay empty. */
+  function refreshMatchedLines(){
+    if(!S.tracks||!S.cruiseAll)return;
+    S.tracksFC=filterCruise(S.allYears?'all':S.year);
   }
   function ensureAis(force){
     if(force){S.aisP=null}
@@ -2255,6 +2263,7 @@
       if(chunk.length)flushChunk(chunk);
       S.trkRecs=recs;
       settleAllYears(loaded,missing,years);
+      refreshMatchedLines();
       if(S.box)kickBoxScan();
       publishAisView(my);
       publishTracks();
@@ -2301,6 +2310,7 @@
       S.trkRecs=recs;
       const loaded=S.yearTotal-still.length;
       settleAllYears(loaded,still,S.years);
+      refreshMatchedLines();
       if(S.box)kickBoxScan();
       publishAisView(my);
       publishTracks();

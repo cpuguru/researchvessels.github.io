@@ -311,6 +311,7 @@ ok('chooser preview counts the draft selection', /scopeStats\(DS\.chooser&&DS\.d
 ok('repaired dataset writes drop every ds parameter', /function datasetToken\(tok\)/.test(mapJs) && /\(dropDs\|\|writeDs\)&&datasetToken\(tok\)/.test(mapJs) && /if\(!same\|\|wasBlocked\)commitQuery\(\{history:'push',writeDs:true\}\)/.test(mapJs));
 ok('area preview counts use unfiltered box tracks', /allRows:\[\]/.test(mapJs) && /function boxScopeRecs\(/.test(mapJs) && /function addBoxSpatial\(/.test(mapJs) && /const recs=boxScopeRecs\(\);/.test(mapJs));
 ok('failed facet requests clear even after the chooser generation changes', /DS\.loadP=null;DS\.loading=false;DS\.index=null;\s*DS\.failed=\(gen===DS\.openGen\);/.test(mapJs));
+ok('year loads rebuild matched lines after track records arrive', /function refreshMatchedLines\(\)\{\s*if\(!S\.tracks\|\|!S\.cruiseAll\)return;\s*S\.tracksFC=filterCruise\(S\.allYears\?'all':S\.year\);\s*\}/.test(mapJs) && /function applyYearPack\(pack\)\{[\s\S]*?refreshMatchedLines\(\);/.test(mapJs) && /function goAllYears\(opt\)\{[\s\S]*?S\.trkRecs=recs;\s*settleAllYears\(loaded,missing,years\);\s*refreshMatchedLines\(\);/.test(mapJs) && /function retryFailedYears\(\)\{[\s\S]*?S\.trkRecs=recs;[\s\S]*?refreshMatchedLines\(\);/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
 ok('cruise lines index coverage 866 of 928', (() => {
   const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
@@ -1108,6 +1109,63 @@ async function browserSuite(base, switchOn) {
       preview: (document.querySelector('[data-ds-preview]')||{}).textContent||''
     })`);
     ok('reopening Datasets after a closed chooser facet failure starts a fresh fetch', staleFail && staleFail.loading === false && staleFail.failed === false && staleFail.loadP == null && staleFail.index === false && staleFail.chooser === false && !/Loading dataset filters/.test(staleFail.status) && recovered && recovered.loading === false && recovered.failed === false && recovered.index === true && recovered.chooser === true && recovered.retry === false && !/Loading dataset filters/.test(recovered.status) && !/Loading dataset filters/.test(recovered.preview), {staleFail, recovered});
+
+    const readLines = () => ev(`(() => {
+      const map = RV_MAP_PROTOTYPE.S.map;
+      const src = map && map.getSource('tracks');
+      const data = src && src.serialize ? src.serialize().data : null;
+      const feats = (RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features) || [];
+      const ships = [...new Set(feats.map(f => {
+        const rec = RV_MAP_PROTOTYPE.S.tracksRecs[f.properties.k];
+        return rec ? rec.v : '';
+      }).filter(Boolean))];
+      return {
+        year: RV_MAP_PROTOTYPE.S.year,
+        all: RV_MAP_PROTOTYPE.S.allYears,
+        ready: RV_MAP_PROTOTYPE.S.sources.year.state,
+        recs: (RV_MAP_PROTOTYPE.S.trkRecs || []).length,
+        cached: !!(RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.cruiseP),
+        lines: feats.length,
+        source: data && data.features ? data.features.length : 0,
+        rendered: map && map.getLayer('tracks') ? map.queryRenderedFeatures({layers:['tracks']}).length : 0,
+        ships: ships,
+        device: (RV_MAP_PROTOTYPE.DS.device || []).join(','),
+        trackShip: RV_MAP_PROTOTYPE.DS.trackShip || ''
+      };
+    })()`);
+    const applyCtd = async () => {
+      await ev('document.getElementById("mp-datasets").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-d-ctd")', 20000);
+      await ev('document.getElementById("mp-ds-d-ctd").click()');
+      await ev('document.getElementById("mp-ds-apply").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+    };
+
+    await nav('map.html?year=2024', 4000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.cruiseP && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.S.sources.year.state==="ready"');
+    await applyCtd();
+    await waitFor('RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+    const ctd2024 = await readLines();
+    await ev('RV_MAP_PROTOTYPE.goYear("2023",{history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.year==="2023" && RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.cruiseAll');
+    await sleep(400);
+    const ctdYearChange = await readLines();
+    ok('changing years with cached cruise lines keeps CTD matched lines', ctd2024 && ctd2024.cached && ctd2024.lines > 0 && ctd2024.source === ctd2024.lines && ctd2024.rendered > 0 && ctdYearChange && ctdYearChange.year === '2023' && ctdYearChange.ready === 'ready' && ctdYearChange.recs > 0 && ctdYearChange.cached && ctdYearChange.device === 'ctd' && ctdYearChange.lines > 0 && ctdYearChange.source === ctdYearChange.lines && ctdYearChange.rendered > 0, {ctd2024, ctdYearChange});
+
+    await ev('RV_MAP_PROTOTYPE.goAllYears({history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length>8000 && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0', 50000);
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.getLayer("tracks") && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 20000);
+    const ctdAllYears = await readLines();
+    ok('switching to All years with cached cruise lines keeps CTD matched lines', ctdAllYears && ctdAllYears.all === true && ctdAllYears.ready === 'ready' && ctdAllYears.cached && ctdAllYears.device === 'ctd' && ctdAllYears.lines > ctdYearChange.lines && ctdAllYears.source === ctdAllYears.lines && ctdAllYears.rendered > 0, {ctdYearChange, ctdAllYears});
+
+    await nav('map.html?year=2024&trackShip=MV-0110', 4000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.cruiseP && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.trackShip==="MV-0110"');
+    const ship2024 = await readLines();
+    await ev('RV_MAP_PROTOTYPE.goYear("2023",{history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.year==="2023" && RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.cruiseAll');
+    await sleep(400);
+    const shipYearChange = await readLines();
+    ok('changing years with cached cruise lines keeps Only this ship matched lines', ship2024 && ship2024.cached && ship2024.trackShip === 'MV-0110' && ship2024.lines > 0 && ship2024.ships.length === 1 && ship2024.ships[0] === 'MV-0110' && ship2024.rendered > 0 && shipYearChange && shipYearChange.year === '2023' && shipYearChange.cached && shipYearChange.trackShip === 'MV-0110' && shipYearChange.lines > 0 && shipYearChange.source === shipYearChange.lines && shipYearChange.ships.length === 1 && shipYearChange.ships[0] === 'MV-0110' && shipYearChange.rendered > 0, {ship2024, shipYearChange});
   }
 
   const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));
