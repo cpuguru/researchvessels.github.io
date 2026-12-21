@@ -1,6 +1,6 @@
 {
  "schema": "rv-schedules/0.1-draft",
- "preview_as_of": "2026-12-14",
+ "preview_as_of": "2026-12-21",
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "compilation_license": "CC BY 4.0",
@@ -40,25 +40,25 @@
   {
    "id": "r2r",
    "file": "data/sources/schedules/r2r_entries.json",
-   "retrieved": "2026-12-14T12:24:33Z",
+   "retrieved": "2026-12-21T12:25:58Z",
    "license_note": "license not stated by R2R; source credited",
-   "entries": 10307,
+   "entries": 10330,
    "unmatched": 0,
    "todo": null
   },
   {
    "id": "mfp",
    "file": "data/sources/schedules/mfp_entries.json",
-   "retrieved": "2026-12-14T13:52:45Z",
+   "retrieved": "2026-12-21T15:55:34Z",
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "entries": 620,
+   "entries": 629,
    "unmatched": 6,
    "todo": null
   },
   {
    "id": "wcvp",
    "file": "data/sources/schedules/wcvp_entries.json",
-   "retrieved": "2026-12-07T12:24:52Z",
+   "retrieved": "2026-12-21T12:27:36Z",
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
    "entries": 74,
    "unmatched": 1,
@@ -67,7 +67,7 @@
   {
    "id": "ecvp",
    "file": "data/sources/schedules/ecvp_entries.json",
-   "retrieved": "2026-12-07T13:20:07Z",
+   "retrieved": "2026-12-21T12:27:37Z",
    "license_note": "No reuse terms are stated by the East Coast Van Pool; source credited with link.",
    "entries": 0,
    "unmatched": 0,
@@ -76,7 +76,7 @@
   {
    "id": "datacite",
    "file": "data/sources/schedules/datacite_entries.json",
-   "retrieved": "2026-12-14T23:17:23Z",
+   "retrieved": "2026-12-21T12:27:26Z",
    "license_note": "license not stated by R2R; source credited",
    "entries": 53,
    "unmatched": 0,
@@ -95,7 +95,7 @@
      "last_modified": "Thu, 06 Aug 2026 12:31:54 GMT",
      "sha256": "f3bf0b48da5f58ef231de3705fcdf84d375ea240f509e98bb376f68d22f9839d",
      "bytes": 155263,
-     "retrieved": "2026-12-07T13:20:07Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-08-06T08:31:54",
      "pdf_creationdate": "2026-08-06T08:31:54"
@@ -106,7 +106,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:03:48 GMT",
      "sha256": "5d4fbad3ca06fbea01015730d11de4c2de859e601684113c7a3df5bed000aba9",
      "bytes": 155852,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:03:48",
      "pdf_creationdate": "2026-03-02T13:03:48"
@@ -117,7 +117,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:17:47 GMT",
      "sha256": "f1aeb436274bdd2dbe49e12e5851a369a0fe445bccf9315c91899d3d29910d55",
      "bytes": 173116,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:17:47",
      "pdf_creationdate": "2026-06-17T10:17:47"
@@ -128,7 +128,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:17:10 GMT",
      "sha256": "5ff173ca381a2fca7e1ec21c53ef9d6f67d2409c29680c2326d11537ccd77b0a",
      "bytes": 172888,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:17:10",
      "pdf_creationdate": "2026-06-17T10:17:10"
@@ -139,7 +139,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:59:38 GMT",
      "sha256": "9dfbc277349df22eea92888e09ae9f8c07f8a14e889220869ba94b6bf6264df4",
      "bytes": 154340,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:59:38",
      "pdf_creationdate": "2026-03-02T13:59:38"
@@ -150,7 +150,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:58:15 GMT",
      "sha256": "c211414359ecbac14328e5273c508c014ac9484a891eb1a93af4175350939c73",
      "bytes": 154229,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:58:15",
      "pdf_creationdate": "2026-03-02T13:58:15"
@@ -161,7 +161,7 @@
      "last_modified": "Thu, 06 Aug 2026 12:28:39 GMT",
      "sha256": "44d142dd219edcf0f220246cd0702e21861c5df16a3948d964da1f5d27a55ac3",
      "bytes": 154084,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-08-06T08:28:39",
      "pdf_creationdate": "2026-08-06T08:28:39"
@@ -172,7 +172,7 @@
      "last_modified": "Wed, 17 Jun 2026 15:20:46 GMT",
      "sha256": "37ff0cb86135deb03d91698d8bbd12486a5f95a3acee73d05eb6c91d8637d32d",
      "bytes": 154415,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:37Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T11:20:46",
      "pdf_creationdate": "2026-06-17T11:20:46"
@@ -183,7 +183,7 @@
      "last_modified": "Thu, 26 Mar 2026 16:19:41 GMT",
      "sha256": "a6bd8800b1b1c967d4b54ca32f5a7d9609e2e39f5dd56d974d89c6c466848a55",
      "bytes": 161353,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-26T12:19:41",
      "pdf_creationdate": "2026-03-26T12:19:41"
@@ -194,7 +194,7 @@
      "last_modified": "Thu, 26 Mar 2026 16:10:28 GMT",
      "sha256": "3a8820f39623f1ca450dda7484fc2863ae6775e8088c823ac758443c3d991c10",
      "bytes": 153570,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-26T12:10:28",
      "pdf_creationdate": "2026-03-26T12:10:28"
@@ -205,7 +205,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:08:14 GMT",
      "sha256": "e55803af0565fafbf5d3607ad973bf936759631d13bc7635c24d650f0f7380a9",
      "bytes": 155035,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:08:14",
      "pdf_creationdate": "2026-06-17T10:08:14"
@@ -216,7 +216,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:02:58 GMT",
      "sha256": "0a3657ba9a5bc964d08ad732ca5f7ac8f7c4f8ab52b0a70fac60059697a62bd9",
      "bytes": 154427,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:02:58",
      "pdf_creationdate": "2026-06-17T10:02:58"
@@ -227,7 +227,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:51:07 GMT",
      "sha256": "610b90462743a5fa1963daeaf789cdf31f332e631acd29ead9886c60f63c8623",
      "bytes": 155416,
-     "retrieved": "2026-12-07T13:20:08Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:51:07",
      "pdf_creationdate": "2026-03-02T13:51:07"
@@ -238,7 +238,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:44:10 GMT",
      "sha256": "b301273eb41b2b144847f2d64763d3db8d680e00661c7145567494eb537eb1b1",
      "bytes": 154079,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:44:10",
      "pdf_creationdate": "2026-03-02T13:44:10"
@@ -249,7 +249,7 @@
      "last_modified": "Thu, 26 Mar 2026 15:54:53 GMT",
      "sha256": "bb836cba659fb05a74f5eb15f9ea3071ad6666f9f12fc01d6f00bfe2af900790",
      "bytes": 156381,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-26T11:54:53",
      "pdf_creationdate": "2026-03-26T11:54:53"
@@ -260,7 +260,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:53:51 GMT",
      "sha256": "15f65029da152d965c69bad55dedf0c9fe3821a0dc80f9134927500da1496607",
      "bytes": 154120,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:53:51",
      "pdf_creationdate": "2026-03-02T13:53:51"
@@ -271,7 +271,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:32:12 GMT",
      "sha256": "9a03b7e45450dec9f8d42714a92f40a1b0cda6397cd79f3ce94a5096a53732f0",
      "bytes": 171621,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:32:12",
      "pdf_creationdate": "2026-06-17T10:32:12"
@@ -282,7 +282,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:29:36 GMT",
      "sha256": "af195b5eaefb1713874c259acec59af86673ca6872a3740c510cfa3b91f770c5",
      "bytes": 171282,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:29:36",
      "pdf_creationdate": "2026-06-17T10:29:36"
@@ -293,7 +293,7 @@
      "last_modified": "Thu, 26 Mar 2026 16:05:31 GMT",
      "sha256": "d18a004f310cfcfba81151e98229dcb50564652a9e80d7202907933654a5e64c",
      "bytes": 162945,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-26T12:05:31",
      "pdf_creationdate": "2026-03-26T12:05:31"
@@ -304,7 +304,7 @@
      "last_modified": "Mon, 02 Mar 2026 19:02:00 GMT",
      "sha256": "7225a13a8c1081d7a27ecf32d7d11aa2c1b157bce2993b9ec8eb7bd3e7ced7e5",
      "bytes": 154302,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T14:02:00",
      "pdf_creationdate": "2026-03-02T14:02:00"
@@ -315,7 +315,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:26:07 GMT",
      "sha256": "1911ab2c9eee9ebf6c8f9cdce67e62820253b9dcf162d38c11aa6c41499e6fe7",
      "bytes": 153912,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:38Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:26:07",
      "pdf_creationdate": "2026-06-17T10:26:07"
@@ -326,7 +326,7 @@
      "last_modified": "Wed, 17 Jun 2026 14:26:47 GMT",
      "sha256": "27a1c209ba2ad1eaa3429a8b9ff617b2fe58f4f1a251db093220fd9c8ddf4b08",
      "bytes": 154220,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:39Z",
      "status": 200,
      "pdf_moddate": "2026-06-17T10:26:47",
      "pdf_creationdate": "2026-06-17T10:26:47"
@@ -337,7 +337,7 @@
      "last_modified": "Mon, 10 Feb 2025 17:36:24 GMT",
      "sha256": "4a6cf462ef5e414106809111d2b956beb3cec26580936fea08decd5d5a48e702",
      "bytes": 92154,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:39Z",
      "status": 200,
      "pdf_moddate": "2025-02-10T12:36:23",
      "pdf_creationdate": "2025-02-10T12:36:23"
@@ -348,7 +348,7 @@
      "last_modified": "Fri, 07 Feb 2025 19:39:20 GMT",
      "sha256": "2479d65436e0c93e4fe9b8d46d6539f5f95f330114dbf4743e862bbe4e12bc6c",
      "bytes": 89745,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:39Z",
      "status": 200,
      "pdf_moddate": "2025-02-07T14:39:18",
      "pdf_creationdate": "2025-02-07T14:39:18"
@@ -359,7 +359,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:26:46 GMT",
      "sha256": "a0ab91974a3c23f3b1b03c76f446926056110c0c1366b3c89c58e7b79bc09a8a",
      "bytes": 156128,
-     "retrieved": "2026-12-07T13:20:09Z",
+     "retrieved": "2026-12-21T12:27:39Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:26:46",
      "pdf_creationdate": "2026-03-02T13:26:46"
@@ -370,7 +370,7 @@
      "last_modified": "Mon, 02 Mar 2026 18:17:59 GMT",
      "sha256": "bb2db70cf9d62bb9761a3e478b124f887327c2204ce5f709c72f26b16abe439e",
      "bytes": 153164,
-     "retrieved": "2026-12-07T13:20:10Z",
+     "retrieved": "2026-12-21T12:27:39Z",
      "status": 200,
      "pdf_moddate": "2026-03-02T13:17:59",
      "pdf_creationdate": "2026-03-02T13:17:59"
@@ -379,32 +379,32 @@
   }
  ],
  "counts": {
-  "entries": 10563,
+  "entries": 10592,
   "years": 74,
   "ships": 63,
   "vans": 7,
   "unmatched": 7,
-  "merged": 491,
+  "merged": 494,
   "by_asset_type": {
-   "ship": 10490,
+   "ship": 10519,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9239,
+   "cruise": 9264,
    "transit": 978,
    "deployment": 59,
    "van_transport": 13,
    "van_storage": 1,
-   "maintenance": 118,
+   "maintenance": 122,
    "standby": 120,
    "shipyard": 32,
    "port_period": 3
   },
   "by_status": {
-   "completed": 10396,
+   "completed": 10432,
    "confirmed": 42,
-   "planned": 122,
-   "cancelled": 3
+   "planned": 109,
+   "cancelled": 9
   }
  },
  "years": [
@@ -995,19 +995,19 @@
   },
   {
    "year": "2026",
-   "n": 436,
+   "n": 457,
    "file": "data/schedules/2026.json",
    "by_asset_type": {
-    "ship": 430,
+    "ship": 451,
     "van": 6
    }
   },
   {
    "year": "2027",
-   "n": 132,
+   "n": 140,
    "file": "data/schedules/2027.json",
    "by_asset_type": {
-    "ship": 132
+    "ship": 140
    }
   }
  ],
@@ -1248,7 +1248,7 @@
      "id": "mfp:unols:5443",
      "start": "2026-11-17T07:00:00Z",
      "end": "2026-12-15T07:00:00Z",
-     "status": "confirmed",
+     "status": "completed",
      "entry_kind": "cruise",
      "title": "Hydro S - 2026 23of24"
     },
@@ -1306,14 +1306,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:Out of Service:MV-0112:maintenance",
-     "start": "2026-12-17",
-     "end": "2026-12-17",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": "Out of Service"
-    },
-    {
      "id": "mfp:unols:7505",
      "start": "2027-02-22T07:00:00Z",
      "end": "2027-03-12T07:00:00Z",
@@ -1356,10 +1348,18 @@
    ],
    "recent": [
     {
-     "id": "mfp:unols:7705",
-     "start": "2026-12-11",
+     "id": "mfp:unols:Out of Service:MV-0112:maintenance",
+     "start": "2026-12-17",
      "end": "2026-12-17",
-     "status": "confirmed",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": "Out of Service"
+    },
+    {
+     "id": "mfp:unols:7705",
+     "start": "2026-12-11T17:45:00Z",
+     "end": "2026-12-16T21:00:00Z",
+     "status": "completed",
      "entry_kind": "transit",
      "title": "Transit Cruise"
     },
@@ -1394,14 +1394,6 @@
      "status": "completed",
      "entry_kind": "transit",
      "title": "Transit Cruise"
-    },
-    {
-     "id": "r2r:AT53-02",
-     "start": "2026-08-27",
-     "end": "2026-09-18",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Collaborative Research: Drivers and Dynamics of Methane Seepage Along the US Atlantic Margin"
     }
    ]
   },
@@ -1527,7 +1519,7 @@
    ]
   },
   "MV-0152": {
-   "n": 416,
+   "n": 434,
    "years": [
     "2010",
     "2011",
@@ -1549,6 +1541,14 @@
    ],
    "next": [],
    "recent": [
+    {
+     "id": "r2r:BH26-21",
+     "start": "2026-11-12",
+     "end": "2026-11-12",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Meteorological Buoy Recovery"
+    },
     {
      "id": "mfp:unols:2026-11-07:MV-0152:standby",
      "start": "2026-11-07",
@@ -1585,14 +1585,6 @@
      "id": "mfp:unols:2026-10-25:MV-0152:standby",
      "start": "2026-10-25",
      "end": "2026-10-25",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-10-17:MV-0152:standby",
-     "start": "2026-10-17",
-     "end": "2026-10-17",
      "status": "completed",
      "entry_kind": "standby",
      "title": null
@@ -1894,14 +1886,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-19:MV-0309:standby",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:5653",
      "start": "2027-02-01T07:00:00Z",
      "end": "2027-02-26T07:00:00Z",
@@ -1944,6 +1928,14 @@
    ],
    "recent": [
     {
+     "id": "mfp:unols:2026-12-19:MV-0309:standby",
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
      "id": "mfp:unols:2026-12-07:MV-0309:maintenance",
      "start": "2026-12-07",
      "end": "2026-12-07",
@@ -1981,14 +1973,6 @@
      "end": "2026-11-16",
      "status": "completed",
      "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-11-14:MV-0309:standby",
-     "start": "2026-11-14",
-     "end": "2026-11-14",
-     "status": "completed",
-     "entry_kind": "standby",
      "title": null
     }
    ]
@@ -2185,14 +2169,6 @@
    ],
    "next": [
     {
-     "id": "mfp:noaa:2026-12-19:MV-0316:shipyard",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "status": "planned",
-     "entry_kind": "shipyard",
-     "title": null
-    },
-    {
      "id": "mfp:noaa:HSRR:MV-0316:cruise",
      "start": "2027-03-16",
      "end": "2027-03-25",
@@ -2210,6 +2186,14 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:noaa:2026-12-19:MV-0316:shipyard",
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": null
+    },
     {
      "id": "mfp:noaa:1198",
      "start": "2022-02-22T00:00:00Z",
@@ -2461,7 +2445,7 @@
    ]
   },
   "MV-0423": {
-   "n": 362,
+   "n": 363,
    "years": [
     "2006",
     "2007",
@@ -2488,14 +2472,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-19:MV-0423:standby",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:2027-01-04:MV-0423:shipyard",
      "start": "2027-01-04",
      "end": "2027-01-26",
@@ -2521,6 +2497,14 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-19:MV-0423:standby",
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-11-30:MV-0423:maintenance",
      "start": "2026-11-30",
@@ -2557,14 +2541,6 @@
      "id": "mfp:unols:2026-10-23:MV-0423:standby",
      "start": "2026-10-23",
      "end": "2026-10-23",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-10-05:MV-0423:standby",
-     "start": "2026-10-05",
-     "end": "2026-10-05",
      "status": "completed",
      "entry_kind": "standby",
      "title": null
@@ -2672,7 +2648,7 @@
    ]
   },
   "MV-0524": {
-   "n": 518,
+   "n": 521,
    "years": [
     "2002",
     "2003",
@@ -2698,7 +2674,8 @@
     "2023",
     "2024",
     "2025",
-    "2026"
+    "2026",
+    "2027"
    ],
    "next": [
     {
@@ -2708,6 +2685,30 @@
      "status": "planned",
      "entry_kind": "standby",
      "title": null
+    },
+    {
+     "id": "mfp:unols:7468",
+     "start": "2027-01-01T10:00:00Z",
+     "end": "2027-01-31T10:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "HOT1/27 (HOT371)"
+    },
+    {
+     "id": "mfp:unols:7627",
+     "start": "2027-02-12T10:00:00Z",
+     "end": "2027-02-28T10:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SUPER El Ni\u00f1o 2"
+    },
+    {
+     "id": "mfp:unols:7476",
+     "start": "2027-08-01T10:00:00Z",
+     "end": "2027-08-31T10:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "HOT8/27 (HOT378)"
     }
    ],
    "recent": [
@@ -3857,14 +3858,6 @@
    ],
    "next": [
     {
-     "id": "mfp:noaa:2026-12-19:MV-0764:shipyard",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "status": "planned",
-     "entry_kind": "shipyard",
-     "title": null
-    },
-    {
      "id": "mfp:noaa:ORT:MV-0764:cruise",
      "start": "2027-01-25",
      "end": "2027-01-30",
@@ -3881,10 +3874,19 @@
      "title": "PacMAPPS: Marianas Cetaceans"
     }
    ],
-   "recent": []
+   "recent": [
+    {
+     "id": "mfp:noaa:2026-12-19:MV-0764:shipyard",
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": null
+    }
+   ]
   },
   "MV-0789": {
-   "n": 564,
+   "n": 565,
    "years": [
     "2007",
     "2008",
@@ -3940,6 +3942,14 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Phytoplankton Ecology at Fronts"
+    },
+    {
+     "id": "mfp:unols:6652",
+     "start": "2027-04-10T06:00:00Z",
+     "end": "2027-05-22T06:00:00Z",
+     "status": "cancelled",
+     "entry_kind": "cruise",
+     "title": "LoTSHMiR 2027 Spring"
     },
     {
      "id": "mfp:unols:6344",
@@ -4002,7 +4012,7 @@
    ]
   },
   "MV-0812": {
-   "n": 361,
+   "n": 362,
    "years": [
     "2009",
     "2010",
@@ -4025,6 +4035,14 @@
    ],
    "next": [],
    "recent": [
+    {
+     "id": "r2r:PS2709",
+     "start": "2026-12-01",
+     "end": "2026-12-02",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "BlueBoatTchain"
+    },
     {
      "id": "r2r:PS2707",
      "start": "2026-11-02",
@@ -4064,14 +4082,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Filostrat_EDU"
-    },
-    {
-     "id": "r2r:PS2701",
-     "start": "2026-07-04",
-     "end": "2026-07-14",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "DEPR2"
     }
    ]
   },
@@ -4315,25 +4325,24 @@
     "2025",
     "2026"
    ],
-   "next": [
-    {
-     "id": "mfp:unols:2026-12-15:MV-0890:maintenance",
-     "start": "2026-12-15",
-     "end": "2026-12-15",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": null
-    },
+   "next": [],
+   "recent": [
     {
      "id": "mfp:unols:2026-12-19:MV-0890:standby",
      "start": "2026-12-19",
      "end": "2026-12-19",
-     "status": "planned",
+     "status": "completed",
      "entry_kind": "standby",
      "title": null
-    }
-   ],
-   "recent": [
+    },
+    {
+     "id": "mfp:unols:2026-12-15:MV-0890:maintenance",
+     "start": "2026-12-15",
+     "end": "2026-12-15",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-11-30:MV-0890:maintenance",
      "start": "2026-11-30",
@@ -4364,22 +4373,6 @@
      "end": "2026-11-03",
      "status": "completed",
      "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:In-port Science Day:MV-0890:cruise",
-     "start": "2026-11-02",
-     "end": "2026-11-02",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "In-port Science Day"
-    },
-    {
-     "id": "mfp:unols:2026-10-31:MV-0890:standby",
-     "start": "2026-10-31",
-     "end": "2026-10-31",
-     "status": "completed",
-     "entry_kind": "standby",
      "title": null
     }
    ]
@@ -4422,22 +4415,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:686",
-     "start": "2026-12-16T08:00:00Z",
-     "end": "2027-01-01T08:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "GTJ_OBS 2 of 2 cruises"
-    },
-    {
-     "id": "mfp:unols:2026-12-20:MV-0893:standby",
-     "start": "2026-12-20",
-     "end": "2026-12-20",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:7318",
      "start": "2027-01-10",
      "end": "2027-01-24",
@@ -4468,9 +4445,41 @@
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
+    },
+    {
+     "id": "mfp:unols:1683",
+     "start": "2027-04-01T06:00:00Z",
+     "end": "2027-04-30T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "CCE-LTER IV - process 3"
+    },
+    {
+     "id": "mfp:unols:2027-05-01:MV-0893:maintenance",
+     "start": "2027-05-01",
+     "end": "2027-05-01",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-20:MV-0893:standby",
+     "start": "2026-12-20",
+     "end": "2026-12-20",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:ACO:MV-0893:cruise",
+     "start": "2026-12-10T03:24:00Z",
+     "end": "2026-12-15T19:48:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "ACO"
+    },
     {
      "id": "mfp:unols:2026-12-06:MV-0893:maintenance",
      "start": "2026-12-06",
@@ -4502,22 +4511,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "CA Seabed 3"
-    },
-    {
-     "id": "mfp:unols:2026-08-20:MV-0893:maintenance",
-     "start": "2026-08-20",
-     "end": "2026-08-20",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "r2r:RR2607",
-     "start": "2026-08-09",
-     "end": "2026-08-19",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "RCA Operations and Maintenace Cruise"
     }
    ]
   },
@@ -4613,7 +4606,7 @@
    ]
   },
   "MV-0913": {
-   "n": 200,
+   "n": 203,
    "years": [
     "2016",
     "2017",
@@ -4629,14 +4622,6 @@
     "2027"
    ],
    "next": [
-    {
-     "id": "mfp:unols:2026-12-16:MV-0913:maintenance",
-     "start": "2026-12-16",
-     "end": "2026-12-16",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": null
-    },
     {
      "id": "mfp:unols:2027-01-20:MV-0913:maintenance",
      "start": "2027-01-20",
@@ -4671,14 +4656,38 @@
     },
     {
      "id": "mfp:unols:7496",
-     "start": "2027-03-30",
-     "end": "2027-04-03",
+     "start": "2027-03-24",
+     "end": "2027-03-28",
      "status": "confirmed",
      "entry_kind": "transit",
      "title": "Transit Cruise"
+    },
+    {
+     "id": "mfp:unols:2027-04-04:MV-0913:maintenance",
+     "start": "2027-04-04",
+     "end": "2027-04-04",
+     "status": "cancelled",
+     "entry_kind": "maintenance",
+     "title": null
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:GTJ_OBS 2 of 2 cruises:MV-0913:cruise",
+     "start": "2026-12-18T22:00:00Z",
+     "end": "2027-01-17",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "GTJ_OBS 2 of 2 cruises"
+    },
+    {
+     "id": "mfp:unols:2026-12-16:MV-0913:maintenance",
+     "start": "2026-12-16",
+     "end": "2026-12-16",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
     {
      "id": "mfp:unols:7327",
      "start": "2026-11-13T18:30:00Z",
@@ -4710,22 +4719,6 @@
      "status": "completed",
      "entry_kind": "maintenance",
      "title": "General Upkeep and Outfitting"
-    },
-    {
-     "id": "r2r:SR2615",
-     "start": "2026-10-05",
-     "end": "2026-10-09",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Transit Cruise"
-    },
-    {
-     "id": "r2r:SR2613",
-     "start": "2026-09-29",
-     "end": "2026-10-02",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Transit Cruise"
     }
    ]
   },
@@ -4754,26 +4747,10 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-14:MV-0923:standby",
-     "start": "2026-12-14",
-     "end": "2026-12-14",
-     "status": "confirmed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-12-19:MV-0923:standby",
-     "start": "2026-12-19",
-     "end": "2026-12-19",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:2026-12-21:MV-0923:maintenance",
      "start": "2026-12-21",
      "end": "2026-12-21",
-     "status": "planned",
+     "status": "confirmed",
      "entry_kind": "maintenance",
      "title": null
     },
@@ -4800,9 +4777,41 @@
      "status": "planned",
      "entry_kind": "shipyard",
      "title": null
+    },
+    {
+     "id": "mfp:unols:7320",
+     "start": "2027-03-07T07:00:00Z",
+     "end": "2027-04-26T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "TEAL-SHIPS 8"
+    },
+    {
+     "id": "mfp:unols:7328",
+     "start": "2027-05-19T06:00:00Z",
+     "end": "2027-06-11T06:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SSU REU 2027"
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-19:MV-0923:standby",
+     "start": "2026-12-19",
+     "end": "2026-12-19",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2026-12-14:MV-0923:standby",
+     "start": "2026-12-14",
+     "end": "2026-12-14",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-12:MV-0923:standby",
      "start": "2026-12-12",
@@ -4834,27 +4843,11 @@
      "status": "completed",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "mfp:unols:2026-11-18:MV-0923:maintenance",
-     "start": "2026-11-18",
-     "end": "2026-11-18",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-11-14:MV-0923:standby",
-     "start": "2026-11-14",
-     "end": "2026-11-14",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
     }
    ]
   },
   "MV-0988": {
-   "n": 189,
+   "n": 190,
    "years": [
     "2014",
     "2015",
@@ -4900,22 +4893,22 @@
      "id": "mfp:unols:2027-03-09:MV-0988:standby",
      "start": "2027-03-09",
      "end": "2027-03-09",
-     "status": "planned",
+     "status": "cancelled",
      "entry_kind": "standby",
      "title": null
     },
     {
      "id": "mfp:unols:7790",
-     "start": "2027-03-15",
-     "end": "2027-03-22",
+     "start": "2027-03-09",
+     "end": "2027-03-16",
      "status": "confirmed",
      "entry_kind": "transit",
      "title": "Transit Cruise"
     },
     {
-     "id": "mfp:unols:2027-03-24:MV-0988:maintenance",
-     "start": "2027-03-24",
-     "end": "2027-03-24",
+     "id": "mfp:unols:2027-03-17:MV-0988:maintenance",
+     "start": "2027-03-17",
+     "end": "2027-03-17",
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
@@ -5020,14 +5013,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-17:MV-1063:maintenance",
-     "start": "2026-12-17",
-     "end": "2026-12-17",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": null
-    },
-    {
      "id": "mfp:unols:2026-12-23:MV-1063:standby",
      "start": "2026-12-23",
      "end": "2026-12-23",
@@ -5066,14 +5051,30 @@
      "status": "cancelled",
      "entry_kind": "transit",
      "title": "Transit Cruise"
+    },
+    {
+     "id": "mfp:unols:7788",
+     "start": "2027-04-19",
+     "end": "2027-04-27",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Outreach"
     }
    ],
    "recent": [
     {
+     "id": "mfp:unols:2026-12-17:MV-1063:maintenance",
+     "start": "2026-12-17",
+     "end": "2026-12-17",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
      "id": "mfp:unols:Inspection:MV-1063:maintenance",
      "start": "2026-12-13",
      "end": "2026-12-14",
-     "status": "confirmed",
+     "status": "completed",
      "entry_kind": "maintenance",
      "title": "Inspection"
     },
@@ -5108,14 +5109,6 @@
      "status": "completed",
      "entry_kind": "transit",
      "title": "Transit Cruise"
-    },
-    {
-     "id": "mfp:unols:2026-08-03:MV-1063:standby",
-     "start": "2026-08-03",
-     "end": "2026-08-03",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
     }
    ]
   },
