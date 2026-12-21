@@ -671,13 +671,14 @@
         },
         {
           "title": "OceanGliders",
-          "url": "https://www.oceangliders.org/",
+          "url": "https://oceangliders.github.io/",
           "region": "Global",
           "desc": "International glider community and task teams under the Global Ocean Observing System",
           "check": {
             "result": "live",
             "status": 200,
-            "date": "2026-11-26"
+            "date": "2026-12-21",
+            "old_url": "https://www.oceangliders.org/"
           }
         },
         {
@@ -1714,17 +1715,6 @@
     {
       "group": "Vessel tracking",
       "items": [
-        {
-          "title": "MarineTraffic",
-          "url": "https://www.marinetraffic.com/",
-          "region": "Global",
-          "desc": "Commercial global AIS ship-tracking platform",
-          "check": {
-            "result": "live",
-            "status": 200,
-            "date": "2026-11-19"
-          }
-        },
         {
           "title": "VesselFinder",
           "url": "https://www.vesselfinder.com/",
