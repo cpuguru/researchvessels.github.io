@@ -3,7 +3,7 @@
    source of truth: researchvessels.org, oceandata.org, macrofirm.org, oceanbytes.org) or ends with "." + one of them.
    Exact-or-dot-suffix match only, so evil-oceandata.org and oceandata.org.evil.com are external.
    External http(s) links get target="_blank" and the rel token noopener (existing tokens such as "license"
-   or "nofollow" are kept), plus visually hidden "(opens in new tab)" text for screen readers (or a suffix on an
+   or "nofollow" are kept), plus visually hidden "(opens in a new tab)" text for screen readers (or a suffix on an
    existing aria-label). Internal links get none of that; target="_blank" on an internal link is removed, and any
    marks this script added earlier are undone if a link's href turns internal. Relative, #anchor, mailto:, tel:,
    javascript:, blob: and data: links are left alone. Opt-outs: data-rv-same-tab (never new tab) and
@@ -12,7 +12,7 @@
 (function(){
   'use strict';
   var FALLBACK_DOMAINS=['researchvessels.org','oceandata.org','macrofirm.org','oceanbytes.org'];
-  var SR_CLASS='rv-newtab-sr',SR_TEXT=' (opens in new tab)',MARK='data-rv-ext';
+  var SR_CLASS='rv-newtab-sr',SR_TEXT=' (opens in a new tab)',SR_TEXT_OLD=' (opens in new tab)',MARK='data-rv-ext';
   function domains(){var R=window.RV;return R&&Array.isArray(R.INTERNAL_DOMAINS)&&R.INTERNAL_DOMAINS.length?R.INTERNAL_DOMAINS:FALLBACK_DOMAINS}
   function norm(h){return String(h||'').toLowerCase().replace(/\.$/,'')}
   function isInternalHost(host){
@@ -34,8 +34,14 @@
   function relTokens(a){return String(a.getAttribute('rel')||'').split(/\s+/).filter(Boolean)}
   function addHint(a){
     var lbl=a.getAttribute('aria-label');
-    if(lbl!=null){if(!/new tab/i.test(lbl)){a.setAttribute('aria-label',lbl+SR_TEXT);a.setAttribute('data-rv-ext-label','')}return}
-    if(a.querySelector('.'+SR_CLASS))return;
+    if(lbl!=null){
+      /* Rewrite a previous "(opens in new tab)" suffix. Append the hint only when the label does not already mention a new tab. */
+      if(lbl.slice(-SR_TEXT_OLD.length)===SR_TEXT_OLD)a.setAttribute('aria-label',lbl.slice(0,-SR_TEXT_OLD.length)+SR_TEXT);
+      else if(!/new tab/i.test(lbl)){a.setAttribute('aria-label',lbl+SR_TEXT);a.setAttribute('data-rv-ext-label','')}
+      return;
+    }
+    var nodes=a.querySelectorAll('.'+SR_CLASS);
+    if(nodes.length){for(var i=0;i<nodes.length;i++)if(nodes[i].textContent!==SR_TEXT)nodes[i].textContent=SR_TEXT;return}
     var sp=document.createElement('span');sp.className='visually-hidden '+SR_CLASS;sp.textContent=SR_TEXT;a.appendChild(sp);
   }
   function unmark(a){

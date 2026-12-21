@@ -135,7 +135,7 @@ const wrap=(name,pass,info)=>{bok(name,pass,info);ok(name,pass,info)};
 const read=`()=>{
   const box=document.getElementById('eq-underway');
   const adcp=document.getElementById('eq-adcp');
-  const clean=s=>String(s||'').replace(/ \\(opens in new tab\\)/g,'');
+  const clean=s=>String(s||'').replace(/ \\(opens in a new tab\\)/g,'');
   const cats=[...document.querySelectorAll('#eq-underway [data-uw-cat]')].map(el=>el.getAttribute('data-uw-cat'));
   const current=[...document.querySelectorAll('#eq-underway [data-uw-item][data-uw-status="current"]')].map(el=>({
     cat:el.getAttribute('data-uw-item-cat'),

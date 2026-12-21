@@ -24,7 +24,7 @@ ok('guide OceanBytes card matches the technician card pattern',
   &&tech.includes('href="https://oceanbytes.org/equipment-index/"'));
 ok('guide OceanBytes links stay in the same tab',
   !/href="https:\/\/oceanbytes\.org\/[^"]*"[^>]*target=/.test(guide)
-  &&!/href="https:\/\/oceanbytes\.org\/[^"]*"[^>]*>[\s\S]{0,80}opens in new tab/.test(guide));
+  &&!/href="https:\/\/oceanbytes\.org\/[^"]*"[^>]*>[\s\S]{0,80}opens in (?:a )?new tab/.test(guide));
 
 const ship=(resJson.research_links||[]).find(g=>g&&g.group==='Shipboard technology');
 const ob=ship&&Array.isArray(ship.items)?ship.items.find(i=>i&&i.url==='https://oceanbytes.org/'):null;

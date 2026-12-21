@@ -88,7 +88,7 @@ ok('archive_links.json matches the generated script and cites only https sources
   {bad,problems,omitted:omittedTypes,unols:unols.length});
 
 const read=`()=>{
-  const clean=s=>String(s||'').replace(/ \\(opens in new tab\\)/g,'').trim();
+  const clean=s=>String(s||'').replace(/ \\(opens in a new tab\\)/g,'').trim();
   const rows=[...document.querySelectorAll('#eq-public [data-archive]')].map(el=>{
     const links=[...el.querySelectorAll('a')].map(a=>({
       href:a.getAttribute('href'),
