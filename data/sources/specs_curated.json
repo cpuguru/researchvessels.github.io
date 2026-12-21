@@ -8507,7 +8507,7 @@
     "loa_m": {
      "value": 38.1,
      "unit": "m",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Length: | 125 feet (LOA)",
      "published": {
       "text": "Length: | 125 feet (LOA)",
@@ -8524,7 +8524,7 @@
     "beam_m": {
      "value": 9.754,
      "unit": "m",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Beam: | 32 feet",
      "published": {
       "text": "Beam: | 32 feet",
@@ -8541,7 +8541,7 @@
     "displacement_t": {
      "value": 707.17,
      "unit": "t",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Displacement: | 696 long tons",
      "published": {
       "text": "Displacement: | 696 long tons",
@@ -8558,7 +8558,7 @@
     "range_km": {
      "value": 7963.6,
      "unit": "km",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Range: | 4,300 nm @ 8.5 knots",
      "published": {
       "text": "Range: | 4,300 nm @ 8.5 knots",
@@ -8575,7 +8575,7 @@
     "crew_count": {
      "value": 5,
      "unit": null,
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Crew: | 5 persons",
      "published": {
       "text": "Crew: | 5 persons",
@@ -8592,7 +8592,7 @@
     "bow_thruster_hp": {
      "value": 155,
      "unit": "hp",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Bow thruster: | 155 hp trainable",
      "published": {
       "text": "Bow thruster: | 155 hp trainable",
@@ -8609,7 +8609,7 @@
     "fuel_capacity_l": {
      "value": 94635,
      "unit": "L",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Fuel capacity: | 25,000 gallons",
      "published": {
       "text": "Fuel capacity: | 25,000 gallons",
@@ -8626,7 +8626,7 @@
     "draft_m": {
      "value": 2.896,
      "unit": "m",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Draft (maximum): | 9.5 feet",
      "published": {
       "text": "Draft (maximum): | 9.5 feet",
@@ -8643,7 +8643,7 @@
     "fuel_capacity_m3": {
      "value": 94.64,
      "unit": "m3",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Fuel capacity: | 25,000 gallons",
      "published": {
       "text": "Fuel capacity: | 25,000 gallons",
@@ -8660,7 +8660,7 @@
     "call_sign": {
      "value": "WSQ2674",
      "unit": null,
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "call sign: | WSQ 2674",
      "published": {
       "text": "call sign: | WSQ 2674",
@@ -8677,7 +8677,7 @@
     "draft_max_m": {
      "value": 2.896,
      "unit": "m",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Draft (maximum): 9.5 feet",
      "published": {
       "text": "Draft (maximum): 9.5 feet",
@@ -8719,7 +8719,7 @@
       {
        "value": 85,
        "unit": null,
-       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
        "published_text": "Gross tonnage: 85 tons (Registered)",
        "as_of": "2026-12-05"
       }
@@ -8728,7 +8728,7 @@
     "speed_cruise_kn": {
      "value": 8,
      "unit": "kn",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Speed, cruising: 8.0 knots (use for planning transits)",
      "published": {
       "text": "Speed, cruising: 8.0 knots (use for planning transits)",
@@ -8754,7 +8754,7 @@
     "endurance_days": {
      "value": 14,
      "unit": "day",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Endurance: 14 days @ max RPM (limited by fuel)",
      "published": {
       "text": "Endurance: 14 days @ max RPM (limited by fuel)",
@@ -8771,7 +8771,7 @@
       {
        "value": 21,
        "unit": "day",
-       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
        "published_text": "Endurance: 21 days (limited by provisions)",
        "as_of": "2026-12-05"
       }
@@ -8780,7 +8780,7 @@
     "endurance_limited_by": {
      "value": "14 days at max RPM (limited by fuel); 21 days limited by provisions",
      "unit": null,
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Endurance: 21 days (limited by provisions); Endurance: 14 days @ max RPM (limited by fuel)",
      "published": {
       "text": "Endurance: 21 days (limited by provisions); Endurance: 14 days @ max RPM (limited by fuel)",
@@ -8797,7 +8797,7 @@
       {
        "value": 21,
        "unit": "day",
-       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
        "published_text": "Endurance: 21 days (limited by provisions)",
        "as_of": "2026-12-05"
       }
@@ -8806,7 +8806,7 @@
     "fuel_consumption_l_per_day": {
      "value": 3180,
      "unit": "L/day",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Fuel consumption: 840 gallons / day (average)",
      "published": {
       "text": "Fuel consumption: 840 gallons / day (average)",
@@ -8830,7 +8830,7 @@
       {
        "value": 5110,
        "unit": "L/day",
-       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
        "published_text": "Fuel consumption: 1,350 gallons / day (max RPM)",
        "as_of": "2026-12-05"
       }
@@ -8839,7 +8839,7 @@
     "freeboard_m": {
      "value": 0.305,
      "unit": "m",
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Freeboard: 1 foot",
      "published": {
       "text": "Freeboard: 1 foot",
@@ -8881,7 +8881,7 @@
       {
        "value": 8,
        "unit": "kn",
-       "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+       "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
        "published_text": "Speed, cruising: 8.0 knots",
        "as_of": "2026-12-05"
       }
@@ -8890,7 +8890,7 @@
     "propulsion_type": {
      "value": "Dual fixed-pitch propellers",
      "unit": null,
-     "source_url": "http://scripps.ucsd.edu/ships/sproul/specifications",
+     "source_url": "https://scripps.ucsd.edu/ships/sproul/specifications",
      "published_text": "Propulsion: Dual fixed-pitch propellers",
      "published": {
       "text": "Propulsion: Dual fixed-pitch propellers",
