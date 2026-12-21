@@ -308,6 +308,7 @@ ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source'
 ok('zero dataset matches wait for year readiness and a finished area scan', /function datasetScopePending\(/.test(mapJs) && /pending\.kind!=='partial'/.test(mapJs) && /boxScanPending\(/.test(mapJs) && /S\.boxResult\.counting\|\|!S\.boxResult\.ready/.test(mapJs));
 ok('pending dataset opens check the open generation before applying a captured link', /const gen=\+\+DS\.openGen;/.test(mapJs) && /if\(gen!==DS\.openGen\)return;/.test(mapJs) && /function afterRestrictionChange\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function onPopState\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function closeChooser\(focusLaunch\)\{\s*DS\.openGen\+\+/.test(mapJs));
 ok('chooser preview counts the draft selection', /scopeStats\(DS\.chooser&&DS\.draft\?DS\.draft:null\)/.test(mapJs) && /function recMatch\(rec,sel\)/.test(mapJs));
+ok('rejected link drafts skip only the blocked map guard', /function draftLinkBlocked\(\)\{\s*return !!\(DS\.blocked&&!\(DS\.chooser&&DS\.kind==='bad-ds'\)\);\s*\}/.test(mapJs) && /function recMatch\(rec,sel\)\{\s*if\(!rec\)return false;\s*if\(sel\)\{\s*if\(draftLinkBlocked\(\)\|\|DS\.shipUnknown\|\|DS\.yearHold\|\|DS\.yearBad\)return false;/.test(mapJs) && /function recScope\(rec\)\{\s*if\(!rec\)return false;\s*if\(draftLinkBlocked\(\)\|\|DS\.shipUnknown\|\|DS\.yearHold\|\|DS\.yearBad\)return false;/.test(mapJs) && /function tracksWithheld\(\)\{return !!\(DS\.blocked\|\|DS\.shipUnknown\|\|DS\.yearHold\|\|DS\.yearBad\|\|\(datasetActive\(\)&&!DS\.index\)\)\}/.test(mapJs));
 ok('repaired dataset writes drop every ds parameter', /function datasetToken\(tok\)/.test(mapJs) && /\(dropDs\|\|writeDs\)&&datasetToken\(tok\)/.test(mapJs) && /if\(!same\|\|wasBlocked\)commitQuery\(\{history:'push',writeDs:true\}\)/.test(mapJs));
 ok('area preview counts use unfiltered box tracks', /allRows:\[\]/.test(mapJs) && /function boxScopeRecs\(/.test(mapJs) && /function addBoxSpatial\(/.test(mapJs) && /const recs=boxScopeRecs\(\);/.test(mapJs));
 ok('failed facet requests clear even after the chooser generation changes', /DS\.loadP=null;DS\.loading=false;DS\.index=null;\s*DS\.failed=\(gen===DS\.openGen\);/.test(mapJs));
@@ -1050,6 +1051,37 @@ async function browserSuite(base, switchOn) {
       draft: (RV_MAP_PROTOTYPE.DS.draft && RV_MAP_PROTOTYPE.DS.draft.device || []).join(',')
     })`);
     ok('an empty chooser draft previews the unfiltered result', emptyDraft && emptyDraft.committed === 'xbt' && emptyDraft.draft === '' && emptyDraft.recs === 0 && emptyDraft.preview === beforeDraft.preview && emptyDraft.previewFn === beforeDraft.preview && !/No cruise tracks match these filters\./.test(emptyDraft.preview), {before: beforeDraft.preview, emptyDraft});
+
+    await nav('map.html?year=2018&dsFoo=bad', 3000);
+    await waitFor('document.getElementById("mp-ds-edit") && RV_MAP_PROTOTYPE.S.trkRecs');
+    const badDraftOpen = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,kind:RV_MAP_PROTOTYPE.DS.kind||''})`);
+    await ev('document.getElementById("mp-ds-edit").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.chooser && document.getElementById("mp-ds-d-ctd")', 20000);
+    const badDraftFacets = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      blocked: RV_MAP_PROTOTYPE.DS.blocked,
+      kind: RV_MAP_PROTOTYPE.DS.kind||'',
+      ctd: (document.getElementById('mp-ds-d-ctd').closest('label')||document.getElementById('mp-ds-d-ctd').parentElement||{}).textContent||'',
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      previewFn: RV_MAP_PROTOTYPE.previewText()
+    })`);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await sleep(250);
+    const badDraftCtd = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      blocked: RV_MAP_PROTOTYPE.DS.blocked,
+      kind: RV_MAP_PROTOTYPE.DS.kind||'',
+      committed: (RV_MAP_PROTOTYPE.DS.device||[]).join(','),
+      draft: (RV_MAP_PROTOTYPE.DS.draft && RV_MAP_PROTOTYPE.DS.draft.device || []).join(','),
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      previewFn: RV_MAP_PROTOTYPE.previewText(),
+      href: location.search
+    })`);
+    ok('Edit on a rejected dsFoo link previews CTD matches while map tracks stay withheld', badDraftOpen && /dsFoo=bad/.test(badDraftOpen.href) && badDraftOpen.recs === 0 && badDraftOpen.blocked === true && badDraftOpen.kind === 'bad-ds' && badDraftFacets && badDraftFacets.recs === 0 && badDraftFacets.blocked === true && /219/.test(badDraftFacets.ctd) && badDraftCtd && badDraftCtd.draft === 'ctd' && badDraftCtd.committed === '' && badDraftCtd.recs === 0 && badDraftCtd.blocked === true && /dsFoo=bad/.test(badDraftCtd.href) && /219/.test(badDraftCtd.preview) && /219/.test(badDraftCtd.previewFn) && !/No cruise tracks match these filters\./.test(badDraftCtd.preview), {badDraftOpen, badDraftFacets, badDraftCtd});
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.DS.blocked===false && RV_MAP_PROTOTYPE.candidateRecs().length===219 && !/dsFoo=/.test(location.search) && true');
+    const badDraftApplied = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,device:(RV_MAP_PROTOTYPE.DS.device||[]).join(',')})`);
+    ok('Apply after the rejected-link CTD draft renders the matching tracks', badDraftApplied && !/dsFoo=/.test(badDraftApplied.href) && /dsDevice=ctd/.test(badDraftApplied.href) && badDraftApplied.recs === 219 && badDraftApplied.blocked === false && badDraftApplied.device === 'ctd', badDraftApplied);
 
     await nav('map.html?year=2018&dsFoo=bad', 3000);
     await waitFor('document.getElementById("mp-ds-edit") && RV_MAP_PROTOTYPE.S.trkRecs');

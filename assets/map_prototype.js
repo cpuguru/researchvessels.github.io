@@ -4264,10 +4264,15 @@
     const device=sel?sel.device:DS.device;
     return !!((archive&&archive.length)||(device&&device.length));
   }
+  /* A rejected dataset link stays blocked on the map until Apply. The open chooser
+     can still count a repair draft against the loaded year records. */
+  function draftLinkBlocked(){
+    return !!(DS.blocked&&!(DS.chooser&&DS.kind==='bad-ds'));
+  }
   function recMatch(rec,sel){
     if(!rec)return false;
     if(sel){
-      if(DS.blocked||DS.shipUnknown||DS.yearHold||DS.yearBad)return false;
+      if(draftLinkBlocked()||DS.shipUnknown||DS.yearHold||DS.yearBad)return false;
     }else if(tracksWithheld())return false;
     if(!inFleet(rec.v))return false;
     if(DS.trackShip&&String(rec.v)!==DS.trackShip)return false;
@@ -4282,7 +4287,7 @@
   }
   function recScope(rec){
     if(!rec)return false;
-    if(DS.blocked||DS.shipUnknown||DS.yearHold||DS.yearBad)return false;
+    if(draftLinkBlocked()||DS.shipUnknown||DS.yearHold||DS.yearBad)return false;
     if(!inFleet(rec.v))return false;
     if(DS.trackShip&&String(rec.v)!==DS.trackShip)return false;
     return true;
