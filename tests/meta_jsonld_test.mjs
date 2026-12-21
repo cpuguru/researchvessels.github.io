@@ -146,6 +146,37 @@ ok('JSON-LD omits raw AIS files and vendor names',aisFails.length===0,aisFails);
 ok('data.html links the download files',FILES.tracks.every(p=>dataHtml.includes(p.slice(1)))&&dataHtml.includes('data/vessels.json'));
 ok('about.html points at Data downloads',dataHtml.includes('data.html')||aboutHtml.includes('href="data.html"'));
 
+const sharpTour=readFileSync(path.join(root,'panotour/rvhrsharp/index.html'),'utf8');
+const sharpHead=sharpTour.split('<body')[0]||sharpTour;
+const SHARP_TITLE='R/V Hugh R. Sharp | OceanBytes panoramic tour';
+const SHARP_DESC='Panoramic tour of R/V Hugh R. Sharp.';
+const SHARP_URL=SITE+'/panotour/rvhrsharp/';
+const sharpMiss=[];
+if((sharpHead.match(/<link rel="canonical" href="([^"]*)"/)||[])[1]!==SHARP_URL)sharpMiss.push('canonical');
+if(prop(sharpHead,'description')!==SHARP_DESC)sharpMiss.push('description');
+if(/Photographs by|Doug White|Lisa Tossey|3DVista/.test(prop(sharpHead,'description')||''))sharpMiss.push('photo-credit');
+if(prop(sharpHead,'og:title')!==SHARP_TITLE)sharpMiss.push('og:title');
+if(prop(sharpHead,'og:description')!==SHARP_DESC)sharpMiss.push('og:description');
+if(prop(sharpHead,'og:url')!==SHARP_URL)sharpMiss.push('og:url');
+if(prop(sharpHead,'og:image')!==OG_IMAGE)sharpMiss.push('og:image');
+if(prop(sharpHead,'og:site_name')!=='ResearchVessels.org')sharpMiss.push('og:site_name');
+if(prop(sharpHead,'og:type')!=='website')sharpMiss.push('og:type');
+if(prop(sharpHead,'twitter:card')!=='summary_large_image')sharpMiss.push('twitter:card');
+if(prop(sharpHead,'twitter:title')!==SHARP_TITLE)sharpMiss.push('twitter:title');
+if(prop(sharpHead,'twitter:description')!==SHARP_DESC)sharpMiss.push('twitter:description');
+if(prop(sharpHead,'twitter:image')!==OG_IMAGE)sharpMiss.push('twitter:image');
+if(DASH.test(sharpHead))sharpMiss.push('dash');
+ok('Sharp panotour head matches the Endeavour metadata pattern',sharpMiss.length===0,sharpMiss);
+
+const endeavourTour=readFileSync(path.join(root,'panotour/endeavour/index.html'),'utf8');
+ok('Endeavour panotour keeps its canonical URL',
+  (endeavourTour.match(/<link rel="canonical" href="([^"]*)"/)||[])[1]===SITE+'/panotour/endeavour/');
+
+const sitemap=readFileSync(path.join(root,'sitemap.xml'),'utf8');
+ok('sitemap lists both panotour URLs',
+  sitemap.includes(SITE+'/panotour/endeavour/</loc>')
+  && sitemap.includes(SITE+'/panotour/rvhrsharp/</loc>'));
+
 const vesselSample=readFileSync(path.join(root,'vessels/MV-0112.html'),'utf8');
 ok('generated vessel pages include og:image, og:site_name, and twitter:card',
   prop(vesselSample,'og:image')===OG_IMAGE
