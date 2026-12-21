@@ -304,8 +304,10 @@ ok('H09 no warning on the unchanged release', capeHatterasWarning(ROOT, true) ==
   ok('H09 no warning after the list is removed', capeHatterasWarning(tmp, false) === '');
   fs.rmSync(tmp, {recursive: true, force: true});
 }
-ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source', /if\(!datasetActive\(\)\)return true;/.test(mapJs));
+ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source', /if\(!archive\.length&&!device\.length\)return true;/.test(mapJs));
 ok('zero dataset matches wait for year readiness and a finished area scan', /function datasetScopePending\(/.test(mapJs) && /pending\.kind!=='partial'/.test(mapJs) && /boxScanPending\(/.test(mapJs) && /S\.boxResult\.counting\|\|!S\.boxResult\.ready/.test(mapJs));
+ok('pending dataset opens check the open generation before applying a captured link', /const gen=\+\+DS\.openGen;/.test(mapJs) && /if\(gen!==DS\.openGen\)return;/.test(mapJs) && /function afterRestrictionChange\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function onPopState\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function closeChooser\(focusLaunch\)\{\s*DS\.openGen\+\+/.test(mapJs));
+ok('chooser preview counts the draft selection', /scopeStats\(DS\.chooser&&DS\.draft\?DS\.draft:null\)/.test(mapJs) && /function recMatch\(rec,sel\)/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
 ok('cruise lines index coverage 866 of 928', (() => {
   const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
@@ -890,10 +892,117 @@ async function browserSuite(base, switchOn) {
     const scanning = await readScope();
     ok('incomplete area scan with active dataset filters does not report zero matches', scanning && scanning.boxReady === false && !zeroMatch(scanning.status) && !zeroMatch(scanning.preview) && !zeroMatch(scanning.chooser) && /Checking tracks in this area/.test(scanning.status) && /Checking tracks in this area/.test(scanning.preview), scanning);
 
-    await ev('RV_MAP_PROTOTYPE.clearCruiseBox(); RV_MAP_PROTOTYPE.S.sources.year.state="ready"; RV_MAP_PROTOTYPE.DS.device=["xbt"]; RV_MAP_PROTOTYPE.paintDatasetUi()');
+    await ev('RV_MAP_PROTOTYPE.clearCruiseBox(); RV_MAP_PROTOTYPE.S.sources.year.state="ready"; RV_MAP_PROTOTYPE.DS.chooser=false; RV_MAP_PROTOTYPE.DS.draft=null; RV_MAP_PROTOTYPE.DS.device=["xbt"]; RV_MAP_PROTOTYPE.paintDatasetUi()');
     await waitFor('RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
     const readyZero = await readScope();
     ok('ready year with a finished scope still reports zero dataset matches', readyZero && readyZero.year === 'ready' && zeroMatch(readyZero.status) && zeroMatch(readyZero.preview), readyZero);
+
+    const holdFacets = () => ev(`(()=>{
+      window.__rvFacetHold=null;
+      const orig=window.fetch.bind(window);
+      window.fetch=function(url,opt){
+        if(String(url).indexOf('fleet_dataset_facets')>=0){
+          return new Promise((resolve,reject)=>{window.__rvFacetHold=()=>orig(url,opt).then(resolve,reject)});
+        }
+        return orig(url,opt);
+      };
+      return true;
+    })()`);
+    const releaseFacets = () => ev('window.__rvFacetHold && window.__rvFacetHold()');
+    const readOpen = () => ev(`({
+      href: location.search,
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      device: (RV_MAP_PROTOTYPE.DS.device||[]).join(','),
+      blocked: RV_MAP_PROTOTYPE.DS.blocked,
+      chooser: RV_MAP_PROTOTYPE.DS.chooser,
+      panelHidden: !document.getElementById('mp-dataset-panel') || document.getElementById('mp-dataset-panel').hidden,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||''
+    })`);
+
+    await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3500);
+    await waitFor('document.getElementById("mp-ds-open-link") && RV_MAP_PROTOTYPE.S.trkRecs');
+    await holdFacets();
+    await ev('document.getElementById("mp-ds-open-link").click()');
+    await waitFor('window.__rvFacetHold');
+    await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
+    await sleep(300);
+    await releaseFacets();
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await sleep(400);
+    const staleClear = await readOpen();
+    const clearedHref = await ev('location.pathname + location.search');
+    await nav(clearedHref.replace(/^\//, ''), 3000);
+    await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    const reloadedClear = await ev('RV_MAP_PROTOTYPE.candidateRecs().length');
+    ok('Clear datasets during a pending facet fetch does not reapply CTD', staleClear && !/dsDevice=/.test(staleClear.href) && staleClear.device === '' && staleClear.blocked === false && staleClear.chooser === false && staleClear.panelHidden && staleClear.recs === 372 && staleClear.recs === reloadedClear && !/CTD/.test(staleClear.status), {staleClear, reloadedClear});
+
+    await nav('map.html?year=2018', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3000);
+    await waitFor('document.getElementById("mp-ds-open-link")');
+    await holdFacets();
+    await ev('document.getElementById("mp-ds-open-link").click()');
+    await waitFor('window.__rvFacetHold');
+    await ev('history.back()');
+    await sleep(500);
+    await releaseFacets();
+    await sleep(600);
+    const staleBack = await readOpen();
+    ok('history Back during a pending facet fetch does not reapply CTD or reopen the chooser', staleBack && !/dsDevice=/.test(staleBack.href) && staleBack.device === '' && staleBack.chooser === false && staleBack.panelHidden && staleBack.recs === 372, staleBack);
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('document.getElementById("mp-datasets") && !document.getElementById("mp-datasets").hidden && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-d-ctd")', 20000);
+    const beforeDraft = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      href: location.search
+    })`);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await sleep(250);
+    const draftCtd = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      previewFn: RV_MAP_PROTOTYPE.previewText(),
+      href: location.search,
+      committed: (RV_MAP_PROTOTYPE.DS.device||[]).join(','),
+      draft: (RV_MAP_PROTOTYPE.DS.draft && RV_MAP_PROTOTYPE.DS.draft.device || []).join(',')
+    })`);
+    ok('chooser preview follows a CTD draft before Apply and leaves the map unfiltered', beforeDraft && beforeDraft.recs === 372 && draftCtd && draftCtd.draft === 'ctd' && draftCtd.committed === '' && draftCtd.recs === 372 && !/dsDevice=/.test(draftCtd.href) && /219/.test(draftCtd.preview) && /219/.test(draftCtd.previewFn) && !/219/.test(draftCtd.status), {beforeDraft, draftCtd});
+
+    await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
+    await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.chooser && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("xbt")>=0 && document.getElementById("mp-ds-d-ctd")', 20000);
+    await sleep(300);
+    const committedZero = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||''
+    })`);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await sleep(250);
+    const draftFromZero = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      previewFn: RV_MAP_PROTOTYPE.previewText(),
+      committed: (RV_MAP_PROTOTYPE.DS.device||[]).join(',')
+    })`);
+    ok('chooser preview replaces a zero-match committed filter with the draft match count', committedZero && committedZero.recs === 0 && /No cruise tracks match these filters\./.test(committedZero.status) && draftFromZero && draftFromZero.committed === 'xbt' && draftFromZero.recs === 0 && /No cruise tracks match these filters\./.test(draftFromZero.status) && /219/.test(draftFromZero.preview) && /219/.test(draftFromZero.previewFn) && !/No cruise tracks match these filters\./.test(draftFromZero.preview), {committedZero, draftFromZero});
+
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await sleep(250);
+    const emptyDraft = await ev(`({
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      preview: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      previewFn: RV_MAP_PROTOTYPE.previewText(),
+      committed: (RV_MAP_PROTOTYPE.DS.device||[]).join(','),
+      draft: (RV_MAP_PROTOTYPE.DS.draft && RV_MAP_PROTOTYPE.DS.draft.device || []).join(',')
+    })`);
+    ok('an empty chooser draft previews the unfiltered result', emptyDraft && emptyDraft.committed === 'xbt' && emptyDraft.draft === '' && emptyDraft.recs === 0 && emptyDraft.preview === beforeDraft.preview && emptyDraft.previewFn === beforeDraft.preview && !/No cruise tracks match these filters\./.test(emptyDraft.preview), {before: beforeDraft.preview, emptyDraft});
   }
 
   const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));

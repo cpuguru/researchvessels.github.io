@@ -2452,6 +2452,7 @@
       if(!liveGen(my)||req!==S.sources.index.req)return;
       S.sources.index.state='failed';
       DS.pendingOpen=false;
+      DS.openGen++;
       S.sources.index.reason='missing';
       S.yearBusy=false;
       S.yearFail=true;
@@ -2892,6 +2893,7 @@
   function onPopState(){
     bumpNav();
     DS.pendingOpen=false;
+    DS.openGen++;
     DS.stay=stayMarked();
     const prevDs=datasetHistoryKey();
     const route=applyLinkState({fromHistory:true});
@@ -4165,17 +4167,26 @@
   function datasetActive(){return !!(DS.archive.length||DS.device.length)}
   function restrictionOn(){return datasetActive()||!!DS.trackShip||DS.shipInvalid||DS.blocked}
   function tracksWithheld(){return !!(DS.blocked||DS.shipUnknown||DS.yearHold||DS.yearBad||(datasetActive()&&!DS.index))}
-  function recMatch(rec){
+  function selectionActive(sel){
+    const archive=sel?sel.archive:DS.archive;
+    const device=sel?sel.device:DS.device;
+    return !!((archive&&archive.length)||(device&&device.length));
+  }
+  function recMatch(rec,sel){
     if(!rec)return false;
-    if(tracksWithheld())return false;
+    if(sel){
+      if(DS.blocked||DS.shipUnknown||DS.yearHold||DS.yearBad)return false;
+    }else if(tracksWithheld())return false;
     if(!inFleet(rec.v))return false;
     if(DS.trackShip&&String(rec.v)!==DS.trackShip)return false;
-    if(!datasetActive())return true;
+    const archive=sel?(sel.archive||[]):DS.archive;
+    const device=sel?(sel.device||[]):DS.device;
+    if(!archive.length&&!device.length)return true;
     if(String(rec.src||'')==='jasadcp')return false;
     if(!DS.api||!DS.index)return false;
     const mask=DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
     if(mask==null)return false;
-    return DS.api.cruiseMatchesMask(mask,DS.archive,DS.device);
+    return DS.api.cruiseMatchesMask(mask,archive,device);
   }
   function recScope(rec){
     if(!rec)return false;
@@ -4420,7 +4431,7 @@
       if(focusId){const again=document.getElementById(focusId);if(again)again.focus()}
     }
   }
-  function scopeStats(){
+  function scopeStats(sel){
     const recs=S.box?(S.boxResult&&S.boxResult.rows)||[]:(S.trkRecs||[]);
     let tracks=0,uncovered=0,jas=0;
     const cruises=new Set();
@@ -4428,11 +4439,11 @@
       if(!inFleet(rec.v))return;
       if(DS.trackShip&&rec.v!==DS.trackShip)return;
       if(String(rec.src||'')==='jasadcp'){jas++;return}
-      if(datasetActive()&&DS.api&&DS.index){
+      if(selectionActive(sel)&&DS.api&&DS.index){
         const mask=DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
         if(mask==null)uncovered++;
       }
-      if(recMatch(rec)){tracks++;cruises.add(String(rec.v)+'|'+String(rec.id))}
+      if(recMatch(rec,sel)){tracks++;cruises.add(String(rec.v)+'|'+String(rec.id))}
     });
     return {tracks:tracks,cruises:cruises.size,uncovered:uncovered,jas:jas};
   }
@@ -4461,7 +4472,7 @@
     if(DS.loading)return 'Loading dataset filters';
     const pending=datasetScopePending();
     if(pending&&pending.kind!=='partial')return pending.text;
-    const stats=scopeStats();
+    const stats=scopeStats(DS.chooser&&DS.draft?DS.draft:null);
     if(!stats.tracks)return pending?pending.text:'No cruise tracks match these filters.';
     let line=stats.cruises.toLocaleString('en-US')+(stats.cruises===1?' cruise matches':' cruises match');
     if(stats.tracks!==stats.cruises)line+=', '+stats.tracks.toLocaleString('en-US')+' track records';
@@ -4539,6 +4550,7 @@
       DS.index=parsed;DS.loading=false;DS.failed=false;
       return parsed;
     }).catch(err=>{
+      if(gen!==DS.openGen)throw err;
       DS.loadP=null;DS.loading=false;DS.failed=true;DS.index=null;
       throw err;
     });
@@ -4563,12 +4575,13 @@
       return;
     }
     DS.pendingOpen=false;
-    DS.openGen++;
+    const gen=++DS.openGen;
     const launch=$('mp-datasets');
     if(launch)launch.setAttribute('aria-expanded','true');
     DS.chooser=true;
     DS.draft={archive:DS.archive.slice(),device:DS.device.slice()};
     loadFleetIndex().then(()=>{
+      if(gen!==DS.openGen)return;
       if(info.hasDs&&!info.dsBad&&!DS.appliedFromLink){
         DS.archive=info.archive.slice();
         DS.device=info.device.slice();
@@ -4581,9 +4594,13 @@
       }
       const panel=$('mp-dataset-panel');
       if(panel){panel.hidden=false;const first=panel.querySelector('input,button');if(first)first.focus()}
-    }).catch(()=>{paintDatasetUi()});
+    }).catch(()=>{
+      if(gen!==DS.openGen)return;
+      paintDatasetUi();
+    });
   }
   function closeChooser(focusLaunch){
+    DS.openGen++;
     DS.chooser=false;DS.draft=null;
     const panel=$('mp-dataset-panel');
     if(panel)panel.hidden=true;
@@ -4612,6 +4629,7 @@
   function afterRestrictionChange(){
     DS.appliedFromLink=false;
     DS.pendingOpen=false;
+    DS.openGen++;
     applyLinkState({fromHistory:false});
     applyDatasetViews();
   }
@@ -4718,7 +4736,7 @@
     const info=readDatasetLink(location.href);
     if(!yearReadyForOpen(info)){
       if(info.yearKind==='num'&&S.years&&S.years.length&&S.years.indexOf(info.yearVal)<0){
-        DS.pendingOpen=false;DS.loading=false;
+        DS.pendingOpen=false;DS.loading=false;DS.openGen++;
         applyLinkState();
       }
       return;
