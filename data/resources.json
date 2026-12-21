@@ -331,7 +331,7 @@
         },
         {
           "title": "Ocean Best Practices System",
-          "url": "https://www.oceanbestpractices.org/",
+          "url": "https://oceanbestpractices.org/",
           "desc": "Repository of methods and standard operating procedures",
           "check": {
             "result": "live",
@@ -1005,7 +1005,7 @@
       "items": [
         {
           "title": "East Coast Van Pool",
-          "url": "https://marops.ceoe.udel.edu/UECVP",
+          "url": "https://marops.ceoe.udel.edu/UECVP/",
           "desc": "Operated by the University of Delaware. Its site has the UNOLS Pool Letter of Agreement and Pool Policies, plus projects such as cold van testing, the van specification rewrite and van locations aboard USCGC Healy.",
           "check": {
             "result": "live",
@@ -1140,7 +1140,7 @@
         },
         {
           "title": "UNOLS designated vessels",
-          "url": "https://www.unols.org/ships-facilities/unols-vessels/unols-designated-vessels/unols-designated-vessels",
+          "url": "https://www.unols.org/ships-facilities/unols-vessels/unols-designated-vessels/unols-designated-vessels/unols-designated",
           "region": "USA",
           "desc": "UNOLS-designated vessels and facilities pages, including ARF vessel contacts, a historical UNOLS vessel list, NDSF, the Langseth facility, and a non-ARF small-vessel…",
           "check": {
@@ -1585,7 +1585,7 @@
         },
         {
           "title": "National Marine Equipment Pool (NOC)",
-          "url": "https://noc.ac.uk/facilities/national-marine-equipment-pool",
+          "url": "https://www.noc.ac.uk/our-work/marine-technology/equipment",
           "region": "United Kingdom",
           "desc": "UK pool of seagoing scientific equipment for research cruises (link carried over from the old site)",
           "check": {
@@ -1813,7 +1813,7 @@
           },
           {
             "title": "DBAN hard-drive wipe utility",
-            "url": "https://www.dban.org",
+            "url": "https://dban.org/",
             "desc": "",
             "check": {
               "result": "live",
@@ -1829,7 +1829,7 @@
         "items": [
           {
             "title": "Birdcam 2.0: time-lapse video on the cheap (Ocean Bytes, 2010)",
-            "url": "https://www.oceanbytes.org/2010/10/25/time-lapse-video-on-the-cheap/",
+            "url": "https://oceanbytes.org/2010/10/25/time-lapse-video-on-the-cheap/",
             "desc": "",
             "check": {
               "result": "live",
@@ -1884,7 +1884,7 @@
           },
           {
             "title": "ClearSignal coating (Severn Marine Technologies)",
-            "url": "https://www.severnmarinetech.com/product.html",
+            "url": "https://clearsignalcoating.com/",
             "desc": "",
             "check": {
               "result": "live",
@@ -1911,7 +1911,7 @@
           },
           {
             "title": "Ocean Bytes ocean technology blog",
-            "url": "https://www.oceanbytes.org/",
+            "url": "https://oceanbytes.org/",
             "desc": "",
             "check": {
               "result": "live",
