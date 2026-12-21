@@ -4374,7 +4374,7 @@
           if(stats.tracks!==stats.cruises)line+=', '+stats.tracks.toLocaleString('en-US')+' track records';
           addText(line);
         }
-        if(stats.uncovered)addText('Some tracks have no verified dataset index entry.');
+        if(stats.uncovered)addText('Some tracks have no verified dataset index entry. '+stats.uncovered.toLocaleString('en-US'));
         addText('JASADCP tracks are not covered by these filters.');
         addText('A match means the cruise has public data of this kind. It does not show where along the track an instrument was used.');
         if(S.ais||S.showShips)addText('AIS lines and ship positions are not filtered.');
@@ -4408,9 +4408,6 @@
     let tracks=0,uncovered=0,jas=0;
     const cruises=new Set();
     recs.forEach(rec=>{
-      if(!recScope(rec)&&datasetActive()){
-        /* count uncovered in current year/fleet/ship scope */
-      }
       if(!inFleet(rec.v))return;
       if(DS.trackShip&&rec.v!==DS.trackShip)return;
       if(String(rec.src||'')==='jasadcp'){jas++;return}

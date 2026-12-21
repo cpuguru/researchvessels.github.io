@@ -596,6 +596,8 @@ async function browserSuite(base, switchOn) {
     await sleep(1200);
     const allR2r = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,cruises:new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v+"|"+r.id)).size})`);
     ok('R01 browser all years R2R matches 6209 tracks and 6126 cruises', allR2r && allR2r.n === 6209 && allR2r.cruises === 6126, allR2r);
+    const j03 = await ev(`({status:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+    ok('J03 all years uncovered note gives 318 and does not count JASADCP again', j03 && /Some tracks have no verified dataset index entry. 318/.test(j03.status) && /JASADCP tracks are not covered by these filters./.test(j03.status) && !/Some tracks have no verified dataset index entry. 1,?305/.test(j03.status), j03);
   }
 
   await nav('map.html?year=2018&dsV=1&dsDevice=not-a-type', 3000);
