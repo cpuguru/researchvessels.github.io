@@ -4642,12 +4642,13 @@
     const panel=$('mp-dataset-panel');
     const draft=DS.api&&panel?DS.api.readDraft(panel):(DS.draft||{archive:[],device:[]});
     const same=draft.archive.join(',')===DS.archive.join(',')&&draft.device.join(',')===DS.device.join(',');
+    const wasBlocked=DS.blocked;
     DS.archive=draft.archive.slice();
     DS.device=draft.device.slice();
     DS.blocked=false;DS.kind='';
     closeChooser(true);
     applyDatasetViews();
-    if(!same)commitQuery({history:'push',writeDs:true});
+    if(!same||wasBlocked)commitQuery({history:'push',writeDs:true});
   }
   function removeDatasetCode(group,code){
     if(group==='archive')DS.archive=DS.archive.filter(x=>x!==code);

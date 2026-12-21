@@ -308,7 +308,7 @@ ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source'
 ok('zero dataset matches wait for year readiness and a finished area scan', /function datasetScopePending\(/.test(mapJs) && /pending\.kind!=='partial'/.test(mapJs) && /boxScanPending\(/.test(mapJs) && /S\.boxResult\.counting\|\|!S\.boxResult\.ready/.test(mapJs));
 ok('pending dataset opens check the open generation before applying a captured link', /const gen=\+\+DS\.openGen;/.test(mapJs) && /if\(gen!==DS\.openGen\)return;/.test(mapJs) && /function afterRestrictionChange\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function onPopState\(\)\{[\s\S]*DS\.openGen\+\+/.test(mapJs) && /function closeChooser\(focusLaunch\)\{\s*DS\.openGen\+\+/.test(mapJs));
 ok('chooser preview counts the draft selection', /scopeStats\(DS\.chooser&&DS\.draft\?DS\.draft:null\)/.test(mapJs) && /function recMatch\(rec,sel\)/.test(mapJs));
-ok('repaired dataset writes drop every ds parameter', /function datasetToken\(tok\)/.test(mapJs) && /\(dropDs\|\|writeDs\)&&datasetToken\(tok\)/.test(mapJs));
+ok('repaired dataset writes drop every ds parameter', /function datasetToken\(tok\)/.test(mapJs) && /\(dropDs\|\|writeDs\)&&datasetToken\(tok\)/.test(mapJs) && /if\(!same\|\|wasBlocked\)commitQuery\(\{history:'push',writeDs:true\}\)/.test(mapJs));
 ok('area preview counts use unfiltered box tracks', /allRows:\[\]/.test(mapJs) && /function boxScopeRecs\(/.test(mapJs) && /function addBoxSpatial\(/.test(mapJs) && /const recs=boxScopeRecs\(\);/.test(mapJs));
 ok('failed facet requests clear even after the chooser generation changes', /DS\.loadP=null;DS\.loading=false;DS\.index=null;\s*DS\.failed=\(gen===DS\.openGen\);/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
@@ -1036,6 +1036,16 @@ async function browserSuite(base, switchOn) {
     await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
     const clearedBadReload = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked})`);
     ok('Clear datasets removes a rejected dsFoo parameter and reloads unfiltered', clearedBad && !/dsFoo=/.test(clearedBad.href) && !/dsV=/.test(clearedBad.href) && clearedBad.recs === 372 && clearedBad.blocked === false && clearedBadReload && !/dsFoo=/.test(clearedBadReload.href) && clearedBadReload.recs === 372 && clearedBadReload.blocked === false, {clearedBad, clearedBadReload});
+
+    await nav('map.html?year=2018&dsFoo=bad', 3000);
+    await waitFor('document.getElementById("mp-ds-edit") && RV_MAP_PROTOTYPE.S.trkRecs');
+    await ev('document.getElementById("mp-ds-edit").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-apply")', 20000);
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.blocked===false && RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length===372');
+    await sleep(300);
+    const emptyApply = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,kind:RV_MAP_PROTOTYPE.DS.kind||'',archive:(RV_MAP_PROTOTYPE.DS.archive||[]).join(','),device:(RV_MAP_PROTOTYPE.DS.device||[]).join(',')})`);
+    ok('Apply with an empty selection clears a rejected dsFoo link', emptyApply && emptyApply.blocked === false && emptyApply.kind === '' && emptyApply.archive === '' && emptyApply.device === '' && emptyApply.recs === 372 && !/dsFoo=/.test(emptyApply.href) && !/dsV=/.test(emptyApply.href), emptyApply);
 
     await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
     await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
