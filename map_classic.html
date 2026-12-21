@@ -1208,7 +1208,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const h3=document.createElement('h3');h3.className='h6';h3.textContent='Imported cruise tracks crossing this area';d.append(h3);
   const ks=Object.keys(hit);const p=document.createElement('p');p.className='small mb-1';p.textContent=ks.length?'':'None of the imported tracks cross this box for '+yearLabel()+'. Other ships have no track data yet, so this does not mean no ship was here.';d.append(p);
   if(ks.length){const ul=document.createElement('ul');ul.className='small mb-0';ks.forEach(k=>{const li=document.createElement('li'),a=document.createElement('a');a.setAttribute('href',RV.vesselHref(k));a.textContent=shipName(k);li.append(a,' · '+hit[k]+' cruise'+(hit[k]===1?'':'s')+(yr[k]?' ('+yr[k][0]+(yr[k][1]!==yr[k][0]?'-'+yr[k][1]:'')+')':''));
-   const ncei=yr[k]?RV.nceiHref(shipName(k),yr[k][0]+'-01-01',yr[k][1]+'-12-31',y1+','+x0+','+y0+','+x1):'';if(ncei){const l=document.createElement('a');l.setAttribute('href',ncei);l.setAttribute('rel','noopener');l.setAttribute('target','_blank');l.textContent='Search NCEI for data';li.append(' · ',l)}
    ul.append(li)});d.append(ul)}
   $('results').append(d);
  }

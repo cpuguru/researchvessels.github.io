@@ -187,20 +187,6 @@
   const vesselHref=id=>'/vessels/'+encodeURIComponent(id==null?'':String(id))+'.html';
   const operatorsHref=id=>'operators.html?id='+encodeURIComponent(id==null?'':String(id));
   const submitHref=id=>'operators.html?vessel='+encodeURIComponent(id==null?'':String(id))+'#update-h';
-  const nceiHref=(text,start,end,bbox)=>{
-    // Omit the link when there is no search text: NCEI's /all?text= (empty) is a 404.
-    const qtext=(text==null?'':String(text)).trim();
-    if(!qtext)return '';
-    let href='https://www.ncei.noaa.gov/access/search/data-search/all?text='+encodeURIComponent(qtext);
-    if(bbox!=null&&bbox!=='')href+='&bbox='+String(bbox);
-    const stamp=(d,suffix)=>{const s=String(d);return s.includes('T')?s:s+suffix};
-    // Encode only when a value has characters that would break a query or HTML attribute.
-    // Ordinary ISO dates stay unencoded, matching the previous NCEI links.
-    const q=(s)=>/[^A-Za-z0-9T:+._-]/.test(s)?encodeURIComponent(s):s;
-    if(start)href+='&startDate='+q(stamp(start,'T00:00:00'));
-    if(end)href+='&endDate='+q(stamp(end,'T23:59:59'));
-    return href;
-  };
   /* Curated overlays (data/rebuilds.js, data/vessel_links.js) are merged onto the registry records here, so every page,
      the directory, and the JSON snippet see the same fields. The overlay files are hand-curated and survive regeneration
      of vessels.json. Only own properties are read (no prototype keys). */
@@ -863,5 +849,5 @@
     return map;
   }
 
-  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgForget,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,nceiHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,registryFilled,REGISTRY_FIELD_COUNT,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
+  window.RV={STATUS_LEVELS,STATUS_HELP,STATUS_TEXT,STATUS_CLASS,normStatus,isRetired,isInService,hullKeys,nameVariants,platformAlias,trackIndex,trackIds,aisFetchOk,aisCreditText,aisWriteCredit,loadAisIndex,aisRowsFor,aisClean,aisLoadRow,aisYearFeatures,aisAllYearsClean,aisAllYearsFeatures,aisgPath,aisgParseManifest,aisgClean,loadAisgManifest,aisgForget,aisgLoad,aisgLoadAll,INTERNAL_DOMAINS,isInternalHost,isExternalHref,extAttrs,markExternal,extraFor,resolveAlias,rebuiltText,resolvePort,resolveHome,berthList,byIdRaw,esc,safeUrl,vesselHref,operatorsHref,submitHref,vessels,directoryCount,byId,cruisesFor,statusPill,qs,fmt,completeness,registryFilled,REGISTRY_FIELD_COUNT,h,r2rFor,tracksFor,expeditionsFor,doiHref,r2rCruiseHref,wpiForR2r,wpiForHome,wpiByNumber,wpiCaption,own,AUTONOMY_LEVELS,AUTONOMY_GROUP,AUTONOMY_TOGGLES,AUTONOMY_LABELS,VEHICLE_CLASSES,VEHICLE_CLASS_LABELS,validAutonomyToggle,validVehicleClass,autonomyOf,autonomyGroup,matchesAutonomyToggle,classOf,matchesVehicleClass,autonomyBadge,statusBadge,bindMap};
 })();
