@@ -163,7 +163,7 @@ const linkProbe=`(()=>{
 await nav('vessel.html?id=MV-0112',4000);
 let atl=await poll(linkProbe);
 ok('Atlantis legacy table links R2R in a new tab',
-  atl&&atl.r2r>0&&/^R2R/.test(atl.text)&&/opens in new tab/.test(atl.text)&&atl.at346&&atl.at334
+  atl&&atl.r2r>0&&/^R2R/.test(atl.text)&&/opens in a new tab/.test(atl.text)&&atl.at346&&atl.at334
   &&atl.target==='_blank'&&atl.rel==='noopener'&&atl.ncei===0&&atl.note&&!atl.merged,atl);
 await shot('r2r-join-atlantis-desktop.png');
 await viewport(375,812,true);
