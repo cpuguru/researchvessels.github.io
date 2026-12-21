@@ -1895,6 +1895,12 @@
     if(!S.tracks||!S.cruiseAll)return;
     S.tracksFC=filterCruise(S.allYears?'all':S.year);
   }
+  /* While an area box is active, a dataset filter, Only this ship, or a blocked
+     link empties the matched lines. Rebuild and publish them when the box ends. */
+  function restoreMatchedLines(){
+    refreshMatchedLines();
+    put('tracks',(!S.tracks||tracksWithheld())?emptyFC():(S.tracksFC||emptyFC()));
+  }
   function ensureAis(force){
     if(force){S.aisP=null}
     if(!force&&S.aisMeta&&(S.aisMeta.state==='ready'||S.aisMeta.state==='partial')&&S.aisP)return Promise.resolve(S.aisMeta);
@@ -2007,9 +2013,11 @@
       S.boxBad=false;
       S.boxHits=null;S.boxLive=false;
       putCruise({type:'FeatureCollection',features:(tracksWithheld()?[]:fleetFeatures(S.trkFC&&S.trkFC.features))});
+      restoreMatchedLines();
     }else{
       S.boxHits=null;S.boxLive=false;
       putCruise({type:'FeatureCollection',features:(tracksWithheld()?[]:fleetFeatures(S.trkFC&&S.trkFC.features))});
+      restoreMatchedLines();
       if(S.tracks)trackStatus();
     }
     if(!opt.restore)return;
@@ -3789,6 +3797,7 @@
     if(S.map&&S.map.getSource('area'))S.map.getSource('area').setData(areaFC());
     fillBoxFields(null);
     putCruise({type:'FeatureCollection',features:(tracksWithheld()?[]:fleetFeatures(S.trkFC&&S.trkFC.features))});
+    restoreMatchedLines();
     if(closeBox){hidePanel();S.panelKind=''}
     if(hist!=='skip')commitQuery({history:hist,ship:closeBox?null:undefined});
     updateActive();
