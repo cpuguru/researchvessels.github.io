@@ -3228,7 +3228,20 @@
   }
   function fleetKey(){return (S.fleet||[]).join(',')}
   function freshBoxResult(){
-    return {rev:S.boxRev,gen:S.yearGen,fleet:fleetKey(),ds:DS.selRev,ship:DS.trackShip||'',release:DS_RELEASE,counting:true,ready:false,rows:[],hitIds:new Set(),seen:new Set(),shipSet:new Set(),src:{r2r:0,ncei:0,jasadcp:0},y0:'',y1:''};
+    return {rev:S.boxRev,gen:S.yearGen,fleet:fleetKey(),ds:DS.selRev,ship:DS.trackShip||'',release:DS_RELEASE,counting:true,ready:false,rows:[],allRows:[],allSeen:new Set(),hitIds:new Set(),seen:new Set(),shipSet:new Set(),src:{r2r:0,ncei:0,jasadcp:0},y0:'',y1:''};
+  }
+  function addBoxSpatial(res,feature){
+    if(!feature||!res)return;
+    const k=feature.properties&&feature.properties.k;
+    const kn=typeof k==='number'?k:Number(k);
+    const rec=S.trkRecs&&S.trkRecs[kn];
+    if(!rec)return;
+    if(!res.allRows)res.allRows=[];
+    if(!res.allSeen)res.allSeen=new Set();
+    const key=cruiseKey(rec);
+    if(res.allSeen.has(key))return;
+    res.allSeen.add(key);
+    res.allRows.push(rec);
   }
   function addBoxHit(res,feature){
     if(!feature||!res)return;
@@ -3412,6 +3425,16 @@
     if(!S.box)return feats;
     return feats.filter(f=>f&&trackCrossesBox(f.geometry,S.box));
   }
+  function boxSpatialFeatures(){
+    const feats=S.trkFC&&Array.isArray(S.trkFC.features)?S.trkFC.features:[];
+    if(!S.box)return feats;
+    return feats.filter(f=>f&&trackCrossesBox(f.geometry,S.box));
+  }
+  function boxScopeRecs(){
+    if(!S.box)return S.trkRecs||[];
+    if(S.boxResult&&Array.isArray(S.boxResult.allRows))return S.boxResult.allRows;
+    return [];
+  }
   function shipsInBox(box){
     const inside=(lon,lat)=>pointInBox(lon,lat,box);
     return S.rows.filter(o=>onMap(o)&&((w)=>w&&inside(w.lon,w.lat))(where(o)));
@@ -3433,6 +3456,7 @@
     const same=!yearLoading&&S.boxResult&&S.boxResult.rev===S.boxRev&&S.boxResult.gen===S.yearGen&&S.boxResult.fleet===fleetNow&&S.boxResult.ds===DS.selRev&&S.boxResult.ship===(DS.trackShip||'')&&S.boxResult.ready&&!S.boxResult.counting;
     if(!same){
       const res=freshBoxResult();
+      for(const f of boxSpatialFeatures())addBoxSpatial(res,f);
       for(const f of hits)addBoxHit(res,f);
       res.counting=yearLoading;
       res.ready=!yearLoading;
@@ -3477,11 +3501,12 @@
       const end=Math.min(total,scan.cursor+BOX_SLICE);
       for(let i=scan.cursor;i<end;i++){
         const feature=featureAt(i);
-        if(feature&&S.box){
+        if(feature&&S.box&&trackCrossesBox(feature.geometry,S.box)){
+          addBoxSpatial(scan.result,feature);
           const k=feature.properties&&feature.properties.k;
           const kn=typeof k==='number'?k:Number(k);
           const rec=S.trkRecs&&S.trkRecs[kn];
-          if(rec&&recMatch(rec)&&trackCrossesBox(feature.geometry,S.box))addBoxHit(scan.result,feature);
+          if(rec&&recMatch(rec))addBoxHit(scan.result,feature);
         }
       }
       const advanced=end>scan.cursor;
@@ -4053,6 +4078,10 @@
     return {tokens:tokens,hash:hash,search:search};
   }
   function isDsName(name){return /^ds/i.test(String(name||''))}
+  function datasetToken(tok){
+    if(!tok)return false;
+    return isDsName(tok.name)||/^ds/i.test(String(tok.rawName||''));
+  }
   function tokenGroups(tokens){
     const g=Object.create(null);
     tokens.forEach(tok=>{
@@ -4221,9 +4250,9 @@
     const yearHold=DS.yearHold||DS.yearBad||DS.blocked||DS.shipUnknown;
     cur.tokens.forEach(tok=>{
       const name=String(tok.name||'');
-      if(dropDs&&(isDsName(name)||/^ds/i.test(tok.rawName)))return;
+      if((dropDs||writeDs)&&datasetToken(tok))return;
       if(dropShip&&name==='trackShip')return;
-      if(keepBlocked&&(isDsName(name)||/^ds/i.test(tok.rawName)||name==='trackShip')){out.push(tok.raw);seen[name]=1;return}
+      if(keepBlocked&&(datasetToken(tok)||name==='trackShip')){out.push(tok.raw);seen[name]=1;return}
       if(name==='year'){
         if(yearHold&&!opt.replaceYear){if(!seen.year){cur.tokens.filter(t=>t.name==='year').forEach(t=>out.push(t.raw));seen.year=1}return}
         if(seen.year)return;
@@ -4260,7 +4289,6 @@
         out.push(tok.raw);
         return;
       }
-      if(writeDs&&(name==='dsV'||name==='dsArchive'||name==='dsDevice'))return;
       if(writeShip&&name==='trackShip')return;
       out.push(tok.raw);
     });
@@ -4432,7 +4460,7 @@
     }
   }
   function scopeStats(sel){
-    const recs=S.box?(S.boxResult&&S.boxResult.rows)||[]:(S.trkRecs||[]);
+    const recs=boxScopeRecs();
     let tracks=0,uncovered=0,jas=0;
     const cruises=new Set();
     recs.forEach(rec=>{
@@ -4485,7 +4513,7 @@
     DS_ARCH_ORDER.forEach(id=>archive[id]=0);
     DS_DEV_ORDER.forEach(id=>device[id]=0);
     if(!DS.api||!DS.index)return {archive:archive,device:device};
-    const recs=S.trkRecs||[];
+    const recs=boxScopeRecs();
     const seenA=Object.create(null),seenD=Object.create(null);
     recs.forEach(rec=>{
       if(!recScope(rec))return;
@@ -4550,8 +4578,9 @@
       DS.index=parsed;DS.loading=false;DS.failed=false;
       return parsed;
     }).catch(err=>{
-      if(gen!==DS.openGen)throw err;
-      DS.loadP=null;DS.loading=false;DS.failed=true;DS.index=null;
+      DS.loadP=null;DS.loading=false;DS.index=null;
+      DS.failed=(gen===DS.openGen);
+      paintDatasetUi();
       throw err;
     });
     return DS.loadP;
