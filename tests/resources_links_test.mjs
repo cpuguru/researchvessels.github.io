@@ -1,4 +1,4 @@
-// Resources listings: vendor-neutral Vessel tracking, OceanGliders successor URL, JSON/JS parity.
+// Resources listings: Vessel tracking shape, OceanGliders successor URL, JSON/JS parity.
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {start} from './lib.mjs';
@@ -10,18 +10,34 @@ const DASH=/\u2013|\u2014/;
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
 
+const httpsUrl=u=>{
+  try{
+    const x=new URL(u);
+    return x.protocol==='https:'&&x.hostname.includes('.');
+  }catch{return false}
+};
 const sections=[...(resJson.research_links||[]),...(resJson.other_sites||[])];
 const items=sections.flatMap(g=>Array.isArray(g.items)?g.items.map(i=>({group:g.group,...i})) : []);
 const urls=items.map(i=>i.url||'');
-const marine=items.filter(i=>/marinetraffic/i.test(i.title||'')||/marinetraffic\.com/i.test(i.url||''));
+const archiveItems=(resJson.tech_notes_archive&&Array.isArray(resJson.tech_notes_archive.groups)?resJson.tech_notes_archive.groups:[]).flatMap(g=>Array.isArray(g.items)?g.items:[]);
+const downloads=Array.isArray(resJson.archive_downloads)?resJson.archive_downloads:[];
 const gliders=items.filter(i=>i.title==='OceanGliders');
 const og=gliders[0]||null;
 const tracking=sections.find(g=>g.group==='Vessel tracking');
+const one=tracking&&Array.isArray(tracking.items)&&tracking.items.length===1?tracking.items[0]:null;
+const liveCheck=c=>!!(c&&c.result==='live'&&c.status===200&&/^\d{4}-\d{2}-\d{2}$/.test(c.date||''));
 
-ok('the removed AIS tracker host is absent from research and other-site listings',marine.length===0&&!/marinetraffic/i.test(JSON.stringify(resJson)),marine.map(i=>i.url));
-ok('Vessel tracking still lists VesselFinder only',
-  !!tracking&&Array.isArray(tracking.items)&&tracking.items.length===1&&tracking.items[0].title==='VesselFinder'&&tracking.items[0].url==='https://www.vesselfinder.com/',
-  tracking&&tracking.items&&tracking.items.map(i=>i.title));
+ok('research and other-site listings have 153 https entries',
+  items.length===153&&items.every(i=>typeof i.title==='string'&&i.title.trim()!==''&&httpsUrl(i.url)));
+ok('archived tech-note links are https and archived downloads stay on archive paths',
+  archiveItems.length>0&&archiveItems.every(i=>httpsUrl(i.url))
+  &&downloads.length>0&&downloads.every(d=>typeof d.file==='string'&&/^archive\/[A-Za-z0-9_.-]+$/.test(d.file)));
+ok('Vessel tracking has one https listing with a live check',
+  !!one&&httpsUrl(one.url)&&typeof one.title==='string'&&one.title.trim()!==''
+  &&typeof one.region==='string'&&one.region.trim()!==''
+  &&typeof one.desc==='string'&&one.desc.trim()!==''
+  &&liveCheck(one.check)&&Object.keys(one.check).length===3,
+  one&&{keys:Object.keys(one),checkKeys:one.check&&Object.keys(one.check)});
 ok('one OceanGliders entry points at the successor URL',
   gliders.length===1&&og.url==='https://oceangliders.github.io/'&&og.group==='Uncrewed platforms: gliders, data and community',
   gliders.map(i=>({group:i.group,url:i.url})));
@@ -48,18 +64,23 @@ if(process.env.BASE){
   const {ev,nav}=t;
   await nav('resources.html',2500);
   const r=await ev(`(()=>{
-    const links=[...document.querySelectorAll('#res-research a[href], #res-other a[href], main a[href]')].map(a=>({href:a.getAttribute('href'),target:a.getAttribute('target'),rel:a.getAttribute('rel')||'',text:a.textContent.trim()}));
+    const links=[...document.querySelectorAll('#res-research a.fw-semibold, #res-other a.fw-semibold')].map(a=>({href:a.getAttribute('href')||'',target:a.getAttribute('target'),rel:a.getAttribute('rel')||'',text:a.textContent.trim()}));
     const og=links.filter(a=>a.href==='https://oceangliders.github.io/');
-    const marine=links.filter(a=>/marinetraffic/i.test(a.href||'')||/MarineTraffic/.test(a.text));
-    const vf=links.filter(a=>a.href==='https://www.vesselfinder.com/');
     const group=document.getElementById('grp-vessel-tracking');
-    return {og,marine,vf,group:group?group.textContent.slice(0,180):''};
+    const tracked=group?[...group.querySelectorAll('a.fw-semibold')].map(a=>({
+      https:/^https:\\/\\//.test(a.getAttribute('href')||''),
+      target:a.getAttribute('target'),
+      rel:a.getAttribute('rel')||'',
+      titled:(a.textContent||'').trim().length>0
+    })):[];
+    const badge=group&&group.querySelector('.rv-res-count')?group.querySelector('.rv-res-count').textContent:null;
+    return {listed:links.length,og,tracked,badge};
   })()`);
   t.ok('resources page shows OceanGliders at the successor URL in a new tab with noopener',
     r&&r.og&&r.og.length===1&&r.og[0].target==='_blank'&&/noopener/.test(r.og[0].rel)&&!/noreferrer/.test(r.og[0].rel)&&/^OceanGliders\b/.test(r.og[0].text)&&/opens in new tab/.test(r.og[0].text),r&&r.og);
-  t.ok('resources page does not list the removed AIS tracker',r&&r.marine&&r.marine.length===0,r&&r.marine);
-  t.ok('resources page still lists VesselFinder under Vessel tracking',
-    r&&r.vf&&r.vf.length===1&&/Vessel tracking/.test(r.group||'')&&/VesselFinder/.test(r.group||''),r&&{vf:r.vf,group:r.group});
+  t.ok('resources page renders one https Vessel tracking link in a new tab with noopener',
+    r&&r.listed===153&&r.badge==='1'&&Array.isArray(r.tracked)&&r.tracked.length===1&&r.tracked[0].https&&r.tracked[0].titled&&r.tracked[0].target==='_blank'&&/noopener/.test(r.tracked[0].rel)&&!/noreferrer/.test(r.tracked[0].rel),
+    r&&{listed:r.listed,badge:r.badge,tracked:r.tracked});
   const code=t.done('resources_links_test');
   t.close();
   process.exit(code?1:0);
