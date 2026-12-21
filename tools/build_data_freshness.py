@@ -137,6 +137,16 @@ def code_files(paths: list[str]) -> str:
     return ", ".join(f"<code>{esc(p)}</code>" for p in paths)
 
 
+def drop_draft_label(sentence: str) -> str:
+    """Public covers text omits a leading all-caps DRAFT label. Schema strings stay."""
+    if not sentence.startswith("DRAFT "):
+        return sentence
+    text = sentence[6:]
+    if text[:1].islower():
+        text = text[0].upper() + text[1:]
+    return text
+
+
 def first_sentence(note: str) -> str:
     """First sentence, without splitting on initials such as U.S."""
     text = fold_dashes(str(note or "")).strip()
@@ -327,7 +337,7 @@ def collect(root: Path) -> list[dict]:
             "page_label": "Platforms",
             "files": ["data/platforms.json"],
             "covers": (
-                esc(first_sentence(platforms.get("note")))
+                esc(drop_draft_label(first_sentence(platforms.get("note"))))
                 + " "
                 + esc(comma(n_platforms))
                 + " platform records. Schema "
@@ -345,7 +355,7 @@ def collect(root: Path) -> list[dict]:
             "page_label": "Institutions",
             "files": ["data/institutions.json"],
             "covers": (
-                esc(first_sentence(institutions.get("note")))
+                esc(drop_draft_label(first_sentence(institutions.get("note"))))
                 + " "
                 + esc(comma(n_institutions))
                 + " institution records. Schema "
@@ -646,6 +656,12 @@ def self_test() -> int:
         first_sentence("NOAA, U.S. Navy (public information only) and others. Next.")
         == "NOAA, U.S. Navy (public information only) and others.",
     )
+    check_case(
+        "drop_draft_label removes only a leading DRAFT label",
+        drop_draft_label("DRAFT prototype of platforms.") == "Prototype of platforms."
+        and drop_draft_label("DRAFT list of institutions.") == "List of institutions."
+        and drop_draft_label("Already public.") == "Already public.",
+    )
     check_case("span uses to", span("1990", "2015") == "1990 to 2015")
 
     rows = collect(ROOT)
@@ -670,6 +686,15 @@ def self_test() -> int:
     check_case("theme.js loads before Bootstrap CSS", html.find("assets/theme.js") < html.find("bootstrap@5.3.9"))
     check_case("beacon sits just before body end", html.rstrip().endswith(BEACON + "</body></html>"))
     check_case("h1 is unique", html.count("<h1 ") == 1)
+    check_case(
+        "public platform and institution covers drop the DRAFT label",
+        by_id["platforms"]["covers"].startswith("Prototype of non-ship")
+        and by_id["institutions"]["covers"].startswith("List of institutions")
+        and not by_id["platforms"]["covers"].startswith("DRAFT")
+        and not by_id["institutions"]["covers"].startswith("DRAFT")
+        and "0.5-draft" in by_id["platforms"]["covers"]
+        and "0.2-draft" in by_id["institutions"]["covers"],
+    )
     check_case("vessels compiled date is not invented", by_id["vessels"]["compiled"] == NOT_STORED)
     check_case("cruises compiled date is not invented", by_id["cruises"]["compiled"] == NOT_STORED)
     n_match = comma(len((load_json(ROOT / "data" / "cruise_index.json").get("cruises") or [])))

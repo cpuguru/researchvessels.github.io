@@ -54,6 +54,12 @@ try{
 ok('generator --check matches the committed page',chkCode===0&&/ok data freshness/.test(chk),chk.slice(-400));
 
 ok('page titles Data freshness',/<title>Data freshness · ResearchVessels\.org<\/title>/.test(html)&&/<h1 class="mb-2">Data freshness<\/h1>/.test(html));
+ok('platform and institution covers drop the all-caps DRAFT label and keep schema versions',
+  /id="platforms"[\s\S]*?<dd class="col-sm-9">Prototype of non-ship/.test(html)
+  &&/id="institutions"[\s\S]*?<dd class="col-sm-9">List of institutions/.test(html)
+  &&!/>DRAFT /.test(html)
+  &&html.includes('Schema 0.5-draft')
+  &&html.includes('Schema 0.2-draft'));
 ok('page has no em dash or en dash',!DASH.test(html)&&!DASH.test(tool));
 ok('page does not write data with innerHTML',!/innerHTML/.test(html));
 ok('generator and page omit forbidden vendor names',!namesProvider(html)&&!namesProvider(tool)&&!namesProvider(about.slice(about.indexOf('Data freshness')-80,about.indexOf('Data freshness')+80)));

@@ -57,6 +57,7 @@ ok('platforms.html loads, no console/network errors',errors.length===0&&net.leng
 ok('list shows all '+IDS.length+' records, grouped by institution by default',new Set(L.ids).size===IDS.length&&L.groups.length>0&&L.grouped&&L.count===`${IDS.length} of ${IDS.length} platforms (grouped by institution; a platform tied to two institutions appears under both)`&&!/group=/.test(L.url),L);
 ok('nav has Ships active and Platforms current on the list',L.nav.some(x=>x==='Ships||A')&&L.nav.some(x=>x.startsWith('Platforms|platforms.html|A')),L.nav);
 ok('draft notice present',L.draft);
+ok('platforms title does not say (draft)',L.title==='Platforms · ResearchVessels.org'&&!/\(draft\)/i.test(L.title||''),L.title);
 R.pages['platforms.html']={audit:await ev(AUDIT)};
 ok('list external-link audit clean',R.pages['platforms.html'].audit.bad.length===0,R.pages['platforms.html'].audit);
 await shot('platforms_desktop.png');
@@ -83,12 +84,12 @@ ok('hostile URL params ignored/inert',errors.length===0&&(await ev(`document.que
 // ---- detail pages ----
 for(const pid of IDS){
   await nav('platform.html?id='+pid,1800);
-  const d=await ev(`({dn:(()=>{const q=RV_PLATFORMS.platforms.find(x=>x.platform_id===${JSON.stringify(pid)});return q?RVP.displayName(q):null})(),h1:document.querySelector('h1')?.textContent,title:document.title,draft:document.body.innerText.includes('Draft, unverified; corrections welcome at ships@oceandata.org'),secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),src:document.querySelectorAll('#src-h ~ ol li, section[aria-labelledby=src-h] li').length,imgs:document.querySelectorAll('main img').length,scripts:document.querySelectorAll('main script').length,instLinks:document.querySelectorAll('main a[href^="institution.html?id="]').length})`);
+  const d=await ev(`({dn:(()=>{const q=RV_PLATFORMS.platforms.find(x=>x.platform_id===${JSON.stringify(pid)});return q?RVP.displayName(q):null})(),h1:document.querySelector('h1')?.textContent,title:document.title,draft:document.body.innerText.includes('Draft, unverified; corrections welcome at ships@oceandata.org'),canon:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||'',secs:[...document.querySelectorAll('main h2')].map(h=>h.textContent),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),src:document.querySelectorAll('#src-h ~ ol li, section[aria-labelledby=src-h] li').length,imgs:document.querySelectorAll('main img').length,scripts:document.querySelectorAll('main script').length,instLinks:document.querySelectorAll('main a[href^="institution.html?id="]').length})`);
   const a=await ev(AUDIT);
   const p=data.platforms.find(x=>x.platform_id===pid);
   const sparse=!(p.source_ids||[]).length||!(p.affiliations||[]).length;
-  const pass=errors.length===0&&net.length===0&&d.draft&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&(sparse||d.src>0)&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav.includes('Ships')&&d.nav.includes('Platforms')&&d.secs.includes('Identity')&&(sparse||((p.affiliations||[]).length>0&&d.instLinks>0));
-  ok('detail '+pid,pass,{errors,net,h1:d.h1,secs:d.secs.length,src:d.src,bad:a.bad,ext:a.ext});
+  const pass=errors.length===0&&net.length===0&&d.draft&&d.canon==='https://researchvessels.org/platform.html?id='+encodeURIComponent(pid)&&(d.h1===(p.display_name||p.name)||d.h1===d.dn)&&d.secs.includes('Specifications')&&d.secs.includes('Sources')&&d.secs.includes('Provenance')&&(sparse||d.src>0)&&a.bad.length===0&&d.imgs===0&&d.scripts===0&&d.nav.includes('Ships')&&d.nav.includes('Platforms')&&d.secs.includes('Identity')&&(sparse||((p.affiliations||[]).length>0&&d.instLinks>0));
+  ok('detail '+pid,pass,{errors,net,h1:d.h1,canon:d.canon,secs:d.secs.length,src:d.src,bad:a.bad,ext:a.ext});
   if(['ud_134','whoi-alvin','rutgers-ru29','navy-orca-xluuv','marum-quest5000','argo-array'].includes(pid)){await shot('platform_'+pid+'_desktop.png');}
 }
 // per-detail: spec basis labels and deployment counts
@@ -106,11 +107,11 @@ ok('REMUS 600: length left blank with the conflict explained (6.096 m only appea
 const bad=['nope','','%3Cscript%3Ealert(1)%3C%2Fscript%3E','..%2F..%2Fx','__proto__','constructor','toString','ud_134%00','a'.repeat(200),'ud_134%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E','%E2%98%83'];
 for(const b of bad){
   await nav('platform.html?id='+b,1500);
-  const d=await ev(`({h1:document.querySelector('h1')?.textContent,hasBack:!!document.querySelector('main a[href="platforms.html"]'),inj:document.querySelectorAll('main img, main script, main [onerror]').length,body:document.querySelector('main').innerText.slice(0,200)})`);
-  ok('bad id graceful: '+(b.slice(0,30)||'(empty)'),errors.length===0&&d.hasBack&&d.inj===0&&/not found|not a valid|No platform selected/i.test(d.h1),{h1:d.h1,errors});
+  const d=await ev(`({h1:document.querySelector('h1')?.textContent,hasBack:!!document.querySelector('main a[href="platforms.html"]'),inj:document.querySelectorAll('main img, main script, main [onerror]').length,canon:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||'',body:document.querySelector('main').innerText.slice(0,200)})`);
+  ok('bad id graceful: '+(b.slice(0,30)||'(empty)'),errors.length===0&&d.hasBack&&d.inj===0&&!d.canon&&/not found|not a valid|No platform selected/i.test(d.h1),{h1:d.h1,canon:d.canon,errors});
 }
 await nav('platform.html',1500);
-let d0=await ev(`document.querySelector('h1')?.textContent`);ok('no id param graceful',/No platform selected/.test(d0)&&errors.length===0,d0);
+let d0=await ev(`({h1:document.querySelector('h1')?.textContent,canon:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||''})`);ok('no id param graceful',/No platform selected/.test(d0.h1)&&!d0.canon&&errors.length===0,d0);
 // vessel link path: inject a fake vessel_id into the in-page data to prove the link resolves
 await nav('platform.html?id=ud_476',1800);
 await send('Page.addScriptToEvaluateOnNewDocument',{source:`window.__t=1`});
@@ -255,22 +256,22 @@ r=await setf('NDSF','','');ok('search "NDSF" finds NDSF vehicles',r.names.includ
 await ev(`document.getElementById('reset').click()`);await sleep(150);
 // institution pages
 await nav('institution.html',2500);/* 2026-11-27 review fixes: */
-let ix=await ev(`({path:location.pathname,h1:document.querySelector('h1')?.textContent,li:[...document.querySelectorAll('tr[data-inst]')].map(l=>l.dataset.inst),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),draft:document.body.innerText.includes('Draft, unverified')})`);
-ok('institution.html without an ID goes to the institutions index, which lists every institution, nav active on Institutions',ix.path==='/institutions.html'&&ix.li.length===INST.length&&ix.nav.includes('Ships')&&ix.nav.includes('Institutions')&&ix.draft&&errors.length===0&&net.length===0,{n:ix.li.length,path:ix.path,nav:ix.nav,errors,net});
+let ix=await ev(`({path:location.pathname,h1:document.querySelector('h1')?.textContent,title:document.title,li:[...document.querySelectorAll('tr[data-inst]')].map(l=>l.dataset.inst),nav:[...document.querySelectorAll('nav .nav-link.active, nav .dropdown-item.active')].map(a=>a.textContent.trim()),draft:document.body.innerText.includes('Draft, unverified')})`);
+ok('institution.html without an ID goes to the institutions index, which lists every institution, nav active on Institutions',ix.path==='/institutions.html'&&ix.li.length===INST.length&&ix.nav.includes('Ships')&&ix.nav.includes('Institutions')&&ix.draft&&ix.title==='Institutions and groups · ResearchVessels.org'&&!/\(draft\)/i.test(ix.title||'')&&errors.length===0&&net.length===0,{n:ix.li.length,path:ix.path,title:ix.title,nav:ix.nav,errors,net});
 ok('institution index link audit clean',(await ev(AUDIT)).bad.length===0);
 await shot('institution_index.png');
 for(const i of INST){
   await nav('institution.html?id='+i.institution_id,2000);
-  const d=await ev(`({h1:document.querySelector('h1')?.textContent,rows:[...document.querySelectorAll('#itable tbody tr')].map(t=>t.dataset.id),vs:document.querySelectorAll('section[aria-labelledby=vs-h] li a').length,draft:document.body.innerText.includes('Draft, unverified'),ror:[...document.querySelectorAll('main a[href^="https://ror.org/"]')].map(a=>a.getAttribute('href')),imgs:document.querySelectorAll('main img').length})`);
+  const d=await ev(`({h1:document.querySelector('h1')?.textContent,rows:[...document.querySelectorAll('#itable tbody tr')].map(t=>t.dataset.id),vs:document.querySelectorAll('section[aria-labelledby=vs-h] li a').length,draft:document.body.innerText.includes('Draft, unverified'),canon:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||'',ror:[...document.querySelectorAll('main a[href^="https://ror.org/"]')].map(a=>a.getAttribute('href')),imgs:document.querySelectorAll('main img').length})`);
   const a=await ev(AUDIT);const e=data.platforms.filter(p=>(p.affiliations||[]).some(x=>desc(i.institution_id).has(x.institution_id))).map(p=>p.platform_id).sort();
   const ev2=[...new Set([...desc(i.institution_id)].flatMap(x=>byI[x].vessel_ids||[]))].length;
-  ok('institution page '+i.institution_id,errors.length===0&&net.length===0&&d.h1===i.name&&d.draft&&JSON.stringify(d.rows.slice().sort())===JSON.stringify(e)&&d.vs===ev2&&a.bad.length===0&&d.imgs===0&&(i.ror_id?d.ror[0]===i.ror_id:d.ror.length===0),{errors,net,h1:d.h1,rows:d.rows.length,exp:e.length,vs:d.vs,ev2,bad:a.bad});
+  ok('institution page '+i.institution_id,errors.length===0&&net.length===0&&d.h1===i.name&&d.draft&&d.canon==='https://researchvessels.org/institution.html?id='+encodeURIComponent(i.institution_id)&&JSON.stringify(d.rows.slice().sort())===JSON.stringify(e)&&d.vs===ev2&&a.bad.length===0&&d.imgs===0&&(i.ror_id?d.ror[0]===i.ror_id:d.ror.length===0),{errors,net,h1:d.h1,canon:d.canon,rows:d.rows.length,exp:e.length,vs:d.vs,ev2,bad:a.bad});
   if(['ud-rdl','whoi','rucool','noaa','usn','ifremer','jamstec','argo-ast','euro-argo','oceanops','scripps'].includes(i.institution_id))await shot('institution_'+i.institution_id+'.png');
 }
 for(const b of ['nope','%3Cscript%3Ealert(1)%3C%2Fscript%3E','__proto__','constructor','hasOwnProperty','a'.repeat(100),'whoi%22%3E%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E']){
   await nav('institution.html?id='+b,1300);
-  const d=await ev(`({h1:document.querySelector('h1')?.textContent,inj:document.querySelectorAll('main img, main [onerror]').length,back:!!document.querySelector('main a[href="institutions.html"]')})`);
-  ok('bad institution id graceful: '+decodeURIComponent(b).slice(0,30),errors.length===0&&d.inj===0&&d.back&&/not found|not a valid/i.test(d.h1),d);
+  const d=await ev(`({h1:document.querySelector('h1')?.textContent,inj:document.querySelectorAll('main img, main [onerror]').length,canon:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||'',back:!!document.querySelector('main a[href="institutions.html"]')})`);
+  ok('bad institution id graceful: '+decodeURIComponent(b).slice(0,30),errors.length===0&&d.inj===0&&d.back&&!d.canon&&/not found|not a valid/i.test(d.h1),d);
 }
 // platform page institution links and new sections
 await nav('platform.html?id=whoi-alvin',2000);
