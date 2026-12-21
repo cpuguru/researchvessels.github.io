@@ -102,6 +102,9 @@ const DASH=/\u2013|\u2014/;
 const mapHtml=fs.readFileSync(__ROOT+'map_classic.html','utf8');
 const tracksHtml=fs.readFileSync(__ROOT+'tracks.html','utf8');
 ok('map_classic.html has no PostGIS / ST_Intersects mockup text',!/PostGIS|ST_Intersects/.test(mapHtml));
+ok('map_classic.html drops the retired NCEI search link and keeps stored NCEI page links',
+  !/RV\.nceiHref/.test(mapHtml)&&!/data-search\/all/.test(mapHtml)&&!/Search NCEI for data/.test(mapHtml)
+  &&/NCEI page/.test(mapHtml)&&/src==='ncei'\?RV\.safeUrl/.test(mapHtml));
 ok('map_classic.html has a Copy link button and no innerHTML writes',/id="copy-link"/.test(mapHtml)&&/Copy link/.test(mapHtml)&&!/\.innerHTML\s*=/.test(mapHtml));
 ok('map_classic.html Copy link and results wording have no em or en dash',
   !DASH.test((mapHtml.match(/id="copy-link"[^>]*>[^<]+/)||[''])[0])
@@ -334,8 +337,9 @@ await nav('map_classic.html?layer=tracks',2000);s=await waitTracks(t,'map_classi
 ok('old ?layer=tracks links still show tracks',s.on&&s.n>0,s.st);
 // area + years
 await nav('map_classic.html?tracks=on&bbox=-76,36,-72,40&year=all',2000);s=await waitTracks(t,'map_classic.html?tracks=on&bbox=-76,36,-72,40&year=all');
-const ncei=await ev(`[...document.querySelectorAll('#trk-results a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.href)).map(a=>a.getAttribute('href'))`);
-ok('Mid-Atlantic box lists ships whose tracks cross it, with year ranges and NCEI search links',/Imported cruise tracks crossing this area/.test(s.res)&&/Hugh R\. Sharp · \d+ cruises \(\d{4}(?:-\d{4})?\)/.test(s.res)&&ncei.length>=1&&ncei.every(h=>/^https:\/\/www\.ncei\.noaa\.gov\/access\/search\/data-search\/all\?text=/.test(h)),{res:s.res.slice(0,400),ncei:ncei.slice(0,2)});
+const ncei=await ev(`[...document.querySelectorAll('#trk-results a')].filter(a=>/ncei\\.noaa\\.gov|data-search\\/all/.test(a.href||'')).map(a=>a.getAttribute('href'))`);
+const searchNcei=await ev(`/Search NCEI for data/.test(document.getElementById('trk-results')?document.getElementById('trk-results').innerText:'')`);
+ok('Mid-Atlantic box lists ships whose tracks cross it, with year ranges and no retired NCEI search links',/Imported cruise tracks crossing this area/.test(s.res)&&/Hugh R\. Sharp · \d+ cruises \(\d{4}(?:-\d{4})?\)/.test(s.res)&&ncei.length===0&&!searchNcei,{res:s.res.slice(0,400),ncei:ncei.slice(0,2),searchNcei});
 await shot('map_midatlantic_1280.png',false);
 await ev(`document.querySelector('[data-bbox="-98,18,-80,31"]').click()`);await sleep(2500);s=await ev(ST);
 ok('Gulf of Mexico preset (replaces German Bight) lists all three tracked ships',/Hugh R\. Sharp · \d+ cruises/.test(s.res)&&/Atlantis · \d+ cruises/.test(s.res)&&/Okeanos Explorer · \d+ cruises/.test(s.res)&&!(await ev(`!!document.querySelector('[data-bbox="5,53.5,9,56"]')`)),s.res.slice(0,400));

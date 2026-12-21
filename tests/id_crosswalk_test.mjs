@@ -85,14 +85,14 @@ ok('plain duplicates are listed and were not merged',
   &&by['MV-0099']&&by['MV-0100']&&by['MV-0657'].cs==='OHMM'&&by['MV-0658'].cs==='OHMM'&&by['MV-0657'].id!==by['MV-0658'].id);
 ok('known call sign errors are fixed without keeping the bad string',
   by['MV-0709'].cs==='OZIP2'&&!by['MV-0709'].cs_former&&by['MV-0657'].cs==='OHMM'&&!String(by['MV-0657'].cs).includes('230298000'));
-ok('page labels Wikipedia and Wikidata separately and still builds the NCEI search link',
-  page.includes("add('Wikipedia'")&&page.includes("add('Wikidata'")&&page.includes("add('WOD platform code'")&&page.includes('RV.nceiHref(v.name')&&!/[^a-zA-Z]v\.wiki[^a-zA-Z]/.test(page)&&page.includes('RV.safeUrl(v.wikipedia)')&&page.includes("h('a',{href:wdHref},qid)"));
+ok('page labels Wikipedia and Wikidata separately and no longer builds the retired NCEI search link',
+  page.includes("add('Wikipedia'")&&page.includes("add('Wikidata'")&&page.includes("add('WOD platform code'")&&!page.includes('RV.nceiHref')&&!page.includes('data-search/all')&&!app.includes('nceiHref')&&!app.includes('data-search/all')&&page.includes('RV.r2rCruiseHref')&&!/[^a-zA-Z]v\.wiki[^a-zA-Z]/.test(page)&&page.includes('RV.safeUrl(v.wikipedia)')&&page.includes("h('a',{href:wdHref},qid)"));
 ok('completeness fields are unchanged',/const TIER2=\['imo','mmsi','cs','owner','operator','homeport','len','built','gt','berths','url'\]/.test(app));
 ok('new text has no em or en dash',!DASH.test(tool)&&!DASH.test(readFileSync(root+'data/id_sources.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_conflicts.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_applied.json','utf8'))&&!DASH.test(readFileSync(root+'data/review/id_crosswalk_duplicates.json','utf8')));
 
 const t=await start({base:BASE});
 const {ev,nav,ok:okb,close}=t;
-const specs=async()=>ev(`(()=>{const dts=[...document.querySelectorAll('#specs-dl dt')];const row=l=>{const i=dts.findIndex(d=>d.textContent===l);if(i<0)return null;const dd=dts[i].nextElementSibling;const a=dd.querySelector('a');return {text:dd.textContent,href:a?a.getAttribute('href'):'',target:a?a.getAttribute('target'):'',rel:a?a.getAttribute('rel'):''}};return {labels:dts.map(d=>d.textContent),wikipedia:row('Wikipedia'),wikidata:row('Wikidata'),ices:row('ICES platform code'),wod:row('WOD platform code'),ncei:[...document.querySelectorAll('#crows a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.getAttribute('href')||'')).map(a=>({target:a.target,rel:a.rel}))}})()`);
+const specs=async()=>ev(`(()=>{const dts=[...document.querySelectorAll('#specs-dl dt')];const row=l=>{const i=dts.findIndex(d=>d.textContent===l);if(i<0)return null;const dd=dts[i].nextElementSibling;const a=dd.querySelector('a');return {text:dd.textContent,href:a?a.getAttribute('href'):'',target:a?a.getAttribute('target'):'',rel:a?a.getAttribute('rel'):''}};const cruise=[...document.querySelectorAll('#crows a')];return {labels:dts.map(d=>d.textContent),wikipedia:row('Wikipedia'),wikidata:row('Wikidata'),ices:row('ICES platform code'),wod:row('WOD platform code'),ncei:cruise.filter(a=>/ncei\\.noaa\\.gov|data-search\\/all/.test(a.getAttribute('href')||'')).map(a=>({href:a.getAttribute('href'),target:a.target,rel:a.rel})),r2r:cruise.filter(a=>/rvdata\\.us\\/search\\/cruise\\//.test(a.getAttribute('href')||'')).map(a=>({href:a.getAttribute('href'),text:a.textContent,target:a.target,rel:a.rel})),rows:document.querySelectorAll('#crows tr').length}})()`);
 await nav('vessel.html?id=MV-0013',2000);
 let ag=null;
 for(let i=0;i<20;i++){ag=await specs();if(ag&&ag.wikipedia&&ag.wikidata)break;await new Promise(r=>setTimeout(r,250))}
@@ -108,9 +108,9 @@ okb('Aegaeo shows the Q-id as Wikidata and does not call it Wikipedia',
   ae&&!ae.wikipedia&&ae.wikidata&&ae.wikidata.href==='https://www.wikidata.org/wiki/Q52329894'&&ae.wikidata.text.includes('Q52329894')&&ae.labels.filter(l=>l==='Wikipedia').length===0,ae);
 await nav('vessel.html?id=MV-0423',2000);
 let sharp=null;
-for(let i=0;i<20;i++){sharp=await specs();if(sharp&&sharp.ncei&&sharp.ncei.length)break;await new Promise(r=>setTimeout(r,250))}
-okb('Hugh R. Sharp cruise table still links an NCEI search in a new tab',
-  sharp&&sharp.ncei.length>0&&sharp.ncei.every(a=>a.target==='_blank'&&/noopener/.test(a.rel||'')),sharp&&sharp.ncei.slice(0,2));
+for(let i=0;i<20;i++){sharp=await specs();if(sharp&&sharp.rows)break;await new Promise(r=>setTimeout(r,250))}
+okb('Hugh R. Sharp cruise table keeps R2R links and omits the retired NCEI search',
+  sharp&&sharp.rows>0&&sharp.ncei.length===0&&sharp.r2r.length>0&&sharp.r2r.every(a=>a.target==='_blank'&&/noopener/.test(a.rel||'')&&/^R2R/.test(a.text||'')),sharp&&{ncei:sharp.ncei.slice(0,2),r2r:sharp.r2r.slice(0,2),rows:sharp.rows});
 await nav('vessel.html?id=MV-0006',1800);
 let lav=null;
 for(let i=0;i<20;i++){

@@ -142,7 +142,7 @@ const linkProbe=`(()=>{
   if(!document.querySelector('#crows tr'))return null;
   const note=[...document.querySelectorAll('[role="note"]')].map(n=>n.textContent).find(t=>/legacy researchvessels/.test(t))||'';
   const links=[...document.querySelectorAll('#crows a')].filter(a=>/rvdata\\.us\\/search\\/cruise\\//.test(a.getAttribute('href')||''));
-  const ncei=[...document.querySelectorAll('#crows a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.getAttribute('href')||''));
+  const ncei=[...document.querySelectorAll('#crows a')].filter(a=>/ncei\\.noaa\\.gov|data-search\\/all/.test(a.getAttribute('href')||''));
   const a=links[0];
   const hrefs=links.map(x=>x.getAttribute('href'));
   return {
@@ -164,7 +164,7 @@ await nav('vessel.html?id=MV-0112',4000);
 let atl=await poll(linkProbe);
 ok('Atlantis legacy table links R2R in a new tab',
   atl&&atl.r2r>0&&/^R2R/.test(atl.text)&&/opens in new tab/.test(atl.text)&&atl.at346&&atl.at334
-  &&atl.target==='_blank'&&atl.rel==='noopener'&&atl.ncei>0&&atl.note&&!atl.merged,atl);
+  &&atl.target==='_blank'&&atl.rel==='noopener'&&atl.ncei===0&&atl.note&&!atl.merged,atl);
 await shot('r2r-join-atlantis-desktop.png');
 await viewport(375,812,true);
 await shot('r2r-join-atlantis-mobile.png');
@@ -187,8 +187,8 @@ ok('year filter keeps the R2R link on the matching cruises',
   year&&year.found===1&&year.gone===false&&year.still>0&&year.target==='_blank',year);
 
 await nav('vessel.html?id=MV-0113',4000);
-const a2=await poll(`(()=>{const rows=document.querySelectorAll('#crows tr').length;if(!rows)return null;const r2r=[...document.querySelectorAll('#crows a')].filter(a=>/rvdata\\.us/.test(a.getAttribute('href')||'')).length;const ncei=[...document.querySelectorAll('#crows a')].filter(a=>/ncei\\.noaa\\.gov/.test(a.getAttribute('href')||'')).length;return {rows,r2r,ncei}})()`);
-ok('Atlantis II stays unmatched',a2&&a2.rows>0&&a2.r2r===0&&a2.ncei>0,a2);
+const a2=await poll(`(()=>{const rows=document.querySelectorAll('#crows tr').length;if(!rows)return null;const r2r=[...document.querySelectorAll('#crows a')].filter(a=>/rvdata\\.us/.test(a.getAttribute('href')||'')).length;const ncei=[...document.querySelectorAll('#crows a')].filter(a=>/ncei\\.noaa\\.gov|data-search\\/all/.test(a.getAttribute('href')||'')).length;return {rows,r2r,ncei}})()`);
+ok('Atlantis II stays unmatched',a2&&a2.rows>0&&a2.r2r===0&&a2.ncei===0,a2);
 
 await nav('vessel.html?id=MV-0311',4000);
 const falkor=await poll(`(()=>{
