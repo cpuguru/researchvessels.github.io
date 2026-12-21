@@ -130,10 +130,10 @@ await shot('platforms_1280.png',false);
 
 /* ---------- item 7: institutions ---------- */
 for(const q of ['WHOI','whoi','Whoi']){await nav('institution.html?id='+q,2500);
- const r=await ev(`({u:location.search,h1:document.querySelector('h1')?.textContent})`);
- ok('7 institution.html?id='+q+' finds WHOI (case-insensitive) and canonicalises the URL',r.u==='?id=whoi'&&/Woods Hole/.test(r.h1),r);}
+ const r=await ev(`({u:location.search,h1:document.querySelector('h1')?.textContent,can:document.querySelector('link[rel="canonical"]')?.getAttribute('href')||''})`);
+ ok('7 institution.html?id='+q+' finds WHOI (case-insensitive) and canonicalises the URL',r.u==='?id=whoi'&&/Woods Hole/.test(r.h1)&&r.can==='https://researchvessels.org/institution.html?id=whoi',r);}
 await nav('platform.html?id=UD_476',2500);
-ok('7 platform IDs are matched case-insensitively too',await ev(`location.search==='?id=ud_476'&&/Slocum/.test(document.querySelector('h1').textContent)`));
+ok('7 platform IDs are matched case-insensitively too',await ev(`location.search==='?id=ud_476'&&/Slocum/.test(document.querySelector('h1').textContent)&&(document.querySelector('link[rel="canonical"]')||{}).getAttribute('href')==='https://researchvessels.org/platform.html?id=ud_476'`));
 await nav('institution.html',2500);
 ok('7 institution.html without an ID goes to the institutions index',await ev(`location.pathname`)==='/institutions.html');
 await nav('institutions.html',3000);

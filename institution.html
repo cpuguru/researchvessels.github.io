@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta property="og:locale" content="en"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<title>Institutions (draft) · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/institution.html">
+<title>Institutions · ResearchVessels.org</title>
 <meta name="description" content="Detail page for a university, agency, lab, or group that owns or operates research vessels or platforms.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Institutions (draft) · ResearchVessels.org">
+<meta property="og:title" content="Institutions · ResearchVessels.org">
 <meta property="og:description" content="Detail page for a university, agency, lab, or group that owns or operates research vessels or platforms.">
 <meta property="og:url" content="https://researchvessels.org/institution.html">
 <meta property="og:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <meta property="og:site_name" content="ResearchVessels.org">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Institutions (draft) · ResearchVessels.org">
+<meta name="twitter:title" content="Institutions · ResearchVessels.org">
 <meta name="twitter:description" content="Detail page for a university, agency, lab, or group that owns or operates research vessels or platforms.">
 <meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  /* no id: index of all institutions, nested, grouped by country */
  /* no id: the institutions index now lives at institutions.html (sortable, filterable, with counts) */
  if(raw==null||raw===''){try{location.replace('institutions.html')}catch(err){}
-  document.title='Institutions and groups (draft) \u00b7 ResearchVessels.org';
+  document.title='Institutions and groups \u00b7 ResearchVessels.org';
   const kids=[h('h1',{class:'mb-2'},'Institutions and groups'),
    h('p',{class:'lead text-body-secondary'},'Universities, agencies, labs and facilities that own, operate, develop, host or fund the platforms in this registry. Groups are nested inside their institution.'),
    P.draftNotice('Institution records come from public sources and have not been checked by the institutions.','Correction: institutions')];
@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const i=P.findInst(raw);/* case-insensitive: ?id=WHOI opens whoi */
  if(i&&i.institution_id!==raw&&history.replaceState){try{history.replaceState(null,'',P.instHref(i.institution_id))}catch(err){}}
  if(!i){fail('Institution not found','No institution with ID ',h('code',null,raw),' is in the registry yet.');return}
+ {const href='https://researchvessels.org/'+P.instHref(i.institution_id);let can=document.querySelector('link[rel="canonical"]');if(!can){can=document.createElement('link');can.setAttribute('rel','canonical');document.head.appendChild(can)}can.setAttribute('href',href)}
  document.title=i.name+' \u00b7 ResearchVessels.org';
  const chain=P.instChain(i.institution_id),kids=[];
  kids.push(h('nav',{'aria-label':'Breadcrumb',class:'small mb-2'},h('a',{href:'institutions.html'},'Institutions'),chain.slice(0,-1).map(x=>[' / ',h('a',{href:P.instHref(x.institution_id)},P.instLabel(x))])));

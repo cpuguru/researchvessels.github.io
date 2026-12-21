@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta property="og:locale" content="en"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob:; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<title>Platform · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/platform.html">
+<title>Platform · ResearchVessels.org</title>
 <meta name="description" content="Detail page for a non-ship research platform in the ResearchVessels.org registry.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Platform · ResearchVessels.org">
@@ -31,6 +31,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  const p=P.find(raw)||(()=>{const lc=raw.toLowerCase(),m=D.platforms.find(x=>String(x.platform_id).toLowerCase()===lc);return m||null})();
  if(p&&p.platform_id!==raw&&history.replaceState){try{history.replaceState(null,'',P.detailHref(p.platform_id))}catch(err){}}
  if(!p){fail('Platform not found','No platform with ID ',h('code',null,raw),' is in the registry yet. It may have been renamed, or not been added.');return}
+ {const href='https://researchvessels.org/'+P.detailHref(p.platform_id);let can=document.querySelector('link[rel="canonical"]');if(!can){can=document.createElement('link');can.setAttribute('rel','canonical');document.head.appendChild(can)}can.setAttribute('href',href)}
  const name=P.displayName(p);
  document.title=name+' \u00b7 ResearchVessels.org';
  const sources=D.sources||{},cited=[],cite=sid=>{

@@ -78,7 +78,11 @@ for(const name of top){
   const robots=(html.match(/<meta name="robots" content="([^"]*)"/)||[])[1];
   if(robots&&/noindex/.test(robots))continue;
   const canon=(html.match(/<link rel="canonical" href="([^"]*)"/)||[])[1]||'';
-  if(name!=='vessel.html'&&(!canon.startsWith(SITE+'/')&&canon!==SITE+'/'))badCanon.push(name+':'+canon);
+  /* platform.html and institution.html set rel=canonical in script for a valid record id, the same way vessel.html rewrites its link. A static tag would collapse every ?id= URL onto one page. */
+  if(name==='platform.html'||name==='institution.html'){
+    if(canon)badCanon.push(name+' still has a static canonical: '+canon);
+    if(!/querySelector\('link\[rel="canonical"\]'\)/.test(html)||!/can\.setAttribute\('href',href\)/.test(html))badCanon.push(name+' missing dynamic canonical');
+  }else if(name!=='vessel.html'&&(!canon.startsWith(SITE+'/')&&canon!==SITE+'/'))badCanon.push(name+':'+canon);
   if(name==='vessel.html'&&prop(html,'og:url')!==SITE+'/vessel.html')badCanon.push('vessel og:url '+prop(html,'og:url'));
   const miss=OG_KEYS.filter(k=>!prop(html,k)).concat(TW_KEYS.filter(k=>!prop(html,k)));
   if(prop(html,'og:image')!==OG_IMAGE)miss.push('og:image-value');
@@ -92,6 +96,20 @@ for(const name of top){
 ok('canonical URLs use https://researchvessels.org/',badCanon.length===0,badCanon);
 ok('every indexable top-level page has Open Graph and Twitter tags',missingOg.length===0,missingOg);
 ok('top-level heads have no em or en dash',dashPages.length===0,dashPages);
+
+const platformsHtml=readFileSync(path.join(root,'platforms.html'),'utf8');
+const institutionsHtml=readFileSync(path.join(root,'institutions.html'),'utf8');
+const institutionHtml=readFileSync(path.join(root,'institution.html'),'utf8');
+const publicTitles=[
+  [(platformsHtml.match(/<title>([^<]*)<\/title>/)||[])[1],prop(platformsHtml,'og:title'),prop(platformsHtml,'twitter:title')],
+  [(institutionsHtml.match(/<title>([^<]*)<\/title>/)||[])[1],prop(institutionsHtml,'og:title'),prop(institutionsHtml,'twitter:title')],
+  [(institutionHtml.match(/<title>([^<]*)<\/title>/)||[])[1],prop(institutionHtml,'og:title'),prop(institutionHtml,'twitter:title')]
+];
+ok('platform and institution titles do not say (draft)',publicTitles.every(row=>row.every(t=>t&&!/\(draft\)/i.test(t))),publicTitles);
+ok('platforms meta description does not advertise draft',
+  [prop(platformsHtml,'description'),prop(platformsHtml,'og:description'),prop(platformsHtml,'twitter:description')]
+    .every(t=>t&&!/draft/i.test(t))
+  &&/Unknown values are left blank/.test(prop(platformsHtml,'description')||''));
 
 const dataHtml=readFileSync(path.join(root,'data.html'),'utf8');
 const aboutHtml=readFileSync(path.join(root,'about.html'),'utf8');
