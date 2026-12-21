@@ -22,7 +22,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -57,7 +57,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -93,7 +93,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2513",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -136,7 +136,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-15",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -180,7 +180,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-01",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -223,7 +223,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250110",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -249,7 +249,8 @@
    ],
    "r2r_cruise_id": "FKt250110",
    "title": "Climate Connections at the Ice-Sea Interface",
-   "project": "10.7284/910879"
+   "project": "10.7284/910879",
+   "chief_scientist": "Montelli, Sasha"
   },
   {
    "id": "r2r:SKQ202501T",
@@ -267,7 +268,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202501T",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -311,7 +312,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-16",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -355,7 +356,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN441",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -399,7 +400,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-02",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -444,7 +445,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-33",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -495,7 +496,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN727",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -539,7 +540,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25024",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -583,7 +584,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -628,7 +629,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-03",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -673,7 +674,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -718,7 +719,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-17",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -762,7 +763,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -807,7 +808,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202503S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -851,7 +852,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-04",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -896,7 +897,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202504S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -940,7 +941,7 @@
     "url": "https://www.rvdata.us/search/cruise/NBP2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -984,7 +985,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-18",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1028,7 +1029,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1073,7 +1074,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-05",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1117,7 +1118,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250220",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1162,7 +1163,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1207,7 +1208,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25051",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1251,7 +1252,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25053",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1295,7 +1296,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25054",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1339,7 +1340,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2501a",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1382,7 +1383,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-34",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1427,7 +1428,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1472,7 +1473,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-06",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1517,7 +1518,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2514",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1560,7 +1561,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN442",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1603,7 +1604,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1647,7 +1648,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-01",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1685,7 +1686,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1729,7 +1730,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-19",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1773,7 +1774,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-02",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1811,7 +1812,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1856,7 +1857,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1900,7 +1901,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -1934,7 +1935,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202506S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -1978,7 +1979,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-35",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2005,7 +2006,7 @@
    "r2r_cruise_id": "AT50-35",
    "title": "Collaborative Research: Improved Understanding of Subduction Zone Tsunami Genesis using Sea Floor Geodesy offshore Central America",
    "project": "10.7284/911197",
-   "chief_scientist": "Xie, Surui"
+   "chief_scientist": "Zumberge, Mark"
   },
   {
    "id": "r2r:SP2506",
@@ -2023,7 +2024,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2068,7 +2069,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -2103,7 +2104,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2147,7 +2148,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR86-07",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2192,7 +2193,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2237,7 +2238,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN443",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2281,7 +2282,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2505",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2326,7 +2327,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN728",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2370,7 +2371,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2515",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2394,6 +2395,7 @@
     30.18318907
    ],
    "r2r_cruise_id": "PS2515",
+   "title": "Mesophotic Deep Benthic Communities",
    "project": "10.7284/910931",
    "chief_scientist": "D'Emidio, Marco"
   },
@@ -2413,7 +2415,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2505",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2457,7 +2459,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR87a",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2502,7 +2504,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2546,7 +2548,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2591,7 +2593,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-20",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2635,7 +2637,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250331",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2680,7 +2682,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2724,7 +2726,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2768,7 +2770,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-36",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2819,7 +2821,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202508S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2863,7 +2865,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2908,7 +2910,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2952,7 +2954,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0132",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -2996,7 +2998,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3041,7 +3043,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -3077,7 +3079,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3122,7 +3124,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR87b",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3167,7 +3169,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2516",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3211,7 +3213,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202509T",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3254,7 +3256,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3298,7 +3300,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-01",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3342,7 +3344,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-21",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3386,7 +3388,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0133",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3430,7 +3432,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3475,7 +3477,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3520,7 +3522,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2512",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3565,7 +3567,7 @@
     "url": "https://www.rvdata.us/search/cruise/NBP2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3609,7 +3611,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2517",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3652,7 +3654,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3696,7 +3698,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-02",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3740,7 +3742,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2513",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3785,7 +3787,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR88",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3830,7 +3832,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-22",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3874,7 +3876,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0134",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3918,7 +3920,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -3962,7 +3964,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA170",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4001,7 +4003,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-03",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4039,7 +4041,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202510S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4083,7 +4085,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2514",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4128,7 +4130,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-03",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4172,7 +4174,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-23",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4216,7 +4218,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4260,7 +4262,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-24",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4304,7 +4306,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4349,7 +4351,7 @@
     "url": "https://www.rvdata.us/search/cruise/HLY25TA",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4392,7 +4394,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0135",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4436,7 +4438,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4480,7 +4482,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN444",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4530,7 +4532,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN729",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4574,7 +4576,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4618,7 +4620,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2518",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4661,7 +4663,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2515",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4706,7 +4708,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25125",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4750,7 +4752,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-04",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4794,7 +4796,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4839,7 +4841,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0136",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4883,7 +4885,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-04",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4921,7 +4923,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25126",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -4965,7 +4967,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR89",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5010,7 +5012,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA171",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5055,7 +5057,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -5090,7 +5092,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-25",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5134,7 +5136,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5178,7 +5180,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25130",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5222,7 +5224,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2516",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5267,7 +5269,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-05",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5311,7 +5313,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2519",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5354,7 +5356,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0137",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5398,7 +5400,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5442,7 +5444,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2517",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5487,7 +5489,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN730",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5531,7 +5533,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5576,7 +5578,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2520",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5619,7 +5621,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202511S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5663,7 +5665,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2512",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5707,7 +5709,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2518",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5752,7 +5754,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-06",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5796,7 +5798,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN731",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5840,7 +5842,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2521",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5883,7 +5885,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25145",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5927,7 +5929,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-05",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -5965,7 +5967,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2519",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6010,7 +6012,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-07",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6054,7 +6056,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2505",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6098,7 +6100,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6142,7 +6144,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-37",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6186,7 +6188,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2521",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6231,7 +6233,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2513",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6275,7 +6277,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-06",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6319,7 +6321,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-26",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6363,7 +6365,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6414,7 +6416,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2522",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6459,7 +6461,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2514",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6504,7 +6506,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25160",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6548,7 +6550,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-08",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6592,7 +6594,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR90",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6637,7 +6639,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE25-27",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6681,7 +6683,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202512S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6725,7 +6727,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2523",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6770,7 +6772,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN732",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6814,7 +6816,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -6849,7 +6851,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -6884,7 +6886,7 @@
     "url": "https://doi.org/10.7284/910928",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T23:17:23Z",
+    "retrieved": "2026-12-21T12:27:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6909,7 +6911,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2524",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -6954,7 +6956,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -6989,7 +6991,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -7024,7 +7026,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-38",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7075,7 +7077,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2522",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7118,7 +7120,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0138",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7162,7 +7164,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-09",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7206,7 +7208,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-07",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7244,7 +7246,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2525",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7289,7 +7291,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2514",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7333,7 +7335,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7377,7 +7379,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA172",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7422,7 +7424,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2523",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7466,7 +7468,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7511,7 +7513,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202513S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7555,7 +7557,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN445",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7605,7 +7607,7 @@
     "url": "https://doi.org/10.7284/910939",
     "type": "datacite",
     "doc_date": null,
-    "retrieved": "2026-12-14T23:17:23Z",
+    "retrieved": "2026-12-21T12:27:26Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7629,7 +7631,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2601",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7672,7 +7674,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25183",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7716,7 +7718,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA173",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7755,7 +7757,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-08",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7800,7 +7802,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-39",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7845,7 +7847,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR91a",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7890,7 +7892,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN733",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7934,7 +7936,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250619",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -7960,8 +7962,7 @@
    ],
    "r2r_cruise_id": "FKt250619",
    "title": "Transit",
-   "project": "10.7284/911261",
-   "chief_scientist": "SOI Data Manager"
+   "project": "10.7284/911261"
   },
   {
    "id": "r2r:RC0139",
@@ -7979,7 +7980,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0139",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8023,7 +8024,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-14T13:52:45Z",
+    "retrieved": "2026-12-21T15:55:34Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -8063,7 +8064,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2515",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8107,7 +8108,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-01",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8151,7 +8152,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25190",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8195,7 +8196,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2526",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8240,7 +8241,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2515",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8284,7 +8285,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -8320,7 +8321,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -8356,7 +8357,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -8391,7 +8392,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0140",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8435,7 +8436,7 @@
     "url": "https://www.rvdata.us/search/cruise/HLY2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8479,7 +8480,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8523,7 +8524,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-10",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8567,7 +8568,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2505",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8612,7 +8613,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2516",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8657,7 +8658,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2516a",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8700,7 +8701,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2602",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8743,7 +8744,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-40",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8786,7 +8787,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8837,7 +8838,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-02",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8881,7 +8882,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2528",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8908,7 +8909,7 @@
    "r2r_cruise_id": "SP2528",
    "title": "MAS_MBC SIO295 Summer course cruise 2025",
    "project": "10.7284/910906",
-   "chief_scientist": "Frable, Ben",
+   "chief_scientist": "Seid, Charlotte",
    "area_text": "32 40 N, 117 20W",
    "pi": "Dahiana Arcila",
    "funding": {
@@ -8932,7 +8933,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2501",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -8969,7 +8970,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25197",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9013,7 +9014,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN734",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9057,7 +9058,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250712",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9084,7 +9085,7 @@
    "r2r_cruise_id": "FKt250712",
    "title": "Underwater Oasis of the Mar Del Plata Canyon",
    "project": "10.7284/911257",
-   "chief_scientist": "SOI Data Manager"
+   "chief_scientist": "Lauretta, Daniel"
   },
   {
    "id": "r2r:AE2516",
@@ -9102,7 +9103,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2516",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9146,7 +9147,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR91b",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9191,7 +9192,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202514S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9235,7 +9236,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2603",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9278,7 +9279,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA174",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9323,7 +9324,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-11",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9367,7 +9368,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9411,7 +9412,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-03",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9462,7 +9463,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -9496,7 +9497,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -9530,7 +9531,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9580,7 +9581,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-41",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9625,7 +9626,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-12",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9669,7 +9670,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0141",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9713,7 +9714,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2529",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9758,7 +9759,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-09",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9796,7 +9797,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25221",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9840,7 +9841,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2517",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9884,7 +9885,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202515S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9928,7 +9929,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2517",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -9973,7 +9974,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR92",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10018,7 +10019,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0142",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10062,7 +10063,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2605",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10105,7 +10106,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10150,7 +10151,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN446",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10199,7 +10200,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2518",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10244,7 +10245,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN735",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10288,7 +10289,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA175",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10333,7 +10334,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2518",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10377,7 +10378,7 @@
     "url": "https://www.rvdata.us/search/cruise/HLY2502",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10421,7 +10422,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250812",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10448,7 +10449,7 @@
    "r2r_cruise_id": "FKt250812",
    "title": "Visualizing the Deep Off Uruguay",
    "project": "10.7284/911258",
-   "chief_scientist": "SOI Data Manager"
+   "chief_scientist": "Carranza, Alvar"
   },
   {
    "id": "r2r:MGL2509",
@@ -10466,7 +10467,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10510,7 +10511,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25234",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10554,7 +10555,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR93",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10599,7 +10600,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2503",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10625,7 +10626,13 @@
    "r2r_cruise_id": "KM2503",
    "title": "Transit Cruise",
    "project": "10.7284/911360",
-   "chief_scientist": "Nosse, Craig"
+   "chief_scientist": "Nosse, Craig",
+   "area_text": "North of Hawaii or west of Southern California",
+   "pi": "Lauren Freeman",
+   "funding": {
+    "agency": "NAVY",
+    "status": "Pending"
+   }
   },
   {
    "id": "r2r:PE26-04",
@@ -10643,7 +10650,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-04",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10687,7 +10694,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10732,7 +10739,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2530",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10777,7 +10784,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10822,7 +10829,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2519",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10866,7 +10873,7 @@
     "url": "https://www.rvdata.us/search/cruise/EN736",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10910,7 +10917,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202516S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10954,7 +10961,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2520",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -10998,7 +11005,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-05",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11042,7 +11049,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25246",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11086,7 +11093,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-42",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11131,7 +11138,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2519",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11176,7 +11183,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11221,7 +11228,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2504",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11265,7 +11272,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2606",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11309,7 +11316,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR94",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11354,7 +11361,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11398,7 +11405,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-13",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11442,7 +11449,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-06",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11486,7 +11493,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0143",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11530,7 +11537,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2532",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11575,7 +11582,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2534",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11620,7 +11627,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2505",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11664,7 +11671,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0144",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11708,7 +11715,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-10",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11746,7 +11753,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2520",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11791,7 +11798,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11836,7 +11843,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2607",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11880,7 +11887,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-11",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11924,7 +11931,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11968,7 +11975,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25264",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -11994,7 +12001,7 @@
    "r2r_cruise_id": "WS25264",
    "title": "UMiami Student Cruises 2025",
    "project": "10.7284/911196",
-   "chief_scientist": "Happell, James"
+   "chief_scientist": "Popendorf, Kim"
   },
   {
    "id": "r2r:KM2506",
@@ -12012,7 +12019,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2506",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12056,7 +12063,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-14",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12100,7 +12107,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0145",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12144,7 +12151,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25266",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12188,7 +12195,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2522",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12232,7 +12239,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-15",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12276,7 +12283,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-07",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12320,7 +12327,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-12",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12358,7 +12365,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-43",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12409,7 +12416,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-16",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12453,7 +12460,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-08",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12503,7 +12510,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2608",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12547,7 +12554,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2522",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12591,7 +12598,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25270",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12635,7 +12642,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-17",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12679,7 +12686,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-18",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12723,7 +12730,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt250922",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12750,7 +12757,7 @@
    "r2r_cruise_id": "FKt250922",
    "title": "A Tale of Two Submarine Canyons",
    "project": "10.7284/911259",
-   "chief_scientist": "SOI Data Manager"
+   "chief_scientist": "Romero, Silvia"
   },
   {
    "id": "r2r:NA176",
@@ -12768,7 +12775,7 @@
     "url": "https://www.rvdata.us/search/cruise/NA176",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12813,7 +12820,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-19",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12857,7 +12864,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -12874,8 +12881,7 @@
     "via": []
    },
    "title": "R-5: Atlantis, F. Morrison, SAN-SAN",
-   "pi": "F. Morrison",
-   "ship_id": "MV-0112"
+   "pi": "F. Morrison"
   },
   {
    "id": "r2r:AE2523",
@@ -12893,7 +12899,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2523",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12937,7 +12943,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25278",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -12981,7 +12987,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2507",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13025,7 +13031,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2609",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13069,7 +13075,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-20",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13113,7 +13119,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25280",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13157,7 +13163,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-21",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13201,7 +13207,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2523",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13246,7 +13252,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13290,7 +13296,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2610",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13334,7 +13340,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13379,7 +13385,7 @@
     "url": "https://www.rvdata.us/search/cruise/SAV-25-13",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13417,7 +13423,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2524",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13461,7 +13467,7 @@
     "url": "https://www.rvdata.us/search/cruise/RC0146",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13505,7 +13511,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25286",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13549,7 +13555,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-22",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13593,7 +13599,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25287",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13637,7 +13643,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-23",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13681,7 +13687,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202519S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13725,7 +13731,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR95",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13770,7 +13776,7 @@
     "url": "https://www.rvdata.us/search/cruise/AT50-44",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13821,7 +13827,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25291",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13865,7 +13871,7 @@
     "url": "https://www.rvdata.us/search/cruise/PS2611",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13909,7 +13915,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2536",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13954,7 +13960,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2525",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -13998,7 +14004,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-24",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14042,7 +14048,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2524",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14087,7 +14093,7 @@
     "url": "https://www.rvdata.us/search/cruise/HRS2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14132,7 +14138,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2508",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14176,7 +14182,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR96",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14221,7 +14227,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR97",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14266,7 +14272,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -14302,7 +14308,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2526",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14346,7 +14352,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-25",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14390,7 +14396,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR98a",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14435,7 +14441,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2509",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14479,7 +14485,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2527",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14523,7 +14529,7 @@
     "url": "https://www.rvdata.us/search/cruise/BH25-26",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14567,7 +14573,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -14603,7 +14609,7 @@
     "url": "https://marineops.oregonstate.edu/west-coast-van-pool",
     "type": "wcvp",
     "doc_date": null,
-    "retrieved": "2026-12-07T12:24:52Z",
+    "retrieved": "2026-12-21T12:27:36Z",
     "ingest_method": "ical"
    },
    "license_note": "No reuse terms are stated by the West Coast Van Pool calendar; source credited with link.",
@@ -14639,7 +14645,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2512",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14683,7 +14689,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2525",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14728,7 +14734,7 @@
     "url": "https://www.rvdata.us/search/cruise/AR98b",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14773,7 +14779,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-11",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14817,7 +14823,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2528",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14861,7 +14867,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt251103",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14888,7 +14894,7 @@
    "r2r_cruise_id": "FKt251103",
    "title": "Searching For The Asgards",
    "project": "10.7284/911260",
-   "chief_scientist": "SOI Data Manager"
+   "chief_scientist": "Baker, Brett"
   },
   {
    "id": "r2r:SP2537",
@@ -14906,7 +14912,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2537",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14951,7 +14957,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25317",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -14995,7 +15001,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2538",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15040,7 +15046,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-12",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15084,7 +15090,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15129,7 +15135,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2510",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15173,7 +15179,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2529",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15217,7 +15223,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2513",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15261,7 +15267,7 @@
     "url": "https://www.rvdata.us/search/cruise/SKQ202521S",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15305,7 +15311,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2526",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15350,7 +15356,7 @@
     "url": "https://www.rvdata.us/search/cruise/PE26-13",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15394,7 +15400,7 @@
     "url": "https://www.rvdata.us/search/cruise/TN447",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15438,7 +15444,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2514",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15482,7 +15488,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2530",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15526,7 +15532,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25338",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15570,7 +15576,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15614,7 +15620,7 @@
     "url": "https://www.rvdata.us/search/cruise/SP2539",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15659,7 +15665,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2531",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15703,7 +15709,7 @@
     "url": "https://www.rvdata.us/search/cruise/WS25345",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15747,7 +15753,7 @@
     "url": "https://www.rvdata.us/search/cruise/RR2511",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15797,7 +15803,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2527",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15842,7 +15848,7 @@
     "url": "https://www.rvdata.us/search/cruise/FKt251206",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15869,7 +15875,7 @@
    "r2r_cruise_id": "FKt251206",
    "title": "Life In Extremes - Cold Seeps of Argentina",
    "project": "10.7284/911516",
-   "chief_scientist": "SOI Data Manager"
+   "chief_scientist": "Bravo, Mara Emila"
   },
   {
    "id": "r2r:AE2532",
@@ -15887,7 +15893,7 @@
     "url": "https://www.rvdata.us/search/cruise/AE2532",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15931,7 +15937,7 @@
     "url": "https://www.rvdata.us/search/cruise/KM2512",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -15981,7 +15987,7 @@
     "url": "https://www.rvdata.us/search/cruise/SR2528",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",
@@ -16026,7 +16032,7 @@
     "url": "https://www.rvdata.us/search/cruise/MGL2515",
     "type": "r2r",
     "doc_date": null,
-    "retrieved": "2026-12-14T12:24:33Z",
+    "retrieved": "2026-12-21T12:25:58Z",
     "ingest_method": "api"
    },
    "license_note": "license not stated by R2R; source credited",

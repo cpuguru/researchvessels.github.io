@@ -218,12 +218,27 @@ if (process.env.BASE) {
     protoActivity && protoActivity.ready && protoActivity.blocked, JSON.stringify(protoActivity));
   await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
   await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 25000});
+  const atlPreview = JSON.parse(read('data/schedules.json')).ships['MV-0112'] || {};
+  const atlPreviewRows = [...(atlPreview.next || []), ...(atlPreview.recent || [])];
+  const atlPreviewMatch = atlPreviewRows.some(row => CR.scheduleMatch('MV-0112', row, atlIndex));
+  const atlCard = await ui.ev(`(()=>{
+    const host=document.getElementById('rv-schedule');
+    const a=host && host.querySelector('a[href*="cruise="]');
+    return {hasHost:!!host, href:a ? a.getAttribute('href') : null};
+  })()`);
+  ok('Atlantis schedule card stays unlinked when the preview has no matching cruise record',
+    atlCard && atlCard.hasHost && (atlPreviewMatch ? !!atlCard.href : !atlCard.href),
+    JSON.stringify({atlPreviewMatch, atlCard, previewIds: atlPreviewRows.map(row => row.id)}));
+  await ui.nav('/vessel.html?id=MV-0812#cruises', 800);
+  await ui.waitEv(`document.querySelector('#rv-schedule')`, {timeout: 25000});
   const card = await ui.waitEv(`(()=>{
     const a=document.querySelector('#rv-schedule a[href*="cruise="]');
     if(!a)return null;
     return {href:a.getAttribute('href'), label:a.textContent};
   })()`, {timeout: 15000});
-  ok('vessel schedule card links a pilot cruise from the external script', card && card.label === 'View cruise summary' && /^vessel\.html\?id=MV-0112&cruise=[A-Za-z0-9-]+#cruises$/.test(card.href || ''), JSON.stringify(card));
+  ok('vessel schedule card links a pilot cruise from the external script', card && card.label === 'View cruise summary' && /^vessel\.html\?id=MV-0812&cruise=[A-Za-z0-9-]+#cruises$/.test(card.href || ''), JSON.stringify(card));
+  await ui.nav('/vessel.html?id=MV-0112#cruises', 800);
+  await ui.waitEv(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]')`, {timeout: 25000});
 
   await ui.ev(`document.querySelector('#r2r-cr a[data-cruise-open="AT18-04"]').click()`);
   const opened = await ui.waitEv(`(()=>{
