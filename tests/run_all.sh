@@ -115,6 +115,7 @@ run phase2_xss BASE=$X timeout 1500 node tests/phase2_xss.mjs
 run phase1_inst BASE=$B timeout 1800 node tests/phase1/inst_test.mjs
 run phase1_xss BASE=$X timeout 900 node tests/phase1/xss_test.mjs
 run resources_smoke BASE=$B timeout 600 node tests/phase1/resources_smoke.mjs
+run resources_links_test BASE=$B timeout 180 node tests/resources_links_test.mjs
 run noaa_test BASE=$B XBASE=$X timeout 900 node tests/noaa_test.mjs
 run au_nz_test BASE=$B XBASE=$X timeout 900 node tests/au_nz_test.mjs
 run japan_test BASE=$B XBASE=$X timeout 900 node tests/japan_test.mjs
