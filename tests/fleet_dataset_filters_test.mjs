@@ -314,6 +314,7 @@ ok('failed facet requests clear even after the chooser generation changes', /DS\
 ok('year loads rebuild matched lines after track records arrive', /function refreshMatchedLines\(\)\{\s*if\(!S\.tracks\|\|!S\.cruiseAll\)return;\s*S\.tracksFC=filterCruise\(S\.allYears\?'all':S\.year\);\s*\}/.test(mapJs) && /function applyYearPack\(pack\)\{[\s\S]*?refreshMatchedLines\(\);/.test(mapJs) && /function goAllYears\(opt\)\{[\s\S]*?S\.trkRecs=recs;\s*settleAllYears\(loaded,missing,years\);\s*refreshMatchedLines\(\);/.test(mapJs) && /function retryFailedYears\(\)\{[\s\S]*?S\.trkRecs=recs;[\s\S]*?refreshMatchedLines\(\);/.test(mapJs));
 ok('leaving an area box rebuilds and publishes matched lines', /function restoreMatchedLines\(\)\{\s*refreshMatchedLines\(\);\s*put\('tracks',\(!S\.tracks\|\|tracksWithheld\(\)\)\?emptyFC\(\):\(S\.tracksFC\|\|emptyFC\(\)\)\);\s*\}/.test(mapJs) && /function clearCruiseBox\(opt\)\{[\s\S]*?restoreMatchedLines\(\);[\s\S]*?refreshMatchedLines\(\);\s*publishTracks\(\);/.test(mapJs) && /function finishNav\(opt\)\{[\s\S]*?restoreMatchedLines\(\);[\s\S]*?restoreMatchedLines\(\);/.test(mapJs) && /function onPopState\(\)\{[\s\S]*?finishNav\(\{restore:true\}\)/.test(mapJs));
 ok('box changes rebuild matched lines', /function applyCruiseBox\(opt\)\{[\s\S]*?refreshMatchedLines\(\);\s*publishTracks\(\);/.test(mapJs) && (mapJs.match(/if\(boxChanged\)\{refreshMatchedLines\(\);publishTracks\(\)\}/g)||[]).length === 2 && /function refreshMatchedLines\(\)\{\s*if\(!S\.tracks\|\|!S\.cruiseAll\)return;/.test(mapJs));
+ok('held unavailable years keep the shared year and enable year steps', /function heldYearTarget\(dir\)\{/.test(mapJs) && /function yearIsHeld\(\)\{/.test(mapJs) && /function syncYear\(\)\{[\s\S]*?const held=yearIsHeld\(\);/.test(mapJs) && /function stepYear\(dir\)\{[\s\S]*?if\(i<0\)\{\s*const held=heldYearTarget\(dir\);/.test(mapJs) && /DS\.yearHold=true;hideRestrictedTracks\(\);paintDatasetUi\(\);syncYear\(\);return;/.test(mapJs) && /function afterRestrictionChange\(\)\{[\s\S]*?syncYear\(\);/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
 ok('cruise lines index coverage 866 of 928', (() => {
   const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
@@ -573,6 +574,46 @@ async function browserSuite(base, switchOn) {
     await sleep(400);
     const x06b = await ev('location.search');
     ok('X06 Clear datasets keeps both raw years', /year=2018/.test(x06b) && /year=2019/.test(x06b) && !/dsDevice=/.test(x06b), x06b);
+
+    const readHeldYear = () => ev(`({
+      href: location.href,
+      year: RV_MAP_PROTOTYPE.S.year,
+      urlYear: new URLSearchParams(location.search).get('year'),
+      hold: !!RV_MAP_PROTOTYPE.DS.yearHold,
+      recs: RV_MAP_PROTOTYPE.candidateRecs().length,
+      tracks: (RV_MAP_PROTOTYPE.S.trkRecs||[]).length,
+      nextOff: document.getElementById('map-year-next').disabled,
+      prevOff: document.getElementById('map-year-prev').disabled,
+      shown: document.getElementById('map-year-value').textContent,
+      text: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      device: (RV_MAP_PROTOTYPE.DS.device||[]).join(','),
+      years0: (RV_MAP_PROTOTYPE.S.years||[])[0]||''
+    })`);
+    await nav('map.html?year=1900&dsV=1&dsDevice=ctd', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.years && RV_MAP_PROTOTYPE.S.years.length && RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.yearHold && RV_MAP_PROTOTYPE.S.year==="1900"');
+    const held1900 = await readHeldYear();
+    ok('opening year 1900 with CTD holds that year and does not substitute another year', held1900 && held1900.year === '1900' && held1900.urlYear === '1900' && held1900.shown === '1900' && held1900.hold && held1900.recs === 0 && held1900.nextOff === false && held1900.prevOff === true && /Choose a year to see cruise tracks/.test(held1900.text), held1900);
+    await ev('document.getElementById("map-year-next").click()');
+    await waitFor('RV_MAP_PROTOTYPE.S.year && RV_MAP_PROTOTYPE.S.year!=="1900" && new URLSearchParams(location.search).get("year")===RV_MAP_PROTOTYPE.S.year && RV_MAP_PROTOTYPE.DS.yearHold===false && true');
+    if (switchOn) {
+      await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.blocked===false && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0', 20000);
+    } else {
+      await waitFor('RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    }
+    const picked1900 = await readHeldYear();
+    ok('clicking Next from held year 1900 opens the first available year', picked1900 && held1900 && picked1900.year === held1900.years0 && picked1900.urlYear === held1900.years0 && picked1900.shown === held1900.years0 && picked1900.hold === false && picked1900.tracks > 0 && /dsDevice=ctd/.test(picked1900.href) && !/Choose a year to see cruise tracks/.test(picked1900.text) && (switchOn ? picked1900.device === 'ctd' && (/cruise/.test(picked1900.text) || /No cruise tracks match these filters/.test(picked1900.text)) : /Dataset filters unavailable/.test(picked1900.text)), picked1900);
+
+    await nav('map.html?year=1900&dsV=1&dsDevice=ctd', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.yearHold && RV_MAP_PROTOTYPE.S.year==="1900"');
+    await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
+    await sleep(400);
+    const clearedHeld = await readHeldYear();
+    ok('clearing datasets on held year 1900 keeps that year and leaves year selection available', clearedHeld && clearedHeld.year === '1900' && clearedHeld.urlYear === '1900' && clearedHeld.shown === '1900' && clearedHeld.hold && clearedHeld.recs === 0 && clearedHeld.nextOff === false && !/dsDevice=/.test(clearedHeld.href) && /Choose a year to see cruise tracks/.test(clearedHeld.text), clearedHeld);
+    await ev('document.getElementById("map-year-next").click()');
+    await waitFor('RV_MAP_PROTOTYPE.S.year && RV_MAP_PROTOTYPE.S.year!=="1900" && RV_MAP_PROTOTYPE.DS.yearHold===false && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && true');
+    const clearedPicked = await readHeldYear();
+    ok('after clearing datasets, Next from held year 1900 loads the first available year', clearedPicked && clearedHeld && clearedPicked.year === clearedHeld.years0 && clearedPicked.urlYear === clearedHeld.years0 && clearedPicked.hold === false && clearedPicked.tracks > 0 && clearedPicked.recs > 0 && !/dsDevice=/.test(clearedPicked.href), clearedPicked);
 
     await nav('map.html?year=2018&dsV=1&dsDevice=ctd&dsActivity=', 2500);
     const v03 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',classic:/Open classic map/.test((document.getElementById('mp-dataset-status')||{}).innerText||'')})`);

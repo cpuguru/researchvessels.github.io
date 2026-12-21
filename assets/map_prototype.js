@@ -1266,14 +1266,33 @@
     return parts;
   }
   const ALL_LABEL='All years';
+  /* A shared year the Ship map does not list stays on screen. Step to the nearest
+     listed year, or to All years when the held year is already past the newest one. */
+  function heldYearTarget(dir){
+    const years=S.years||[];
+    if(!years.length)return '';
+    const raw=String(S.year||'');
+    if(!/^\d{4}$/.test(raw))return years[years.length-1];
+    const n=+raw;
+    if(dir<0){
+      for(let i=years.length-1;i>=0;i--)if(+years[i]<n)return years[i];
+      return '';
+    }
+    for(let i=0;i<years.length;i++)if(+years[i]>n)return years[i];
+    return '';
+  }
+  function yearIsHeld(){
+    return !S.allYears&&!!(S.years&&S.years.length)&&S.years.indexOf(S.year)<0;
+  }
   function syncYear(){
     const years=S.years,all=!!S.allYears,i=all?-1:years.indexOf(S.year);
+    const held=yearIsHeld();
     const val=$('map-year-value'),note=$('map-year-note'),prev=$('map-year-prev'),next=$('map-year-next'),bar=$('map-year');
-    const hand=!!(!all&&years.length&&i===years.length-1);
+    const hand=!!(!all&&years.length&&(held?!heldYearTarget(1):i===years.length-1));
     if(val)val.textContent=all?ALL_LABEL:(S.year||'');
-    if(prev)prev.disabled=!years.length||(!all&&i<=0);
+    if(prev)prev.disabled=!years.length||(!all&&(held?!heldYearTarget(-1):i<=0));
     if(next){
-      next.disabled=all||!years.length||i<0;
+      next.disabled=all||!years.length||(!held&&i<0);
       const label=hand?ALL_LABEL:'Next year';
       next.setAttribute('aria-label',label);
       if(hand)next.setAttribute('title',label);else next.removeAttribute('title');
@@ -2373,7 +2392,13 @@
   function stepYear(dir){
     const years=S.years;if(!years.length)return;
     if(S.allYears){if(dir<0)goYear(years[years.length-1],{history:'push'});return}
-    const i=years.indexOf(S.year);if(i<0)return;
+    const i=years.indexOf(S.year);
+    if(i<0){
+      const held=heldYearTarget(dir);
+      if(held){goYear(held,{history:'push'});return}
+      if(dir>0)goAllYears({history:'push'});
+      return;
+    }
     if(dir>0&&i===years.length-1){goAllYears({history:'push'});return}
     const n=i+dir;if(n<0||n>=years.length)return;
     if(years[n]!==S.year)goYear(years[n],{history:'push'});
@@ -2424,7 +2449,7 @@
         const route=applyLinkState();
         maybeConsumeOpen();
         if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
-        DS.yearHold=true;hideRestrictedTracks();paintDatasetUi();return;
+        DS.yearHold=true;hideRestrictedTracks();paintDatasetUi();syncYear();return;
       }
       S.year=S.urlYear;
     }else if(info.yearKind==='classic'||info.yearKind==='bad'||info.yearKind==='repeat'){
@@ -2955,6 +2980,20 @@
       return;
     }
     let year=share.year;
+    const heldInfo=readDatasetLink(location.href);
+    const heldYear=heldInfo.yearKind==='num'&&year&&S.years.indexOf(year)<0;
+    const heldBad=heldInfo.yearKind==='bad'||heldInfo.yearKind==='repeat'||heldInfo.yearKind==='classic';
+    if(heldYear||heldBad){
+      S.allYears=false;
+      if(heldYear)S.year=year;
+      if(heldYear)DS.yearHold=true;
+      hideRestrictedTracks();
+      paintDatasetUi();
+      syncYear();
+      finishNav({restore:true});
+      restoreSharedDay(q);
+      return;
+    }
     if(!year)year=preferredYear(S.years);
     if(S.allYears||String(year)!==String(S.year))goYear(year,{history:'skip',restore:true});
     else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews();if(boxChanged){refreshMatchedLines();publishTracks()}}
@@ -4686,6 +4725,7 @@
     DS.openGen++;
     applyLinkState({fromHistory:false});
     applyDatasetViews();
+    syncYear();
   }
   function clearDatasets(opt){
     opt=opt||{};
