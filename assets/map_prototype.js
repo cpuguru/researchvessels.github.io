@@ -2153,6 +2153,7 @@
     if(hist!=='skip')commitQuery({history:hist,replaceYear:true,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
     if(DS.yearHold||DS.yearBad){DS.yearHold=false;DS.yearBad=false;applyLinkState()}
     renderStatus();
+    paintDatasetUi();
     if(S.panelKind==='box'&&S.box)showBoxPanel(true);
     const yearReq=S.sources.year.req;
     const yearP=loadYear(year).then(pack=>{
@@ -2200,6 +2201,7 @@
     if(hist!=='skip')commitQuery({history:hist,replaceYear:true,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
     if(DS.yearHold||DS.yearBad){DS.yearHold=false;DS.yearBad=false;applyLinkState()}
     renderStatus();
+    paintDatasetUi();
     if(S.panelKind==='box')showBoxPanel(true);
     const linesP=kickLines(my);
     const aisP=kickAis(my,false);
@@ -2270,6 +2272,7 @@
     S.sources.year.state='loading';
     syncYearState();
     syncYear();
+    paintDatasetUi();
     /* Tracks off clears matched lines. Turning them back on reaches this retry, so start lines when none are in flight. A lines request that is already running keeps its own req. */
     const linesSt=S.sources.lines.state;
     const linesP=(S.tracks&&(linesSt==='off'||linesSt==='idle'))?kickLines(my):null;
@@ -3436,6 +3439,7 @@
     }
     putCruise({type:'FeatureCollection',features:hits});
     if(S.panelKind==='box'||boxPanelOpen())showBoxPanel(true);
+    paintDatasetUi();
   }
   function publishBoxView(scan){
     if(!boxScanLive(scan))return;
@@ -3454,6 +3458,7 @@
     scan.publishedCursor=scan.cursor;
     if(S.panelKind==='box'||boxPanelOpen())showBoxPanel(true);
     renderStatus();
+    paintDatasetUi();
   }
   function runBoxScan(scan){
     if(!scan||scan.running)return;
@@ -4371,13 +4376,20 @@
       if(DS.yearHold||DS.yearBad)addText('The year in this link is not available on the Ship map. Choose a year to see cruise tracks.');
       if(datasetActive()&&DS.index&&!DS.blocked){
         const stats=scopeStats();
-        if(!stats.tracks){
-          addText('No cruise tracks match these filters.');
-          addBtn('mp-ds-clear-empty','Clear datasets',()=>clearDatasets({history:'push',stay:true}));
+        const pending=datasetScopePending();
+        if(pending&&pending.kind!=='partial'){
+          if(pending.kind!=='hold')addText(pending.text);
+        }else if(!stats.tracks){
+          if(pending)addText(pending.text);
+          else{
+            addText('No cruise tracks match these filters.');
+            addBtn('mp-ds-clear-empty','Clear datasets',()=>clearDatasets({history:'push',stay:true}));
+          }
         }else{
           let line=stats.cruises.toLocaleString('en-US')+(stats.cruises===1?' cruise matches':' cruises match');
           if(stats.tracks!==stats.cruises)line+=', '+stats.tracks.toLocaleString('en-US')+' track records';
           addText(line);
+          if(pending)addText(pending.text);
         }
         if(stats.uncovered)addText('Some tracks have no verified dataset index entry. '+stats.uncovered.toLocaleString('en-US'));
         addText('JASADCP tracks are not covered by these filters.');
@@ -4424,13 +4436,36 @@
     });
     return {tracks:tracks,cruises:cruises.size,uncovered:uncovered,jas:jas};
   }
+  function boxScanPending(){
+    return !!(S.box&&(!S.boxResult||S.boxResult.counting||!S.boxResult.ready));
+  }
+  function datasetScopePending(){
+    if(DS.yearHold||DS.yearBad)return {kind:'hold',text:'The year in this link is not available on the Ship map. Choose a year to see cruise tracks.'};
+    const ysrc=S.sources.year||{};
+    const st=ysrc.state||'idle';
+    if(st==='loading'||st==='idle'){
+      const label=S.allYears?'all years':(S.year||'');
+      return {kind:'loading',text:'Loading '+(label?label+' ':'')+'cruise tracks...'};
+    }
+    if(st==='failed'){
+      return {kind:'failed',text:S.allYears?'Cruise tracks unavailable. Retry.':((S.year||'This year')+' tracks unavailable. Retry.')};
+    }
+    if(boxScanPending())return {kind:'scan',text:'Checking tracks in this area'};
+    if(st==='partial'){
+      const miss=(ysrc.missingYears||[]).filter(Boolean).join(', ');
+      return {kind:'partial',text:(miss||'Some years')+' unavailable.'};
+    }
+    return null;
+  }
   function previewText(){
     if(DS.loading)return 'Loading dataset filters';
-    if(S.box&&S.boxResult&&S.boxResult.counting)return 'Checking tracks in this area';
+    const pending=datasetScopePending();
+    if(pending&&pending.kind!=='partial')return pending.text;
     const stats=scopeStats();
-    if(!stats.tracks)return 'No cruise tracks match these filters.';
+    if(!stats.tracks)return pending?pending.text:'No cruise tracks match these filters.';
     let line=stats.cruises.toLocaleString('en-US')+(stats.cruises===1?' cruise matches':' cruises match');
     if(stats.tracks!==stats.cruises)line+=', '+stats.tracks.toLocaleString('en-US')+' track records';
+    if(pending)line+='. '+pending.text;
     return line;
   }
   function facetCounts(){
@@ -4968,7 +5003,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS,failYear,paintDatasetUi,previewText};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

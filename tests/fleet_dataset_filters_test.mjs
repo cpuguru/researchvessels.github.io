@@ -305,6 +305,7 @@ ok('H09 no warning on the unchanged release', capeHatterasWarning(ROOT, true) ==
   fs.rmSync(tmp, {recursive: true, force: true});
 }
 ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source', /if\(!datasetActive\(\)\)return true;/.test(mapJs));
+ok('zero dataset matches wait for year readiness and a finished area scan', /function datasetScopePending\(/.test(mapJs) && /pending\.kind!=='partial'/.test(mapJs) && /boxScanPending\(/.test(mapJs) && /S\.boxResult\.counting\|\|!S\.boxResult\.ready/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
 ok('cruise lines index coverage 866 of 928', (() => {
   const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
@@ -848,6 +849,51 @@ async function browserSuite(base, switchOn) {
     await sleep(1000);
     const allFwd = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,all:RV_MAP_PROTOTYPE.S.allYears,filter:JSON.stringify((RV_MAP_PROTOTYPE.S.map.getStyle().layers||[]).filter(l=>String(l.id).indexOf("trk-all-")===0).map(l=>RV_MAP_PROTOTYPE.S.map.getFilter(l.id))[0]||null)})`);
     ok('U06 all years Back and Forward restore the CTD filter', allCtd === 3471 && allBack && allBack.all === true && !/dsDevice=/.test(allBack.href) && allBack.n === 8619 && allFwd && allFwd.all === true && /dsDevice=ctd/.test(allFwd.href) && allFwd.n === 3471 && allFwd.filter !== '["==",["get","k"],-1]', {allCtd, allBack, allFwd});
+
+    const readScope = () => ev(`({
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
+      preview: RV_MAP_PROTOTYPE.previewText(),
+      chooser: (document.querySelector('[data-ds-preview]')||{}).textContent||'',
+      year: RV_MAP_PROTOTYPE.S.sources.year.state,
+      tracks: (RV_MAP_PROTOTYPE.S.trkRecs||[]).length,
+      boxReady: !!(RV_MAP_PROTOTYPE.S.boxResult && RV_MAP_PROTOTYPE.S.boxResult.ready),
+      boxCounting: !!(RV_MAP_PROTOTYPE.S.boxResult && RV_MAP_PROTOTYPE.S.boxResult.counting)
+    })`);
+    const zeroMatch = text => /No cruise tracks match these filters\./.test(text || '');
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('document.getElementById("mp-datasets") && !document.getElementById("mp-datasets").hidden && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(400);
+    await ev('document.getElementById("mp-datasets").click()');
+    await sleep(200);
+    await ev('RV_MAP_PROTOTYPE.failYear("missing"); RV_MAP_PROTOTYPE.paintDatasetUi()');
+    const failedYear = await readScope();
+    ok('failed year load with active dataset filters does not report zero matches', failedYear && failedYear.year === 'failed' && failedYear.tracks === 0 && !zeroMatch(failedYear.status) && !zeroMatch(failedYear.preview) && !zeroMatch(failedYear.chooser) && /tracks unavailable/.test(failedYear.status) && /tracks unavailable/.test(failedYear.preview), failedYear);
+
+    await ev('RV_MAP_PROTOTYPE.goYear("2018",{history:"skip"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('(()=>{RV_MAP_PROTOTYPE.S.sources.year.state="loading"; RV_MAP_PROTOTYPE.S.trkRecs=[]; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+    const loadingYear = await readScope();
+    ok('loading year with active dataset filters does not report zero matches', loadingYear && loadingYear.year === 'loading' && !zeroMatch(loadingYear.status) && !zeroMatch(loadingYear.preview) && !zeroMatch(loadingYear.chooser) && /Loading 2018 cruise tracks/.test(loadingYear.status) && /Loading 2018 cruise tracks/.test(loadingYear.preview), loadingYear);
+
+    await ev('(()=>{RV_MAP_PROTOTYPE.S.allYears=true; RV_MAP_PROTOTYPE.S.sources.year.state="partial"; RV_MAP_PROTOTYPE.S.sources.year.missingYears=["2017"]; RV_MAP_PROTOTYPE.S.trkRecs=[]; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+    const partialYear = await readScope();
+    ok('partial year load with zero matches keeps the unavailable years visible', partialYear && partialYear.year === 'partial' && !zeroMatch(partialYear.status) && !zeroMatch(partialYear.preview) && !zeroMatch(partialYear.chooser) && /2017 unavailable/.test(partialYear.status) && /2017 unavailable/.test(partialYear.preview), partialYear);
+
+    await ev('RV_MAP_PROTOTYPE.S.allYears=false; RV_MAP_PROTOTYPE.goYear("2018",{history:"skip"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('(()=>{RV_MAP_PROTOTYPE.S.box={w:-80,s:20,e:-60,n:45}; RV_MAP_PROTOTYPE.S.boxResult={counting:false,ready:false,rows:[]}; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+    const scanning = await readScope();
+    ok('incomplete area scan with active dataset filters does not report zero matches', scanning && scanning.boxReady === false && !zeroMatch(scanning.status) && !zeroMatch(scanning.preview) && !zeroMatch(scanning.chooser) && /Checking tracks in this area/.test(scanning.status) && /Checking tracks in this area/.test(scanning.preview), scanning);
+
+    await ev('RV_MAP_PROTOTYPE.clearCruiseBox(); RV_MAP_PROTOTYPE.S.sources.year.state="ready"; RV_MAP_PROTOTYPE.DS.device=["xbt"]; RV_MAP_PROTOTYPE.paintDatasetUi()');
+    await waitFor('RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    const readyZero = await readScope();
+    ok('ready year with a finished scope still reports zero dataset matches', readyZero && readyZero.year === 'ready' && zeroMatch(readyZero.status) && zeroMatch(readyZero.preview), readyZero);
   }
 
   const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));
