@@ -465,6 +465,19 @@ async function browserSuite(base, switchOn) {
   const shipOff = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
   ok('T06 invalid ship stays blocked with Show all ships', shipOff && /The ship restriction in this link could not be read, so no cruise tracks are shown./.test(shipOff.text) && /Show all ships/.test(shipOff.text), shipOff);
 
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3500);
+  await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.trkRecs&&RV_MAP_PROTOTYPE.S.trkRecs.length');
+  await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
+  await sleep(600);
+  const histClear = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+  await ev('history.back()');
+  await sleep(800);
+  const histBack = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+  await ev('history.forward()');
+  await sleep(800);
+  const histFwd = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),caseFilter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk-case')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+  ok('U06 switch off Clear datasets Back then Forward restores tracks and layer filters', histClear && histClear.recs === 372 && histClear.rendered > 0 && histBack && /dsDevice=ctd/.test(histBack.href) && histBack.recs === 0 && histBack.blocked === true && histBack.rendered === 0 && histFwd && !/dsDevice=/.test(histFwd.href) && histFwd.recs === 372 && histFwd.blocked === false && histFwd.rendered > 0 && histFwd.filter !== '["==",["get","k"],-1]' && histFwd.caseFilter !== '["==",["get","k"],-1]', {histClear, histBack, histFwd});
+
   await nav('map.html?year=2018&a=%ZZ&ref=a%20b', 3500);
   await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.year==="2018"');
   await ev('RV_MAP_PROTOTYPE.S.box=null');
@@ -790,6 +803,51 @@ async function browserSuite(base, switchOn) {
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.failed', 10000);
     const l04 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',retry:!!document.getElementById('mp-ds-retry'),tracks:RV_MAP_PROTOTYPE.S.trkRecs.length})`);
     ok('L04 failed fleet file shows Retry and leaves an unfiltered map usable', l04 && /Dataset filters unavailable./.test(l04.text) && l04.retry && l04.tracks === 372, l04);
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('document.getElementById("mp-datasets") && !document.getElementById("mp-datasets").hidden && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(500);
+    const histCtd = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk'))})`);
+    await ev('history.back()');
+    await sleep(800);
+    const histCtdBack = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+    await ev('history.forward()');
+    await sleep(800);
+    const histCtdFwd = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+    ok('U06 same year Back and Forward restore the CTD filter and the unfiltered tracks', histCtd && histCtd.n === 219 && histCtdBack && !/dsDevice=/.test(histCtdBack.href) && histCtdBack.n === 372 && histCtdBack.rendered > 0 && histCtdBack.filter !== '["==",["get","k"],-1]' && histCtdFwd && /dsDevice=ctd/.test(histCtdFwd.href) && histCtdFwd.n === 219 && histCtdFwd.rendered > 0 && /"k"/.test(histCtdFwd.filter), {histCtd, histCtdBack, histCtdFwd});
+
+    await nav('map.html?year=2018&trackShip=MV-0112', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length');
+    const shipOnly = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))]})`);
+    await ev('document.getElementById("mp-show-all-ships") && document.getElementById("mp-show-all-ships").click()');
+    await sleep(500);
+    await ev('history.back()');
+    await sleep(800);
+    const shipBack = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))],filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+    await ev('history.forward()');
+    await sleep(800);
+    const shipFwd = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
+    ok('U06 same year Back and Forward restore Only this ship and Show all ships', shipOnly && shipOnly.ships.length === 1 && shipOnly.ships[0] === 'MV-0112' && shipBack && /trackShip=MV-0112/.test(shipBack.href) && shipBack.ships.length === 1 && shipBack.ships[0] === 'MV-0112' && shipBack.rendered > 0 && shipFwd && !/trackShip=/.test(shipFwd.href) && shipFwd.n === 372 && shipFwd.rendered > 0 && shipFwd.filter !== '["==",["get","k"],-1]', {shipOnly, shipBack, shipFwd});
+
+    await nav('map.html?year=all', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length>8000', 40000);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(800);
+    const allCtd = await ev('RV_MAP_PROTOTYPE.candidateRecs().length');
+    await ev('history.back()');
+    await sleep(1000);
+    const allBack = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,all:RV_MAP_PROTOTYPE.S.allYears})`);
+    await ev('history.forward()');
+    await sleep(1000);
+    const allFwd = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,all:RV_MAP_PROTOTYPE.S.allYears,filter:JSON.stringify((RV_MAP_PROTOTYPE.S.map.getStyle().layers||[]).filter(l=>String(l.id).indexOf("trk-all-")===0).map(l=>RV_MAP_PROTOTYPE.S.map.getFilter(l.id))[0]||null)})`);
+    ok('U06 all years Back and Forward restore the CTD filter', allCtd === 3471 && allBack && allBack.all === true && !/dsDevice=/.test(allBack.href) && allBack.n === 8619 && allFwd && allFwd.all === true && /dsDevice=ctd/.test(allFwd.href) && allFwd.n === 3471 && allFwd.filter !== '["==",["get","k"],-1]', {allCtd, allBack, allFwd});
   }
 
   const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));

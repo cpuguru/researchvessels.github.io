@@ -2883,11 +2883,16 @@
       else history.replaceState(state,'',url);
     }catch(err){}
   }
+  function datasetHistoryKey(){
+    return [DS.blocked?1:0,DS.kind||'',DS.trackShip||'',DS.shipInvalid?1:0,DS.shipUnknown?1:0,DS.yearHold?1:0,DS.yearBad?1:0,(DS.archive||[]).join(','),(DS.device||[]).join(','),DS.index?1:0].join('|');
+  }
   function onPopState(){
     bumpNav();
     DS.pendingOpen=false;
     DS.stay=stayMarked();
+    const prevDs=datasetHistoryKey();
     const route=applyLinkState({fromHistory:true});
+    const dsChanged=datasetHistoryKey()!==prevDs;
     if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
     const q=new URLSearchParams(location.search);
     const share=readShare(q);
@@ -2921,14 +2926,14 @@
     S.panelKind=kind==='box'||kind==='ship'||kind==='list'?kind:'';
     if(share.allYears){
       if(!S.allYears)goAllYears({history:'skip',restore:true});
-      else {finishNav({restore:true});if(fleetChanged)publishTracks()}
+      else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews()}
       restoreSharedDay(q);
       return;
     }
     let year=share.year;
     if(!year)year=preferredYear(S.years);
     if(S.allYears||String(year)!==String(S.year))goYear(year,{history:'skip',restore:true});
-    else {finishNav({restore:true});if(fleetChanged)publishTracks()}
+    else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews()}
     restoreSharedDay(q);
   }
   function restoreSharedDay(q){
