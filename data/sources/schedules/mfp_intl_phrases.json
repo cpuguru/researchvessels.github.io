@@ -523,6 +523,10 @@
    "lang": "sv",
    "en": "MAV104 HT26 The free water: sampling methodology"
   },
+  "Marin miljöövervakning mjukbottnar (PMK)": {
+   "lang": "sv",
+   "en": "Marine environmental monitoring of soft seabeds (PMK)"
+  },
   "Atlanterhavet NØ": {
    "lang": "no",
    "en": "Northeast Atlantic"
@@ -531,11 +535,19 @@
    "lang": "no",
    "en": "Northeast Atlantic, Barents Sea"
   },
+  "Atlanterhavet NØ; Barentshavet": {
+   "lang": "no",
+   "en": "Northeast Atlantic, Barents Sea"
+  },
   "Atlanterhavet S": {
    "lang": "no",
    "en": "South Atlantic"
   },
   "Atlanterhavet S, Atlanterhavet NØ": {
+   "lang": "no",
+   "en": "South Atlantic, Northeast Atlantic"
+  },
+  "Atlanterhavet S; Atlanterhavet NØ": {
    "lang": "no",
    "en": "South Atlantic, Northeast Atlantic"
   },
@@ -551,6 +563,10 @@
    "lang": "no",
    "en": "Indian Ocean, South Atlantic"
   },
+  "Indiske hav; Atlanterhavet S": {
+   "lang": "no",
+   "en": "Indian Ocean, South Atlantic"
+  },
   "Island/Grønland": {
    "lang": "no",
    "en": "Iceland/Greenland"
@@ -560,6 +576,10 @@
    "en": "North Sea"
   },
   "Nordsjøen, Norskehavet": {
+   "lang": "no",
+   "en": "North Sea, Norwegian Sea"
+  },
+  "Nordsjøen; Norskehavet": {
    "lang": "no",
    "en": "North Sea, Norwegian Sea"
   },
@@ -579,6 +599,18 @@
    "lang": "no",
    "en": "Norwegian Sea, Barents Sea, Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
   },
+  "Norskehavet; Barentshavet": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea"
+  },
+  "Norskehavet; Barentshavet; Island/Grønland": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea, Iceland/Greenland"
+  },
+  "Norskehavet; Barentshavet; Norskekysten: Nordland; Norskekysten: Troms og Finnmark": {
+   "lang": "no",
+   "en": "Norwegian Sea, Barents Sea, Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
+  },
   "Norskekysten": {
    "lang": "no",
    "en": "Norwegian coast"
@@ -588,6 +620,10 @@
    "en": "Norwegian coast: Nordland"
   },
   "Norskekysten: Nordland, Norskekysten: Troms og Finnmark": {
+   "lang": "no",
+   "en": "Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
+  },
+  "Norskekysten: Nordland; Norskekysten: Troms og Finnmark": {
    "lang": "no",
    "en": "Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark"
   },
@@ -612,6 +648,14 @@
    "en": "Norwegian coast: Vestlandet, North Sea"
   },
   "Norskekysten: Vestlandet, Norskekysten: Trøndelag/Møre": {
+   "lang": "no",
+   "en": "Norwegian coast: Vestlandet, Norwegian coast: Trøndelag/Møre"
+  },
+  "Norskekysten: Vestlandet; Nordsjøen": {
+   "lang": "no",
+   "en": "Norwegian coast: Vestlandet, North Sea"
+  },
+  "Norskekysten: Vestlandet; Norskekysten: Trøndelag/Møre": {
    "lang": "no",
    "en": "Norwegian coast: Vestlandet, Norwegian coast: Trøndelag/Møre"
   },
