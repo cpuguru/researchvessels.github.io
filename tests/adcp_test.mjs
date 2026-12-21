@@ -98,7 +98,7 @@ ok('adcp.json matches adcp.js and only lists real vessel ids',
 const read=`()=>{
   const box=document.getElementById('eq-adcp');
   if(!box)return {absent:true,menu:[...document.querySelectorAll('#rv-pagemenu a')].map(a=>a.textContent)};
-  const clean=s=>String(s||'').replace(/ \\(opens in new tab\\)/g,'');
+  const clean=s=>String(s||'').replace(/ \\(opens in a new tab\\)/g,'');
   const textOf=sel=>clean((box.querySelector(sel)||{}).textContent||'');
   const a=box.querySelector('[data-adcp="source"] a');
   const links=[...box.querySelectorAll('a')].map(x=>({href:x.getAttribute('href'),target:x.getAttribute('target'),rel:x.getAttribute('rel'),text:clean(x.textContent)}));

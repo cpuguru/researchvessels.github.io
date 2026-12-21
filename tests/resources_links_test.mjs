@@ -77,7 +77,7 @@ if(process.env.BASE){
     return {listed:links.length,og,tracked,badge};
   })()`);
   t.ok('resources page shows OceanGliders at the successor URL in a new tab with noopener',
-    r&&r.og&&r.og.length===1&&r.og[0].target==='_blank'&&/noopener/.test(r.og[0].rel)&&!/noreferrer/.test(r.og[0].rel)&&/^OceanGliders\b/.test(r.og[0].text)&&/opens in new tab/.test(r.og[0].text),r&&r.og);
+    r&&r.og&&r.og.length===1&&r.og[0].target==='_blank'&&/noopener/.test(r.og[0].rel)&&!/noreferrer/.test(r.og[0].rel)&&/^OceanGliders\b/.test(r.og[0].text)&&/opens in a new tab/.test(r.og[0].text),r&&r.og);
   t.ok('resources page renders one https Vessel tracking link in a new tab with noopener',
     r&&r.listed===153&&r.badge==='1'&&Array.isArray(r.tracked)&&r.tracked.length===1&&r.tracked[0].https&&r.tracked[0].titled&&r.tracked[0].target==='_blank'&&/noopener/.test(r.tracked[0].rel)&&!/noreferrer/.test(r.tracked[0].rel),
     r&&{listed:r.listed,badge:r.badge,tracked:r.tracked});

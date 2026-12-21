@@ -327,8 +327,8 @@ const jasShipIds=new Set([...Object.keys(jasIdx.ships||{}),...Object.keys(jasIdx
 const trackedIds=new Set(Object.keys(JSON.parse(fs.readFileSync(__ROOT+'data/track_index.json','utf8')).tracks||{}));
 const recentShips=trackedIds.size+[...jasShipIds].filter(id=>!trackedIds.has(id)).length;
 const vesselLinks=recLinks.filter(l=>/^\|\/vessels\/MV-\d{4}\.html\|\|$/.test(l.slice(l.indexOf('|'))));
-const r2rLinks=recLinks.filter(l=>/^R2R cruise page(?: \(opens in new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l));
-const jasLinks=recLinks.filter(l=>/^JASADCP cruise page(?: \(opens in new tab\))?\|https:\/\/uhslc\.soest\.hawaii\.edu\/sadcp\/DATABASE\/\d+\.html\|_blank\|noopener$/.test(l));
+const r2rLinks=recLinks.filter(l=>/^R2R cruise page(?: \(opens in a new tab\))?\|https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9_-]+\|_blank\|noopener$/.test(l));
+const jasLinks=recLinks.filter(l=>/^JASADCP cruise page(?: \(opens in a new tab\))?\|https:\/\/uhslc\.soest\.hawaii\.edu\/sadcp\/DATABASE\/\d+\.html\|_blank\|noopener$/.test(l));
 ok('recent-cruise links: vessel pages same tab, R2R and JASADCP cruise pages new tab noopener',vesselLinks.length===recentShips&&r2rLinks.length>=1&&jasLinks.length>=1, {ships:recentShips,vessels:vesselLinks.length,r2r:r2rLinks.length,jas:jasLinks.length});
 ok('map_classic.html: year filter enabled from track years',!s.yd&&/^\d{4}$/.test(s.y0)&&/^\d{4}$/.test(s.y1)&&+s.y0<=+s.y1,s);
 await ev(`document.getElementById('trk-on').click()`);await sleep(800);s=await ev(ST);
