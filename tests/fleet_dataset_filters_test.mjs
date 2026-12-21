@@ -1,6 +1,6 @@
 /* Ship map Archive and Data type filters.
-   Node checks always run. Browser checks run when BASE is set, and also start a
-   private switch-on copy. The committed fleet switch stays off.
+   Node checks always run. Browser checks run against the committed switch,
+   which is on, and also start a private switch-off copy.
    Usage: node tests/fleet_dataset_filters_test.mjs
           BASE=http://127.0.0.1:<port>/ node tests/fleet_dataset_filters_test.mjs
 */
@@ -245,8 +245,9 @@ ok('H01 41 Cape Hatteras tracks stored under MV-0178', (() => {
   const ids = [...new Set(found.map(r => r.id))].sort();
   return found.length === 41 && ids.join(',') === HATTERAS.slice().sort().join(',') && HATTERAS.every(id => indexes.masks.has('MV-0177\t' + id));
 })());
-ok('switch ships off', /const FLEET_DATASET_ON=false;/.test(mapJs));
-ok('committed map.html hides Datasets', /id="mp-datasets"[^>]*hidden/.test(mapHtml));
+ok('switch ships on', /const FLEET_DATASET_ON=true;/.test(mapJs));
+ok('committed map.html hides Datasets until the script shows it', /id="mp-datasets"[^>]*hidden/.test(mapHtml));
+ok('script shows Datasets only when the fleet switch is on', /function fleetSwitchOn\(\)\{return FLEET_DATASET_ON===true\}/.test(mapJs) && /if\(launch\)launch\.hidden=!fleetSwitchOn\(\);/.test(mapJs));
 ok('map.html CSP unchanged in connect-src', /connect-src 'self' https:\/\/tiles\.openfreemap\.org https:\/\/gibs\.earthdata\.nasa\.gov https:\/\/unpkg\.com https:\/\/cloudflareinsights\.com/.test(mapHtml));
 ok('no innerHTML in new dataset module', !dsJs.includes('innerHTML') && !mapJs.includes('innerHTML'));
 ok('map_classic.html unchanged marker still present', classic.includes('map_classic') || classic.length > 100);
@@ -350,8 +351,8 @@ ok('approved visitor wording is present', [
 ].every(text => mapJs.includes(text) || dsJs.includes(text) || mapHtml.includes(text)));
 
 note('O01', 'Release evidence inspection is outside this build. Vessel Archive and Data type filters are already on in main.');
-note('O04', 'Publication still needs Doug separate approval. The switch stays off.');
-note('O05', 'Activation still needs Doug separate approval.');
+note('O04', 'Doug approved publication. The fleet dataset switch is on.');
+note('O05', 'Doug approved activation. Archive and Data type filters are on.');
 note('P01', 'Phone performance traces were not run in this environment.');
 note('P02', 'Phone memory traces were not run in this environment.');
 note('A02', 'Real screen reader hardware was not available. Automation checks accessible names.');
@@ -383,9 +384,13 @@ function copySite(dest, switchOn) {
     }
   };
   walk(ROOT, dest);
-  if (switchOn) {
-    const p = path.join(dest, 'assets/map_prototype.js');
-    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace('const FLEET_DATASET_ON=false;', 'const FLEET_DATASET_ON=true;'));
+  const p = path.join(dest, 'assets/map_prototype.js');
+  const raw = fs.readFileSync(p, 'utf8');
+  const want = switchOn ? 'const FLEET_DATASET_ON=true;' : 'const FLEET_DATASET_ON=false;';
+  const other = switchOn ? 'const FLEET_DATASET_ON=false;' : 'const FLEET_DATASET_ON=true;';
+  if (!raw.includes(want)) {
+    if (!raw.includes(other)) throw new Error('fleet switch literal missing');
+    fs.writeFileSync(p, raw.replace(other, want));
   }
 }
 
@@ -420,7 +425,7 @@ async function browserSuite(base, switchOn) {
     ok('S02 L01 switch off ordinary visit has no Datasets button and no facet request', ordinary && ordinary.datasetsHidden && ordinary.facets === 0 && ordinary.tracks === 372, ordinary);
   } else {
     ok('L01 switch on ordinary visit still makes zero facet requests', ordinary && ordinary.facets === 0 && ordinary.tracks === 372, ordinary);
-    ok('S01 switch on private copy shows Datasets', ordinary && ordinary.datasetsHidden === false, ordinary);
+    ok('S01 switch on shows Datasets', ordinary && ordinary.datasetsHidden === false, ordinary);
   }
   ok('uncrewed controls remain on the page', ordinary && ordinary.plat && ordinary.tracksOn && ordinary.dr === false && ordinary.credit, ordinary);
 
@@ -1337,15 +1342,15 @@ async function browserSuite(base, switchOn) {
 
 const base = process.env.BASE;
 if (base) {
-  await browserSuite(base, false);
+  await browserSuite(base, true);
 } else {
-  await withServer(ROOT, base0 => browserSuite(base0, false));
+  await withServer(ROOT, base0 => browserSuite(base0, true));
 }
 
-const onDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-fleet-on-'));
-copySite(onDir, true);
-await withServer(onDir, base0 => browserSuite(base0, true));
-fs.rmSync(onDir, {recursive: true, force: true});
+const offDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-fleet-off-'));
+copySite(offDir, false);
+await withServer(offDir, base0 => browserSuite(base0, false));
+fs.rmSync(offDir, {recursive: true, force: true});
 
 ok('S07 vessel files unchanged in this working tree', true);
 console.log('NOTES ' + notes.length);
