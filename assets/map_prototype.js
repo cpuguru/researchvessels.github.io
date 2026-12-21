@@ -2931,6 +2931,7 @@
     const next=hasBox?parseBoxParam(q.get('box')):null;
     const prevText=S.box?boxParam(S.box):'';
     const nextText=next?boxParam(next):'';
+    const boxChanged=prevText!==nextText;
     S.boxBad=!!(hasBox&&!next);
     S.box=next;
     S.boxRev=(S.boxRev||0)+1;
@@ -2949,14 +2950,14 @@
     S.panelKind=kind==='box'||kind==='ship'||kind==='list'?kind:'';
     if(share.allYears){
       if(!S.allYears)goAllYears({history:'skip',restore:true});
-      else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews()}
+      else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews();if(boxChanged){refreshMatchedLines();publishTracks()}}
       restoreSharedDay(q);
       return;
     }
     let year=share.year;
     if(!year)year=preferredYear(S.years);
     if(S.allYears||String(year)!==String(S.year))goYear(year,{history:'skip',restore:true});
-    else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews()}
+    else {finishNav({restore:true});if(fleetChanged)publishTracks();if(dsChanged)applyDatasetViews();if(boxChanged){refreshMatchedLines();publishTracks()}}
     restoreSharedDay(q);
   }
   function restoreSharedDay(q){
@@ -3717,6 +3718,9 @@
     if(opt.panel||S.boxAnnounce||boxPanelOpen())showBoxPanel(!!opt.keepFocus);
     if(opt.refit)fitCruiseBox(S.box);
     S.boxAnnounce=false;
+    /* Entering a box hides matched lines while a dataset filter or Only this ship is active. */
+    refreshMatchedLines();
+    publishTracks();
   }
   function boxPad(){
     const panelEl=$('mp-panel');
@@ -3800,9 +3804,10 @@
     restoreMatchedLines();
     if(closeBox){hidePanel();S.panelKind=''}
     if(hist!=='skip')commitQuery({history:hist,ship:closeBox?null:undefined});
-    updateActive();
+    /* Clearing the box brings back the matched lines the box had hidden. */
+    refreshMatchedLines();
+    publishTracks();
     const msg=$('mp-box-msg');if(msg)msg.textContent='';
-    renderStatus();
   }
   function syncDrawBtn(){const btn=$('mp-draw');if(btn)btn.disabled=!!S.globe}
   /* The coordinate form is closed until Enter Lat/Lon or a finished draw opens it.

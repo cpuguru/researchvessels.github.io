@@ -312,7 +312,8 @@ ok('repaired dataset writes drop every ds parameter', /function datasetToken\(to
 ok('area preview counts use unfiltered box tracks', /allRows:\[\]/.test(mapJs) && /function boxScopeRecs\(/.test(mapJs) && /function addBoxSpatial\(/.test(mapJs) && /const recs=boxScopeRecs\(\);/.test(mapJs));
 ok('failed facet requests clear even after the chooser generation changes', /DS\.loadP=null;DS\.loading=false;DS\.index=null;\s*DS\.failed=\(gen===DS\.openGen\);/.test(mapJs));
 ok('year loads rebuild matched lines after track records arrive', /function refreshMatchedLines\(\)\{\s*if\(!S\.tracks\|\|!S\.cruiseAll\)return;\s*S\.tracksFC=filterCruise\(S\.allYears\?'all':S\.year\);\s*\}/.test(mapJs) && /function applyYearPack\(pack\)\{[\s\S]*?refreshMatchedLines\(\);/.test(mapJs) && /function goAllYears\(opt\)\{[\s\S]*?S\.trkRecs=recs;\s*settleAllYears\(loaded,missing,years\);\s*refreshMatchedLines\(\);/.test(mapJs) && /function retryFailedYears\(\)\{[\s\S]*?S\.trkRecs=recs;[\s\S]*?refreshMatchedLines\(\);/.test(mapJs));
-ok('leaving an area box rebuilds and publishes matched lines', /function restoreMatchedLines\(\)\{\s*refreshMatchedLines\(\);\s*put\('tracks',\(!S\.tracks\|\|tracksWithheld\(\)\)\?emptyFC\(\):\(S\.tracksFC\|\|emptyFC\(\)\)\);\s*\}/.test(mapJs) && /function clearCruiseBox\(opt\)\{[\s\S]*?restoreMatchedLines\(\);/.test(mapJs) && /function finishNav\(opt\)\{[\s\S]*?restoreMatchedLines\(\);[\s\S]*?restoreMatchedLines\(\);/.test(mapJs) && /function onPopState\(\)\{[\s\S]*?finishNav\(\{restore:true\}\)/.test(mapJs));
+ok('leaving an area box rebuilds and publishes matched lines', /function restoreMatchedLines\(\)\{\s*refreshMatchedLines\(\);\s*put\('tracks',\(!S\.tracks\|\|tracksWithheld\(\)\)\?emptyFC\(\):\(S\.tracksFC\|\|emptyFC\(\)\)\);\s*\}/.test(mapJs) && /function clearCruiseBox\(opt\)\{[\s\S]*?restoreMatchedLines\(\);[\s\S]*?refreshMatchedLines\(\);\s*publishTracks\(\);/.test(mapJs) && /function finishNav\(opt\)\{[\s\S]*?restoreMatchedLines\(\);[\s\S]*?restoreMatchedLines\(\);/.test(mapJs) && /function onPopState\(\)\{[\s\S]*?finishNav\(\{restore:true\}\)/.test(mapJs));
+ok('box changes rebuild matched lines', /function applyCruiseBox\(opt\)\{[\s\S]*?refreshMatchedLines\(\);\s*publishTracks\(\);/.test(mapJs) && (mapJs.match(/if\(boxChanged\)\{refreshMatchedLines\(\);publishTracks\(\)\}/g)||[]).length === 2 && /function refreshMatchedLines\(\)\{\s*if\(!S\.tracks\|\|!S\.cruiseAll\)return;/.test(mapJs));
 ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
 ok('cruise lines index coverage 866 of 928', (() => {
   const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
@@ -1225,6 +1226,35 @@ async function browserSuite(base, switchOn) {
     await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0');
     const histReload = await readLines();
     ok('same year history Back from an area box restores CTD matched lines', histCtdLines && histCtdLines.device === 'ctd' && histCtdLines.lines > 0 && boxedHist && boxedHist.device === 'ctd' && boxedHist.lines === 0 && boxedHist.source === 0 && histBackLines && histBackLines.device === 'ctd' && histBackLines.lines === histCtdLines.lines && histBackLines.source === histBackLines.lines && histBackLines.rendered > 0 && histReload && histReload.lines === histBackLines.lines && histReload.source === histReload.lines, {histCtdLines, boxedHist, histBackLines, histReload, histBackPath});
+
+    await nav('map.html?year=2024&trackShip=MV-0110', 4000);
+    await waitFor('RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.trackShip==="MV-0110"');
+    const shipOpen = await readLines();
+    await ev('RV_MAP_PROTOTYPE.setCruiseBox({w:-80,s:20,e:-60,n:45},{refit:false,panel:true,history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.box && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length===0 && true');
+    const shipBoxed = await readLines();
+    await ev('RV_MAP_PROTOTYPE.clearCruiseBox({history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.box==null && RV_MAP_PROTOTYPE.DS.trackShip==="MV-0110" && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0');
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 15000);
+    const shipCleared = await readLines();
+    ok('clearing an area box restores Only this ship matched lines', shipOpen && shipOpen.lines > 0 && shipBoxed && shipBoxed.trackShip === 'MV-0110' && shipBoxed.box === 1 && shipBoxed.lines === 0 && shipBoxed.source === 0 && shipCleared && shipCleared.box === 0 && shipCleared.trackShip === 'MV-0110' && shipCleared.lines > 0 && shipCleared.source === shipCleared.lines && shipCleared.ships.length === 1 && shipCleared.ships[0] === 'MV-0110' && shipCleared.rendered > 0, {shipOpen, shipBoxed, shipCleared});
+
+    await nav('map.html?year=2024', 4000);
+    await waitFor('RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.sources.year.state==="ready"');
+    await applyCtd();
+    await waitFor('RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+    const beforeBox = await readLines();
+    await ev('RV_MAP_PROTOTYPE.setCruiseBox({w:-80,s:20,e:-60,n:45},{refit:false,panel:true,history:"push"})');
+    await waitFor('RV_MAP_PROTOTYPE.S.box && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length===0 && true');
+    const entered = await readLines();
+    await ev('history.back()');
+    await waitFor('RV_MAP_PROTOTYPE.S.year==="2024" && RV_MAP_PROTOTYPE.S.box==null && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 15000);
+    const leftBox = await readLines();
+    await ev('history.forward()');
+    await waitFor('RV_MAP_PROTOTYPE.S.year==="2024" && RV_MAP_PROTOTYPE.S.box && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length===0 && true');
+    const returned = await readLines();
+    ok('same year history restores matched lines when the area box leaves and returns', beforeBox && beforeBox.lines > 0 && beforeBox.device === 'ctd' && entered && entered.box === 1 && entered.lines === 0 && entered.source === 0 && leftBox && leftBox.year === '2024' && leftBox.box === 0 && leftBox.device === 'ctd' && leftBox.lines === beforeBox.lines && leftBox.source === leftBox.lines && leftBox.rendered > 0 && returned && returned.year === '2024' && returned.box === 1 && returned.device === 'ctd' && returned.lines === 0 && returned.source === 0, {beforeBox, entered, leftBox, returned});
   }
 
   const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));
