@@ -4089,7 +4089,7 @@
 
 
   /* ---------- fleet dataset filters (Archive and Data type) ---------- */
-  const FLEET_DATASET_ON=false;
+  const FLEET_DATASET_ON=true;
   const DS_RELEASE='e62b51c0ea58dbb8';
   const DS_AS_OF='2026-12-17';
   const DS_VERSION=1;
