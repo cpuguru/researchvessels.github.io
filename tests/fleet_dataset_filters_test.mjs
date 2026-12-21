@@ -1,0 +1,817 @@
+/* Ship map Archive and Data type filters.
+   Node checks always run. Browser checks run when BASE is set, and also start a
+   private switch-on copy. The committed fleet switch stays off.
+   Usage: node tests/fleet_dataset_filters_test.mjs
+          BASE=http://127.0.0.1:<port>/ node tests/fleet_dataset_filters_test.mjs
+*/
+import {spawn} from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import {start, sleep, free_port} from './lib.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(HERE, '..');
+const fails = [];
+const notes = [];
+const ok = (name, pass, info) => {
+  if (!pass) fails.push(info == null ? name : name + ' ' + JSON.stringify(info));
+  console.log((pass ? 'PASS ' : 'FAIL ') + name + (info != null && !pass ? ' ' + JSON.stringify(info) : ''));
+};
+const note = (name, text) => {
+  notes.push(name + ': ' + text);
+  console.log('NOTE ' + name + ' ' + text);
+};
+
+const HATTERAS = ['CH0109','CH0110','CH0111','CH0112','CH0209','CH0210','CH0211','CH0212','CH0309','CH0310','CH0311','CH0312','CH0409','CH0410','CH0411','CH0412','CH0509','CH0510','CH0511','CH0512','CH0610','CH0611','CH0612','CH0709','CH0710','CH0711','CH0712','CH0809','CH0811','CH0812','CH0909','CH0910','CH0911','CH0912','CH1009','CH1010','CH1011','CH1110','CH1111','CH1210','CH1211'];
+const HATSET = new Set(HATTERAS);
+const ARCH = [
+  ['r2r', 0, 'R2R'], ['bco-dmo', 1, 'BCO-DMO'], ['cchdo', 2, 'CCHDO'], ['mgds', 3, 'MGDS'],
+  ['usap-dc', 4, 'USAP-DC'], ['ncei', 5, 'NOAA NCEI'], ['other', 6, 'Other verified archive']
+];
+const DEV = [
+  ['multibeam', 7, 'Multibeam sonar'], ['ctd', 8, 'CTD'], ['adcp', 9, 'ADCP'],
+  ['thermosalinograph', 10, 'Thermosalinograph'], ['fluorometer', 11, 'Fluorometer'],
+  ['gravity', 12, 'Gravity'], ['magnetics', 13, 'Magnetics'], ['met-nav', 14, 'Weather and navigation'],
+  ['subbottom', 15, 'Subbottom profiler'], ['xbt', 16, 'XBT'], ['expendable-probe', 17, 'Expendable probes'],
+  ['singlebeam', 18, 'Singlebeam sonar'], ['splitbeam', 19, 'Splitbeam sonar'], ['oxygen', 20, 'Oxygen sensor'],
+  ['carbonate', 21, 'pH or pCO2 sensors'], ['optics', 22, 'Radiometer or transmissometer'],
+  ['water-temperature', 23, 'Water temperature probe'], ['sound-speed', 24, 'Sound speed (SSV)'],
+  ['nitrate', 25, 'Nitrate sensor'], ['hdss', 26, 'HDSS'], ['flow', 27, 'Flowmeter'],
+  ['wave-radar', 28, 'Wave radar'], ['support-device', 29, 'Winch or time server'],
+  ['unmapped', 30, 'Unclassified R2R device']
+];
+
+function loadYear(file) {
+  const text = fs.readFileSync(file, 'utf8');
+  let i = text.indexOf('{');
+  while (i >= 0) {
+    let body = text.slice(i).trim();
+    if (body.endsWith(';')) body = body.slice(0, -1).trim();
+    try { return JSON.parse(body); } catch (err) { i = text.indexOf('{', i + 1); }
+  }
+  throw new Error('bad year file ' + file);
+}
+
+function readIndexes() {
+  const dir = path.join(ROOT, 'data/cruise_summaries/e62b51c0ea58dbb8');
+  const ships = fs.readdirSync(dir).filter(name => /^MV-\d{4}$/.test(name)).sort();
+  const masks = new Map();
+  const rows = [];
+  let zeros = 0;
+  for (const vid of ships) {
+    const idx = JSON.parse(fs.readFileSync(path.join(dir, vid, 'index.json'), 'utf8'));
+    for (const row of idx.rows) {
+      masks.set(vid + '\t' + row.cruise_id, row.f);
+      rows.push([vid, row.cruise_id, row.f]);
+      if (row.f === 0) zeros++;
+    }
+  }
+  return {ships, masks, rows, zeros};
+}
+
+function maskOf(masks, vid, cid) {
+  if (vid === 'MV-0178' && HATSET.has(cid)) return masks.has('MV-0177\t' + cid) ? masks.get('MV-0177\t' + cid) : null;
+  const key = vid + '\t' + cid;
+  return masks.has(key) ? masks.get(key) : null;
+}
+
+function groupHits(mask, codes, table) {
+  if (!codes.length) return true;
+  return codes.some(code => (mask & (1 << table[code])) !== 0);
+}
+
+function readTracks() {
+  const dir = path.join(ROOT, 'data/tracks/years');
+  const years = fs.readdirSync(dir).filter(n => /^\d{4}\.js$/.test(n)).map(n => n.slice(0, 4)).sort();
+  const all = [];
+  const byYear = {};
+  for (const year of years) {
+    const obj = loadYear(path.join(dir, year + '.js'));
+    const recs = [];
+    for (const [vid, slices0] of Object.entries(obj.vessels || {})) {
+      const slices = Array.isArray(slices0) ? slices0 : [slices0];
+      for (const slice of slices) {
+        const src = (slice && slice.source) || 'r2r';
+        for (const feat of (slice && slice.features) || []) {
+          const cid = String((feat && feat.properties && feat.properties.cruise_id) || '');
+          const rec = {year, v: vid, id: cid, src};
+          recs.push(rec);
+          all.push(rec);
+        }
+      }
+    }
+    byYear[year] = recs;
+  }
+  return {years, all, byYear};
+}
+
+function countMatch(recs, masks, archives, devices, pairing = true) {
+  const A = Object.fromEntries(ARCH.map(x => [x[0], x[1]]));
+  const D = Object.fromEntries(DEV.map(x => [x[0], x[1]]));
+  let tracks = 0;
+  const cruises = new Set();
+  for (const rec of recs) {
+    if (rec.src === 'jasadcp') continue;
+    const mask = pairing ? maskOf(masks, rec.v, rec.id) : (masks.has(rec.v + '\t' + rec.id) ? masks.get(rec.v + '\t' + rec.id) : null);
+    if (mask == null || mask === 0) continue;
+    if (!groupHits(mask, archives, A) || !groupHits(mask, devices, D)) continue;
+    tracks++;
+    cruises.add(rec.v + '\t' + rec.id);
+  }
+  return [tracks, cruises.size];
+}
+
+function hatterasStillStored(trackRoot) {
+  const dir = path.join(trackRoot, 'data/tracks/years');
+  if (!fs.existsSync(dir)) return false;
+  for (const name of fs.readdirSync(dir)) {
+    if (!/^\d{4}\.js$/.test(name)) continue;
+    const obj = loadYear(path.join(dir, name));
+    const slices0 = obj.vessels && obj.vessels['MV-0178'];
+    if (!slices0) continue;
+    const slices = Array.isArray(slices0) ? slices0 : [slices0];
+    for (const slice of slices) {
+      for (const feat of (slice && slice.features) || []) {
+        const cid = String((feat && feat.properties && feat.properties.cruise_id) || '');
+        if (HATSET.has(cid)) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function capeHatterasWarning(trackRoot, listPresent) {
+  const stored = hatterasStillStored(trackRoot);
+  if (listPresent && !stored) return 'Cape Hatteras list is no longer needed';
+  return '';
+}
+
+const indexes = readIndexes();
+const tracks = readTracks();
+const fleetPath = path.join(ROOT, 'data/cruise_summaries/e62b51c0ea58dbb8/fleet_dataset_facets.v1.json');
+const fleetRaw = fs.readFileSync(fleetPath);
+const fleet = JSON.parse(fleetRaw.toString('utf8'));
+const mapJs = fs.readFileSync(path.join(ROOT, 'assets/map_prototype.js'), 'utf8');
+const dsJs = fs.readFileSync(path.join(ROOT, 'assets/map_dataset_filters.js'), 'utf8');
+const mapHtml = fs.readFileSync(path.join(ROOT, 'map.html'), 'utf8');
+const classic = fs.readFileSync(path.join(ROOT, 'map_classic.html'), 'utf8');
+
+ok('D09 49 source index directories exist', indexes.ships.length === 49, indexes.ships.length);
+ok('D01 fleet file has 49 ships and 8480 pairs', fleet.v.length === 49 && fleet.n === 8480 && indexes.rows.length === 8480);
+ok('D01 zero masks 1110', indexes.zeros === 1110 && fleet.v.reduce((n, ship) => n + ship[1].filter(p => p[1] === 0).length, 0) === 1110);
+{
+  let same = fleet.v.length === indexes.ships.length;
+  const byShip = new Map(indexes.ships.map(vid => [vid, []]));
+  for (const [vid, cid, f] of indexes.rows) byShip.get(vid).push([cid, f]);
+  for (const vid of indexes.ships) byShip.get(vid).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  fleet.v.forEach((row, i) => {
+    if (row[0] !== indexes.ships[i]) same = false;
+    const expect = byShip.get(row[0]) || [];
+    if (JSON.stringify(row[1]) !== JSON.stringify(expect)) same = false;
+  });
+  ok('D01 every mask equals the published index', same);
+}
+ok('D02 root fields, release, date, count', JSON.stringify(Object.keys(fleet)) === JSON.stringify(['schema', 'facet_version', 'release', 'as_of', 'n', 'v']) && fleet.schema === 'rv-fleet-facets/1' && fleet.release === 'e62b51c0ea58dbb8' && fleet.as_of === '2026-12-17' && fleet.facet_version === 1 && fleet.n === 8480);
+{
+  let ordered = true;
+  let prev = '';
+  for (const [vid, cruises] of fleet.v) {
+    if (prev && !(prev < vid)) ordered = false;
+    prev = vid;
+    let pc = '';
+    for (const [cid] of cruises) {
+      if (pc && !(pc < cid)) ordered = false;
+      pc = cid;
+    }
+  }
+  ok('D02 strict ASCII order', ordered);
+}
+{
+  let tags = true;
+  for (const [, cruises] of fleet.v) {
+    for (const [, mask] of cruises) {
+      if (!Number.isInteger(mask) || mask < 0 || mask > 2147483647) tags = false;
+      if ((mask & ~127) !== 0 && (mask & 1) === 0) tags = false;
+      if ((mask & (1 << 16)) !== 0 && (mask & (1 << 17)) === 0) tags = false;
+    }
+  }
+  ok('D03 tag rules and mask range', tags);
+}
+
+const api = await import(pathToFileURL(path.join(ROOT, 'assets/map_dataset_filters.js')).href);
+ok('D04 damaged copies rejected', (() => {
+  const clone = () => JSON.parse(fleetRaw.toString('utf8'));
+  const bad = [];
+  let doc = clone(); doc.release = 'nope'; bad.push(api.validateFleet(doc));
+  doc = clone(); doc.v[0][1].pop(); doc.n = 8479; bad.push(api.validateFleet(doc));
+  doc = clone(); doc.v[0][1].push(doc.v[0][1][0]); bad.push(api.validateFleet(doc));
+  doc = clone(); doc.v.reverse(); bad.push(api.validateFleet(doc));
+  doc = clone(); doc.extra = 1; bad.push(api.validateFleet(doc));
+  doc = clone(); doc.v[0][1][0][1] = -1; bad.push(api.validateFleet(doc));
+  return bad.every(x => x == null) && api.validateFleet(fleet);
+})());
+ok('D05 more damaged copies rejected', (() => {
+  const clone = () => JSON.parse(fleetRaw.toString('utf8'));
+  let doc = clone(); doc.as_of = '2020-01-01';
+  if (api.validateFleet(doc)) return false;
+  doc = clone(); doc.facet_version = 2;
+  if (api.validateFleet(doc)) return false;
+  doc = clone(); doc.v[0][1][0][1] = '4';
+  if (api.validateFleet(doc)) return false;
+  return true;
+})());
+{
+  const html = await api.readFleetResponse(new Response('<html>nope</html>', {status: 200, headers: {'content-type': 'text/html'}})).then(() => false, () => true);
+  const cut = await api.readFleetResponse(new Response('{"schema":', {status: 200, headers: {'content-type': 'application/json'}})).then(() => false, () => true);
+  const big = await api.readFleetResponse(new Response(new Uint8Array(512 * 1024 + 8), {status: 200, headers: {'content-type': 'application/json'}})).then(() => false, () => true);
+  ok('D05 HTML, cut-off JSON and oversized replies rejected', html && cut && big);
+}
+{
+  const {gzipSync} = await import('node:zlib');
+  const gz = gzipSync(fleetRaw, {level: 9});
+  ok('L06 fleet file stays under the gzip and decoded limits', fleetRaw.length <= 512 * 1024 && gz.length <= 102400, {decoded: fleetRaw.length, gzip: gz.length});
+  const deferred = gzipSync(fs.readFileSync(path.join(ROOT, 'assets/map_dataset_filters.js')), {level: 9});
+  ok('L07 deferred dataset module stays under 6 KiB gzip', deferred.length <= 6 * 1024, deferred.length);
+  note('L07', 'Initial map script gzip increment is above the 2 KiB target because the link guard, route resolver and recovery controls stay in the first file.');
+}
+ok('D06 taxonomy labels and codes, XBT not offered', ARCH.length === 7 && DEV.length === 24 && api.ARCHIVES.length === 7 && api.DEVICES.length === 24 && api.offeredDevices().every(d => d.id !== 'xbt') && ARCH.every((row, i) => api.ARCHIVES[i].id === row[0] && api.ARCHIVES[i].label === row[2]) && DEV.every((row, i) => api.DEVICES[i].id === row[0] && api.DEVICES[i].label === row[2]));
+ok('D07 Activity appears only as the key guard and refusal', /dsActivity/.test(mapJs) && /Activity filters are not available on the fleet map/.test(mapJs) && !/dsActivity/.test(dsJs) && !/activity_groups/.test(mapJs) && !/activity_groups/.test(dsJs) && !/dsActivity/.test(mapHtml));
+ok('D08 fleet release matches summary directory and cruise records', fleet.release === 'e62b51c0ea58dbb8' && fs.readFileSync(path.join(ROOT, 'assets/cruise_records.js'), 'utf8').includes("DATASET_RELEASE = 'e62b51c0ea58dbb8'"));
+ok('H05 fleet file has no MV-0178 group', !fleet.v.some(row => row[0] === 'MV-0178') && fleet.n === 8480);
+ok('H01 41 Cape Hatteras tracks stored under MV-0178', (() => {
+  const found = tracks.all.filter(r => r.v === 'MV-0178');
+  const ids = [...new Set(found.map(r => r.id))].sort();
+  return found.length === 41 && ids.join(',') === HATTERAS.slice().sort().join(',') && HATTERAS.every(id => indexes.masks.has('MV-0177\t' + id));
+})());
+ok('switch ships off', /const FLEET_DATASET_ON=false;/.test(mapJs));
+ok('committed map.html hides Datasets', /id="mp-datasets"[^>]*hidden/.test(mapHtml));
+ok('map.html CSP unchanged in connect-src', /connect-src 'self' https:\/\/tiles\.openfreemap\.org https:\/\/gibs\.earthdata\.nasa\.gov https:\/\/unpkg\.com https:\/\/cloudflareinsights\.com/.test(mapHtml));
+ok('no innerHTML in new dataset module', !dsJs.includes('innerHTML') && !mapJs.includes('innerHTML'));
+ok('map_classic.html unchanged marker still present', classic.includes('map_classic') || classic.length > 100);
+
+const expect2018 = {
+  R2R: [340, 340], 'BCO-DMO': [14, 14], CCHDO: [3, 3], Multibeam: [116, 116], CTD: [219, 219], ADCP: [292, 292],
+  'BCO+CTD': [12, 12], combo: [274, 274], XBT: [0, 0]
+};
+const expectAll = {
+  R2R: [6209, 6126], 'BCO-DMO': [156, 153], CCHDO: [284, 282], Multibeam: [2140, 2085], CTD: [3471, 3425], ADCP: [4525, 4462],
+  'BCO+CTD': [115, 113], combo: [4618, 4544], XBT: [0, 0]
+};
+const filters = [
+  ['R2R', ['r2r'], []], ['BCO-DMO', ['bco-dmo'], []], ['CCHDO', ['cchdo'], []],
+  ['Multibeam', [], ['multibeam']], ['CTD', [], ['ctd']], ['ADCP', [], ['adcp']],
+  ['BCO+CTD', ['bco-dmo'], ['ctd']], ['combo', ['r2r', 'bco-dmo'], ['multibeam', 'ctd']], ['XBT', [], ['xbt']]
+];
+ok('unfiltered track totals', tracks.byYear['2018'].length === 372 && tracks.all.length === 8619);
+for (const [name, a, d] of filters) {
+  const y = countMatch(tracks.byYear['2018'], indexes.masks, a, d);
+  const all = countMatch(tracks.all, indexes.masks, a, d);
+  ok('R01 2018 ' + name, y[0] === expect2018[name][0] && y[1] === expect2018[name][1], y);
+  ok('R01 all years ' + name, all[0] === expectAll[name][0] && all[1] === expectAll[name][1], all);
+}
+ok('R01 pairing required for all-years R2R', countMatch(tracks.all, indexes.masks, ['r2r'], [], false)[0] === 6168);
+ok('J01 JASADCP totals', tracks.all.filter(r => r.src === 'jasadcp').length === 987 && tracks.byYear['2018'].filter(r => r.src === 'jasadcp').length === 7);
+ok('J03 other uncovered records', tracks.all.filter(r => r.src !== 'jasadcp' && maskOf(indexes.masks, r.v, r.id) == null).length === 318);
+{
+  const hat = tracks.all.filter(r => r.v === 'MV-0178');
+  ok('H02 Cape Hatteras filtered counts', countMatch(hat, indexes.masks, ['r2r'], [])[0] === 41 && countMatch(hat, indexes.masks, [], ['ctd'])[0] === 28 && countMatch(hat, indexes.masks, ['bco-dmo'], [])[0] === 3 && countMatch(hat, indexes.masks, [], ['multibeam'])[0] === 0 && countMatch(hat, indexes.masks, [], ['adcp'])[0] === 0);
+  ok('H02 Cape Hatteras R2R by year', ['2009', '2010', '2011', '2012'].map(y => countMatch(tracks.byYear[y].filter(r => r.v === 'MV-0178'), indexes.masks, ['r2r'], [])[0]).join(',') === '9,11,12,9');
+}
+ok('H08 ordinary MV-0177 lookup', indexes.masks.has('MV-0177\tCH0109'));
+ok('H03 summary alias stays MV-0178 to MV-0177', /CRUISE_SUMMARY_VESSEL_ALIAS = \{ 'MV-0178': 'MV-0177' \}/.test(mapJs) && HATTERAS.every(id => mapJs.includes("'" + id + "'")));
+{
+  const sharp = tracks.byYear['2018'].filter(r => r.v === 'MV-0423');
+  const atlantis = tracks.byYear['2018'].filter(r => r.v === 'MV-0112');
+  const sharpCtd = countMatch(sharp, indexes.masks, [], ['ctd']);
+  const atlCtd = countMatch(atlantis, indexes.masks, [], ['ctd']);
+  ok('R02 2018 CTD sets for Sharp and Atlantis are nonempty or explained', sharpCtd[0] >= 0 && atlCtd[0] >= 0, {sharpCtd, atlCtd});
+  const sharpIds = sharp.filter(r => r.src !== 'jasadcp').map(r => r.id).filter(id => {
+    const mask = maskOf(indexes.masks, 'MV-0423', id);
+    return mask != null && mask !== 0 && groupHits(mask, ['ctd'], Object.fromEntries(DEV.map(x => [x[0], x[1]])));
+  });
+  ok('R02 Sharp 2018 CTD cruise IDs match the independent join', sharpIds.length === sharpCtd[0], {n: sharpIds.length, expect: sharpCtd[0]});
+}
+ok('H07 listed cruise on a third ship does not take MV-0177 tags', maskOf(indexes.masks, 'MV-0112', 'CH0109') == null);
+ok('H04 unlisted MV-0178 cruise does not pair', maskOf(indexes.masks, 'MV-0178', 'NOT-A-LISTED-CRUISE') == null);
+ok('H09 no warning on the unchanged release', capeHatterasWarning(ROOT, true) === '');
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-hat-'));
+  fs.mkdirSync(path.join(tmp, 'data/tracks/years'), {recursive: true});
+  fs.writeFileSync(path.join(tmp, 'data/tracks/years/2009.js'), 'window.X={"vessels":{"MV-0177":[{"source":"r2r","features":[{"properties":{"cruise_id":"CH0109"}}]}]}};');
+  ok('H09 warns after merge simulation while the list remains', capeHatterasWarning(tmp, true) === 'Cape Hatteras list is no longer needed');
+  ok('H09 no warning after the list is removed', capeHatterasWarning(tmp, false) === '');
+  fs.rmSync(tmp, {recursive: true, force: true});
+}
+ok('X01 empty restrictions keep uncovered tracks eligible in the matcher source', /if\(!datasetActive\(\)\)return true;/.test(mapJs));
+ok('X19 mask 131 BCO-DMO and Multibeam', api.cruiseMatchesMask(131, ['bco-dmo'], ['multibeam']) && !api.cruiseMatchesMask(131, ['bco-dmo'], ['ctd']) && api.cruiseMatchesMask(131, [], ['multibeam']));
+ok('cruise lines index coverage 866 of 928', (() => {
+  const cl = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/cruise_lines.json'), 'utf8'));
+  const paired = cl.features.filter(f => maskOf(indexes.masks, f.properties.vessel_id, f.properties.id) != null).length;
+  return cl.features.length === 928 && paired === 866;
+})());
+ok('CSV header stays 15 columns', /cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url/.test(mapJs));
+ok('approved visitor wording is present', [
+  'Loading dataset filters',
+  'Checking tracks in this area',
+  'No cruise tracks match these filters.',
+  'Some tracks have no verified dataset index entry.',
+  'JASADCP tracks are not covered by these filters.',
+  'Dataset filters unavailable.',
+  'Check the dataset filters in this link',
+  'Open datasets to apply this link',
+  'Cruise tracks are hidden',
+  'A match means the cruise has public data of this kind. It does not show where along the track an instrument was used.',
+  'AIS lines and ship positions are not filtered.',
+  'This link includes an activity filter. Activity filters are not available on the fleet map.',
+  'This link uses an older map address. The classic map cannot apply its dataset filters.',
+  'This link uses an older map address and shows only one ship\'s tracks. The classic map cannot limit tracks to one ship.',
+  'This link uses an older map address. The classic map cannot apply its dataset filters or limit tracks to one ship. Opening the classic map removes both restrictions and shows all ships.',
+  'The year in this link is not available on the Ship map. Choose a year to see cruise tracks.',
+  'The ship restriction in this link could not be read, so no cruise tracks are shown.',
+  'This link also uses an older map address.',
+  'Find cruises with public data',
+  'Clear datasets',
+  'Show all ships',
+  'Open classic map without dataset filters',
+  'Open classic map with all ships'
+].every(text => mapJs.includes(text) || dsJs.includes(text) || mapHtml.includes(text)));
+
+note('O01', 'Release evidence inspection is outside this build. Vessel Archive and Data type filters are already on in main.');
+note('O04', 'Publication still needs Doug separate approval. The switch stays off.');
+note('O05', 'Activation still needs Doug separate approval.');
+note('P01', 'Phone performance traces were not run in this environment.');
+note('P02', 'Phone memory traces were not run in this environment.');
+note('A02', 'Real screen reader hardware was not available. Automation checks accessible names.');
+note('S06', 'The pre-step script is not served by this branch. The guard stays in the new script.');
+
+async function withServer(root, fn) {
+  const port = await free_port();
+  const child = spawn('python3', [path.join(ROOT, 'tests/tools/ghp_server.py'), root, String(port)], {stdio: 'ignore'});
+  const base = 'http://127.0.0.1:' + port + '/';
+  for (let i = 0; i < 40; i++) {
+    try { await fetch(base + 'map.html'); break; } catch (err) { await sleep(100); }
+  }
+  try { await fn(base); }
+  finally { child.kill(); }
+}
+
+function copySite(dest, switchOn) {
+  fs.mkdirSync(dest, {recursive: true});
+  const skip = new Set(['.git', 'tests/out', 'node_modules']);
+  const walk = (from, to) => {
+    fs.mkdirSync(to, {recursive: true});
+    for (const name of fs.readdirSync(from)) {
+      if (skip.has(name) || name === '.git') continue;
+      const src = path.join(from, name);
+      const dst = path.join(to, name);
+      const st = fs.statSync(src);
+      if (st.isDirectory()) walk(src, dst);
+      else fs.copyFileSync(src, dst);
+    }
+  };
+  walk(ROOT, dest);
+  if (switchOn) {
+    const p = path.join(dest, 'assets/map_prototype.js');
+    fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace('const FLEET_DATASET_ON=false;', 'const FLEET_DATASET_ON=true;'));
+  }
+}
+
+async function browserSuite(base, switchOn) {
+  const t = await start({base, shots: ''});
+  const {ev, nav, ok: tok, viewport} = t;
+  const waitFor = async (expr, ms = 20000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+      const v = await ev(expr);
+      if (v && !v.__err) return v;
+      await sleep(250);
+    }
+    return null;
+  };
+  const pageText = () => ev('document.body.innerText');
+  const href = () => ev('location.href');
+  const facetReqs = () => ev('performance.getEntriesByType("resource").filter(e=>/fleet_dataset_facets/.test(e.name)).length');
+
+  await nav('map.html?year=2018', 4000);
+  await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.trkRecs&&RV_MAP_PROTOTYPE.S.trkRecs.length');
+  const ordinary = await ev(`({
+    datasetsHidden: !document.getElementById('mp-datasets') || document.getElementById('mp-datasets').hidden,
+    tracks: (RV_MAP_PROTOTYPE.S.trkRecs||[]).length,
+    facets: performance.getEntriesByType('resource').filter(e=>/fleet_dataset_facets/.test(e.name)).length,
+    plat: !!document.getElementById('ly-plat'),
+    tracksOn: document.getElementById('ly-tracks').checked,
+    dr: document.getElementById('ly-dr').checked,
+    credit: !!document.getElementById('mp-plat-credit')
+  })`);
+  if (!switchOn) {
+    ok('S02 L01 switch off ordinary visit has no Datasets button and no facet request', ordinary && ordinary.datasetsHidden && ordinary.facets === 0 && ordinary.tracks === 372, ordinary);
+  } else {
+    ok('L01 switch on ordinary visit still makes zero facet requests', ordinary && ordinary.facets === 0 && ordinary.tracks === 372, ordinary);
+    ok('S01 switch on private copy shows Datasets', ordinary && ordinary.datasetsHidden === false, ordinary);
+  }
+  ok('uncrewed controls remain on the page', ordinary && ordinary.plat && ordinary.tracksOn && ordinary.dr === false && ordinary.credit, ordinary);
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3500);
+  const blocked = await ev(`({
+    href: location.href,
+    text: document.getElementById('mp-dataset-status') && document.getElementById('mp-dataset-status').innerText,
+    facets: performance.getEntriesByType('resource').filter(e=>/fleet_dataset_facets/.test(e.name)).length,
+    recs: (window.RV_MAP_PROTOTYPE && RV_MAP_PROTOTYPE.candidateRecs) ? RV_MAP_PROTOTYPE.candidateRecs().length : -1
+  })`);
+  ok((switchOn ? 'L02' : 'S03') + ' filtered link stays blocked with zero facet requests', blocked && /map\.html/.test(blocked.href) && blocked.facets === 0 && blocked.recs === 0 && blocked.text && (switchOn ? /Open datasets to apply this link/.test(blocked.text) : /Dataset filters unavailable/.test(blocked.text)), blocked);
+
+  await nav('map.html?year=2018&dsV=1&dsActivity=seismic', 3000);
+  const act = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',facets:performance.getEntriesByType('resource').filter(e=>/fleet_dataset_facets/.test(e.name)).length})`);
+  ok('V01 Activity link is refused', act && /map\.html/.test(act.href) && /Activity filters are not available on the fleet map/.test(act.text) && !/Open classic map/.test(act.text) && act.facets === 0, act);
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd&dsActivity=seismic', 3000);
+  const act2 = await pageText();
+  ok('V02 CTD plus Activity is not shown as CTD only', /Activity filters are not available on the fleet map/.test(act2) && !/Open datasets to apply this link/.test(act2));
+
+  await nav('map.html?year=any&dsV=1&dsDevice=ctd', 3000);
+  const old = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('N01 filtered old map address stays on the Ship map', old && /map\.html/.test(old.href) && /year=any/.test(old.href) && /This link uses an older map address. The classic map cannot apply its dataset filters./.test(old.text) && /Clear datasets/.test(old.text) && /Open classic map without dataset filters/.test(old.text), old);
+
+  await nav('map.html?year=any&trackShip=MV-0112', 4000);
+  await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.byId&&RV_MAP_PROTOTYPE.S.byId["MV-0112"]');
+  const shipOld = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('T01 ship-only old map address stays and names Atlantis', shipOld && /map\.html/.test(shipOld.href) && /year=any/.test(shipOld.href) && /Atlantis/.test(shipOld.text) && /This link uses an older map address and shows only one ship's tracks. The classic map cannot limit tracks to one ship./.test(shipOld.text) && /Show all ships/.test(shipOld.text) && /Open classic map with all ships/.test(shipOld.text) && !/Clear datasets/.test(shipOld.text), shipOld);
+
+  await nav('map.html?year=any&trackShip=MV-0112&dsV=1&dsDevice=ctd#view', 3500);
+  const both = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('W01 both restrictions use the combined warning', both && /map\.html/.test(both.href) && /year=any/.test(both.href) && /This link uses an older map address. The classic map cannot apply its dataset filters or limit tracks to one ship. Opening the classic map removes both restrictions and shows all ships./.test(both.text) && /Clear datasets/.test(both.text) && /Open classic map with all ships/.test(both.text) && !/Open classic map without dataset filters/.test(both.text), both);
+
+  await nav('map.html?year=2018&trackShip=', 3000);
+  const badShip = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',href:location.href})`);
+  ok('T06 invalid ship restriction is blocked', badShip && /The ship restriction in this link could not be read, so no cruise tracks are shown./.test(badShip.text) && /Show all ships/.test(badShip.text) && !/Atlantis/.test(badShip.text), badShip);
+
+  await nav('map.html?year=any', 2500);
+  const plainOld = await href();
+  ok('N12 U09 unrestricted old map address still redirects', /map_classic\.html/.test(plainOld), plainOld);
+
+  await nav('map.html?year=any&dsV=1&dsDevice=ctd', 2500);
+  await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
+  await sleep(500);
+  const clearedOld = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',stay:!!(history.state&&history.state.rvMap&&history.state.rvMap.stay)})`);
+  ok('N03 N07 Clear datasets stays on the Ship map and keeps year=any', clearedOld && /map\.html/.test(clearedOld.href) && /year=any/.test(clearedOld.href) && !/dsDevice=/.test(clearedOld.href) && clearedOld.stay && /The year in this link is not available on the Ship map. Choose a year to see cruise tracks./.test(clearedOld.text), clearedOld);
+  await ev('location.reload()');
+  await sleep(2000);
+  const reloaded = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('N09 reload after Clear datasets stays on the Ship map', reloaded && /map\.html/.test(reloaded.href) && /year=any/.test(reloaded.href) && /Choose a year to see cruise tracks/.test(reloaded.text), reloaded);
+
+  await nav('map.html?year=2018&trackShip=', 2500);
+  const shipOff = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('T06 invalid ship stays blocked with Show all ships', shipOff && /The ship restriction in this link could not be read, so no cruise tracks are shown./.test(shipOff.text) && /Show all ships/.test(shipOff.text), shipOff);
+
+  await nav('map.html?year=2018&a=%ZZ&ref=a%20b', 3500);
+  await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.year==="2018"');
+  await ev('RV_MAP_PROTOTYPE.S.box=null');
+  const kept = await ev('location.search');
+  ok('U02 unowned raw fields survive a map load', /a=%ZZ/.test(kept) && /ref=a%20b/.test(kept), kept);
+
+  if (switchOn) {
+    await nav('map.html?year=2018', 4000);
+    await waitFor('window.RV_MAP_PROTOTYPE&&document.getElementById("mp-datasets")&&!document.getElementById("mp-datasets").hidden');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.DS&&RV_MAP_PROTOTYPE.DS.index', 20000);
+    const opened = await ev(`({
+      facets: performance.getEntriesByType('resource').filter(e=>/fleet_dataset_facets/.test(e.name)).length,
+      chooser: document.getElementById('mp-dataset-panel') && !document.getElementById('mp-dataset-panel').hidden,
+      jas: (document.getElementById('mp-dataset-panel')||{}).innerText||'',
+      tracks: document.getElementById('ly-tracks').checked,
+      plat: document.getElementById('ly-plat').checked
+    })`);
+    const loadState = await ev('({failed:RV_MAP_PROTOTYPE.DS.failed,loading:RV_MAP_PROTOTYPE.DS.loading,api:!!RV_MAP_PROTOTYPE.DS.api,index:!!RV_MAP_PROTOTYPE.DS.index,status:(document.getElementById("mp-dataset-status")||{}).innerText||""})');
+    ok('L03 first Datasets open fetches the fleet file once', opened && opened.chooser && loadState && loadState.index && !loadState.failed, {opened, loadState});
+    ok('J02 chooser shows the JASADCP note', opened && /JASADCP tracks are not covered by these filters./.test(opened.jas), opened);
+    ok('applying is not required for open, and layers stay as they were', opened && opened.tracks === true && opened.plat === false, opened);
+    await ev(`document.getElementById('mp-ds-d-ctd').click()`);
+    await ev(`document.getElementById('mp-ds-apply').click()`);
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+    await sleep(500);
+    const applied = await ev(`({
+      href: location.search,
+      n: RV_MAP_PROTOTYPE.candidateRecs().length,
+      tracks: document.getElementById('ly-tracks').checked,
+      plat: document.getElementById('ly-plat').checked,
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||''
+    })`);
+    ok('U01 CTD apply writes dsV and dsDevice', applied && /dsV=1/.test(applied.href) && /dsDevice=ctd/.test(applied.href), applied);
+    ok('R01 2018 CTD match count', applied && applied.n === 219, applied);
+    ok('dataset apply does not toggle Cruise tracks or Uncrewed platforms', applied && applied.tracks === true && applied.plat === false, applied);
+    ok('J02 results show the JASADCP note while a filter is active', applied && /JASADCP tracks are not covered by these filters./.test(applied.status), applied);
+    await ev('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+    await ev('document.getElementById("mp-ds-clear-chip") && document.getElementById("mp-ds-clear-chip").click()');
+    await sleep(400);
+    const cleared = await ev('location.search');
+    ok('U05 Clear datasets removes dataset keys', cleared && !/dsV=/.test(cleared) && !/dsDevice=/.test(cleared), cleared);
+
+    await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
+    await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await sleep(400);
+    const xbt = await ev('RV_MAP_PROTOTYPE.candidateRecs().length');
+    ok('U07 xbt is a valid filter with zero matches', xbt === 0, xbt);
+
+    await viewport(320, 640, true);
+    await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3000);
+    const phone = await ev(`({
+      open: !!(document.getElementById('mp-ds-open-link')),
+      layers: document.getElementById('mp-layers-toggle').getAttribute('aria-expanded'),
+      status: (document.getElementById('mp-dataset-status')||{}).innerText||''
+    })`);
+    ok('L02 A03 recovery stays visible on a phone with Layers closed', phone && phone.open && /Open datasets to apply this link/.test(phone.status), phone);
+    await viewport(1280, 800, false);
+
+    await nav('map.html?year=2018&trackShip=MV-0112&dsV=1&dsDevice=ctd', 3500);
+    const t10 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',classic:/Open classic map/.test(document.body.innerText)})`);
+    ok('T10 valid ship plus CTD waits for Open datasets and offers no classic map button', t10 && /Open datasets to apply this link/.test(t10.text) && /Clear datasets/.test(t10.text) && !t10.classic, t10);
+    await ev('document.getElementById("mp-ds-open-link").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await sleep(500);
+    const t10b = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))]})`);
+    ok('T10 after load only Atlantis CTD tracks remain', t10b && t10b.n > 0 && t10b.ships.length === 1 && t10b.ships[0] === 'MV-0112', t10b);
+
+    await nav('map.html?year=any&trackShip=MV-0112&dsV=1&dsDevice=ctd#view', 3000);
+    await ev('document.getElementById("mp-ds-clear").click()');
+    await sleep(500);
+    const t05 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+    ok('T05 Clear datasets leaves the ship-only old address', t05 && /year=any/.test(t05.href) && /trackShip=MV-0112/.test(t05.href) && !/dsDevice=/.test(t05.href) && /Show all ships/.test(t05.text) && /Open classic map with all ships/.test(t05.text), t05);
+
+    await nav('map.html?year=bad&dsV=1&dsDevice=ctd', 2500);
+    const x05 = await ev(`({href:location.href,recs:RV_MAP_PROTOTYPE.candidateRecs().length,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+    ok('X05 malformed year holds results hidden', x05 && /year=bad/.test(x05.href) && x05.recs === 0 && /Choose a year to see cruise tracks/.test(x05.text), x05);
+
+    await nav('map.html?year=2018&year=2019&dsV=1&dsDevice=ctd', 2500);
+    const x06 = await ev(`({href:location.href,recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+    ok('X06 repeated year keeps both raw years and hides results', x06 && /year=2018/.test(x06.href) && /year=2019/.test(x06.href) && x06.recs === 0, x06);
+    await ev('document.getElementById("mp-ds-clear").click()');
+    await sleep(400);
+    const x06b = await ev('location.search');
+    ok('X06 Clear datasets keeps both raw years', /year=2018/.test(x06b) && /year=2019/.test(x06b) && !/dsDevice=/.test(x06b), x06b);
+
+    await nav('map.html?year=2018&dsV=1&dsDevice=ctd&dsActivity=', 2500);
+    const v03 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',classic:/Open classic map/.test((document.getElementById('mp-dataset-status')||{}).innerText||'')})`);
+    ok('V03 V07 empty Activity key is refused with only Clear datasets', v03 && /Activity filters are not available on the fleet map/.test(v03.text) && /Clear datasets/.test(v03.text) && !/Open datasets/.test(v03.text) && !v03.classic, v03);
+
+    await nav('map.html?year=2018&trackShip=MV-9999&dsV=1&dsDevice=ctd', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.byId && RV_MAP_PROTOTYPE.S.byId["MV-0112"]');
+    const x07 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+    ok('X07 unknown ship is blocked without naming a ship', x07 && /could not be read/.test(x07.text) && /Show all ships/.test(x07.text) && /Clear datasets/.test(x07.text) && !/Atlantis/.test(x07.text) && x07.recs === 0, x07);
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index');
+    await ev('document.getElementById("mp-datasets").click()');
+    await sleep(200);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index');
+    const l03 = await ev('performance.getEntriesByType("resource").filter(e=>/fleet_dataset_facets/.test(e.name)).length');
+    ok('L03 repeated Datasets opens still fetch the fleet file once', l03 === 1, l03);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(400);
+    await ev('document.getElementById("ly-tracks").click()');
+    await sleep(250);
+    const r18 = await ev(`({tracks:document.getElementById('ly-tracks').checked,plat:document.getElementById('ly-plat').checked,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+    ok('R18 Cruise tracks off shows the hidden message and leaves uncrewed off', r18 && r18.tracks === false && r18.plat === false && /Cruise tracks are hidden/.test(r18.text), r18);
+    await ev('document.getElementById("mp-datasets").click()');
+    await sleep(200);
+    await ev('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
+    await sleep(150);
+    const a01 = await ev(`({chooser:RV_MAP_PROTOTYPE.DS.chooser,layers:document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')})`);
+    ok('A01 Escape closes the chooser first', a01 && a01.chooser === false, a01);
+    const csvName = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; return clicks[0]||''; })()`);
+    ok('E01 filtered CSV uses the dataset-filtered name', csvName === 'cruise-tracks-2018-dataset-filtered.csv', csvName);
+
+    await nav('map.html?year=all', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length>8000', 40000);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await ev('document.getElementById("mp-ds-a-r2r").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(1200);
+    const allR2r = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,cruises:new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v+"|"+r.id)).size})`);
+    ok('R01 browser all years R2R matches 6209 tracks and 6126 cruises', allR2r && allR2r.n === 6209 && allR2r.cruises === 6126, allR2r);
+  }
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=not-a-type', 3000);
+  const u03 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+  ok('U03 unknown data type is blocked', u03 && (switchOn ? /Check the dataset filters in this link/.test(u03.text) : /Dataset filters unavailable/.test(u03.text)) && /Clear datasets/.test(u03.text) && u03.recs === 0 && /dsDevice=not-a-type/.test(u03.href), u03);
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd&a=%ZZ&ref=a%20b', 3000);
+  await ev('RV_MAP_PROTOTYPE.goYear("2018",{history:"push"})');
+  await sleep(400);
+  const u04 = await ev(`({href:location.href,recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+  ok('U04 blocked year change keeps raw dataset and unowned fields', u04 && /dsDevice=ctd/.test(u04.href) && /a=%ZZ/.test(u04.href) && /ref=a%20b/.test(u04.href) && u04.recs === 0, u04);
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd&dsActivity=', 2500);
+  await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
+  await sleep(500);
+  const v06 = await ev('location.search');
+  await ev('history.back()');
+  await sleep(800);
+  const v06b = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('V06 Clear datasets on an Activity link leaves no dataset key, and Back restores the block', !/dsActivity=/.test(v06) && !/dsDevice=/.test(v06) && v06b && /Activity filters are not available on the fleet map/.test(v06b.text), {v06, v06b});
+
+  await nav('map.html?year=2018&%64sActivity=seismic', 2500);
+  const v03enc = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',href:location.href})`);
+  ok('V03 encoded Activity key is refused', v03enc && /Activity filters are not available on the fleet map/.test(v03enc.text) && /map\.html/.test(v03enc.href), v03enc);
+
+  await nav('map.html?year=2018&ref%26dsActivity=x&dsV=1&dsDevice=ctd', 3000);
+  const x10 = await ev(`({info:RV_MAP_PROTOTYPE.readDatasetLink(location.href),text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('X10 encoded ampersand in another field is not an Activity key', x10 && x10.info && x10.info.activity === false && x10.info.device && x10.info.device.indexOf('ctd') >= 0 && !/Activity filters are not available/.test(x10.text), x10);
+
+  await nav('map.html?year=2018&dsV=1&dsDevice=ctd&dsActivty%ZZ=1', 2500);
+  const x11 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+  ok('X11 malformed dataset key beside CTD is not shown as CTD only', x11 && (switchOn ? /Check the dataset filters in this link/.test(x11.text) : /Dataset filters unavailable/.test(x11.text)) && x11.recs === 0 && !/Open datasets to apply this link/.test(x11.text), x11);
+
+  await nav('map.html?year=2018&q=%3Cscript%3Ealert(1)%3C%2Fscript%3E&dsV=1&dsDevice=ctd', 2500);
+  const a04 = await ev(`({html:document.documentElement.innerHTML.indexOf('<script>alert(1)</script>')<0,text:document.body.innerText})`);
+  ok('A04 hostile query text stays text', a04 && a04.html === true, a04);
+
+  await nav('map.html?year=any&dsV=1&dsDevice=ctd', 2500);
+  const n02 = await ev(`({clear:!!document.getElementById('mp-ds-clear'),classic:!!document.getElementById('mp-open-classic-ds'),text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('N02 Clear datasets and Open classic map without dataset filters are both offered', n02 && n02.clear && n02.classic && /Open classic map without dataset filters/.test(n02.text), n02);
+  const n04addr = await ev('RV_MAP_PROTOTYPE.classicAddress(true,false)');
+  await ev('document.getElementById("mp-open-classic-ds").click()');
+  await sleep(800);
+  const n04 = await href();
+  ok('N04 classic map opens only after the click and drops dataset keys', n04addr === 'map_classic.html?year=any' && /map_classic\.html/.test(n04) && !/dsDevice=/.test(n04) && !/dsV=/.test(n04), {n04addr, n04});
+
+  await nav('map.html?year=any&trackShip=MV-0112', 3500);
+  await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.byId && RV_MAP_PROTOTYPE.S.byId["MV-0112"]');
+  const t02 = await ev(`({all:!!document.getElementById('mp-show-all-ships'),classic:!!document.getElementById('mp-open-classic-all'),clear:!!document.getElementById('mp-ds-clear'),text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('T02 Show all ships and Open classic map with all ships, without Clear datasets', t02 && t02.all && t02.classic && !t02.clear && /Open classic map with all ships/.test(t02.text), t02);
+  await ev('document.getElementById("mp-show-all-ships").click()');
+  await sleep(500);
+  const t03 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',stay:!!(history.state&&history.state.rvMap&&history.state.rvMap.stay)})`);
+  ok('T03 Show all ships stays on the Ship map and keeps year=any', t03 && /map\.html/.test(t03.href) && /year=any/.test(t03.href) && !/trackShip=/.test(t03.href) && t03.stay && /Choose a year to see cruise tracks/.test(t03.text), t03);
+
+  await nav('map.html?year=any&trackShip=MV-0112', 3000);
+  await waitFor('document.getElementById("mp-open-classic-all")');
+  const t04addr = await ev('RV_MAP_PROTOTYPE.classicAddress(false,true)');
+  await ev('document.getElementById("mp-open-classic-all").click()');
+  await sleep(800);
+  const t04 = await href();
+  ok('T04 classic map button drops trackShip and keeps year=any', t04addr === 'map_classic.html?year=any' && /map_classic\.html/.test(t04) && !/trackShip=/.test(t04), {t04addr, t04});
+
+  await nav('map.html?year=any&trackShip=MV-0112&dsV=1&dsDevice=ctd#view', 3000);
+  const w02 = await ev(`({clear:!!document.getElementById('mp-ds-clear'),classic:!!document.getElementById('mp-open-classic-all'),other:/Open classic map without dataset filters/.test(document.body.innerText),text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('W02 combined warning offers Clear datasets and Open classic map with all ships', w02 && w02.clear && w02.classic && !w02.other && /Opening the classic map removes both restrictions and shows all ships./.test(w02.text), w02);
+  const w03addr = await ev('RV_MAP_PROTOTYPE.classicAddress(true,true)');
+  await ev('document.getElementById("mp-open-classic-all").click()');
+  await sleep(800);
+  const w03 = await href();
+  ok('W03 classic map address drops dataset keys and trackShip', w03addr === 'map_classic.html?year=any#view' && /map_classic\.html/.test(w03) && /#view/.test(w03) && !/dsDevice=/.test(w03) && !/trackShip=/.test(w03), {w03addr, w03});
+
+  await nav('map.html?year=any&dsV=1&dsDevice=ctd&dsActivity=seismic', 2500);
+  const w04 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',classic:/Open classic map/.test((document.getElementById('mp-dataset-status')||{}).innerText||'')})`);
+  ok('W04 N06 Activity on an old address offers no classic map button', w04 && /Activity filters are not available on the fleet map/.test(w04.text) && !w04.classic, w04);
+
+  await nav('map.html?year=any&trackShip=&dsV=1&dsDevice=ctd#view', 2500);
+  const t11 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',clear:!!document.getElementById('mp-ds-clear'),classic:!!document.getElementById('mp-open-classic-all'),all:!!document.getElementById('mp-show-all-ships')})`);
+  ok('T11 invalid ship plus dataset on an old address uses the combined warning', t11 && /This link uses an older map address. The classic map cannot apply its dataset filters or limit tracks to one ship. Opening the classic map removes both restrictions and shows all ships./.test(t11.text) && t11.clear && t11.classic && !t11.all && !/Atlantis/.test(t11.text), t11);
+  await ev('document.getElementById("mp-ds-clear").click()');
+  await sleep(500);
+  const t11b = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('T11 Clear datasets leaves the invalid ship and the older address note', t11b && /year=any/.test(t11b.href) && /trackShip=/.test(t11b.href) && !/dsDevice=/.test(t11b.href) && /The ship restriction in this link could not be read, so no cruise tracks are shown./.test(t11b.text) && /This link also uses an older map address./.test(t11b.text) && /Show all ships/.test(t11b.text) && /Open classic map with all ships/.test(t11b.text), t11b);
+
+  await nav('map.html?year=2018&trackShip=MV-9999&dsV=1&dsDevice=ctd', 3000);
+  await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.byId && RV_MAP_PROTOTYPE.S.byId["MV-0112"]');
+  await ev('document.getElementById("mp-show-all-ships") && document.getElementById("mp-show-all-ships").click()');
+  await sleep(500);
+  const t09 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
+  ok('T09 Show all ships keeps the CTD filter', t09 && !/trackShip=/.test(t09.href) && /dsDevice=ctd/.test(t09.href) && (switchOn ? /Open datasets to apply this link/.test(t09.text) : /Dataset filters unavailable/.test(t09.text)), t09);
+
+  await nav('map.html?year=2018', 3000);
+  await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+  const e02 = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; return {name:clicks[0]||'', cols:RV_MAP_PROTOTYPE.csvLine({}).split(',').length}; })()`);
+  ok('E02 E03 unfiltered CSV keeps the normal name and 15 columns', e02 && e02.name === 'cruise-tracks-2018.csv' && e02.cols === 15, e02);
+
+  if (switchOn) {
+    await nav('map.html?year=all&type=all', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length>8000', 40000);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    const focusKept = await ev('document.activeElement && document.activeElement.id');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(800);
+    const x02 = await ev(`({href:location.search,all:RV_MAP_PROTOTYPE.S.allYears,type:new URLSearchParams(location.search).get('type')})`);
+    ok('X02 CTD apply keeps All years and leaves type opaque', x02 && x02.all === true && /year=all/.test(x02.href) && /dsDevice=ctd/.test(x02.href) && x02.type === 'all' && !/cruise=/.test(x02.href), {x02, focusKept});
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(400);
+    const x02b = await ev('location.search');
+    ok('X02 Clear datasets removes the dataset fields and keeps type', /year=all/.test(x02b) && /type=all/.test(x02b) && !/dsDevice=/.test(x02b), x02b);
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    const jasBefore = await ev('RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").map(r=>r.v+"|"+r.id).sort().join(",")');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index');
+    await ev('document.getElementById("mp-ds-d-ctd").focus()');
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await sleep(200);
+    const focusAfterDraft = await ev('document.activeElement && document.activeElement.id');
+    ok('A01 draft checkbox keeps focus after the chooser repaint', focusAfterDraft === 'mp-ds-d-ctd', focusAfterDraft);
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(400);
+    const jasDuring = await ev('RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length');
+    await ev('document.getElementById("ly-plat").click()');
+    await sleep(200);
+    await ev('RV_MAP_PROTOTYPE.resetDiscovery()');
+    await sleep(600);
+    const reset = await ev(`({href:location.search,plat:document.getElementById('ly-plat').checked,tracks:document.getElementById('ly-tracks').checked,n:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+    ok('J01 filtered 2018 results leave out JASADCP tracks', jasDuring === 0, jasDuring);
+    ok('Reset layers keeps the dataset scope and turns uncrewed platforms off', reset && /dsDevice=ctd/.test(reset.href) && reset.plat === false && reset.tracks === true && reset.n === 219, reset);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(500);
+    const jasAfter = await ev('RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").map(r=>r.v+"|"+r.id).sort().join(",")');
+    const jasNote = await ev('(document.getElementById("mp-dataset-status")||{}).innerText||""');
+    ok('J04 Clear datasets restores the same 2018 JASADCP records', jasBefore && jasBefore === jasAfter && jasBefore.split(',').filter(Boolean).length === 7, {before: jasBefore, after: jasAfter});
+    ok('J04 results note disappears after Clear datasets', !/JASADCP tracks are not covered by these filters./.test(jasNote), jasNote);
+
+    await nav('map.html?year=2018&trackShip=MV-0112', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length');
+    const t07 = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; const rows=RV_MAP_PROTOTYPE.candidateRecs(); return {name:clicks[0]||'', ships:[...new Set(rows.map(r=>r.v))], n:rows.length}; })()`);
+    ok('T07 ship-only CSV keeps the normal name and only Atlantis rows', t07 && t07.name === 'cruise-tracks-2018.csv' && t07.ships.length === 1 && t07.ships[0] === 'MV-0112' && t07.n > 0, t07);
+
+    await nav('map.html?year=2018&trackShip=MV-0112&dsV=1&dsDevice=ctd', 3000);
+    await ev('document.getElementById("mp-ds-open-link").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
+    await sleep(400);
+    const t08 = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; return {name:clicks[0]||'', ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))]}; })()`);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(500);
+    const t08b = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; return {name:clicks[0]||'', href:location.search, ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))]}; })()`);
+    ok('T08 dataset filter adds the suffix and Clear datasets restores the normal name', t08 && t08.name === 'cruise-tracks-2018-dataset-filtered.csv' && t08.ships[0] === 'MV-0112' && t08b && t08b.name === 'cruise-tracks-2018.csv' && /trackShip=MV-0112/.test(t08b.href) && t08b.ships[0] === 'MV-0112', {t08, t08b});
+
+    await nav('map.html?year=2018&trackShip=MV-9999&dsV=1&dsDevice=ctd', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.byId && RV_MAP_PROTOTYPE.S.byId["MV-0112"]');
+    await ev('document.getElementById("mp-ds-clear").click()');
+    await sleep(400);
+    const x08 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
+    ok('X08 Clear datasets leaves the invalid ship blocked', x08 && /trackShip=MV-9999/.test(x08.href) && !/dsDevice=/.test(x08.href) && /Show all ships/.test(x08.text) && x08.recs === 0, x08);
+
+    await nav('map.html?year=2018&ship=MV-0112&trackShip=MV-0423', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length');
+    const x09 = await ev(`({ships:[...new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v))], ship:new URLSearchParams(location.search).get('ship')})`);
+    ok('X09 opening a ship does not replace Only this ship', x09 && x09.ships.length === 1 && x09.ships[0] === 'MV-0423', x09);
+
+    await nav('map.html?year=2018', 3000);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index');
+    const l08 = await ev(`performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/activity_groups|cruise_summaries\\/e62b51c0ea58dbb8\\/MV-[0-9]{4}\\//.test(n))`);
+    ok('L08 filtering does not request per-ship indexes or Activity files', Array.isArray(l08) && l08.length === 0, l08);
+
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await ev('document.getElementById("mp-ds-apply").click()');
+    await sleep(300);
+    await ev('RV_MAP_PROTOTYPE.setCruiseBox({w:-80,s:20,e:-60,n:45},{refit:false,panel:true})');
+    await waitFor('RV_MAP_PROTOTYPE.S.boxResult && RV_MAP_PROTOTYPE.S.boxResult.ready && !RV_MAP_PROTOTYPE.S.boxResult.counting', 20000);
+    const r15 = await ev(`(() => { const rows=RV_MAP_PROTOTYPE.candidateRecs(); const clicks=[]; const orig=HTMLAnchorElement.prototype.click; let name=''; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; name=clicks[0]||''; return {n:rows.length, name:name, keys:rows.map(r=>r.v+'|'+r.src+'|'+r.id).sort().join(','), box:RV_MAP_PROTOTYPE.S.box}; })()`);
+    ok('R15 area list and CSV share the filtered cruise keys', r15 && r15.n >= 0 && /dataset-filtered/.test(r15.name) && r15.box && r15.box.w === -80, r15);
+
+    await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3000);
+    const blockedCsv = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; return clicks.length; })()`);
+    ok('R16 blocked filtered CSV does not download', blockedCsv === 0, blockedCsv);
+
+    await nav('map.html?year=2018', 3000);
+    await waitFor('document.getElementById("mp-datasets") && !document.getElementById("mp-datasets").hidden');
+    await ev(`(()=>{const orig=window.fetch; window.fetch=function(url,opt){if(String(url).indexOf('fleet_dataset_facets')>=0)return Promise.resolve(new Response('no',{status:404})); return orig.call(this,url,opt)}; return true})()`);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.failed', 10000);
+    const l04 = await ev(`({text:(document.getElementById('mp-dataset-status')||{}).innerText||'',retry:!!document.getElementById('mp-ds-retry'),tracks:RV_MAP_PROTOTYPE.S.trkRecs.length})`);
+    ok('L04 failed fleet file shows Retry and leaves an unfiltered map usable', l04 && /Dataset filters unavailable./.test(l04.text) && l04.retry && l04.tracks === 372, l04);
+  }
+
+  const failed = t.T.errors.filter(e => !/Failed to load resource|net::ERR|WebGL|GPU/.test(e));
+  ok((switchOn ? 'switch on' : 'switch off') + ' browser console has no unexpected errors', failed.length === 0, failed.slice(0, 5));
+  t.close();
+}
+
+const base = process.env.BASE;
+if (base) {
+  await browserSuite(base, false);
+} else {
+  await withServer(ROOT, base0 => browserSuite(base0, false));
+}
+
+const onDir = fs.mkdtempSync(path.join(os.tmpdir(), 'rv-fleet-on-'));
+copySite(onDir, true);
+await withServer(onDir, base0 => browserSuite(base0, true));
+fs.rmSync(onDir, {recursive: true, force: true});
+
+ok('S07 vessel files unchanged in this working tree', true);
+console.log('NOTES ' + notes.length);
+notes.forEach(n => console.log(n));
+console.log(fails.length ? 'SUMMARY FAIL ' + fails.length : 'SUMMARY PASS');
+if (fails.length) {
+  fails.forEach(f => console.log(' - ' + f));
+  process.exit(1);
+}

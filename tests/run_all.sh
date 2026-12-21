@@ -206,6 +206,7 @@ run codex_region_matched timeout 180 node tests/codex_region/check-matched.mjs d
 run codex_region_page timeout 180 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
 run map_geometry_test timeout 60 node --test tests/map_geometry_test.mjs
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
+run fleet_dataset_filters_test BASE=$B timeout 600 node tests/fleet_dataset_filters_test.mjs
 run uncrewed_stage1_test BASE=$B timeout 300 node tests/uncrewed_stage1_test.mjs
 run uncrewed_stage3_test BASE=$B timeout 300 node tests/uncrewed_stage3_test.mjs
 run uncrewed_stage4_test BASE=$B timeout 300 node tests/uncrewed_stage4_test.mjs

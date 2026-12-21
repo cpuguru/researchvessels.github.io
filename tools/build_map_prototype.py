@@ -56,6 +56,8 @@ DATA_OUT = ROOT / "data" / "map_prototype.json"
 HTML_OUT = ROOT / PAGE
 JS_ASSET = ROOT / "assets" / "map_prototype.js"
 CSS_ASSET = ROOT / "assets" / "map_prototype.css"
+DS_ASSET = ROOT / "assets" / "map_dataset_filters.js"
+FLEET_FACETS = ROOT / "data" / "cruise_summaries" / "e62b51c0ea58dbb8" / "fleet_dataset_facets.v1.json"
 RECENT_DAYS = 7  # Flagged assumption, see SPEC.md.
 
 
@@ -472,6 +474,7 @@ def render_html(data) -> str:
     recent_lbl = f"within {m['recent_days']} days of {fmt_day(m['latest_position_date'])}"
     css_v = asset_ver(CSS_ASSET)
     js_v = asset_ver(JS_ASSET)
+    ds_v = asset_ver(DS_ASSET) if DS_ASSET.exists() else "0" * 10
 
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -563,6 +566,8 @@ def render_html(data) -> str:
    <p class="small text-body-secondary mb-1">Add one at a time:</p>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-depth"><label class="form-check-label" for="ly-depth">Ocean depth (GEBCO_2026)</label></div>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-tracks" checked><label class="form-check-label" for="ly-tracks">Cruise tracks (R2R / NCEI)</label></div>
+   <div class="mp-datasets-launch"><button type="button" class="btn btn-sm btn-outline-secondary" id="mp-datasets" aria-expanded="false" aria-controls="mp-dataset-panel" hidden>Datasets</button>
+   <div id="mp-dataset-panel" class="mp-dataset-panel" hidden></div></div>
    <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="ly-plat"><label class="form-check-label" for="ly-plat">Uncrewed platforms</label></div>
    <div class="ms-4 small" id="ly-plat-types">
     <div class="form-check"><input class="form-check-input" type="checkbox" id="ly-gl" checked disabled><label class="form-check-label" for="ly-gl">Gliders</label></div>
@@ -634,7 +639,7 @@ def render_html(data) -> str:
  </div>
  </div>
 </div>
-<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span></div>
+<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span><div id="mp-dataset-chips" class="mp-dataset-chips"></div><div id="mp-dataset-status" class="mp-dataset-status"></div></div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
@@ -671,6 +676,7 @@ def render_html(data) -> str:
 <script src="assets/cchdo_links.js"></script>
 <script src="data/fleet_memberships.js"></script>
 <script src="assets/cruise_records.js"></script>
+<script type="application/json" id="mp-ds-asset">{{"href":"assets/map_dataset_filters.js?v={ds_v}"}}</script>
 <script src="assets/map_prototype.js?v={js_v}"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "b7f10efd09864c59bd0b72598efd9e74"}}'></script></body></html>
 """
@@ -711,6 +717,23 @@ def self_test() -> int:
     check("offshore buoy checkbox starts unchecked", 'id="ly-bu"' in page and 'id="ly-bu" checked' not in page and 'id="ly-bu" disabled' in page)
     check("uncrewed credit host stays hidden until the layer is on", 'id="mp-plat-credit" hidden' in page)
     check("uncrewed platforms start off", 'id="ly-plat"' in page and 'id="ly-plat" checked' not in page)
+    tracks_at = page.find('id="ly-tracks"')
+    ds_at = page.find('id="mp-datasets"')
+    plat_at = page.find('id="ly-plat"')
+    check("datasets launcher sits below cruise tracks and above uncrewed platforms", tracks_at != -1 and ds_at != -1 and plat_at != -1 and tracks_at < ds_at < plat_at)
+    check("datasets launcher starts hidden", 'id="mp-datasets"' in page and 'id="mp-datasets" aria-expanded="false" aria-controls="mp-dataset-panel" hidden' in page)
+    check("dataset chips and status sit beside the showing list", 'id="mp-active-list"' in page and 'id="mp-dataset-chips"' in page and 'id="mp-dataset-status"' in page and page.find('id="mp-active-list"') < page.find('id="mp-dataset-chips"') < page.find('id="mp-dataset-status"'))
+    check("dataset chooser is not the details panel", 'id="mp-dataset-panel"' in page and 'id="mp-panel"' in page)
+    check("no facet data in the html", "fleet_dataset_facets" not in page)
+    ds_v = asset_ver(DS_ASSET)
+    ds_href = f'assets/map_dataset_filters.js?v={ds_v}'
+    check("deferred dataset module hash is recorded", ds_href in page and page.count("map_dataset_filters.js?v=") == 1)
+    disk_page = HTML_OUT.read_text(encoding="utf-8")
+    check("map.html deferred dataset hash matches the file", ds_href in disk_page)
+    if FLEET_FACETS.exists():
+        facet = json.loads(FLEET_FACETS.read_text(encoding="utf-8"))
+        check("fleet facet release matches the summary directory", facet.get("release") == "e62b51c0ea58dbb8" and FLEET_FACETS.parent.name == "e62b51c0ea58dbb8")
+        check("cruise records release matches the fleet file", "e62b51c0ea58dbb8" in (ROOT / "assets" / "cruise_records.js").read_text(encoding="utf-8"))
     check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS tracks, Cruise tracks' in page)
     check("home port markers start off", 'id="ly-home" checked' not in page and 'id="ly-home" disabled' in page and 'id="mp-legend-home"' in page and "not shown at their home port" in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
