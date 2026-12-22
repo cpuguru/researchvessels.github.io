@@ -27,18 +27,28 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">Schedules</h1>
-<p class="lead text-body-secondary">Past and future cruise and van movements compiled from public sources. A year is loaded only when you choose it. Tabs show only asset types that have entries.</p>
-<p class="small text-body-secondary">ais_link, visibility, and booking are reserved fields and are not populated. Equipment and aircraft have no entries in this ingest. Removed future rows are kept as cancelled, not deleted. International cruises stay in separate files. Show international cruises starts on, so those files load with the page. Turn it off to leave them out. A foreign ship turns it on. BSH (Germany) and Ifremer (France) cruises, transits, maintenance, and shipyard periods are in those international files, with a link back to each publisher. Machine English sits beside the original text and is marked unreviewed. Shipyard rows are listed here and are not drawn as cruise tracks on the map. R2R ingest is credited; do not treat that ingest as CC0.</p>
+<p class="lead text-body-secondary">Find past and planned research cruises, and the movements of portable lab vans. Choose a year, then search by ship, van, port or title.</p>
+<p class="small text-body-secondary">Plans change. Check with the ship's operator before you rely on a date. Titles marked "unreviewed" were translated by machine.</p>
+<details class="small text-body-secondary mb-3"><summary>About this schedule data</summary><ul class="mt-2 mb-0">
+<li>Removed future rows are kept as cancelled, not deleted.</li>
+<li>International cruises stay in separate files. Show international cruises is on by default. A foreign ship turns it back on.</li>
+<li>BSH (Germany) and Ifremer (France) cruises, transits, maintenance, and shipyard periods are in those international files, with a link back to each publisher: <a href="https://www2.bsh.de/aktdat/dod/fahrtplanung/" target="_blank" rel="noopener">BSH Fahrtplanung</a> and <a href="https://www.flotteoceanographique.fr/La-Flotte-en-action/Calendriers" target="_blank" rel="noopener">Ifremer fleet calendars</a>.</li>
+<li>Machine English sits beside the original text and is marked unreviewed.</li>
+<li>Shipyard periods are listed here and on the ship page. They are not drawn as cruise tracks on the map.</li>
+<li>R2R ingest is credited. Do not treat that ingest as CC0.</li>
+<li>Equipment and aircraft have no entries in this ingest yet.</li>
+<li>ais_link, visibility, and booking are reserved fields and are not populated.</li>
+</ul></details>
 <ul id="sched-tabs" class="nav nav-tabs mb-3 flex-wrap" role="tablist"></ul>
 <form id="sched-filters" class="card mb-3" role="search" data-rv-nosubmit><div class="card-body">
 <div class="row g-3 align-items-end">
  <div class="col-12 col-md-4"><label class="form-label fw-semibold small mb-1" for="sched-year">Year</label>
   <select id="sched-year" class="form-select"></select></div>
- <div class="col-12 col-md-8"><label class="form-label fw-semibold small mb-1" for="sched-q">Free text</label>
+ <div class="col-12 col-md-8"><label class="form-label fw-semibold small mb-1" for="sched-q">Search</label>
   <input id="sched-q" class="form-control" type="search" placeholder="Ship, van, title, port" autocomplete="off"></div>
 </div>
 <div id="sched-kind-wrap" class="mt-3" hidden>
- <fieldset class="mb-0"><legend class="form-label fw-semibold small mb-1">Entry kind</legend>
+ <fieldset class="mb-0"><legend class="form-label fw-semibold small mb-1">Type of entry</legend>
   <div id="sched-kinds" class="d-flex flex-wrap gap-2"></div></fieldset>
 </div>
 <div id="sched-status-wrap" class="mt-3" hidden>
@@ -48,7 +58,7 @@
 <div class="form-check mt-3 mb-0">
  <input class="form-check-input" type="checkbox" id="sched-intl" checked>
  <label class="form-check-label" for="sched-intl">Show international cruises</label>
- <div class="form-text">Starts on. Loads cruises for ships outside the United States. US schedule files stay as they are. A foreign ship turns this on.</div>
+ <div class="form-text">On by default. Includes ships based outside the United States.</div>
 </div>
 <div class="d-flex flex-wrap align-items-center gap-3 mt-3">
  <button type="button" class="btn btn-link p-0" id="sched-clear">Clear filters</button>

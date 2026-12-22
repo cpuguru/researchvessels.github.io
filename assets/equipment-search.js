@@ -351,10 +351,23 @@
     out.append(ul);
   };
 
+  const capCountText=(key,n,r2rN)=>{
+    const count=n[key]||0;
+    if(count)return '('+String(count)+')';
+    if(key==='wave_radar'&&r2rN&&(r2rN.waveradar||0)>0)return '(see R2R device types)';
+    return '(none recorded yet)';
+  };
+  const deviceCountText=(id,n)=>{
+    const count=n[id]||0;
+    return count?('('+String(count)+')'):'(none recorded yet)';
+  };
+
   const fillControls=()=>{
     const host=document.getElementById('eq-filters');
     if(!host)return;
     const n=counts();
+    const r2rN=deviceCounts();
+    const checked=new Set([...host.querySelectorAll('input[type=checkbox]:checked')].map(el=>el.value));
     host.replaceChildren();
     GROUPS.forEach(g=>{
       const box=h('fieldset',{class:'col-12 col-lg-6'});
@@ -363,7 +376,8 @@
         if(!c||!c.key)return;
         const id='eq-c-'+c.key;
         const input=h('input',{class:'form-check-input',type:'checkbox',id:id,value:c.key});
-        const label=h('label',{class:'form-check-label',for:id},str(c.label||c.key),' ',h('span',{class:'rv-eq-count'},'('+String(n[c.key]||0)+')'));
+        if(checked.has(c.key))input.checked=true;
+        const label=h('label',{class:'form-check-label',for:id},str(c.label||c.key),' ',h('span',{class:'rv-eq-count'},capCountText(c.key,n,r2rN)));
         box.append(h('div',{class:'form-check'},input,label));
       });
       host.append(box);
@@ -399,7 +413,7 @@
       used.add(id);
       const input=h('input',{class:'form-check-input',type:'checkbox',id:id,value:c.id});
       if(wanted.has(c.id))input.checked=true;
-      const label=h('label',{class:'form-check-label',for:id},c.label,' ',h('span',{class:'rv-eq-count'},'('+String(n[c.id]||0)+')'));
+      const label=h('label',{class:'form-check-label',for:id},c.label,' ',h('span',{class:'rv-eq-count'},deviceCountText(c.id,n)));
       grid.append(h('div',{class:'col-12 col-md-6 col-xl-4'},h('div',{class:'form-check'},input,label)));
     });
     box.append(grid);
@@ -474,7 +488,7 @@
     setFiltersOpen(defaultFiltersOpen());
     const mq=window.matchMedia('(min-width:768px)');
     if(mq.addEventListener)mq.addEventListener('change',()=>setFiltersOpen(defaultFiltersOpen()));
-    loadIndex().then(()=>{fillDevices();fillVessels();render()});
+    loadIndex().then(()=>{fillControls();fillDevices();fillVessels();render()});
   });
   window.RV_EQ_SEARCH={
     search:search,

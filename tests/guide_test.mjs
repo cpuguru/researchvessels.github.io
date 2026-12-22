@@ -30,8 +30,17 @@ ok('about menu lists How to use this site immediately after About',
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 ok('sitemap lists guide.html',sm.includes('https://researchvessels.org/guide.html'));
 ok('page has on-this-page landmarks for each top-level section',
-  ['#ships','#map','#schedules','#scientists','#technicians','#operators','#about'].every(id=>html.includes('href="'+id+'"'))&&
+  ['#ships','#map','#schedules','#scientists','#technicians','#operators','#about','#glossary'].every(id=>html.includes('href="'+id+'"'))&&
   /<nav aria-label="On this page"/.test(html));
+ok('intro uses the Stage E first-visit wording and the yellow-bar explanation',
+  html.includes('New here? This page shows you how to find a ship, follow its past cruises, and reach the data it collected. You do not need an account.')
+  &&html.includes('The yellow bar means the site is still being checked. The ship list, older cruise schedules and cruise tracks come from real historical records. Details such as length, speed and equipment are still being confirmed with operators, and some fields are marked where sources disagree.')
+  &&!html.includes('A short tour of ResearchVessels.org for first-time visitors.')
+  &&!html.includes('The yellow bar at the top is a beta note:'));
+ok('guide.html ids are unique',(()=>{
+  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+  return ids.length===new Set(ids).size;
+})());
 ok('h1 is unique and sections use h2 then h3',
   (html.match(/<h1\b/g)||[]).length===1&&
   /<h2 id="ships-h"/.test(html)&&
@@ -56,7 +65,13 @@ ok('schedules section describes kind tabs, ?kind= deep links, Host ship, and ove
   &&html.includes('Host ship')
   &&html.includes('Not listed')
   &&/Overlapping van rows are expected/.test(html)
-  &&html.includes('Each tab remembers its own Year, Free text, and sort')
+  &&html.includes('Each tab remembers its own Year, Search, and sort')
+  &&html.includes('Use Search to find a ship, van, title, or port')
+  &&html.includes('Optional Type of entry and Status filters')
+  &&html.includes('fills Search with the ship name')
+  &&html.includes('Clearing Search drops the ship or van filter')
+  &&!html.includes('Free text')
+  &&!html.includes('Entry kind')
   &&html.includes('East Coast Van Pool PDFs are named as sources'));
 ok('vessels section mentions sourced specifications grouped into cards',
   html.includes('sourced specifications grouped into cards'));
@@ -174,12 +189,51 @@ ok('map section documents the Ship map Datasets filter for Archive and Data type
   &&mapSec.includes('Activity filters are not available on the fleet map')
   &&!mapSec.includes('then Apply')
   &&!mapSec.includes('Activity choices work together'));
+ok('map section leads with plain-language steps and keeps the technical reference in a details block',
+  mapSec.includes('See where research ships have been, and find the cruises that crossed a place you care about.')
+  &&mapSec.includes('The map shows past voyages. It is not live tracking. In the menu it is called Map/Tracks.')
+  &&mapSec.includes('<h3 class="h5">Find one ship</h3>')
+  &&mapSec.includes('<h3 class="h5">Find cruises in an area</h3>')
+  &&mapSec.includes('map.html?year=2024&amp;box=-76,36,-69,42')
+  &&mapSec.includes('<h3 class="h5">Show only cruises with public data</h3>')
+  &&mapSec.includes('<h3 class="h5">Watch ships move day by day</h3>')
+  &&mapSec.includes('9 Aug 2021 to 17 Apr 2025')
+  &&mapSec.includes('<h3 class="h5">Keep in mind</h3>')
+  &&mapSec.includes('<details class="mt-3"><summary class="fw-semibold">Map reference: exact rules, links and settings</summary>')
+  &&mapSec.includes('On a phone that sheet sits under the map so Legend and Layers stay tappable.')
+  &&/<h2 id="map-h" class="h3 mb-3"><a href="map.html">Ship map<\/a><\/h2>/.test(html));
+ok('glossary lists 52 terms in seven groups and explains the 1,547 / 1,560 vessel counts',
+  html.includes('id="glossary"')
+  &&['#gl-start','#gl-ids','#gl-data','#gl-orgs','#gl-vehicles','#gl-instruments','#gl-history'].every(id=>html.includes('href="'+id+'"'))
+  &&(html.match(/id="term-/g)||[]).length===52
+  &&html.includes('id="term-r2r"')&&html.includes('https://www.rvdata.us/about')
+  &&html.includes('id="term-unols"')&&html.includes('https://www.unols.org/what-unols')
+  &&html.includes('id="term-ais"')&&html.includes('https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx')
+  &&html.includes('id="term-ctd"')&&html.includes('conductivity-temperature-depth-ctd-sensors')
+  &&html.includes('id="term-adcp"')&&html.includes('acoustic-doppler-current-profiler-adcp')
+  &&html.includes('id="term-doi"')&&html.includes('https://www.doi.org/the-identifier/what-is-a-doi/')
+  &&html.includes('id="term-mmsi"')&&html.includes('nine-digit number')&&html.includes('navcen.uscg.gov')
+  &&html.includes('id="term-gmso"')&&html.includes('Greenwater Marine Sciences Offshore')&&html.includes('gmsoresearchvessels.com')
+  &&!html.includes('Greenwater Foundation')
+  &&html.includes('id="term-gosic"')&&html.includes('https://oceandata.org/gosic.html')
+  &&html.includes('id="term-oceanic"')&&html.includes('founded by Ferris Webster')&&html.includes('https://oceandata.org/history.html')
+  &&!html.includes('Dr. Ferris')
+  &&html.includes('id="vessel-counts"')
+  &&html.includes('data/vessels.json')
+  &&html.includes('1,560')
+  &&html.includes('1,547')
+  &&html.includes('platform_aliases')
+  &&html.includes('platforms.html')
+  &&!/\bWPI\b/.test(html.slice(html.indexOf('id="glossary"')))
+  &&!/\bPTU\b/.test(html)
+  &&!/\bUAV\b/.test(html)
+  &&!/\bUGV\b/.test(html));
 ok('map canvas height is limited to div#map so the guide section is not a fixed-height box',
   /div#map\{position:relative;height:clamp\(260px,48vh,640px\)/.test(css)
   &&/div#map\.rv-map-sm\{height:clamp\(260px,45vh,480px\)\}/.test(css)
   &&/div#map:not\(\.rv-map-sm\)\{height:clamp\(360px,calc\(100vh - 19rem\),640px\)\}/.test(css)
   &&!/(^|[^\w-])#map\{/.test(css)
-  &&/<section class="mb-5" id="map" aria-labelledby="map-h">/.test(html));
+  &&/<section class="mb-5 rv-anchor" id="map" aria-labelledby="map-h">/.test(html));
 
 const LAYOUT=`(()=>{
   const secs=[...document.querySelectorAll('main#content > section')];
@@ -209,12 +263,14 @@ if(process.env.BASE){
   const t=await start({base:process.env.BASE,shots:process.env.SHOTS||''});
   for(const c of checks) t.ok(c.name,c.pass,c.info);
   const {ev,nav,viewport}=t;
-  for(const [w,h,mobile,label] of [[390,844,true,'390x844'],[1280,900,false,'1280x900']]){
+  for(const [w,h,mobile,label] of [[375,844,true,'375x844'],[390,844,true,'390x844'],[1280,900,false,'1280x900']]){
     await viewport(w,h,mobile);
     await nav('guide.html',800);
     const lay=await ev(LAYOUT);
     const fit=lay&&Math.abs(lay.scroll-lay.client)<=2&&lay.overflow==='visible'&&lay.position==='static';
-    t.ok('guide Map section grows with its text at '+label,!!fit&&lay.overlaps.length===0&&lay.n>=7,lay);
+    t.ok('guide Map section grows with its text at '+label,!!fit&&lay.overlaps.length===0&&lay.n>=8,lay);
+    const overflowX=await ev('Math.max(0,document.documentElement.scrollWidth-document.documentElement.clientWidth)');
+    t.ok('guide.html has no horizontal overflow at '+label,overflowX===0,overflowX);
     const max=await ev('Math.max(0,document.documentElement.scrollHeight-innerHeight)');
     const seen=[];
     if(typeof max==='number'){

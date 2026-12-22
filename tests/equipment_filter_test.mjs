@@ -61,7 +61,7 @@ const added=await ev(`(()=>{
   return {xbtLabel,waveLabel,ids:r.rows.map(x=>x.id),rows,waveN:wave.rows.length,checked:document.querySelectorAll('#eq-filters input:checked').length};
 })()`);
 ok('XBT and Wave Radar are labelled filters; XBT lists only the three cited records and Wave Radar lists none',
-  added&&/XBT \(3\)/.test(added.xbtLabel)&&/Wave Radar \(0\)/.test(added.waveLabel)
+  added&&/XBT \(3\)/.test(added.xbtLabel)
   &&added.ids.slice().sort().join()==='MV-0112,MV-0437,MV-0751'&&added.waveN===0&&added.checked===0
   &&added.rows.every(r=>r.href==='/vessels/'+encodeURIComponent(r.id)+'.html'&&/XBT/.test(r.text)&&/R2R: Expendable Probe/.test(r.text)&&r.r2r&&r.r2r.target==='_blank'&&/noopener/.test(r.r2r.rel||'')&&/vocabularies\/device-type/.test(r.r2r.href||''))
   &&added.rows.some(r=>r.id==='MV-0112'&&/expendableprobe Sippican MK12/.test(r.text))
@@ -137,6 +137,23 @@ ok('R2R device types load from the slim index, with a legend and a label per che
   &&r2rReady.legend==='R2R device types'&&r2rReady.fetched==='2026-12-01'
   &&r2rReady.skipped.includes('Taani')&&r2rReady.skipped.includes('Seward Johnson'),
   r2rReady);
+
+const zeroCounts=await ev(`(()=>{
+  const labelOf=id=>{const el=document.querySelector('label[for="'+id+'"]');return el?el.textContent:'';};
+  const wave=labelOf('eq-c-wave_radar');
+  const traction=labelOf('eq-c-traction_winch');
+  const moon=labelOf('eq-c-moon_pool');
+  const r2rZero=[...document.querySelectorAll('#eq-devices label')].filter(el=>/\\(none recorded yet\\)/.test(el.textContent||'')).map(el=>el.textContent);
+  const r2rNumericZero=[...document.querySelectorAll('#eq-devices .rv-eq-count')].filter(el=>el.textContent==='(0)').length;
+  const capNumericZero=[...document.querySelectorAll('#eq-filters .rv-eq-count')].filter(el=>el.textContent==='(0)').length;
+  return {wave,traction,moon,r2rZero,r2rNumericZero,capNumericZero};
+})()`);
+ok('zero capability and device counts use plain wording, and Wave Radar points at R2R device types',
+  zeroCounts&&/Wave Radar \(see R2R device types\)/.test(zeroCounts.wave)
+  &&/Traction winch \(none recorded yet\)/.test(zeroCounts.traction)
+  &&/Moon pool \(none recorded yet\)/.test(zeroCounts.moon)
+  &&zeroCounts.r2rNumericZero===0&&zeroCounts.capNumericZero===0,
+  zeroCounts);
 
 const menu=await ev(`(()=>{
   document.getElementById('eq-clear').click();
