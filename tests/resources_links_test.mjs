@@ -48,6 +48,18 @@ ok('OceanGliders data management URL is unchanged',
   urls.filter(u=>u==='https://oceangliders.github.io/data/').length===1);
 ok('the old OceanGliders host is not a current listing URL',
   !urls.some(u=>/oceangliders\.org/i.test(u)));
+const oceania=items.filter(i=>/Oceania/.test(i.title||'')&&i.region==='Poland');
+ok('IO PAN Oceania listing uses the old.iopan.pl vessel page',
+  oceania.length===1&&oceania[0].url==='https://old.iopan.pl/oceania.php',
+  oceania.map(i=>({title:i.title,url:i.url})));
+const usgs=archiveItems.filter(i=>i.title==='USGS ADCP tools');
+ok('USGS ADCP tools listing uses the hydroacoustics software page',
+  usgs.length===1&&usgs[0].url==='https://www.usgs.gov/hydroacoustics/software',
+  usgs.map(i=>({title:i.title,url:i.url,desc:i.desc})));
+ok('HHD Accurate Network Monitor is absent from archived tech notes',
+  !archiveItems.some(i=>/smartcode\.com/i.test(i.url||'')||/smartcode\.com/i.test((i.check&&i.check.old_url)||'')||i.title==='HHD Accurate Network Monitor')
+  &&!/smartcode\.com/i.test(resJs)
+  &&!/smartcode\.com/i.test(JSON.stringify(resJson)));
 ok('resources.js matches resources.json',(()=>{
   const prefix='window.RV_RESOURCES=';
   const lines=resJs.replace(/\n$/,'').split('\n');

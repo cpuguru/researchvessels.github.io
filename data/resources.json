@@ -1383,7 +1383,7 @@
         },
         {
           "title": "IO PAN — RV Oceania",
-          "url": "https://www.iopan.pl/en/infrastructure/oceania/",
+          "url": "https://old.iopan.pl/oceania.php",
           "region": "Poland",
           "desc": "Official Institute of Oceanology, Polish Academy of Sciences page for RV Oceania",
           "check": {
@@ -1736,17 +1736,6 @@
         "group": "Network monitoring and shipboard IT",
         "items": [
           {
-            "title": "HHD Accurate Network Monitor",
-            "url": "https://www.smartcode.com/downloads/hhd-accurate-network-monitor.html",
-            "desc": "",
-            "check": {
-              "result": "live",
-              "status": 200,
-              "date": "2026-11-19",
-              "old_url": "http://www.smartcode.com/downloads/hhd-accurate-network-monitor.html"
-            }
-          },
-          {
             "title": "MRTG (Multi Router Traffic Grapher)",
             "url": "https://oss.oetiker.ch/mrtg/",
             "desc": "",
@@ -1890,8 +1879,8 @@
         "items": [
           {
             "title": "USGS ADCP tools",
-            "url": "https://www.usgs.gov/centers/whcmsc/science/coastal-and-estuarine-dynamics-project",
-            "desc": "Old address now redirects here",
+            "url": "https://www.usgs.gov/hydroacoustics/software",
+            "desc": "USGS software for processing and visualizing acoustic Doppler current profiler data, including QRev and VMT.",
             "check": {
               "result": "live",
               "status": 200,
