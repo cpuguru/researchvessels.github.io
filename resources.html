@@ -51,9 +51,10 @@
 </section>
 
 <div class="row g-2 align-items-center mb-3">
- <div class="col-12 col-md-6"><label class="form-label small mb-1" for="res-filter">Filter links</label><input id="res-filter" class="form-control" type="search" placeholder="Name, country, or topic" autocomplete="off"></div>
- <div class="col-12 col-md-6 small text-body-secondary" id="res-checked"></div>
+ <div class="col-12 col-md-6"><label class="form-label small mb-1" for="res-filter">Filter links</label><input id="res-filter" class="form-control" type="search" placeholder="Name, country, topic, or URL" autocomplete="off" aria-describedby="res-checked res-filter-empty"><button type="button" class="btn btn-outline-secondary btn-sm mt-2" id="res-filter-clear" hidden>Clear filter</button></div>
+ <div class="col-12 col-md-6 small text-body-secondary" id="res-checked" aria-live="polite"></div>
 </div>
+<p id="res-filter-empty" class="alert alert-secondary" hidden role="status" aria-live="polite"></p>
 
 <section id="research-links" class="mb-5" aria-labelledby="rl-h">
  <h2 id="rl-h" class="h3 mb-3">Research links</h2>
@@ -85,13 +86,13 @@ document.addEventListener('DOMContentLoaded',()=>{
  RV_RES.renderMilestones(document.getElementById('res-milestones'));
  RV_RES.renderWatch(document.getElementById('res-watch'));
  const R=window.RV_RESOURCES||{};
- const n=RV_RES.renderLinks(document.getElementById('res-research'),R.research_links)+RV_RES.renderLinks(document.getElementById('res-other'),R.other_sites);
+ RV_RES.renderLinks(document.getElementById('res-research'),R.research_links);
+ RV_RES.renderLinks(document.getElementById('res-other'),R.other_sites);
  const TA=R.tech_notes_archive||{};
  RV_RES.renderLinks(document.getElementById('res-tech'),TA.groups,{archived:true});
  document.getElementById('res-tech-note').textContent=String(TA.note||'');
  RV_RES.renderDownloads(document.getElementById('res-downloads'),R.archive_downloads);
- document.getElementById('res-checked').textContent=n+' links, each checked live; the check date is shown under each link (main review '+String(R.checked||'')+').';
- RV_RES.wireFilter(document.getElementById('res-filter'),document.getElementById('content'));
+ RV_RES.wireFilter(document.getElementById('res-filter'),document.getElementById('content'),{checked:R.checked});
  RV_RES.jumpToHash();
 });
 </script><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>

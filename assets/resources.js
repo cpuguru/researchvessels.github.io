@@ -107,16 +107,55 @@
     const E=window.RV_EVENTS;if(!el||!E||!Array.isArray(E.calendars))return;
     el.replaceChildren(...E.calendars.filter(c=>c&&RV.safeUrl(c.url)).map(c=>h('li',null,h('a',{href:c.url,rel:'noopener'},str(c.title)),c.organizer?' ('+str(c.organizer)+')':'')));
   };
-  /* Text filter over both link sections. Matches against text content only. */
-  const wireFilter=(input,root)=>{
+  /* Count rendered listings in the active and archived link groups. Downloads stay outside those groups. */
+  const listingCounts=(root,visibleOnly)=>{
+    const n=sel=>[...root.querySelectorAll(sel+' .rv-res-item')].filter(li=>!visibleOnly||!li.hidden).length;
+    const active=n('#res-research')+n('#res-other');
+    const archived=n('#res-tech');
+    return {active,archived,total:active+archived};
+  };
+  const listingWord=n=>n===1?'listing':'listings';
+  const summaryText=(counts,q,checked)=>{
+    const total=counts.total,active=counts.active,archived=counts.archived;
+    if(q){
+      if(!total)return 'No listings match this filter. Clear the filter to see all listings.';
+      return total+' matching '+listingWord(total)+': '+active+' active and '+archived+' archived.';
+    }
+    let text=total+' searchable '+listingWord(total)+': '+active+' active and '+archived+' archived.';
+    if(checked)text+=' Each link was checked live; the check date is shown under each link (main review '+checked+').';
+    return text;
+  };
+  const itemMatches=(li,q)=>{
+    if(!q)return true;
+    if(li.textContent.toLowerCase().includes(q))return true;
+    return [...li.querySelectorAll('a[href]')].some(a=>(a.getAttribute('href')||'').toLowerCase().includes(q));
+  };
+  /* Text filter over the research, other-site, and archived link groups. Matches visible text and hrefs. */
+  const wireFilter=(input,root,opts)=>{
     if(!input||!root)return;
-    input.addEventListener('input',()=>{
+    opts=opts||{};
+    const summary=document.getElementById('res-checked');
+    const empty=document.getElementById('res-filter-empty');
+    const clearBtn=document.getElementById('res-filter-clear');
+    const checked=str(opts.checked);
+    const apply=()=>{
       const q=input.value.trim().toLowerCase();
       root.querySelectorAll('.rv-res-group').forEach(g=>{
-        let shown=0;g.querySelectorAll('.rv-res-item').forEach(li=>{const ok=!q||li.textContent.toLowerCase().includes(q);li.hidden=!ok;if(ok)shown++});
+        let shown=0;g.querySelectorAll('.rv-res-item').forEach(li=>{const ok=itemMatches(li,q);li.hidden=!ok;if(ok)shown++});
         g.hidden=shown===0;const c=g.querySelector('.rv-res-count');if(c)c.textContent=String(shown);
       });
-    });
+      const counts=listingCounts(root,true);
+      if(summary)summary.textContent=summaryText(counts,q,checked);
+      const none=!!q&&counts.total===0;
+      if(empty){
+        empty.hidden=!none;
+        empty.textContent=none?'No listings match this filter. Clear the filter to see all listings.':'';
+      }
+      if(clearBtn)clearBtn.hidden=!q;
+    };
+    input.addEventListener('input',apply);
+    if(clearBtn)clearBtn.addEventListener('click',()=>{input.value='';apply();input.focus()});
+    apply();
   };
   const renderWatch=(el)=>{
     if(!el)return 0;

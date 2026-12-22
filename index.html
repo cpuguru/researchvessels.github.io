@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/cruises.js"></script><script src="data/events.js"></script><script src="data/platforms.js"></script><script src="data/track_index.js"></script><script src="assets/resources.js"></script>
+<script src="assets/app.js"></script><script src="assets/external-links.js"></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/events.js"></script><script src="data/platforms.js"></script><script src="data/track_index.js"></script><script src="assets/resources.js"></script>
 <!-- The home globe is assets/globe-anim.js. MapLibre is injected when the globe is near the screen. -->
 <script src="assets/globe-anim.js" defer></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
@@ -136,13 +136,14 @@
 </noscript>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const V=RV.vessels();const nDir=RV.directoryCount();const C=window.RV_CRUISES?Object.values(RV_CRUISES.cruises).reduce((a,b)=>a+b.length,0):0;
+ const V=RV.vessels();const nDir=RV.directoryCount();
  const countries=new Set(V.map(v=>v.country).filter(Boolean)).size;const ais=V.filter(v=>v.ais).length;
  /* Vessels and vehicles = RV.directoryCount() (same as the vessel directory). Platforms = the platform registry only,
-    so non-ship vehicles in the directory are not counted twice. Computed from the data files, not hard-coded. */
+    so non-ship vehicles in the directory are not counted twice. Computed from the data files, not hard-coded.
+    The cruise count stays as the baked text in #stat-cruises, so the home page does not download data/cruises.js. */
  const PL=(window.RV_PLATFORMS&&Array.isArray(RV_PLATFORMS.platforms))?RV_PLATFORMS.platforms:[];
  const set=(id,n)=>{const el=document.querySelector('#'+id+' .rv-stat');if(el)el.textContent=RV.fmt(n)};
- set('stat-vessels',nDir);set('stat-platforms',PL.length);set('stat-countries',countries);set('stat-cruises',C);set('stat-ais',ais);
+ set('stat-vessels',nDir);set('stat-platforms',PL.length);set('stat-countries',countries);set('stat-ais',ais);
  const dates=[];
  if(window.RV_PLATFORMS&&/^\d{4}-\d{2}-\d{2}$/.test(String(RV_PLATFORMS.generated||'')))dates.push(String(RV_PLATFORMS.generated));
  if(window.RV_EXTRA&&/^\d{4}-\d{2}-\d{2}$/.test(String(RV_EXTRA.updated||'')))dates.push(String(RV_EXTRA.updated));
