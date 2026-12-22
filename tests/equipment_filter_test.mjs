@@ -96,6 +96,18 @@ const text=await ev(`(()=>{
 })()`);
 ok('free text EM124 still finds Atlantis',text&&text.q==='em124'&&text.ids.includes('MV-0112')&&text.n>=1,text);
 
+const siteIdEarly=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='MV-0423';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  return {ids:r.rows.map(x=>x.id),q:r.f.q,vessel:r.f.vessel,conflict:!!r.conflict,url:location.search,n:r.rows.length};
+})()`);
+ok('a vessel ID typed before the R2R index finishes still finds Hugh R. Sharp',
+  siteIdEarly&&siteIdEarly.ids.join()==='MV-0423'&&siteIdEarly.vessel==='MV-0423'&&siteIdEarly.q===''&&siteIdEarly.conflict===false
+  &&siteIdEarly.url.includes('q=MV-0423')&&!siteIdEarly.url.includes('vessel='),
+  siteIdEarly);
+
 const cleared=await ev(`(()=>{
   document.getElementById('eq-clear').click();
   const r=RV_EQ_SEARCH.search();
@@ -469,6 +481,136 @@ const badVessel=await waitEv(t,`(()=>{
 ok('a vessel query that is not an MV id is ignored and free text still runs',
   badVessel&&badVessel.value===''&&badVessel.vessel===''&&badVessel.ids.includes('MV-0112'),
   badVessel);
+
+await nav('equipment-search.html',1600);
+await waitEv(t,READY);
+await waitEv(t,`(()=>{const s=window.RV_EQ_SEARCH;if(!s||!s.index()||!s.index().types||s.index().types.length<10)throw new Error('r2r not ready');return true})()`);
+
+const qVsVessel=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='MV-0423';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const byQ=RV_EQ_SEARCH.search();
+  const qUrl=location.search;
+  const qIds=byQ.rows.map(x=>x.id);
+  const qShown=[...document.querySelectorAll('#eq-results [data-vessel-id]')].map(li=>li.getAttribute('data-vessel-id'));
+  document.getElementById('eq-clear').click();
+  const sel=document.getElementById('eq-vessel');
+  sel.value='MV-0423';
+  sel.dispatchEvent(new Event('change'));
+  const byVessel=RV_EQ_SEARCH.search();
+  return {
+    qIds,qShown,q:byQ.f.q,qVessel:byQ.f.vessel,qConflict:!!byQ.conflict,qUrl,
+    vIds:byVessel.rows.map(x=>x.id),v:byVessel.f.vessel,vUrl:location.search,
+    label:(document.querySelector('label[for="eq-q"]')||{}).textContent,
+    placeholder:document.getElementById('eq-q').getAttribute('placeholder'),
+    inputId:document.getElementById('eq-q').id,
+    inputType:document.getElementById('eq-q').type,
+    autocomplete:document.getElementById('eq-q').getAttribute('autocomplete')
+  };
+})()`);
+ok('q=MV-0423 matches the same Sharp results as vessel=MV-0423',
+  qVsVessel&&qVsVessel.qIds.join()==='MV-0423'&&qVsVessel.vIds.join()==='MV-0423'
+  &&qVsVessel.qShown.join()==='MV-0423'&&qVsVessel.qVessel==='MV-0423'&&qVsVessel.q===''
+  &&qVsVessel.qConflict===false&&qVsVessel.v==='MV-0423'
+  &&qVsVessel.qUrl.includes('q=MV-0423')&&!qVsVessel.qUrl.includes('vessel=')
+  &&qVsVessel.vUrl.includes('vessel=MV-0423')&&!qVsVessel.vUrl.includes('q=')
+  &&qVsVessel.label==='Make, model, keyword or vessel ID'
+  &&qVsVessel.placeholder==='e.g. EM124 or MV-0423'
+  &&qVsVessel.inputId==='eq-q'&&qVsVessel.inputType==='search'&&qVsVessel.autocomplete==='off',
+  qVsVessel);
+
+const idCat=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  document.getElementById('eq-q').value='MV-0423';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  document.getElementById('eq-c-multibeam').click();
+  const hit=RV_EQ_SEARCH.search();
+  document.getElementById('eq-c-multibeam').click();
+  document.getElementById('eq-c-hov').click();
+  const miss=RV_EQ_SEARCH.search();
+  return {hit:hit.rows.map(x=>x.id),miss:miss.rows.length,cats:miss.f.cats,vessel:hit.f.vessel,url:location.search};
+})()`);
+ok('a vessel ID still ANDs with capability categories',
+  idCat&&idCat.hit.join()==='MV-0423'&&idCat.miss===0&&idCat.cats.join()==='hov'&&idCat.vessel==='MV-0423'
+  &&idCat.url.includes('q=MV-0423')&&idCat.url.includes('cat=hov'),
+  idCat);
+
+const conflict=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  const sel=document.getElementById('eq-vessel');
+  sel.value='MV-0524';
+  sel.dispatchEvent(new Event('change'));
+  document.getElementById('eq-q').value='mv-0423';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  const count=document.getElementById('eq-count');
+  const msg=document.querySelector('#eq-results p');
+  return {
+    n:r.rows.length,conflict:!!r.conflict,vesselSel:sel.value,q:document.getElementById('eq-q').value,
+    url:location.search,count:count&&count.textContent,msg:msg&&msg.textContent,
+    shown:document.querySelectorAll('#eq-results [data-vessel-id]').length
+  };
+})()`);
+ok('Kilo Moana plus mv-0423 is a conflict with zero matches and both controls kept',
+  conflict&&conflict.n===0&&conflict.conflict===true&&conflict.shown===0
+  &&conflict.vesselSel==='MV-0524'&&conflict.q==='mv-0423'
+  &&conflict.url.includes('vessel=MV-0524')&&conflict.url.includes('q=mv-0423')
+  &&conflict.count==='The vessel ID and selected vessel differ. Clear one to see matches.'
+  &&conflict.msg==='The vessel ID and selected vessel differ. Clear one to see matches.',
+  conflict);
+
+await nav('equipment-search.html?vessel=MV-0524&q=mv-0423',1600);
+const conflictReload=await waitEv(t,`(()=>{
+  const sel=document.getElementById('eq-vessel');
+  const q=document.getElementById('eq-q');
+  if(!sel||sel.value!=='MV-0524'||!q||q.value!=='mv-0423')throw new Error('conflict query not applied');
+  const r=RV_EQ_SEARCH.search();
+  const count=document.getElementById('eq-count');
+  return {n:r.rows.length,conflict:!!r.conflict,url:location.search,count:count&&count.textContent,sel:sel.value,q:q.value};
+})()`);
+ok('reloading the conflict URL keeps both parameters and the guidance',
+  conflictReload&&conflictReload.n===0&&conflictReload.conflict===true
+  &&conflictReload.sel==='MV-0524'&&conflictReload.q==='mv-0423'
+  &&conflictReload.url.includes('vessel=MV-0524')&&conflictReload.url.includes('q=mv-0423')
+  &&conflictReload.count==='The vessel ID and selected vessel differ. Clear one to see matches.',
+  conflictReload);
+
+const conflictClear=await ev(`(()=>{
+  document.getElementById('eq-clear').click();
+  const r=RV_EQ_SEARCH.search();
+  return {n:r.rows.length,conflict:!!r.conflict,q:r.f.q,vessel:r.f.vessel,url:location.search,
+    sel:document.getElementById('eq-vessel').value,text:document.getElementById('eq-q').value};
+})()`);
+ok('Clear filters removes the conflicting vessel ID and vessel selection',
+  conflictClear&&conflictClear.conflict===false&&conflictClear.q===''&&conflictClear.vessel===''
+  &&conflictClear.sel===''&&conflictClear.text===''&&conflictClear.url===''&&conflictClear.n>4,
+  conflictClear);
+
+const failedR2r=await ev(`(()=>{
+  RV_EQ_SEARCH.applyIndex(null);
+  document.getElementById('eq-q').value='MV-0423';
+  document.getElementById('eq-q').dispatchEvent(new Event('input'));
+  const r=RV_EQ_SEARCH.search();
+  return {ids:r.rows.map(x=>x.id),ready:r.r2rReady,conflict:!!r.conflict,url:location.search};
+})()`);
+ok('a failed R2R index still lets a vessel ID find the capability record',
+  failedR2r&&failedR2r.ids.join()==='MV-0423'&&failedR2r.conflict===false&&failedR2r.url.includes('q=MV-0423'),
+  failedR2r);
+
+await nav('equipment-search.html?q=EM124',1600);
+const em124Reload=await waitEv(t,`(()=>{
+  const q=document.getElementById('eq-q');
+  if(!q||q.value!=='EM124')throw new Error('EM124 not applied');
+  const s=window.RV_EQ_SEARCH;
+  if(!s||!s.index())throw new Error('r2r not ready');
+  const r=s.search();
+  return {ids:r.rows.map(x=>x.id),q:r.f.q,conflict:!!r.conflict,url:location.search};
+})()`);
+ok('regular EM124 search still finds Atlantis after the vessel ID cases',
+  em124Reload&&em124Reload.q==='em124'&&em124Reload.conflict===false&&em124Reload.ids.includes('MV-0112')
+  &&em124Reload.url.includes('q=EM124'),
+  em124Reload);
 
 ok('equipment search reported no console errors',t.T.errors.length===0,t.T.errors.slice(0,6));
 

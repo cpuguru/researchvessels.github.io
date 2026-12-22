@@ -821,6 +821,10 @@
   /* ---------- search ---------- */
   const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   function search(q){
+    const id=String(q||'').trim().toUpperCase();
+    if(/^MV-[0-9]{4}$/.test(id)){
+      return Object.prototype.hasOwnProperty.call(S.byId,id) ? [S.byId[id]] : [];
+    }
     const t=norm(q).replace(/^(imo|mmsi)\s*:?\s*/,'');
     if(t.length<2)return [];
     const digits=/^\d+$/.test(t);
@@ -843,12 +847,12 @@
     const ul=$('mp-results'),q=$('mp-q');
     ul.replaceChildren();
     if(!S.matches.length){
-      if(norm(q.value).length>=2&&!S.picked){ul.append(RVh('li',{class:'list-group-item small text-body-secondary',role:'option','aria-disabled':'true',id:'mp-opt-none'},'No ship matches that name, IMO or MMSI.'));ul.hidden=false;q.setAttribute('aria-expanded','true')}
+      if(norm(q.value).length>=2&&!S.picked){ul.append(RVh('li',{class:'list-group-item small text-body-secondary',role:'option','aria-disabled':'true',id:'mp-opt-none'},'No ship matches that name, vessel ID, call sign, IMO or MMSI.'));ul.hidden=false;q.setAttribute('aria-expanded','true')}
       else{ul.hidden=true;q.setAttribute('aria-expanded','false')}
       q.removeAttribute('aria-activedescendant');return;
     }
     S.matches.forEach((o,k)=>{
-      const meta=[o.imo?'IMO '+o.imo:'',o.mmsi?'MMSI '+o.mmsi:'',o.c,onMap(o)?(o.p?(o.r==='r'?'recent':'older')+' position':'at home port'):'not on map'].filter(Boolean).join(' · ');
+      const meta=[o.id,o.imo?'IMO '+o.imo:'',o.mmsi?'MMSI '+o.mmsi:'',o.c,onMap(o)?(o.p?(o.r==='r'?'recent':'older')+' position':'at home port'):'not on map'].filter(Boolean).join(' · ');
       const li=RVh('li',{class:'list-group-item list-group-item-action d-flex align-items-center gap-2'+(k===S.activeOpt?' active':''),role:'option',id:'mp-opt-'+k,'aria-selected':k===S.activeOpt?'true':'false'},legendSym(o.r),RVh('span',null,RVh('span',{class:'d-block'},o.n),RVh('span',{class:'d-block small mp-opt-meta'},meta)));
       li.addEventListener('mousedown',ev=>{ev.preventDefault();pick(k)});
       ul.append(li);

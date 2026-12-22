@@ -1850,6 +1850,9 @@ def page_html(cat: Catalog, vid: str) -> str:
         href = public_url(src.get("url"))
         sources.append(link(href, src.get("title")) if href else esc(src.get("title")))
 
+    tour_html = ""
+    if vid == "MV-0423":
+        tour_html = '<p class="small mb-2"><a href="/panotour/rvhrsharp/">Take a virtual tour of R/V Hugh R. Sharp</a></p>\n'
     note_html = ""
     status_note = extra.get("status_note") if isinstance(extra.get("status_note"), dict) else None
     if status_note and status_note.get("text"):
@@ -2018,7 +2021,7 @@ def page_html(cat: Catalog, vid: str) -> str:
 <h1 class="mb-2">{esc(name)}</h1>
 <p class="d-flex flex-wrap gap-1">{' '.join(pills)}</p>
 <p class="small text-body-secondary">Registry id {esc(vid)}. Charts, cruise tracks, and cruise lists are on the <a href="{esc(interactive)}">interactive vessel page</a>.</p>
-{note_html}
+{tour_html}{note_html}
 <div class="row g-4">
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Who and where</h2><dl class="row mb-0">{dl_rows(who_rows)}</dl></div></section></div>
  <div class="col-12 col-lg-6"><section class="card h-100"><div class="card-body"><h2 class="h5 card-title">Identity and specs</h2><dl class="row mb-2">{dl_rows(id_rows)}</dl>
@@ -2547,6 +2550,22 @@ def self_test() -> int:
     packard_html = page_html(cat, "MV-0246")
     check_case("atlantis spec row count", sourced_dt_count(atlantis_html) == 49)
     sharp_html = page_html(cat, "MV-0423")
+    kilo_html = page_html(cat, "MV-0524")
+    sharp_tour = '<a href="/panotour/rvhrsharp/">Take a virtual tour of R/V Hugh R. Sharp</a>'
+    check_case(
+        "hugh r sharp page has one virtual tour link",
+        sharp_html.count(sharp_tour) == 1
+        and sharp_html.find("Registry id MV-0423.") < sharp_html.find(sharp_tour)
+        and sharp_html.find(sharp_tour) < sharp_html.find('<div class="row g-4">'),
+    )
+    check_case("kilo moana page has no sharp virtual tour link", kilo_html.count(sharp_tour) == 0 and "panotour/rvhrsharp" not in kilo_html)
+    check_case(
+        "invalid records have no sharp virtual tour link",
+        stub_html(cat, "MV-0054").count(sharp_tour) == 0
+        and stub_html(cat, "MV-0192").count(sharp_tour) == 0
+        and "panotour/rvhrsharp" not in stub_html(cat, "MV-0054")
+        and "panotour/rvhrsharp" not in stub_html(cat, "MV-0192"),
+    )
     sharp_specs = sharp_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in sharp_html else ""
     check_case(
         "hugh r sharp sourced specs drop daiber bleed",

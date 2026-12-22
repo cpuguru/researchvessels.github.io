@@ -160,6 +160,22 @@ def compiled_html(row: dict) -> str:
     )
 
 
+def covers_html(row: dict) -> str:
+    intro = row["covers"]
+    if row.get("id") != "tracks":
+        return intro
+    items = row.get("track_sources") or []
+    if not items:
+        return intro
+    notes = "; ".join(esc(vid) + " (" + esc(label) + ")" for vid, label in items)
+    return (
+        intro + ' <details class="mt-2"><summary>'
+        + esc(f"Show all {len(items)} cruise track sources")
+        + '</summary><p class="mb-0 mt-2">Ships in this index: '
+        + notes + '.</p></details>'
+    )
+
+
 def files_html(row: dict) -> str:
     """Cruise track rows keep the index visible and collapse the per-ship file list."""
     paths = list(row.get("files") or [])
@@ -325,10 +341,7 @@ def collect(root: Path) -> list[dict]:
         if okeanos_src
         else "Per-file source notes"
     )
-    track_labels = "; ".join(
-        vid + " (" + fold_dashes(str((tracks.get(vid) or {}).get("label") or "")) + ")"
-        for vid in tracks
-    )
+    track_sources = [(vid, str((rec or {}).get("label") or "")) for vid, rec in tracks.items()]
     track_days = sorted({day for day in track_gen.values() if day})
     if not track_days:
         track_span = "unset"
@@ -497,10 +510,9 @@ def collect(root: Path) -> list[dict]:
             + [f"data/{name}" for name in sorted(track_gen)],
             "covers": (
                 esc(first_sentence(track_index.get("note")))
-                + " Vessel pages and the map load tracks only from this list. Ships in this index: "
-                + esc(track_labels)
-                + "."
+                + " Vessel pages and the map load tracks only from this list."
             ).strip(),
+            "track_sources": track_sources,
             "date_range": okeanos_range,
             "compiled": track_compiled,
             "compiled_files": track_compiled_files,
@@ -578,7 +590,7 @@ def row_html(row: dict) -> str:
 <div class="card-body">
 <h2 id="{esc(row['id'])}-h" class="h5 card-title">{esc(row['title'])}</h2>
 <dl class="row mb-0">
-<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">{row['covers']}</dd>
+<dt class="col-sm-3">Covers</dt><dd class="col-sm-9">{covers_html(row)}</dd>
 <dt class="col-sm-3">Date range</dt><dd class="col-sm-9">{esc(row['date_range'])}</dd>
 <dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">{compiled_html(row)}</dd>
 <dt class="col-sm-3">Files</dt><dd class="col-sm-9">{files_html(row)}</dd>
@@ -774,7 +786,7 @@ def self_test() -> int:
         + str(n_tracks)
         + " cruise track files</summary>"
         in html
-        and html.count("<details") == 2
+        and html.count("<details") == 3
         and all(("<code>" + esc(p) + "</code>") in html for p in track_files),
     )
     compiled_files = list(by_id["tracks"].get("compiled_files") or [])
@@ -799,6 +811,58 @@ def self_test() -> int:
         + " cruise track file dates</summary>"
         in html
         and all((esc(name) + " " + esc(day)) in html for name, day in compiled_files),
+    )
+    track_sources = list(by_id["tracks"].get("track_sources") or [])
+    n_sources = len(track_sources)
+    covers_markup = covers_html(by_id["tracks"])
+    covers_intro = covers_markup.split("<details", 1)[0]
+    source_ids = [vid for vid, _label in track_sources]
+    index_ids = list((load_json(ROOT / "data" / "track_index.json").get("tracks") or {}))
+    check_case(
+        "cruise track source notes collapse in a closed details toggle",
+        n_sources > 0
+        and n_sources == n_tracks
+        and source_ids == index_ids
+        and "<details" in covers_markup
+        and " open" not in covers_markup
+        and ("Show all " + str(n_sources) + " cruise track sources") in covers_markup
+        and "Ships in this index:" in covers_markup
+        and all((esc(vid) + " (" + esc(label) + ")") in covers_markup for vid, label in track_sources)
+        and all(vid not in covers_intro for vid in source_ids)
+        and "onclick" not in covers_markup.lower()
+        and "innerHTML" not in covers_markup,
+    )
+    check_case(
+        "page keeps the collapsed cruise track source notes",
+        '<details class="mt-2"><summary>Show all '
+        + str(n_sources)
+        + " cruise track sources</summary>"
+        in html
+        and html.count("<details") == 3
+        and all((esc(vid) + " (" + esc(label) + ")") in html for vid, label in track_sources),
+    )
+    check_case(
+        "covers_html leaves other rows unchanged",
+        all(covers_html(row) == row["covers"] for row in rows if row.get("id") != "tracks"),
+    )
+    check_case(
+        "covers_html returns the intro when track sources are empty",
+        covers_html({"id": "tracks", "covers": "Intro sentence.", "track_sources": []}) == "Intro sentence."
+        and covers_html({"id": "tracks", "covers": "Intro sentence."}) == "Intro sentence.",
+    )
+    escaped_covers = covers_html(
+        {
+            "id": "tracks",
+            "covers": "Intro sentence.",
+            "track_sources": [("MV-0001", '<img src=x onerror=alert(1)>'), ("MV-0002", "A & B")],
+        }
+    )
+    check_case(
+        "covers_html escapes track source ids and labels",
+        "MV-0001 (&lt;img src=x onerror=alert(1)&gt;)" in escaped_covers
+        and "MV-0002 (A &amp; B)" in escaped_covers
+        and "<img" not in escaped_covers
+        and "Show all 2 cruise track sources" in escaped_covers,
     )
     n_match = comma(len((load_json(ROOT / "data" / "cruise_index.json").get("cruises") or [])))
     n_feat = comma(len((load_json(ROOT / "data" / "cruise_lines.json").get("features") or [])))

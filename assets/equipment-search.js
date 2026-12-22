@@ -180,13 +180,18 @@
   };
 
   const search=()=>{
-    const f=filters();
+    const raw = filters();
+    const token = raw.q.trim().toUpperCase();
+    const siteId = ID_RE.test(token) ? token : '';
+    const conflict = !!(siteId && raw.vessel && raw.vessel !== siteId);
+    const f = siteId ? {...raw, vessel:siteId, q:''} : raw;
     let by={};try{by=RV.byId()}catch(e){by={}}
     const active=!!(f.q||f.cats.length||f.devices.length||f.vessel);
     const rows=[];
     let ships=0;
     eachCap((_,rec)=>{if(itemsOf(rec).length)ships++});
     candidateIds(active).forEach(id=>{
+      if(conflict)return;
       if(f.vessel&&id!==f.vessel)return;
       const items=capItems(id);
       if(!active&&!items.length)return;
@@ -239,7 +244,7 @@
       });
     });
     rows.sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id));
-    return {rows,ships,f,r2rReady:!!r2r};
+    return {rows,ships,f,r2rReady:!!r2r,conflict};
   };
 
   /* Same ids the result list can draw: category records, and once the slim
@@ -280,21 +285,33 @@
   };
 
   const render=()=>{
-    const {rows,ships,f}=search();
+    const {rows,ships,f,conflict}=search();
     const count=document.getElementById('eq-count');
     const out=document.getElementById('eq-results');
     const active=!!(f.q||f.cats.length||f.devices.length||f.vessel);
+    const conflictMsg='The vessel ID and selected vessel differ. Clear one to see matches.';
     if(count){
-      const noun=rows.length+' ship'+(rows.length===1?'':'s');
-      count.textContent=rows.length
-        ?(noun+(active?' match.':' with equipment (of '+ships+' with a category record).'))
-        :(ships?('No matches among '+ships+' ships with equipment records.'):'No equipment records are loaded.');
+      if(conflict){
+        count.textContent=conflictMsg;
+      }else{
+        const noun=rows.length+' ship'+(rows.length===1?'':'s');
+        count.textContent=rows.length
+          ?(noun+(active?' match.':' with equipment (of '+ships+' with a category record).'))
+          :(ships?('No matches among '+ships+' ships with equipment records.'):'No equipment records are loaded.');
+      }
     }
     syncMoreLabel();
     if(!out)return;
     out.replaceChildren();
     if(!rows.length){
-      out.append(h('p',{class:'text-body-secondary'},active?'Try fewer categories, or clear the filters.':'No ships in the equipment list match yet.'));
+      if(conflict){
+        const p=document.createElement('p');
+        p.className='text-body-secondary';
+        p.textContent=conflictMsg;
+        out.append(p);
+      }else{
+        out.append(h('p',{class:'text-body-secondary'},active?'Try fewer categories, or clear the filters.':'No ships in the equipment list match yet.'));
+      }
       return;
     }
     const ul=h('ul',{class:'list-group'});
