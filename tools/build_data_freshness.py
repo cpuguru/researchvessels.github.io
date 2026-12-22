@@ -137,6 +137,30 @@ def code_files(paths: list[str]) -> str:
     return ", ".join(f"<code>{esc(p)}</code>" for p in paths)
 
 
+def files_html(row: dict) -> str:
+    """Cruise track rows keep the index visible and collapse the per-ship file list."""
+    paths = list(row.get("files") or [])
+    if row.get("id") != "tracks":
+        return code_files(paths)
+    index_paths = [p for p in paths if not Path(p).name.startswith("tracks_MV-")]
+    track_paths = [p for p in paths if Path(p).name.startswith("tracks_MV-")]
+    parts = []
+    if index_paths:
+        parts.append(code_files(index_paths))
+    if track_paths:
+        n = len(track_paths)
+        summary = "Show all " + str(n) + " cruise track files"
+        parts.append(
+            '<details class="mt-2">'
+            "<summary>" + esc(summary) + "</summary>"
+            '<p class="mb-0 mt-2">' + code_files(track_paths) + "</p>"
+            "</details>"
+        )
+    if len(parts) == 2:
+        return parts[0] + ". " + parts[1]
+    return "".join(parts)
+
+
 def drop_draft_label(sentence: str) -> str:
     """Public covers text omits a leading all-caps DRAFT label. Schema strings stay."""
     if not sentence.startswith("DRAFT "):
@@ -524,7 +548,7 @@ def row_html(row: dict) -> str:
 <dt class="col-sm-3">Covers</dt><dd class="col-sm-9">{row['covers']}</dd>
 <dt class="col-sm-3">Date range</dt><dd class="col-sm-9">{esc(row['date_range'])}</dd>
 <dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">{esc(row['compiled'])}</dd>
-<dt class="col-sm-3">Files</dt><dd class="col-sm-9">{code_files(row['files'])}</dd>
+<dt class="col-sm-3">Files</dt><dd class="col-sm-9">{files_html(row)}</dd>
 {page}
 </dl>
 </div></section>
@@ -697,6 +721,29 @@ def self_test() -> int:
     )
     check_case("vessels compiled date is not invented", by_id["vessels"]["compiled"] == NOT_STORED)
     check_case("cruises compiled date is not invented", by_id["cruises"]["compiled"] == NOT_STORED)
+    track_files = [p for p in (by_id["tracks"].get("files") or []) if Path(p).name.startswith("tracks_MV-")]
+    n_tracks = len(track_files)
+    tracks_html = files_html(by_id["tracks"])
+    check_case(
+        "cruise track files collapse in a closed details toggle",
+        n_tracks > 0
+        and "<details" in tracks_html
+        and " open" not in tracks_html
+        and ("Show all " + str(n_tracks) + " cruise track files") in tracks_html
+        and all(("<code>" + esc(p) + "</code>") in tracks_html for p in track_files)
+        and "<code>data/track_index.json</code>" in tracks_html
+        and "onclick" not in tracks_html.lower()
+        and "innerHTML" not in tracks_html,
+    )
+    check_case(
+        "page keeps the collapsed cruise track file list",
+        '<details class="mt-2"><summary>Show all '
+        + str(n_tracks)
+        + " cruise track files</summary>"
+        in html
+        and html.count("<details") == 1
+        and all(("<code>" + esc(p) + "</code>") in html for p in track_files),
+    )
     n_match = comma(len((load_json(ROOT / "data" / "cruise_index.json").get("cruises") or [])))
     n_feat = comma(len((load_json(ROOT / "data" / "cruise_lines.json").get("features") or [])))
     check_case(

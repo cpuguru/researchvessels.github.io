@@ -1,5 +1,5 @@
 // Data freshness page: generator --check, static HTML, sitemap and About links, no vendor names.
-import {readFileSync} from 'node:fs';
+import {readFileSync, readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
@@ -106,6 +106,19 @@ for(const recs of Object.values(cruises.cruises||{})){
 }
 ok('cruises.json start dates are 1990-2015',years.length>0&&Math.min(...years)===1990&&Math.max(...years)===2015, {min:Math.min(...years),max:Math.max(...years),rows});
 ok('page reports the cruise row count from the file',html.includes(String(rows).replace(/\B(?=(\d{3})+(?!\d))/g,','))||html.includes(String(rows)));
+
+const diskTrackFiles=readdirSync(root+'data').filter(n=>/^tracks_MV-\d{4}\.js$/.test(n)).sort();
+const listedTrackFiles=[...html.matchAll(/<code>(data\/tracks_MV-\d{4}\.js)<\/code>/g)].map(m=>m[1]);
+ok('cruise track files sit in a closed native details toggle',
+  diskTrackFiles.length>0
+  &&html.includes('<details class="mt-2"><summary>Show all '+diskTrackFiles.length+' cruise track files</summary>')
+  &&!/<details\b[^>]*\sopen\b/.test(html)
+  &&html.includes('<code>data/track_index.json</code>')
+  &&listedTrackFiles.length===diskTrackFiles.length
+  &&diskTrackFiles.every(n=>html.includes('<code>data/'+n+'</code>'))
+  &&!/\son[a-z]+\s*=/i.test(html)
+  &&!/innerHTML/.test(html),
+  {disk:diskTrackFiles.length,listed:listedTrackFiles.length});
 
 const idx=JSON.parse(readFileSync(root+'data/cruise_index.json','utf8'));
 ok('matched cruises use the index generated date and period',
