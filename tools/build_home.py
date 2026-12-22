@@ -4,7 +4,9 @@
 Reads data/vessels.json, data/vessel_extra.json, data/platforms.json, and
 data/cruises.json. Writes the counts as real text in index.html so a client
 that does not run JavaScript still sees them. JavaScript on the page updates
-the same nodes from the live data files.
+the vessel, platform, country, and AIS nodes from the live data files. The
+cruise count stays as the baked text, so the home page does not load
+data/cruises.js.
 
 The last-updated date is the latest ISO date among platforms.json
 "generated" and vessel_extra.json "updated". Those are dates stored in the
@@ -191,6 +193,8 @@ def self_test() -> int:
     ok("index has markers", BEGIN in have and END in have)
     ok("index matches this build", have == expected_html(have, stats))
     ok("index has no innerHTML stats write", "getElementById('stats').innerHTML" not in have)
+    ok("index does not load cruises.js", 'src="data/cruises.js"' not in have)
+    ok("index does not count RV_CRUISES", "RV_CRUISES" not in have)
     if fails:
         print("SELF-TEST FAILED")
         for name in fails:

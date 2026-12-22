@@ -34,6 +34,10 @@ ok('home bakes a last-updated date',
   /id="home-updated-date"/.test(index)&&/datetime="\d{4}-\d{2}-\d{2}"/.test(index)&&/Last updated <time id="home-updated-date"/.test(index));
 ok('home JS updates counts with textContent, not innerHTML',
   /el\.textContent=RV\.fmt\(n\)/.test(index)&&!/getElementById\('stats'\)\.innerHTML/.test(index)&&!/innerHTML/.test(index));
+ok('home page does not download the cruise records file',
+  !/<script src="data\/cruises\.js"><\/script>/.test(index)&&!/RV_CRUISES/.test(index)
+  &&/id="stat-cruises"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
+  &&/<script src="data\/cruises\.js"><\/script>/.test(vessel));
 ok('Upcoming events and Ships shown stay hidden until they have content',
   /id="home-events-sec"[^>]*\bhidden\b/.test(index)&&/id="anim-ships"[^>]*\bhidden\b/.test(index)
   &&/id="anim-ships-block"[^>]*\bhidden\b/.test(globe)
