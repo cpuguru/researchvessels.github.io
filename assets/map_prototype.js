@@ -551,13 +551,93 @@
     setVis(S.day>=0?['day-pt','day-trail','day-trail-case']:SHIP_LAYERS,on);
     updateActive();
   }
+  function aisFeatureCount(){return S.aisFC&&Array.isArray(S.aisFC.features)?S.aisFC.features.length:0}
+  function aisYearCovered(){return !!(S.allYears||!yearOutsideAis(S.year))}
+  function latestCoveredAisYear(){
+    const years=S.years||[];
+    for(let i=years.length-1;i>=0;i--)if(years[i]>='2021'&&years[i]<='2025')return years[i];
+    return '2025';
+  }
+  function aisChipText(){
+    if(!S.ais)return '';
+    const a=S.sources.ais||{};
+    const n=aisFeatureCount();
+    if(a.state==='failed')return 'AIS failed to load';
+    if(a.state==='partial')return n?'AIS tracks':'AIS failed to load';
+    if(!S.allYears&&(yearOutsideAis(S.year)||a.state==='outsideCoverage'))return 'AIS on, outside coverage';
+    if(a.state==='loading'||a.state==='idle')return 'AIS loading';
+    if(a.state==='ready'&&n)return 'AIS tracks';
+    if(a.state==='ready')return 'AIS on, none drawn';
+    return 'AIS on';
+  }
+  function freshnessAisLink(){
+    return RVh('a',{href:'data-freshness.html#ais_tracks'},'Coverage dates');
+  }
+  function jumpCoveredAisYear(){
+    const year=latestCoveredAisYear();
+    if(!year||S.year===year&&!S.allYears)return Promise.resolve();
+    return Promise.resolve(goYear(year,{history:'push'})).then(()=>{
+      const box=$('ly-ais');
+      if(box&&box.offsetParent){box.focus();return}
+      const prev=$('map-year-prev');
+      if(prev)prev.focus();
+    });
+  }
+  function bindAisYearJump(btn){
+    if(!btn||btn.dataset.bound==='1')return btn;
+    btn.dataset.bound='1';
+    btn.addEventListener('click',()=>{jumpCoveredAisYear()});
+    return btn;
+  }
+  function syncAisYearJump(btn){
+    if(!btn)return;
+    const year=latestCoveredAisYear();
+    const show=!!(S.ais&&!S.allYears&&yearOutsideAis(S.year));
+    btn.hidden=!show;
+    btn.textContent='Show AIS day lines for '+year;
+    btn.setAttribute('aria-label','Show worldwide AIS day lines for '+year);
+    bindAisYearJump(btn);
+  }
+  function paintLegendTracks(){
+    const yearEl=$('mp-legend-year');
+    if(yearEl)yearEl.textContent=S.allYears?'All years':('Year '+(S.year||''));
+    const tracksOn=!!S.tracks;
+    const matched=!!(tracksOn&&S.tracksFC&&S.tracksFC.features&&S.tracksFC.features.length);
+    const aisOn=!!(S.ais&&aisYearCovered()&&aisFeatureCount()>0);
+    document.querySelectorAll('#mp-legend [data-track-legend]').forEach(el=>{
+      const key=el.getAttribute('data-track-legend');
+      if(key==='solid'||key==='join')el.hidden=!tracksOn;
+      else if(key==='matched')el.hidden=!matched;
+      else if(key==='ais')el.hidden=!aisOn;
+    });
+    const head=$('mp-legend-tracks-h');
+    if(head){
+      head.hidden=!(tracksOn||aisOn);
+      head.textContent=S.allYears?'Tracks drawn for all years':('Tracks drawn for '+(S.year||'this year'));
+    }
+    const note=$('mp-legend-ais');
+    if(note){
+      note.replaceChildren();
+      if(!S.allYears&&yearOutsideAis(S.year)){
+        note.append(document.createTextNode((S.year||'This year')+' is outside AIS coverage. No AIS day lines are drawn. '));
+      }else{
+        note.append(document.createTextNode('AIS dates: 9 Aug 2021 to 17 Apr 2025. '));
+      }
+      note.append(freshnessAisLink());
+    }
+    const jumpWrap=$('mp-legend-ais-jump');
+    const jumpBtn=$('mp-ais-year-jump');
+    syncAisYearJump(jumpBtn);
+    if(jumpWrap)jumpWrap.hidden=!(jumpBtn&&!jumpBtn.hidden);
+  }
   function updateActive(){
     const parts=['Basemap'];
     if(S.showShips){
       parts.push(S.day>=0&&S.daily?'Positions on '+dayLabel(S.day):'Vessel positions');
       if(S.showHome&&S.day<0)parts.push('Home ports');
     }
-    if(S.ais)parts.push('AIS tracks');
+    const aisChip=aisChipText();
+    if(aisChip)parts.push(aisChip);
     if(S.depth)parts.push('Ocean depth');
     if(S.tracks)parts.push('Cruise tracks');
     if(S.plat){const t=[S.gl?'gliders':'',S.ar?'Argo floats':'',S.dr?'surface drifters':'',S.sd?'Saildrone missions':'',S.bu?'offshore buoys':''].filter(Boolean);const label=t.length<=1?t.join(''):t.slice(0,-1).join(', ')+' and '+t[t.length-1];parts.push('Uncrewed platforms'+(label?' ('+label+')':''))}
@@ -567,6 +647,7 @@
     paintFleetCount();
     const host=$('mp-active-list');host.replaceChildren();
     parts.forEach(p=>host.append(RVh('span',{class:'badge rounded-pill mp-chip'},p)));
+    paintLegendTracks();
   }
 
   /* ---------- tooltip (hover reveals names; no click needed) ---------- */
@@ -1517,12 +1598,18 @@
   function paintAisNote(){
     const el=ensureAisNote();if(!el)return;
     const text=aisNoteText();
-    el.hidden=!text;
-    if(el.dataset.note===text)return;
-    el.dataset.note=text;
+    const outside=!!(text&&text.indexOf('outside worldwide AIS coverage')>=0);
+    const key=text+'|'+(outside?'1':'0')+'|'+(S.ais?'1':'0')+'|'+(S.year||'')+'|'+(S.allYears?'all':'');
+    el.hidden=!text&&!outside;
+    if(el.dataset.note===key){
+      const jump=el.querySelector('#ly-ais-year-jump');
+      if(jump)syncAisYearJump(jump);
+      return;
+    }
+    el.dataset.note=key;
     el.replaceChildren();
-    if(!text)return;
-    if(text.indexOf('outside worldwide AIS coverage')>=0){
+    if(!text&&!outside)return;
+    if(outside){
       const d=document.createElement('details');
       const s=document.createElement('summary');
       s.textContent='Outside AIS coverage';
@@ -1531,6 +1618,14 @@
       p.textContent=text;
       d.append(s,p);
       el.append(d);
+      const extra=document.createElement('p');
+      extra.className='mb-0 mt-1';
+      extra.append(freshnessAisLink());
+      el.append(extra);
+      const jump=RVh('button',{type:'button',class:'btn btn-outline-secondary btn-sm mt-1',id:'ly-ais-year-jump'},'Show AIS day lines for '+latestCoveredAisYear());
+      syncAisYearJump(jump);
+      el.append(jump);
+      el.hidden=false;
       return;
     }
     el.textContent=text;
@@ -2107,6 +2202,7 @@
       S.sources.ais.state='outsideCoverage';
       S.aisFC=emptyFC();
       paintAisNote();
+      updateActive();
       return Promise.resolve();
     }
     const req=++S.sources.ais.req;
@@ -2186,7 +2282,10 @@
     S.boxRev=(S.boxRev||0);
     syncYearState();
     beginViews();
+    if(S.ais&&yearOutsideAis(year)){S.sources.ais.state='outsideCoverage';S.aisFC=emptyFC()}
+    else if(S.ais)S.sources.ais.state='loading';
     syncYear();
+    updateActive();
     const hadDay=S.day>=0;
     syncPlayYear(opt);
     if(hist!=='skip')commitQuery({history:hist,replaceYear:true,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
@@ -2235,6 +2334,7 @@
     if(S.box)kickBoxScan();
     syncYearState();
     syncYear();
+    updateActive();
     const hadDay=S.day>=0;
     syncPlayYear(opt);
     if(hist!=='skip')commitQuery({history:hist,replaceYear:true,day:S.day>=0?'write':(hadDay||hist==='push'?'clear':undefined)});
@@ -5113,13 +5213,8 @@
     buildFleet();
     syncFleetChecks();
     document.querySelectorAll('#mp-legend [data-sym]').forEach(el=>el.replaceChildren(legendSym(el.getAttribute('data-sym'))));
-    const legendList=$('mp-legend-list');
-    if(legendList&&!legendList.querySelector('[data-join-legend]')){
-      const sw=document.createElement('span');
-      sw.className='mp-sym mp-sym-join';
-      sw.setAttribute('aria-hidden','true');
-      legendList.append(RVh('li',{'data-join-legend':'1'},sw,'Approximate connector between distant fixes'));
-    }
+    bindAisYearJump($('mp-ais-year-jump'));
+    paintLegendTracks();
     let raw;
     try{const r=await fetch('data/map_prototype.json',{credentials:'same-origin'});if(!r.ok)throw new Error('HTTP '+r.status);raw=await r.json()}
     catch(err){$('mp-summary').textContent='Ship positions could not load (data/map_prototype.json). The ship list below still works.';return}

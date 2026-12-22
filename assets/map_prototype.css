@@ -54,9 +54,10 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-corner:has(#mp-legend.mp-min-open){width:min(21.5rem,calc(100% - 16rem))}
 }
 .mp-legend.mp-min-open{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;max-height:100%;overflow:hidden}
-.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;padding:.25rem .5rem}
+.mp-legend.mp-min-open>.card-body{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;padding:.2rem .45rem}
 .mp-legend.mp-min-open .mp-pop-head{flex:0 0 auto}
-.mp-legend.mp-min-open #mp-legend-body{display:flex;flex-direction:column;overflow:auto;min-height:0;flex:1 1 auto;height:auto;font-size:.95em;line-height:1.2}
+.mp-legend.mp-min-open #mp-legend-body{display:flex;flex-direction:column;overflow:auto;min-height:0;flex:1 1 auto;height:auto;font-size:.88em;line-height:1.12}
+.mp-legend.mp-min-open #mp-legend-body .mb-1{margin-bottom:.15rem!important}
 .mp-legend.mp-min-open #mp-legend-body>p,
 .mp-legend.mp-min-open #mp-legend-body>ul{margin-top:0;margin-bottom:0}
 /* One caret for Layers, the legend, the area form, and the details sheet.
@@ -88,10 +89,17 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 .maplibregl-ctrl-attrib-inner{line-height:1.3;white-space:normal}
 .maplibregl-ctrl-attrib a{color:var(--bs-link-color)}
 .mp-legend li{display:block;margin-bottom:.15rem;min-width:0}
-.mp-legend li .mp-sym{vertical-align:-.2rem;margin-right:.35rem}
+.mp-legend li .mp-sym,.mp-legend li .mp-line{vertical-align:-.2rem;margin-right:.35rem}
+.mp-legend li[data-track-legend]{display:flex;align-items:flex-start;gap:.35rem}
+.mp-legend li[data-track-legend] .mp-line{flex:0 0 1.35rem;margin-top:.42em;margin-right:0}
 .mp-sym{display:inline-flex}
 .mp-sym-cv{width:18px;height:18px;flex:0 0 18px}
-.mp-sym-join{width:18px;height:0;border-top:2px dashed var(--bs-secondary-color);align-self:center}
+.mp-line{display:inline-block;width:1.35rem;height:0;vertical-align:middle}
+.mp-line-solid{border-top:3px solid #7b2cbf}
+.mp-line-join,.mp-sym-join{width:1.35rem;height:0;border-top:2px dashed var(--bs-secondary-color);align-self:center}
+.mp-line-matched{border-top:3px solid #0f9d8a}
+.mp-line-ais{border-top:3px solid #1d4ed8}
+#mp-legend-ais-jump .btn,#ly-ais-year-jump{white-space:normal;text-align:left}
 .mp-panel{position:absolute;top:0;right:0;bottom:0;width:27rem;max-width:100%;z-index:5;background:var(--bs-body-bg);color:var(--bs-body-color);border-left:1px solid var(--bs-border-color);display:flex;flex-direction:column;container-type:inline-size;container-name:mp-sheet}
 .mp-panel[hidden]{display:none}
 /* Minimized sheet sits in the top-right band above the tool stack and clear of the centered year. */

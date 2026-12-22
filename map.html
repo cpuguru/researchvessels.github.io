@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css">
 <link href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" rel="stylesheet" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">
-<link rel="stylesheet" href="assets/map_prototype.css?v=88062a059f">
+<link rel="stylesheet" href="assets/map_prototype.css?v=2cddc0a460">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
 <script src="assets/app.js"></script><script src="assets/external-links.js"></script>
 <script type="application/ld+json">
@@ -2251,10 +2251,11 @@
  <div class="card mp-legend shadow-sm small mp-min mp-shut" id="mp-legend">
   <div class="card-body p-2">
    <div class="d-flex align-items-start gap-1 mp-pop-head">
-    <h2 class="h6 mb-0" id="mp-legend-title">Marker shape and color: position age</h2>
+    <h2 class="h6 mb-0" id="mp-legend-title">Map legend</h2>
     <button type="button" class="mp-min-toggle ms-auto flex-shrink-0" id="mp-legend-min" aria-expanded="false" aria-controls="mp-legend-body" aria-label="Expand legend panel"><span class="mp-min-caret" aria-hidden="true"></span></button>
    </div>
    <div class="mp-min-body" id="mp-legend-body">
+   <p class="mb-1 fw-semibold" id="mp-legend-year">Year 2026</p>
    <p class="mb-1" id="mp-legend-ships">Vessel positions are off.</p>
    <p class="mb-1" id="mp-legend-home">Ships with no position are not shown at their home port.</p>
    <ul class="list-unstyled mb-1 mt-1" id="mp-legend-list">
@@ -2263,6 +2264,15 @@
      <li data-ship-legend hidden data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
      <li data-ship-legend hidden><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
     </ul>
+   <p class="mb-1 fw-semibold" id="mp-legend-tracks-h">Tracks drawn for this year</p>
+   <ul class="list-unstyled mb-1 mt-1" id="mp-legend-tracks">
+     <li data-track-legend="solid"><span class="mp-line mp-line-solid" aria-hidden="true"></span> Solid recorded cruise line, click to open the ship</li>
+     <li data-track-legend="join"><span class="mp-line mp-line-join" aria-hidden="true"></span> Dashed approximate connector, click to open the ship</li>
+     <li data-track-legend="matched" hidden><span class="mp-line mp-line-matched" aria-hidden="true"></span> Matched cruise line, click to open the cruise</li>
+     <li data-track-legend="ais" hidden><span class="mp-line mp-line-ais" aria-hidden="true"></span> Worldwide AIS day line</li>
+    </ul>
+   <p class="mb-1" id="mp-legend-ais">AIS dates: 9 Aug 2021 to 17 Apr 2025. <a href="data-freshness.html#ais_tracks">Coverage dates</a></p>
+   <p class="mb-1" id="mp-legend-ais-jump"><button type="button" class="btn btn-sm btn-outline-secondary" id="mp-ais-year-jump" aria-label="Show worldwide AIS day lines for 2025">Show AIS day lines for 2025</button></p>
     <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
    </div>
   </div>
@@ -2363,7 +2373,7 @@
  </div>
  </div>
 </div>
-<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span><div id="mp-dataset-chips" class="mp-dataset-chips"></div><div id="mp-dataset-status" class="mp-dataset-status"></div></div>
+<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS on, outside coverage, Cruise tracks</span><div id="mp-dataset-chips" class="mp-dataset-chips"></div><div id="mp-dataset-status" class="mp-dataset-status"></div></div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
@@ -2756,5 +2766,5 @@
 <script src="data/fleet_memberships.js"></script>
 <script src="assets/cruise_records.js"></script>
 <script type="application/json" id="mp-ds-asset">{"href":"assets/map_dataset_filters.js?v=f93ad858a4"}</script>
-<script src="assets/map_prototype.js?v=2a33039af6"></script>
+<script src="assets/map_prototype.js?v=de82f8e21e"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b7f10efd09864c59bd0b72598efd9e74"}'></script></body></html>
