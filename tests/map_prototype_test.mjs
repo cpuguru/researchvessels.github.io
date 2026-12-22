@@ -741,7 +741,7 @@ await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy`,40000);
 ok('a phone load starts with the layers panel hidden',await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&document.getElementById('mp-layers-toggle').getAttribute('aria-controls')==='mp-layers-body'&&getComputedStyle(document.getElementById('mp-layers')).display==='none'&&getComputedStyle(document.getElementById('mp-layers-min')).display==='none'`));
 await viewport(844,390,false);await sleep(250);
 await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
-ok('rotating to landscape keeps the minimized layers list',await ev(`window.innerWidth>=768&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Expand layers panel'`));
+ok('rotating to landscape keeps the minimized layers list',await ev(`window.innerWidth>=768&&document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'&&getComputedStyle(document.getElementById('mp-layers')).display==='none'&&document.getElementById('mp-layers-min').getAttribute('aria-label')==='Expand layers panel'`));
 await shot('layers_phone_rotate.png',false);
 await ev(`document.getElementById('mp-layers-min').click()`);await sleep(150);
 await viewport(390,844,true);await sleep(250);
@@ -2867,6 +2867,196 @@ const matched=await ev(`(()=>{
   };
 })()`);
 ok('a matched position line shows its match level, the caveat, and the stored R2R page',!!(matched&&!matched.__err&&matched.source==='Source: Schedule match from position reports, level A'&&matched.caveat==='A match means the ship was probably on this cruise, not proof that data were collected.'&&matched.links.some(s=>s==='R2R cruise page|https://www.rvdata.us/search/cruise/AE2403')&&matched.ext&&matched.shared&&matched.copyFlag&&matched.source.indexOf('AIS')<0),matched);
+
+/* Short landscape phones and 200% text: overflow, tools toggle, and Legend/Layers hit targets. */
+const MAP_BOX='map.html?year=2026&box=-140,25,-115,50';
+const setRootFont=async pct=>{
+  await ev(`document.documentElement.style.fontSize=${JSON.stringify(pct===200?'200%':'')}`);
+  await sleep(120);
+};
+const phoneViewport=(w,h)=>w<=767.98||(w<=991.98&&h<=500);
+const settleMap=async()=>{
+  await ev(`window.scrollTo({top:0,left:0,behavior:'instant'});${P}.syncMapChrome()`);
+  await sleep(220);
+};
+const bringIntoView=async id=>{
+  await ev(`(()=>{
+    const el=document.getElementById(${JSON.stringify(id)});
+    if(!el)return;
+    const r=el.getBoundingClientRect();
+    const top=r.top+window.scrollY;
+    const y=Math.max(0,Math.round(top-(window.innerHeight-r.height)/2));
+    window.scrollTo({top:y,left:0,behavior:'instant'});
+  })()`);
+  await sleep(80);
+};
+const overflowFacts=()=>ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,ok:document.documentElement.scrollWidth<=document.documentElement.clientWidth})`);
+const toolsToggleDisplay=()=>ev(`getComputedStyle(document.querySelector('.mp-tools-toggle')).display`);
+const panelMinState=()=>ev(`document.getElementById('mp-panel-min').getAttribute('aria-expanded')`);
+const setPanelExpanded=async open=>{
+  const cur=await ev(`document.getElementById('mp-panel')&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-min').getAttribute('aria-expanded')==='true'`);
+  if(!!cur!==!!open){await click('mp-panel-min');await sleep(160)}
+};
+const cornerHits=async()=>{
+  await bringIntoView('mp-legend-toggle');
+  await bringIntoView('mp-layers-toggle');
+  return ev(`(()=>{
+  const nine=id=>{
+    const el=document.getElementById(id);
+    if(!el)return {ok:false,misses:[{hit:'missing'}]};
+    const r=el.getBoundingClientRect();
+    const insetX=Math.min(4,Math.max(1,r.width/4)),insetY=Math.min(4,Math.max(1,r.height/4));
+    const xs=[r.left+insetX,(r.left+r.right)/2,r.right-insetX];
+    const ys=[r.top+insetY,(r.top+r.bottom)/2,r.bottom-insetY];
+    const misses=[];
+    for(const x of xs)for(const y of ys){
+      const n=document.elementFromPoint(x,y);
+      if(!(n&&(n===el||el.contains(n))))misses.push({x:Math.round(x),y:Math.round(y),hit:n?(n.id||String(n.className)||n.tagName):null});
+    }
+    const inView=r.top>=0&&r.left>=0&&r.bottom<=window.innerHeight&&r.right<=window.innerWidth;
+    return {ok:inView&&r.width>8&&r.height>8&&misses.length===0,misses,inView,w:Math.round(r.width),h:Math.round(r.height),t:Math.round(r.top),b:Math.round(r.bottom)};
+  };
+  return {leg:nine('mp-legend-toggle'),ly:nine('mp-layers-toggle')};
+})()`);
+};
+const tapCenter=async id=>{
+  await bringIntoView(id);
+  const box=await ev(`(()=>{const r=document.getElementById(${JSON.stringify(id)}).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}})()`);
+  await mouse('mousePressed',box.x,box.y);
+  await mouse('mouseReleased',box.x,box.y);
+  await sleep(160);
+};
+const panelBodyOpen=(kind)=>ev(kind==='legend'
+  ?`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-legend')).display!=='none'&&getComputedStyle(document.getElementById('mp-legend-body')).display!=='none'`
+  :`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'&&getComputedStyle(document.getElementById('mp-layers')).display!=='none'&&getComputedStyle(document.getElementById('mp-layers-body')).display!=='none'`);
+const panelBodyShut=(kind)=>ev(kind==='legend'
+  ?`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-legend-body')).display==='none'`
+  :`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='false'&&getComputedStyle(document.getElementById('mp-layers-body')).display==='none'`);
+const closeCornerPanels=async()=>{
+  if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'`)){await tapCenter('mp-legend-toggle')}
+  if(await ev(`document.getElementById('mp-layers-toggle').getAttribute('aria-expanded')==='true'`)){await tapCenter('mp-layers-toggle')}
+};
+const checkCornerCycle=async(label,kind)=>{
+  const before=await panelMinState();
+  const toggle=kind==='legend'?'mp-legend-toggle':'mp-layers-toggle';
+  await tapCenter(toggle);
+  const opened=await panelBodyOpen(kind);
+  const mid=await panelMinState();
+  await tapCenter(toggle);
+  const shut=await panelBodyShut(kind);
+  const after=await panelMinState();
+  ok(label+': '+kind+' tap opens and closes without changing details aria-expanded',!!(opened&&shut&&mid===before&&after===before),{opened,shut,before,mid,after});
+};
+await viewport(375,812,true);
+await nav(MAP_BOX,800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden`,40000);
+await idle();await sleep(400);
+const mobileCases=[];
+for(const [w,h] of [[375,812],[390,844],[812,375],[844,390]]){
+  for(const pct of [100,200]){
+    for(const expanded of [true,false])mobileCases.push([w,h,pct,expanded]);
+  }
+}
+for(const [w,h,pct,expanded] of mobileCases){
+  await viewport(w,h,true);
+  await setRootFont(pct);
+  await setPanelExpanded(expanded);
+  await closeCornerPanels();
+  await settleMap();
+  const tag=w+'x'+h+' '+pct+'% '+(expanded?'panel open':'panel minimized');
+  const ov=await overflowFacts();
+  ok(tag+': zero horizontal overflow',!!(ov&&ov.ok),ov);
+  const tools=await toolsToggleDisplay();
+  ok(tag+': map tools toggle is shown',tools==='block',tools);
+  const hits=await cornerHits();
+  ok(tag+': Legend and Layers pass a 9-point hit test',!!(hits&&hits.leg&&hits.leg.ok&&hits.ly&&hits.ly.ok),hits);
+  await checkCornerCycle(tag,'legend');
+  await checkCornerCycle(tag,'layers');
+}
+for(const [w,h,mobile] of [[768,1024,false],[1366,768,false]]){
+  await viewport(w,h,mobile);
+  await setRootFont(100);
+  await setPanelExpanded(true);
+  await closeCornerPanels();
+  await settleMap();
+  const tag=w+'x'+h+' 100%';
+  const ov=await overflowFacts();
+  ok(tag+': zero horizontal overflow',!!(ov&&ov.ok),ov);
+  const tools=await toolsToggleDisplay();
+  ok(tag+': map tools toggle stays hidden',tools==='none',tools);
+  const hits=await cornerHits();
+  ok(tag+': Legend and Layers pass a 9-point hit test',!!(hits&&hits.leg&&hits.leg.ok&&hits.ly&&hits.ly.ok),hits);
+  await checkCornerCycle(tag,'legend');
+  await checkCornerCycle(tag,'layers');
+}
+for(const [pw,ph,lw,lh] of [[375,812,812,375],[390,844,844,390]]){
+  for(const expanded of [true,false]){
+    await viewport(pw,ph,true);
+    await setRootFont(100);
+    await setPanelExpanded(expanded);
+    await closeCornerPanels();
+    await settleMap();
+    const before=await panelMinState();
+    await viewport(lw,lh,true);
+    await settleMap();
+    const landOv=await overflowFacts();
+    const landTools=await toolsToggleDisplay();
+    const landHits=await cornerHits();
+    const landPanel=await panelMinState();
+    ok(pw+'x'+ph+' to '+lw+'x'+lh+' '+(expanded?'open':'minimized')+': landscape keeps overflow, tools, hits, and panel state',
+      !!(landOv&&landOv.ok&&landTools==='block'&&landHits&&landHits.leg.ok&&landHits.ly.ok&&landPanel===before),
+      {landOv,landTools,landHits,landPanel,before});
+    await viewport(pw,ph,true);
+    await settleMap();
+    const portOv=await overflowFacts();
+    const portTools=await toolsToggleDisplay();
+    const portHits=await cornerHits();
+    const portPanel=await panelMinState();
+    ok(lw+'x'+lh+' to '+pw+'x'+ph+' '+(expanded?'open':'minimized')+': portrait keeps overflow, tools, hits, and panel state',
+      !!(portOv&&portOv.ok&&portTools==='block'&&portHits&&portHits.leg.ok&&portHits.ly.ok&&portPanel===before),
+      {portOv,portTools,portHits,portPanel,before});
+  }
+}
+for(const [w,h,wantPhone] of [[844,500,true],[844,501,false],[991,390,true],[992,390,false]]){
+  await viewport(w,h,wantPhone);
+  await setRootFont(100);
+  await setPanelExpanded(true);
+  await closeCornerPanels();
+  await settleMap();
+  const tag=w+'x'+h;
+  const ov=await overflowFacts();
+  const tools=await toolsToggleDisplay();
+  const hits=await cornerHits();
+  ok(tag+': breakpoint keeps overflow clear and the expected tools toggle',
+    !!(ov&&ov.ok&&tools===(wantPhone?'block':'none')&&phoneViewport(w,h)===wantPhone&&(!wantPhone||(hits&&hits.leg.ok&&hits.ly.ok))),
+    {ov,tools,hits,wantPhone});
+}
+await viewport(390,844,true);
+await setRootFont(200);
+await setPanelExpanded(true);
+await closeCornerPanels();
+await settleMap();
+const keyBefore=await panelMinState();
+await ev(`document.getElementById('mp-legend-toggle').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(180);
+ok('200% text: Space opens the legend from the keyboard',await panelBodyOpen('legend'));
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await sleep(180);
+ok('200% text: Escape closes the legend and keeps details aria-expanded',!!(await panelBodyShut('legend')&&await panelMinState()===keyBefore&&await ev(`document.activeElement.id==='mp-legend-toggle'`)));
+await ev(`document.getElementById('mp-layers-toggle').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32,text:' '});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:' ',code:'Space',windowsVirtualKeyCode:32,nativeVirtualKeyCode:32});
+await sleep(180);
+ok('200% text: Space opens Layers from the keyboard',await panelBodyOpen('layers'));
+await ev(`document.getElementById('ly-ships').focus()`);
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27,nativeVirtualKeyCode:27});
+await sleep(180);
+ok('200% text: Escape closes Layers and keeps details aria-expanded',!!(await panelBodyShut('layers')&&await panelMinState()===keyBefore&&await ev(`document.activeElement.id==='mp-layers-toggle'`)));
+await setRootFont(100);
 
 const fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))

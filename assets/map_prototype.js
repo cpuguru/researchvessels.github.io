@@ -80,7 +80,7 @@
   /* Daylight imagery in both themes, so labels stay dark ink with a white halo. A light-on-dark label disappears on ice and desert. */
   const LABEL={ink:'#0f1e2e',halo:'#ffffff'};
   const FONT=['Noto Sans Regular'];
-  const NARROW='(max-width:767.98px)';
+  const NARROW='(max-width:767.98px), (max-width:991.98px) and (max-height:500px)';
   function basemapStyle(){
     const place=(id,filter,minzoom,maxzoom,size)=>({
       id,type:'symbol',source:'openmaptiles','source-layer':'place',minzoom,maxzoom,filter,
