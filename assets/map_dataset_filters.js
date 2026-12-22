@@ -175,20 +175,21 @@ function countLabel(n){
 function renderChooser(host,state,api){
   host.replaceChildren();
   const draft=state.draft||{archive:[],device:[]};
-  host.append(el('h3',{class:'h6 mb-1'},'Find cruises with public data'));
-  host.append(el('p',{class:'small mb-2'},'Choose any archive and any data type. A cruise must match both groups you use. The data can be in different archives on the same cruise.'));
+  const body=el('div',{class:'mp-dataset-body'});
+  body.append(el('h3',{class:'h6 mb-1'},'Find cruises with public data'));
+  body.append(el('p',{class:'small mb-2'},'Choose any archive and any data type. A cruise must match both groups you use. The data can be in different archives on the same cruise.'));
   const arch=el('fieldset',{class:'mp-ds-group mb-2'});
   arch.append(el('legend',{class:'form-label fw-semibold small mb-1'},'Archive'));
   ARCHIVES.forEach(item=>{
     const id='mp-ds-a-'+item.id;
     const box=el('input',{class:'form-check-input',type:'checkbox',id:id,'data-ds-archive':item.id});
     box.checked=draft.archive.indexOf(item.id)>=0;
-    box.addEventListener('change',()=>api.onDraft());
+    box.addEventListener('change',()=>api.onChange());
     const count=state.counts&&state.counts.archive?state.counts.archive[item.id]:null;
     const lab=el('label',{class:'form-check-label',for:id},item.label+(count==null?'':' ('+countLabel(count)+')'));
     arch.append(el('div',{class:'form-check'},box,lab));
   });
-  host.append(arch);
+  body.append(arch);
   const dev=el('fieldset',{class:'mp-ds-group mb-2'});
   dev.append(el('legend',{class:'form-label fw-semibold small mb-1'},'Data type'));
   dev.append(el('p',{class:'small text-body-secondary mb-1'},'Based on R2R fileset records.'));
@@ -196,7 +197,7 @@ function renderChooser(host,state,api){
     const id='mp-ds-d-'+item.id;
     const box=el('input',{class:'form-check-input',type:'checkbox',id:id,'data-ds-device':item.id});
     box.checked=draft.device.indexOf(item.id)>=0;
-    box.addEventListener('change',()=>api.onDraft());
+    box.addEventListener('change',()=>api.onChange());
     const count=state.counts&&state.counts.device?state.counts.device[item.id]:null;
     const lab=el('label',{class:'form-check-label',for:id},item.label+(count==null?'':' ('+countLabel(count)+')'));
     parent.append(el('div',{class:'form-check'},box,lab));
@@ -206,18 +207,20 @@ function renderChooser(host,state,api){
   more.append(el('summary',null,'More data types'));
   offeredDevices().forEach(item=>{if(PRIMARY.indexOf(item.id)<0)addDev(item,more)});
   dev.append(more);
-  host.append(dev);
-  host.append(el('p',{class:'small mb-2','data-jasadcp-note':'chooser'},'JASADCP tracks are not covered by these filters.'));
+  body.append(dev);
+  body.append(el('p',{class:'small mb-2','data-jasadcp-note':'chooser'},'JASADCP tracks are not covered by these filters.'));
   const preview=state.previewText||'';
-  host.append(el('p',{class:'small mb-2','data-ds-preview':'1'},preview));
-  const row=el('div',{class:'d-flex flex-wrap gap-1'});
-  const apply=el('button',{type:'button',class:'btn btn-primary btn-sm',id:'mp-ds-apply'},'Apply');
-  apply.addEventListener('click',()=>api.onApply());
-  const cancel=el('button',{type:'button',class:'btn btn-outline-secondary btn-sm',id:'mp-ds-cancel'},'Cancel');
-  cancel.addEventListener('click',()=>api.onCancel());
-  const clear=el('button',{type:'button',class:'btn btn-outline-secondary btn-sm',id:'mp-ds-clear'},'Clear datasets');
-  clear.addEventListener('click',()=>api.onClear());
-  row.append(apply,cancel,clear);
+  body.append(el('p',{class:'small mb-0','data-ds-preview':'1'},preview));
+  host.append(body);
+  const row=el('div',{class:'mp-dataset-foot d-flex flex-wrap gap-1'});
+  if(state.clearable){
+    const clear=el('button',{type:'button',class:'btn btn-outline-secondary btn-sm',id:'mp-ds-clear'},'Clear datasets');
+    clear.addEventListener('click',()=>api.onClear());
+    row.append(clear);
+  }
+  const close=el('button',{type:'button',class:'btn btn-outline-secondary btn-sm',id:'mp-ds-close'},'Close');
+  close.addEventListener('click',()=>api.onClose());
+  row.append(close);
   host.append(row);
 }
 function readDraft(host){
