@@ -1361,22 +1361,24 @@ async function browserSuite(base, switchOn) {
       bodyScroll: (document.querySelector('#mp-dataset-panel .mp-dataset-body')||{}).scrollTop||0
     })`);
     const footVisible = () => ev(`(() => {
-      const layers = document.getElementById('mp-layers');
       const panel = document.getElementById('mp-dataset-panel');
       const close = document.getElementById('mp-ds-close');
       const clear = document.getElementById('mp-ds-clear');
-      if (!layers || !panel || panel.hidden || !close) return {ok:false};
-      const fully = (el, clip) => {
-        if (!el) return true;
-        const a = el.getBoundingClientRect(), b = clip.getBoundingClientRect();
-        return a.height > 0 && a.top >= b.top - 1 && a.bottom <= b.bottom + 1 && a.left >= b.left - 1 && a.right <= b.right + 1 && a.bottom <= innerHeight + 1 && a.top >= -1;
+      if (!panel || panel.hidden || !close) return {ok:false};
+      const clipped = (el) => {
+        if (!el) return false;
+        const a = el.getBoundingClientRect();
+        return !(a.height > 0 && a.top >= -1 && a.bottom <= innerHeight + 1 && a.left >= -1 && a.right <= innerWidth + 1);
       };
+      const body = panel.querySelector('.mp-dataset-body');
+      const panelBox = panel.getBoundingClientRect();
+      const bodyBox = body && body.getBoundingClientRect();
       return {
-        ok: fully(close, layers) && fully(close, panel) && (!clear || (fully(clear, layers) && fully(clear, panel))),
+        ok: !clipped(close) && !clipped(panel) && (!clear || !clipped(clear)) && panelBox.top >= -1 && panelBox.bottom <= innerHeight + 1 && bodyBox && bodyBox.height >= 120,
         close: close.getBoundingClientRect(),
         clear: clear && clear.getBoundingClientRect(),
-        layers: layers.getBoundingClientRect(),
-        panel: panel.getBoundingClientRect(),
+        panel: panelBox,
+        body: bodyBox,
         maxHeight: getComputedStyle(panel).maxHeight
       };
     })()`);
@@ -1394,7 +1396,9 @@ async function browserSuite(base, switchOn) {
     await ev('document.getElementById("mp-ds-d-ctd").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===219');
     const liveCtd = await readLive();
+    const footAfterCtd = await footVisible();
     ok('checking CTD immediately updates tracks, chips, status, URL, and keeps the panel open', liveCtd && liveCtd.recs === 219 && liveCtd.device === 'ctd' && /dsV=1/.test(liveCtd.href) && /dsDevice=ctd/.test(liveCtd.href) && liveCtd.chooser === true && liveCtd.panelHidden === false && /CTD/.test(liveCtd.chips) && /219/.test(liveCtd.status) && liveCtd.focus === 'mp-ds-d-ctd' && liveCtd.clear, liveCtd);
+    ok('desktop Datasets footer and checkbox list stay fully visible after an immediate CTD filter', footAfterCtd && footAfterCtd.ok, footAfterCtd);
 
     await ev('document.getElementById("mp-ds-a-r2r").focus()');
     await ev('document.getElementById("mp-ds-a-r2r").click()');

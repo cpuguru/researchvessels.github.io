@@ -4389,6 +4389,8 @@
     if(launch)launch.hidden=!fleetSwitchOn();
     const panel=$('mp-dataset-panel');
     if(panel)panel.hidden=!DS.chooser;
+    const stage=$('mp-stage');
+    if(stage)stage.classList.toggle('mp-ds-chooser',!!DS.chooser);
     const chips=$('mp-dataset-chips');
     const status=$('mp-dataset-status');
     if(chips){
@@ -4532,29 +4534,45 @@
       if(layers)layers.scrollTop=layersScroll;
       if(focusId){const again=document.getElementById(focusId);if(again)again.focus()}
     }else fitDatasetPanel();
+    fitFrame();
   }
   function fitDatasetPanel(){
     const panel=$('mp-dataset-panel');
-    const layers=$('mp-layers');
     if(!panel)return;
-    if(panel.hidden||!DS.chooser){panel.style.maxHeight='';return}
-    if(!layers||layers.clientHeight<48)return;
-    const head=layers.querySelector('.mp-pop-head');
-    const headH=head?Math.ceil(head.getBoundingClientRect().height):0;
-    const cap=Math.max(72,layers.clientHeight-headH-8);
-    panel.style.maxHeight=cap+'px';
+    if(panel.hidden||!DS.chooser){
+      panel.style.maxHeight='';
+      panel.style.left='';
+      panel.style.bottom='';
+      panel.style.width='';
+      return;
+    }
+    const layers=$('mp-layers');
+    const corner=$('mp-corner');
+    const wrap=$('mp-wrap');
+    const anchor=layers&&layers.getClientRects().length?layers:(corner||wrap);
+    if(!anchor)return;
+    const ar=anchor.getBoundingClientRect();
+    const width=Math.max(160,Math.min(Math.round(ar.width)||240,window.innerWidth-16));
+    const left=Math.max(8,Math.min(Math.round(ar.left),window.innerWidth-width-8));
+    const year=$('map-year');
+    const yearBox=year&&year.getClientRects().length?year.getBoundingClientRect():null;
+    const bar=corner&&corner.querySelector('.mp-corner-bar');
+    const barBox=bar&&bar.getClientRects().length?bar.getBoundingClientRect():null;
+    const wrapBox=wrap&&wrap.getClientRects().length?wrap.getBoundingClientRect():null;
+    let topLimit=Math.max(8,wrapBox?Math.ceil(wrapBox.top)+6:8);
+    let bottomLimit=Math.min(window.innerHeight-8,barBox?Math.floor(barBox.top)-6:window.innerHeight-8);
+    if(yearBox&&yearBox.left<left+width&&yearBox.right>left&&yearBox.bottom>topLimit&&yearBox.top<bottomLimit){
+      if(yearBox.top<=topLimit+24)topLimit=Math.max(topLimit,Math.ceil(yearBox.bottom)+8);
+      else bottomLimit=Math.min(bottomLimit,Math.floor(yearBox.top)-6);
+    }
+    const avail=Math.max(72,bottomLimit-topLimit);
+    panel.style.left=left+'px';
+    panel.style.width=width+'px';
+    panel.style.bottom=Math.max(8,window.innerHeight-bottomLimit)+'px';
+    panel.style.maxHeight=Math.min(avail,352)+'px';
   }
   function revealDatasetPanel(){
-    const panel=$('mp-dataset-panel');
-    const layers=$('mp-layers');
-    if(!panel||panel.hidden||!layers)return;
     fitDatasetPanel();
-    const head=layers.querySelector('.mp-pop-head');
-    const headH=head?Math.ceil(head.getBoundingClientRect().height):0;
-    const lr=layers.getBoundingClientRect();
-    const pr=panel.getBoundingClientRect();
-    if(pr.bottom>lr.bottom+1)layers.scrollTop+=Math.ceil(pr.bottom-lr.bottom);
-    if(pr.top<lr.top+headH-1)layers.scrollTop-=Math.ceil((lr.top+headH)-pr.top);
   }
   function scopeStats(sel){
     const recs=boxScopeRecs();
@@ -5034,10 +5052,20 @@
       if(frame.style.height)frame.style.height='';
     }else{
       const docTop=frame.getBoundingClientRect().top+window.scrollY;
-      frame.style.height=Math.max(420,Math.round(window.innerHeight-docTop))+'px';
+      let h=Math.max(420,Math.round(window.innerHeight-docTop));
+      const stage=$('mp-stage');
+      if(stage&&stage.classList.contains('mp-ds-chooser')){
+        const active=$('mp-active');
+        const play=$('mp-play');
+        const stageTop=stage.getBoundingClientRect().top-frame.getBoundingClientRect().top;
+        const need=Math.ceil(stageTop+(active?active.offsetHeight:0)+(play?play.offsetHeight:0)+352);
+        h=Math.max(h,need);
+      }
+      frame.style.height=h+'px';
     }
     if(S.map){try{S.map.resize()}catch(err){}}
-    fitDatasetPanel();
+    const stage=$('mp-stage');
+    if(stage&&stage.classList.contains('mp-ds-chooser'))fitDatasetPanel();
   }
   function syncMapChrome(){syncDisclosures();fitFrame()}
   async function boot(){
