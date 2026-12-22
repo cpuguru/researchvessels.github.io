@@ -529,6 +529,24 @@ await shot('11_mobile_panel.png',false);
 ok('mobile: panel is a bottom sheet',await ev(`(()=>{const r=document.getElementById('mp-panel').getBoundingClientRect();return r.width>=380&&r.top>200})()`));
 ok('no console errors (mobile)',T.errors.length===0,T.errors);
 ok('no failed requests (mobile)',T.net.length===0,T.net);
+await viewport(390,844,true);
+await nav('map.html?box=-98,18,-80,31',800);
+await waitFor(`${P}&&${P}.S.map&&!${P}.S.yearBusy&&${P}.S.box&&!document.getElementById('mp-panel').hidden`,40000);
+await sleep(800);
+const panelCornerClear=()=>ev(`(()=>{
+  const R=id=>{const n=document.getElementById(id);const r=n.getBoundingClientRect();return {t:r.top,b:r.bottom,l:r.left,r:r.right,h:r.height,w:r.width}};
+  const hit=(a,b)=>a&&b&&a.h>2&&b.h>2&&!(a.r<b.l+1||a.l>b.r-1||a.b<b.t+1||a.t>b.b-1);
+  const panel=document.getElementById('mp-panel');
+  const pr=R('mp-panel'),leg=R('mp-legend-toggle'),ly=R('mp-layers-toggle');
+  const center=id=>{const r=document.getElementById(id).getBoundingClientRect();return {x:r.left+r.width/2,y:r.top+r.height/2}};
+  const topId=p=>{const el=document.elementFromPoint(p.x,p.y);const btn=el&&el.closest&&el.closest('button');return btn?btn.id:(el&&el.id)||null};
+  return {hidden:panel.hidden,open:panel.classList.contains('mp-min-open'),hitLeg:hit(pr,leg),hitLy:hit(pr,ly),topLeg:topId(center('mp-legend-toggle')),topLy:topId(center('mp-layers-toggle')),panel:pr,leg,ly};
+})()`);
+const areaPanelExpanded=await panelCornerClear();
+ok('mobile: expanded area panel does not overlap Legend or Layers',!!(areaPanelExpanded&&areaPanelExpanded.hidden===false&&areaPanelExpanded.open===true&&areaPanelExpanded.hitLeg===false&&areaPanelExpanded.hitLy===false&&areaPanelExpanded.topLeg==='mp-legend-toggle'&&areaPanelExpanded.topLy==='mp-layers-toggle'),areaPanelExpanded);
+await clickId('mp-panel-min');await sleep(250);
+const areaPanelMin=await panelCornerClear();
+ok('mobile: minimized area panel does not overlap Legend or Layers',!!(areaPanelMin&&areaPanelMin.hidden===false&&areaPanelMin.open===false&&areaPanelMin.hitLeg===false&&areaPanelMin.hitLy===false&&areaPanelMin.topLeg==='mp-legend-toggle'&&areaPanelMin.topLy==='mp-layers-toggle'),areaPanelMin);
 /* Wide screens: the frame fills the viewport and Daily positions stays on screen. Layers and the legend
    are closed buttons side by side at the bottom left of the map. Showing is a slim row under the map
    and above Daily positions. Phone: Showing sits just under the map, then the year stepper and map tools.

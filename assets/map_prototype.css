@@ -173,6 +173,23 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
   .mp-active{order:1;grid-row:auto;grid-column:auto;align-self:stretch;width:100%;max-width:none;border-radius:0;white-space:normal;overflow:visible;font-size:.8rem;text-align:center}
   .mp-panel{top:auto;left:0;width:100%;height:62%;border-left:0;border-top:1px solid var(--bs-border-color);border-radius:.75rem .75rem 0 0}
   .mp-panel.mp-min:not(.mp-min-open):not([hidden]){top:auto;right:0;left:0;bottom:0;height:auto;width:100%;z-index:5}
+  /* An open area or details sheet sits under the map so Legend and Layers stay tappable. */
+  .mp-stage.mp-panel-open .mp-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: max(260px, 48vh) auto;
+    height: auto;
+  }
+  .mp-stage.mp-panel-open .mp-wrap > :not(.mp-panel) {
+    grid-row: 1 / 2;
+  }
+  .mp-stage.mp-panel-open #mp-panel {
+    position: relative;
+    grid-row: 2;
+    min-width: 0;
+    height: auto;
+    max-height: max(16rem, 30vh);
+  }
   /* A closed Layers panel stays off the map. The Layers button is the only
      open and close control. The caret stays in the markup for wide screens,
      where it still folds the list and leaves the header. */
