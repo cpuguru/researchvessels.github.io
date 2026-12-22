@@ -250,6 +250,48 @@ await shot('03_search_panel_sharp.png',false);
 const s2=await doSearch('9388443');ok('search by IMO',s2.title==='Hugh R. Sharp',s2);
 const s3=await doSearch('367063060');ok('search by MMSI',s3.title==='Hugh R. Sharp',s3);
 const s4=await doSearch('atlantis');ok('partial name search',!!s4.title,s4);
+await ev(`void ${P}.closePanel()`);
+const typeOnly=async q=>{
+  await ev(`(()=>{const i=document.getElementById('mp-q');i.focus();i.value=${JSON.stringify(q)};i.dispatchEvent(new Event('input'))})()`);
+  await sleep(300);
+  return ev(`(()=>{
+    const q=new URLSearchParams(location.search);
+    const opts=[...document.querySelectorAll('#mp-results [role=option]')].map(li=>({id:li.id,text:li.textContent,html:li.innerHTML,meta:(li.querySelector('.mp-opt-meta')||{}).textContent||'',tags:li.querySelectorAll('img,script').length}));
+    return {opts,ship:q.get('ship'),year:q.get('year'),box:q.get('box'),selected:${P}.S.selected,panelHidden:document.getElementById('mp-panel').hidden,url:location.search,fleet:[...document.querySelectorAll('#mp-fleet input:checked, [data-fleet] input:checked')].map(el=>el.value||el.id)};
+  })()`);
+};
+const beforeType=await ev(`({ship:new URLSearchParams(location.search).get('ship'),year:${P}.S.year,all:${P}.S.allYears,box:!!${P}.S.box,selected:${P}.S.selected,url:location.search,datasets:document.getElementById('mp-datasets')?document.getElementById('mp-datasets').outerHTML.slice(0,80):''})`);
+const typedId=await typeOnly('MV-0423');
+ok('typing a vessel ID lists Sharp with the ID in option metadata and does not change the map',
+  typedId&&typedId.opts.length===1&&/Hugh R\. Sharp/.test(typedId.opts[0].text)&&/MV-0423/.test(typedId.opts[0].meta||typedId.opts[0].text)
+  &&typedId.opts[0].tags===0&&typedId.panelHidden===true&&typedId.selected===beforeType.selected
+  &&typedId.year===(new URLSearchParams(beforeType.url).get('year'))
+  &&typedId.box===(new URLSearchParams(beforeType.url).get('box'))
+  &&typedId.ship===(new URLSearchParams(beforeType.url).get('ship'))
+  &&typedId.url===beforeType.url,
+  {typedId,beforeType});
+await key('Enter','Enter');await sleep(1200);
+ok('search by vessel ID MV-0423',await ev(`document.getElementById('mp-panel-title').textContent==='Hugh R. Sharp'`),await ev(`document.getElementById('mp-panel-title').textContent`));
+await ev(`void ${P}.closePanel()`);
+const typedLower=await typeOnly('mv-0423');
+ok('search by lowercase vessel ID',typedLower&&typedLower.opts.length===1&&/Hugh R\. Sharp/.test(typedLower.opts[0].text)&&/MV-0423/.test(typedLower.opts[0].text),typedLower);
+await key('ArrowDown','ArrowDown');
+ok('arrow keys move through a vessel ID match',await ev(`document.getElementById('mp-q').getAttribute('aria-activedescendant')==='mp-opt-0'`));
+await key('Escape','Escape');await sleep(250);
+ok('Escape closes vessel ID results without opening the panel',await ev(`document.getElementById('mp-results').hidden&&document.getElementById('mp-panel').hidden`));
+const typedPad=await typeOnly('  MV-0423  ');
+ok('a padded vessel ID paste still finds Sharp',typedPad&&typedPad.opts.length===1&&/Hugh R\. Sharp/.test(typedPad.opts[0].text),typedPad);
+const typedMissing=await typeOnly('MV-9999');
+ok('a well-formed missing vessel ID is zero matches',typedMissing&&typedMissing.opts.length===1&&/No ship matches that name, vessel ID, call sign, IMO or MMSI/.test(typedMissing.opts[0].text)&&typedMissing.panelHidden===true,typedMissing);
+const typedPartial=await typeOnly('MV-042');
+ok('an incomplete vessel ID stays on the existing search path',typedPartial&&!typedPartial.opts.some(o=>/Hugh R\. Sharp/.test(o.text)&&/MV-0423/.test(o.text)),typedPartial);
+const typedEmbed=await typeOnly('Sharp MV-0423');
+ok('an embedded vessel ID token is not treated as an exact ID lookup',typedEmbed&&typedEmbed.panelHidden===true,typedEmbed);
+const typedMarkup=await typeOnly('<b>Sharp</b>');
+ok('pasted markup in map search stays text',typedMarkup&&typedMarkup.opts.every(o=>o.tags===0&&!/<b>/i.test(o.html)),typedMarkup);
+const sName=await doSearch('Hugh R. Sharp');ok('search by name still finds Sharp',sName.title==='Hugh R. Sharp',sName);
+const sCall=await doSearch('WDL9840');ok('search by call sign',sCall.title==='Hugh R. Sharp',sCall);
+ok('map search prompt mentions vessel ID and call sign',await ev(`(()=>{const lab=document.querySelector('label[for="mp-q"]');const inp=document.getElementById('mp-q');return !!(lab&&/vessel ID/.test(lab.textContent)&&/call sign/.test(lab.textContent)&&inp&&/vessel ID/.test(inp.placeholder)&&/call sign/.test(inp.placeholder))})()`));
 ok('panel shows registry status badge and live-AIS gap',await ev(`!!document.querySelector('#mp-panel-body [data-status]')&&/Live AIS status: not available yet/.test(document.getElementById('mp-panel-body').textContent)&&/Port calls from AIS: not available yet/.test(document.getElementById('mp-panel-body').textContent)`));
 const au=await ev(AUDIT);ok('external links target=_blank rel=noopener',au.bad.length===0,au);
 await ev(`void ${P}.closePanel()`);

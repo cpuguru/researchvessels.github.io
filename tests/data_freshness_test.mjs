@@ -126,7 +126,7 @@ const compiledInline=compiledDd.replace(/<details[\s\S]*?<\/details>/,'');
 ok('cruise track compiled dates sit in a closed native details toggle',
   diskTrackFiles.length>0
   &&html.includes('<details class="mt-2"><summary>Show all '+diskTrackFiles.length+' cruise track file dates</summary>')
-  &&(html.match(/<details\b/g)||[]).length===2
+  &&(tracksBlock.match(/<details\b/g)||[]).length===3
   &&!/<details\b[^>]*\sopen\b/.test(html)
   &&/Per-file generated dates:/.test(compiledInline)
   &&!/tracks_MV-/.test(compiledInline)
@@ -139,6 +139,26 @@ ok('cruise track compiled dates sit in a closed native details toggle',
   &&!/\son[a-z]+\s*=/i.test(html)
   &&!/innerHTML/.test(html),
   {inline:compiledInline.slice(0,180),files:diskTrackFiles.length});
+
+const trackIndex=JSON.parse(readFileSync(root+'data/track_index.json','utf8'));
+const trackEntries=Object.entries(trackIndex.tracks||{});
+const coversDd=(tracksBlock.match(/Covers<\/dt><dd class="col-sm-9">([\s\S]*?)<\/dd>/)||['',''])[1];
+const coversInline=coversDd.replace(/<details[\s\S]*?<\/details>/,'');
+const coversDetails=(coversDd.match(/<details[\s\S]*?<\/details>/)||[''])[0];
+const escHtml=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ok('cruise track source notes sit in a closed native details toggle',
+  trackEntries.length>0
+  &&coversDd.includes('<details class="mt-2"><summary>Show all '+trackEntries.length+' cruise track sources</summary>')
+  &&(tracksBlock.match(/<details\b/g)||[]).length===3
+  &&!/<details\b[^>]*\sopen\b/.test(coversDd)
+  &&!/<details\b[^>]*\sopen\b/.test(html)
+  &&/Vessel pages and the map load tracks only from this list\./.test(coversInline)
+  &&!/MV-\d{4}/.test(coversInline)
+  &&trackEntries.every(([vid,rec])=>coversDetails.includes(escHtml(vid)+' ('+escHtml(String((rec&&rec.label)||''))+')'))
+  &&trackEntries.every(([vid],i)=>i===0||coversDetails.indexOf(trackEntries[i-1][0])<coversDetails.indexOf(vid))
+  &&!/\son[a-z]+\s*=/i.test(html)
+  &&!/innerHTML/.test(html),
+  {inline:coversInline.slice(0,180),sources:trackEntries.length,details:(tracksBlock.match(/<details\b/g)||[]).length});
 
 const idx=JSON.parse(readFileSync(root+'data/cruise_index.json','utf8'));
 ok('matched cruises use the index generated date and period',

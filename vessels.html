@@ -25,7 +25,7 @@
 <p>The searchable table needs JavaScript. Each vessel has a static page under vessels/, for example <a href="vessels/MV-0423.html">Hugh R. Sharp</a>. The full list of vessel page URLs is in <a href="sitemap.xml">sitemap.xml</a>. Download the registry as <a href="data/vessels.json">data/vessels.json</a>.</p>
 </noscript>
 <form class="row g-2 align-items-end mb-3" role="search" data-rv-nosubmit>
- <div class="col-12 col-lg-3"><label class="form-label fw-semibold small mb-1" for="q">Search</label><input class="form-control" id="q" type="search" maxlength="80" placeholder="e.g. Sharp, WTEP, NOAA, Alvin, Slocum"></div>
+ <div class="col-12 col-lg-3"><label class="form-label fw-semibold small mb-1" for="q">Search</label><input class="form-control" id="q" type="search" maxlength="80" placeholder="e.g. Sharp, WTEP, NOAA, Alvin, Slocum, MV-0423"></div>
  <div class="col-12 col-sm-6 col-lg-3">
   <div class="form-label fw-semibold small mb-1" id="autonomy-label">Crewed or uncrewed</div>
   <div class="btn-group flex-wrap" role="radiogroup" aria-labelledby="autonomy-label" id="autonomy-group">
@@ -121,9 +121,10 @@ document.addEventListener('DOMContentLoaded',()=>{
    ...P.affs(p).flatMap(a=>P.instChain(a.institution_id).flatMap(i=>[i.name,i.short_name,...(i.aliases||[])]))].filter(x=>x!=null).map(x=>String(x).toLowerCase());
  function draw(){
   const q=$('q').value.trim().toLowerCase(),c=$('country').value,t=$('type').value,s=$('status').value,z=$('size').value,a=$('aisonly').checked,rb=$('rebuiltonly').checked;
+  const siteId = /^mv-[0-9]{4}$/.test(q) ? q.toUpperCase() : '';
   const tog=autVal(),vc=$('vclass').value;
-  const r=V.filter(v=>(!q||vhay(v).some(x=>x.includes(q)))&&(!c||v.country===c)&&(!t||v.type===t)&&(!s||(s==='current'?RV.isInService(v):v.status===s))&&(!z||cls(v.len)===z)&&(!a||v.ais)&&(!rb||v.rebuilt_year)&&RV.matchesAutonomyToggle(v,tog)&&RV.matchesVehicleClass(v,vc)).sort(cmp);
-  const showPlat=!!(q||(tog&&tog!=='all')||vc);
+  const r=V.filter(v=>(siteId ? v.id === siteId : (!q || vhay(v).some(x => x.includes(q))))&&(!c||v.country===c)&&(!t||v.type===t)&&(!s||(s==='current'?RV.isInService(v):v.status===s))&&(!z||cls(v.len)===z)&&(!a||v.ais)&&(!rb||v.rebuilt_year)&&RV.matchesAutonomyToggle(v,tog)&&RV.matchesVehicleClass(v,vc)).sort(cmp);
+  const showPlat=!siteId && !!(q||(tog&&tog!=='all')||vc);
   const pr=showPlat?L.filter(p=>(!q||phay(p).some(x=>x.includes(q)))&&RV.matchesAutonomyToggle(p,tog)&&RV.matchesVehicleClass(p,vc)):[];
   const tb=$('rows');tb.replaceChildren();
   r.slice(0,600).forEach(v=>{
