@@ -190,13 +190,18 @@ div#map.mp-map{position:absolute;inset:0;width:auto;height:auto;max-height:none;
 }
 #mp-plat-credit{color:var(--bs-secondary-color)}
 .mp-datasets-launch{margin:.25rem 0 .35rem}
-.mp-dataset-panel{margin:.35rem 0 .5rem;max-height:min(22rem,50vh);overflow:auto;overscroll-behavior:contain}
+/* The dataset panel sits inside Layers. Layers is shorter than a 22rem or 50vh
+   cap, so a taller panel clips its footer. JS sets max-height from the Layers
+   card. The checkbox list scrolls, and Clear/Close stay in the footer. */
+.mp-dataset-panel{display:flex;flex-direction:column;margin:.35rem 0 .5rem;max-height:min(22rem,50vh);overflow:hidden;overscroll-behavior:contain}
+.mp-dataset-body{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+.mp-dataset-foot{flex:0 0 auto;position:sticky;bottom:0;z-index:1;margin-top:.35rem;padding-top:.35rem;background:var(--bs-body-bg);border-top:1px solid var(--bs-border-color)}
 .mp-dataset-panel .form-check{min-height:1.5rem}
 .mp-dataset-chips,.mp-dataset-status{margin-top:.25rem}
 .mp-ds-chip{margin:.1rem}
 .mp-dataset-panel :focus-visible,.mp-dataset-chips :focus-visible,.mp-dataset-status :focus-visible,#mp-datasets:focus-visible{outline:2px solid var(--rv-brand);outline-offset:2px}
 @media (max-width:767.98px){
-  .mp-dataset-panel .form-check,.mp-datasets-launch .btn,.mp-dataset-status .btn,.mp-dataset-chips .btn{min-height:44px}
+  .mp-dataset-panel .form-check,.mp-datasets-launch .btn,.mp-dataset-status .btn,.mp-dataset-chips .btn,.mp-dataset-foot .btn{min-height:44px}
   .mp-dataset-panel{max-height:40vh}
 }
 #mp-plat-credit .mp-plat-stale{color:var(--bs-body-color);font-weight:600}

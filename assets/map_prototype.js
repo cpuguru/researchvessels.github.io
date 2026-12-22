@@ -4264,8 +4264,8 @@
     const device=sel?sel.device:DS.device;
     return !!((archive&&archive.length)||(device&&device.length));
   }
-  /* A rejected dataset link stays blocked on the map until Apply. The open chooser
-     can still count a repair draft against the loaded year records. */
+  /* A rejected dataset link stays blocked on the map until a checkbox change or Clear.
+     The open chooser can still count the current selection against the loaded year records. */
   function draftLinkBlocked(){
     return !!(DS.blocked&&!(DS.chooser&&DS.kind==='bad-ds'));
   }
@@ -4515,17 +4515,46 @@
       const focusId=active&&panel.contains(active)?active.id:'';
       const more=panel.querySelector('details');
       const moreOpen=!!(more&&more.open);
-      const scroll=panel.scrollTop;
-      DS.api.renderChooser(panel,{draft:DS.draft||{archive:DS.archive.slice(),device:DS.device.slice()},counts:facetCounts(),previewText:previewText()}, {
-        onDraft:()=>{DS.draft=DS.api.readDraft(panel);paintDatasetUi()},
-        onApply:()=>applyDraft(),
-        onCancel:()=>closeChooser(true),
+      const body=panel.querySelector('.mp-dataset-body');
+      const scroll=body?body.scrollTop:panel.scrollTop;
+      const layers=$('mp-layers');
+      const layersScroll=layers?layers.scrollTop:0;
+      DS.api.renderChooser(panel,{draft:DS.draft||{archive:DS.archive.slice(),device:DS.device.slice()},counts:facetCounts(),previewText:previewText(),clearable:datasetActive()||!!DS.blocked}, {
+        onChange:()=>applySelection(),
+        onClose:()=>closeChooser(true),
         onClear:()=>clearDatasets({history:'push',stay:true})
       });
       if(moreOpen){const next=panel.querySelector('details');if(next)next.open=true}
-      panel.scrollTop=scroll;
+      fitDatasetPanel();
+      const nextBody=panel.querySelector('.mp-dataset-body');
+      if(nextBody)nextBody.scrollTop=scroll;
+      else panel.scrollTop=scroll;
+      if(layers)layers.scrollTop=layersScroll;
       if(focusId){const again=document.getElementById(focusId);if(again)again.focus()}
-    }
+    }else fitDatasetPanel();
+  }
+  function fitDatasetPanel(){
+    const panel=$('mp-dataset-panel');
+    const layers=$('mp-layers');
+    if(!panel)return;
+    if(panel.hidden||!DS.chooser){panel.style.maxHeight='';return}
+    if(!layers||layers.clientHeight<48)return;
+    const head=layers.querySelector('.mp-pop-head');
+    const headH=head?Math.ceil(head.getBoundingClientRect().height):0;
+    const cap=Math.max(72,layers.clientHeight-headH-8);
+    panel.style.maxHeight=cap+'px';
+  }
+  function revealDatasetPanel(){
+    const panel=$('mp-dataset-panel');
+    const layers=$('mp-layers');
+    if(!panel||panel.hidden||!layers)return;
+    fitDatasetPanel();
+    const head=layers.querySelector('.mp-pop-head');
+    const headH=head?Math.ceil(head.getBoundingClientRect().height):0;
+    const lr=layers.getBoundingClientRect();
+    const pr=panel.getBoundingClientRect();
+    if(pr.bottom>lr.bottom+1)layers.scrollTop+=Math.ceil(pr.bottom-lr.bottom);
+    if(pr.top<lr.top+headH-1)layers.scrollTop-=Math.ceil((lr.top+headH)-pr.top);
   }
   function scopeStats(sel){
     const recs=boxScopeRecs();
@@ -4690,7 +4719,7 @@
         applyDatasetViews();
       }
       const panel=$('mp-dataset-panel');
-      if(panel){panel.hidden=false;const first=panel.querySelector('input,button');if(first)first.focus()}
+      if(panel){panel.hidden=false;revealDatasetPanel();const first=panel.querySelector('input,button');if(first)first.focus();revealDatasetPanel()}
     }).catch(()=>{
       if(gen!==DS.openGen)return;
       paintDatasetUi();
@@ -4706,17 +4735,17 @@
     paintDatasetUi();
     if(focusLaunch&&launch&&!launch.hidden)launch.focus();
   }
-  function applyDraft(){
+  function applySelection(){
     const panel=$('mp-dataset-panel');
     const draft=DS.api&&panel?DS.api.readDraft(panel):(DS.draft||{archive:[],device:[]});
     const same=draft.archive.join(',')===DS.archive.join(',')&&draft.device.join(',')===DS.device.join(',');
     const wasBlocked=DS.blocked;
     DS.archive=draft.archive.slice();
     DS.device=draft.device.slice();
+    DS.draft={archive:DS.archive.slice(),device:DS.device.slice()};
     DS.blocked=false;DS.kind='';
-    closeChooser(true);
     applyDatasetViews();
-    if(!same||wasBlocked)commitQuery({history:'push',writeDs:true});
+    if(!same||wasBlocked)commitQuery({history:'replace',writeDs:true});
   }
   function removeDatasetCode(group,code){
     if(group==='archive')DS.archive=DS.archive.filter(x=>x!==code);
@@ -4942,6 +4971,7 @@
     if(!btn.getAttribute('aria-controls'))btn.setAttribute('aria-controls','mp-layers-body');
     setMin(min,open,'layers panel');
     if(open)applyLegend(false,false);
+    if(open)revealDatasetPanel();
     if(!moveFocus)return;
     /* On a phone the caret is not shown, so the Layers button keeps focus. */
     if(narrow){btn.focus();return}
@@ -5007,6 +5037,7 @@
       frame.style.height=Math.max(420,Math.round(window.innerHeight-docTop))+'px';
     }
     if(S.map){try{S.map.resize()}catch(err){}}
+    fitDatasetPanel();
   }
   function syncMapChrome(){syncDisclosures();fitFrame()}
   async function boot(){
