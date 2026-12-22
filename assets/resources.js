@@ -117,10 +117,7 @@
   const listingWord=n=>n===1?'listing':'listings';
   const summaryText=(counts,q,checked)=>{
     const total=counts.total,active=counts.active,archived=counts.archived;
-    if(q){
-      if(!total)return 'No listings match this filter. Clear the filter to see all listings.';
-      return total+' matching '+listingWord(total)+': '+active+' active and '+archived+' archived.';
-    }
+    if(q)return total+' matching '+listingWord(total)+': '+active+' active and '+archived+' archived.';
     let text=total+' searchable '+listingWord(total)+': '+active+' active and '+archived+' archived.';
     if(checked)text+=' Each link was checked live; the check date is shown under each link (main review '+checked+').';
     return text;
@@ -152,6 +149,12 @@
         empty.textContent=none?'No listings match this filter. Clear the filter to see all listings.':'';
       }
       if(clearBtn)clearBtn.hidden=!q;
+      ['research-links','other-sites'].forEach(id=>{
+        const sec=document.getElementById(id);
+        if(!sec)return;
+        const any=[...sec.querySelectorAll('.rv-res-group')].some(g=>!g.hidden);
+        sec.hidden=!!q&&!any;
+      });
     };
     input.addEventListener('input',apply);
     if(clearBtn)clearBtn.addEventListener('click',()=>{input.value='';apply();input.focus()});

@@ -63,6 +63,8 @@ const filterTo=async q=>ev(`(()=>{
     emptyText:document.getElementById('res-filter-empty')?.textContent||'',
     clearHidden:document.getElementById('res-filter-clear')?.hidden,
     visible:vis('.rv-res-group .rv-res-item').map(li=>({href:li.querySelector('a')?.getAttribute('href')||'',text:(li.textContent||'').trim().slice(0,80)})),
+    researchHidden:document.getElementById('research-links')?.hidden,
+    otherHidden:document.getElementById('other-sites')?.hidden,
     downloadsVisible:vis('#res-downloads .rv-res-item').length,
     downloadsTotal:document.querySelectorAll('#res-downloads .rv-res-item').length
   };
@@ -79,8 +81,9 @@ ok('zero-results filter shows an accessible empty state and leaves downloads vis
   &&none.emptyHidden===false
   &&/No listings match this filter/.test(none.emptyText)
   &&/Clear the filter/.test(none.emptyText)
-  &&/No listings match this filter/.test(none.checked)
+  &&/0 matching listings: 0 active and 0 archived/.test(none.checked)
   &&none.clearHidden===false
+  &&none.researchHidden===true&&none.otherHidden===true
   &&none.downloadsVisible===none.downloadsTotal&&none.downloadsTotal>0,
   none);
 const cleared=await ev(`(()=>{
@@ -89,11 +92,14 @@ const cleared=await ev(`(()=>{
     q:document.getElementById('res-filter')?.value||'',
     checked:document.getElementById('res-checked')?.textContent||'',
     emptyHidden:document.getElementById('res-filter-empty')?.hidden,
+    researchHidden:document.getElementById('research-links')?.hidden,
+    otherHidden:document.getElementById('other-sites')?.hidden,
     visible:[...document.querySelectorAll('.rv-res-group .rv-res-item')].filter(li=>!li.hidden&&!li.closest('[hidden]')).length
   };
 })()`);
 ok('clearing the filter restores every searchable listing',
   cleared&&cleared.q===''&&cleared.visible===167&&cleared.emptyHidden===true
+  &&cleared.researchHidden===false&&cleared.otherHidden===false
   &&/^167 searchable listings: 153 active and 14 archived\./.test(cleared.checked),
   cleared);
 const lr=await fetch(BASE+'data/link_retry.json');
