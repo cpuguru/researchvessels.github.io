@@ -24,7 +24,7 @@ const globeJs=read('assets/globe-anim.js');
 const app=read('assets/app.js');
 const gen=read('tools/build_home.py');
 
-ok('home asks which research vessels were there',/Which research vessels were there, and what data did they collect\?/.test(index)&&!/Which research ships were there, and what data did they collect\?/.test(index));
+ok('home asks where research ships went and what they studied',/Research ships of the world: where they went and what they studied/.test(index)&&!/Which research vessels were there, and what data did they collect\?/.test(index));
 ok('home bakes registry counts as real text',
   /id="stat-vessels"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
   &&/id="stat-platforms"[\s\S]*<div class="rv-stat">[\d,]+<\/div>/.test(index)
@@ -85,26 +85,32 @@ ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
 const tasksAt=index.indexOf('id="home-tasks"');
 const globeAt=index.indexOf('id="home-anim"');
 const taskHtml=tasksAt>=0&&globeAt>tasksAt?index.slice(tasksAt,globeAt):'';
-ok('home task links for vessels, the map, schedules, and data precede the globe',
+ok('home task links for the ship map, ships, schedules, and data precede the globe',
   tasksAt>0&&globeAt>tasksAt
-  &&/href="map.html"[\s\S]*Draw an area on the map/.test(taskHtml)
-  &&/href="vessels.html"[\s\S]*Browse vessels/.test(taskHtml)
-  &&/href="schedule.html"[\s\S]*Search cruise schedules/.test(taskHtml)
+  &&/href="map.html"[\s\S]*Explore the ship map/.test(taskHtml)
+  &&/href="vessels.html"[\s\S]*Find a ship/.test(taskHtml)
+  &&/href="schedule.html"[\s\S]*Schedules/.test(taskHtml)
+  &&/href="uncrewed.html"[\s\S]*Uncrewed platforms/.test(taskHtml)
   &&/href="data.html"[\s\S]*Data downloads/.test(taskHtml)
   &&/class="col-12 col-lg-5 order-1"/.test(index)
-  &&/class="col-12 col-lg-7 order-2"/.test(index)
-  &&index.indexOf('class="col-12 col-lg-5 order-1"')<index.indexOf('class="col-12 col-lg-7 order-2"'));
-ok('operator card offers the email and PDF route and marks the API as planned',(()=>{
-  const card=index.match(/Ship operators[\s\S]*?Fillable PDF form<\/a>/);
+  &&/class="col-12 col-lg-7 order-3 order-lg-2"/.test(index)
+  &&index.indexOf('class="col-12 col-lg-5 order-1"')<index.indexOf('class="col-12 col-lg-7 order-3 order-lg-2"'));
+ok('audience cards sit above the globe on phones and below it on large screens',
+  /class="col-12 order-2 order-lg-3"/.test(index)
+  &&index.indexOf('class="col-12 col-lg-7 order-3 order-lg-2"')<index.indexOf('class="col-12 order-2 order-lg-3"')
+  &&index.indexOf('Start with what you need')>index.indexOf('id="home-anim"')
+  &&/<section class="mb-5" id="home-events-sec"/.test(index)
+  &&/<h2 class="h3 mb-3">What's in the registry today<\/h2>/.test(index));
+ok('operator card offers the email and PDF route without an account',(()=>{
+  const card=index.match(/Ship operators[\s\S]*?Send a correction<\/a>/);
   const text=card?card[0]:'';
-  return /Correct a vessel record/.test(text)
+  return /Correct a ship's record/.test(text)
     &&/mailto:ships@oceandata.org/.test(text)
     &&/href="operators.html#specform-op-body"/.test(text)
-    &&/fillable PDF ship specification form/.test(text)
-    &&/Online submission is not open yet/.test(text)
-    &&/href="operators.html#embed-instructions"/.test(text)
-    &&/href="data.html"/.test(text)
-    &&/A private operator API is planned/.test(text)
+    &&/fillable PDF form/.test(text)
+    &&/You do not need an account/.test(text)
+    &&/Every change is reviewed before it is published/.test(text)
+    &&/href="operators.html">Send a correction/.test(text)
     &&!/Update once, use everywhere/.test(index)
     &&!/Get it back as an API/.test(index)
     &&!/JSON feed/.test(index)

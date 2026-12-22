@@ -162,7 +162,7 @@ ok('About data credits note data/cruise_index.json next to Marine Cadastre with 
   &&about.includes(method)
   &&about.includes('AIS data: U.S. Bureau of Ocean Energy Management and NOAA Office for Coastal Management,'));
 ok('about page describes cruise tracks on by default and AIS day lines omitted when an R2R track exists',
-  about.includes('The Where were ships? map shows cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set when it opens.')
+  about.includes('The Ship map shows cruise tracks (R2R / NCEI) and the 2021-2025 worldwide AIS set when it opens.')
   &&about.includes('A ship with an R2R track in the selected year is drawn from that track, and its AIS day lines are not drawn on top.')
   &&about.includes('Uncrewed deployments and the month window tools stay hidden for now.')
   &&!about.includes('Imported R2R / NCEI cruise tracks stay on the map but are hidden for now'));
