@@ -137,6 +137,29 @@ def code_files(paths: list[str]) -> str:
     return ", ".join(f"<code>{esc(p)}</code>" for p in paths)
 
 
+def compiled_html(row: dict) -> str:
+    """Cruise track rows keep the date span visible and collapse per-file timestamps."""
+    text = esc(row.get("compiled") or "")
+    if row.get("id") != "tracks":
+        return text
+    items = list(row.get("compiled_files") or [])
+    if not items:
+        return text
+    n = len(items)
+    listing = "; ".join(esc(name) + " " + esc(day) for name, day in items)
+    return (
+        text
+        + ' <details class="mt-2">'
+        + "<summary>"
+        + esc("Show all " + str(n) + " cruise track file dates")
+        + "</summary>"
+        + '<p class="mb-0 mt-2">'
+        + listing
+        + "</p>"
+        + "</details>"
+    )
+
+
 def files_html(row: dict) -> str:
     """Cruise track rows keep the index visible and collapse the per-ship file list."""
     paths = list(row.get("files") or [])
@@ -306,12 +329,21 @@ def collect(root: Path) -> list[dict]:
         vid + " (" + fold_dashes(str((tracks.get(vid) or {}).get("label") or "")) + ")"
         for vid in tracks
     )
+    track_days = sorted({day for day in track_gen.values() if day})
+    if not track_days:
+        track_span = "unset"
+    elif track_days[0] == track_days[-1]:
+        track_span = track_days[0]
+    else:
+        track_span = track_days[0] + " to " + track_days[-1]
     track_compiled = (
         "track_index.json generated "
         + (iso_day(track_index.get("generated")) or "unset")
-        + ". Per-file generated: "
-        + "; ".join(name + " " + day for name, day in sorted(track_gen.items()))
+        + ". Per-file generated dates: "
+        + track_span
+        + "."
     )
+    track_compiled_files = sorted(track_gen.items())
 
     rows = [
         {
@@ -471,6 +503,7 @@ def collect(root: Path) -> list[dict]:
             ).strip(),
             "date_range": okeanos_range,
             "compiled": track_compiled,
+            "compiled_files": track_compiled_files,
             "compiled_iso": iso_day(track_index.get("generated")),
         },
         {
@@ -547,7 +580,7 @@ def row_html(row: dict) -> str:
 <dl class="row mb-0">
 <dt class="col-sm-3">Covers</dt><dd class="col-sm-9">{row['covers']}</dd>
 <dt class="col-sm-3">Date range</dt><dd class="col-sm-9">{esc(row['date_range'])}</dd>
-<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">{esc(row['compiled'])}</dd>
+<dt class="col-sm-3">Last compiled</dt><dd class="col-sm-9">{compiled_html(row)}</dd>
 <dt class="col-sm-3">Files</dt><dd class="col-sm-9">{files_html(row)}</dd>
 {page}
 </dl>
@@ -741,8 +774,31 @@ def self_test() -> int:
         + str(n_tracks)
         + " cruise track files</summary>"
         in html
-        and html.count("<details") == 1
+        and html.count("<details") == 2
         and all(("<code>" + esc(p) + "</code>") in html for p in track_files),
+    )
+    compiled_files = list(by_id["tracks"].get("compiled_files") or [])
+    compiled_markup = compiled_html(by_id["tracks"])
+    check_case(
+        "cruise track compiled dates collapse in a closed details toggle",
+        n_tracks > 0
+        and len(compiled_files) == n_tracks
+        and "<details" in compiled_markup
+        and " open" not in compiled_markup
+        and ("Show all " + str(n_tracks) + " cruise track file dates") in compiled_markup
+        and all((esc(name) + " " + esc(day)) in compiled_markup for name, day in compiled_files)
+        and "Per-file generated dates:" in compiled_markup
+        and "tracks_MV-" not in (by_id["tracks"].get("compiled") or "")
+        and "onclick" not in compiled_markup.lower()
+        and "innerHTML" not in compiled_markup,
+    )
+    check_case(
+        "page keeps the collapsed cruise track compiled dates",
+        '<details class="mt-2"><summary>Show all '
+        + str(n_tracks)
+        + " cruise track file dates</summary>"
+        in html
+        and all((esc(name) + " " + esc(day)) in html for name, day in compiled_files),
     )
     n_match = comma(len((load_json(ROOT / "data" / "cruise_index.json").get("cruises") or [])))
     n_feat = comma(len((load_json(ROOT / "data" / "cruise_lines.json").get("features") or [])))

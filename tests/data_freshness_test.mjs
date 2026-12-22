@@ -120,6 +120,26 @@ ok('cruise track files sit in a closed native details toggle',
   &&!/innerHTML/.test(html),
   {disk:diskTrackFiles.length,listed:listedTrackFiles.length});
 
+const tracksBlock=(html.match(/id="tracks"[\s\S]*?<\/section>/)||[''])[0];
+const compiledDd=(tracksBlock.match(/Last compiled<\/dt><dd class="col-sm-9">([\s\S]*?)<\/dd>/)||['',''])[1];
+const compiledInline=compiledDd.replace(/<details[\s\S]*?<\/details>/,'');
+ok('cruise track compiled dates sit in a closed native details toggle',
+  diskTrackFiles.length>0
+  &&html.includes('<details class="mt-2"><summary>Show all '+diskTrackFiles.length+' cruise track file dates</summary>')
+  &&(html.match(/<details\b/g)||[]).length===2
+  &&!/<details\b[^>]*\sopen\b/.test(html)
+  &&/Per-file generated dates:/.test(compiledInline)
+  &&!/tracks_MV-/.test(compiledInline)
+  &&diskTrackFiles.every(n=>compiledDd.includes(n+' '))
+  &&diskTrackFiles.every(n=>{
+    const head=readFileSync(root+'data/'+n,'utf8').slice(0,4000);
+    const m=head.match(/"generated"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
+    return m&&compiledDd.includes(n+' '+m[1]);
+  })
+  &&!/\son[a-z]+\s*=/i.test(html)
+  &&!/innerHTML/.test(html),
+  {inline:compiledInline.slice(0,180),files:diskTrackFiles.length});
+
 const idx=JSON.parse(readFileSync(root+'data/cruise_index.json','utf8'));
 ok('matched cruises use the index generated date and period',
   html.includes(idx.meta.generated)&&html.includes(idx.meta.period.start)&&html.includes(idx.meta.period.end));
