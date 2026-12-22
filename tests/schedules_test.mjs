@@ -164,7 +164,7 @@ ok('index has a vans map so van deep links do not load shards for years',
   index.vans&&index.vans['r-5']&&Array.isArray(index.vans['r-5'].years)&&index.vans['r-5'].name
   &&index.counts.vans===Object.keys(index.vans).length);
 ok('sitemap lists schedule.html',readFileSync(root+'sitemap.xml','utf8').includes('https://researchvessels.org/schedule.html'));
-ok('nav lists Schedules after Map/Tracks and Cruise schedules under For scientists',/\[.map\.html.,.Map\/Tracks.\],\s*\[.schedule\.html.,.Schedules.\]/.test(readFileSync(root+'assets/app.js','utf8'))&&/ship-time\.html','Get ship time'\],\['schedule\.html','Cruise schedules'/.test(readFileSync(root+'assets/app.js','utf8'))&&!/vans\.html','Lab vans'\],\['schedule\.html'/.test(readFileSync(root+'assets/app.js','utf8')));
+ok('nav lists Schedules after Ship map and Cruise schedules under For scientists',/\[.map\.html.,.Ship map.\],\s*\[.schedule\.html.,.Schedules.\]/.test(readFileSync(root+'assets/app.js','utf8'))&&/ship-time\.html','Get ship time'\],\['schedule\.html','Cruise schedules'/.test(readFileSync(root+'assets/app.js','utf8'))&&!/vans\.html','Lab vans'\],\['schedule\.html'/.test(readFileSync(root+'assets/app.js','utf8')));
 ok('DATA_LICENSE does not call the R2R schedule ingest CC0',/Do not treat this ingest as CC0/.test(readFileSync(root+'DATA_LICENSE.md','utf8')));
 ok('vans.html links to the van tab and does not say calendar',/schedule\.html\?kind=van/.test(readFileSync(root+'vans.html','utf8'))&&!/calendar/i.test(readFileSync(root+'vans.html','utf8')));
 ok('vessel.html renders a Schedule section with RV.h and kind=ship',/id="rv-schedule"/.test(readFileSync(root+'vessel.html','utf8'))&&/renderSchedule/.test(readFileSync(root+'vessel.html','utf8'))

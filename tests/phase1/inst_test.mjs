@@ -142,12 +142,12 @@ for(const [vid,name,draftRe] of [
 await nav('vessel.html?id=MV-0423',7000);
 ok('existing Hugh R. Sharp record unchanged',(await ev(`document.querySelector('h1')?.textContent`))==='Hugh R. Sharp'&&errors.length===0);
 
-// home page Browse platforms button; sitemap lists platforms
+// home page Platforms stays in the Ships menu; sitemap lists platforms
 await nav('index.html',6000);
-const home=await ev(`({btns:[...document.querySelectorAll('a[href="platforms.html"]')].map(a=>a.textContent.trim()),banner:[...document.querySelectorAll('[role="note"]')].map(n=>({t:n.textContent.trim(),href:(n.querySelector('a')||{}).getAttribute?.('href')||null}))[0]})`);
-ok('home page has a Browse platforms button',home.btns.includes('Browse platforms'),home);
+const home=await ev(`({btns:[...document.querySelectorAll('#navShipsMenu a[href="platforms.html"]')].map(a=>a.textContent.trim()),banner:[...document.querySelectorAll('[role="note"]')].map(n=>({t:n.textContent.trim(),href:(n.querySelector('a')||{}).getAttribute?.('href')||null}))[0]})`);
+ok('home page keeps Platforms in the Ships menu',home.btns.includes('Platforms'),home);
 ok('home banner is a Beta note with a same-tab operators form link',
-  home.banner&&/^Beta\./.test(home.banner.t)&&!/Prototype|mockups|Sailwx/.test(home.banner.t)&&home.banner.href==='operators.html#specform-op-body',home.banner);
+  home.banner&&/^Beta:/.test(home.banner.t)&&!/Prototype|mockups|Sailwx/.test(home.banner.t)&&home.banner.href==='operators.html#specform-op-body',home.banner);
 const sm=await (await fetch(BASE+'sitemap.xml')).text();
 ok('sitemap includes platforms.html, every platform id, institution.html and every institution id, plus the three UD vessels',
   sm.includes('/platforms.html')&&IDS.every(id=>sm.includes('platform.html?id='+id+'<'))&&sm.includes('/institutions.html<')&&INST.every(i=>sm.includes('institution.html?id='+i.institution_id+'<'))&&['MV-1177','MV-1178','MV-1179'].every(id=>sm.includes('/vessels/'+id+'.html')));
@@ -156,7 +156,7 @@ ok('sitemap includes platforms.html, every platform id, institution.html and eve
 for(const pg of ['index.html','vessels.html','about.html','map.html','fleet.html','operators.html','resources.html','equipment-search.html','vessel.html?id=MV-0423']){
   await nav(pg,pg.startsWith('index')||pg.startsWith('map')||pg.startsWith('vessel.html')?6000:2500);
   const n=await ev(`[...document.querySelectorAll('#mainNav .nav-link, #mainNav a.dropdown-item')].map(a=>a.textContent.trim()+'|'+(a.getAttribute('href')||''))`);
-  ok('nav on '+pg,Array.isArray(n)&&n[0]==='Home|index.html'&&n.includes('Home|index.html')&&n.includes('Ships|')&&n.includes('Map/Tracks|map.html')&&n.includes('Schedules|schedule.html')&&n.includes('Cruise schedules|schedule.html')&&n.includes('For scientists|')&&n.includes('For technicians|')&&n.includes('For operators|')&&n.includes('Operator portal|operators.html')&&n.includes('Submit or correct a vessel|operators.html#update-h')&&n.includes('Uncrewed Vehicle Condition Form|vehicle_condition_form.html')&&n.includes('About|')&&n.includes('About|about.html')&&n.includes('How to use this site|guide.html')&&n.includes('Vessels|vessels.html')&&n.includes('Fleet|fleet.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&!n.includes('Manufacturers|manufacturers.html')&&n.includes('Equipment search|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.includes('Lab vans|vans.html')&&n.includes('Get ship time|ship-time.html')&&n.includes('FAQ|faq.html')&&n.includes('Resources|resources.html')&&n.includes('Data freshness|data-freshness.html')&&n.length===32,{n:n.length,items:n,errors:errors.slice(0,2)});
+  ok('nav on '+pg,Array.isArray(n)&&n[0]==='Home|index.html'&&n.includes('Home|index.html')&&n.includes('Ships|')&&n.includes('Ship map|map.html')&&n.includes('Start here|guide.html')&&n.includes('Schedules|schedule.html')&&n.includes('Cruise schedules|schedule.html')&&n.includes('For scientists|')&&n.includes('For technicians|')&&n.includes('For operators|')&&n.includes('Operator portal|operators.html')&&n.includes('Submit or correct a vessel|operators.html#update-h')&&n.includes('Uncrewed Vehicle Condition Form|vehicle_condition_form.html')&&n.includes('About|')&&n.includes('About|about.html')&&!n.includes('How to use this site|guide.html')&&n.includes('Vessels|vessels.html')&&n.includes('Fleet|fleet.html')&&n.includes('Platforms|platforms.html')&&n.includes('Uncrewed|uncrewed.html')&&n.includes('Institutions|institutions.html')&&!n.includes('Manufacturers|manufacturers.html')&&n.includes('Equipment search|equipment-search.html')&&n.includes('Manuals|manuals.html')&&n.includes('Data standards|data-standards.html')&&n.includes('Lab vans|vans.html')&&n.includes('Get ship time|ship-time.html')&&n.includes('FAQ|faq.html')&&n.includes('Resources|resources.html')&&n.includes('Data freshness|data-freshness.html')&&n.length===32,{n:n.length,items:n,errors:errors.slice(0,2)});
 }
 // click through nav
 await nav('about.html',2500);

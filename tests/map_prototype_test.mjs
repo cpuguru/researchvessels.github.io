@@ -237,7 +237,7 @@ ok('stated newest position date equals the max date in the rebuilt JSON',
 const ld=await ev(`(()=>{try{const j=JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);return j['@graph'].map(x=>x['@type']+':'+(x.numberOfItems||''))}catch(e){return 'ERR '+e}})()`);
 ok('JSON-LD parses (WebPage, Dataset, ItemList)',Array.isArray(ld)&&ld.length===3,ld);
 ok('nav: Home first',await ev(`document.querySelector('#mainNav .nav-link').textContent.trim()==='Home'`));
-ok('nav: Map/Tracks is the current page',await ev(`(()=>{const a=document.querySelector('#mainNav a[href="map.html"]');return !!a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&a.textContent.trim()==='Map/Tracks'})()`));
+ok('nav: Ship map is the current page',await ev(`(()=>{const a=document.querySelector('#mainNav a[href="map.html"]');return !!a&&a.classList.contains('active')&&a.getAttribute('aria-current')==='page'&&a.textContent.trim()==='Ship map'})()`));
 ok('theme toggle present',await ev(`!!document.getElementById('rvTheme')`));
 ok('no em or en dash in rendered text',await ev(`!/[\\u2013\\u2014]/.test(document.body.innerText)`));
 const counts=await ev(`(()=>{const m=${P}.S.map;return {cl:m.queryRenderedFeatures({layers:['cl']}).length,pt:m.queryRenderedFeatures({layers:['pt']}).length,z:m.getZoom()}})()`);
@@ -1719,7 +1719,7 @@ ok('map_prototype.html redirects to /map.html and keeps the query string and has
 await nav('map_classic.html',2500);
 const classicView=await ev(`({h1:(document.querySelector('h1')||{}).textContent||'',trk:!!document.getElementById('trk-on'),robots:(document.querySelector('meta[name="robots"]')||{}).content||'',canon:(document.querySelector('link[rel="canonical"]')||{}).getAttribute('href')||''})`);
 ok('map_classic.html loads the previous map and is noindex',
-  classicView&&/Where were ships/.test(classicView.h1)&&classicView.trk===true&&classicView.robots==='noindex'&&classicView.canon==='https://researchvessels.org/map.html',classicView);
+  classicView&&/Ship map \(previous version\)/.test(classicView.h1)&&classicView.trk===true&&classicView.robots==='noindex'&&classicView.canon==='https://researchvessels.org/map.html',classicView);
 /* Shared year and box: pushState for year steps and for applying or clearing a box, popstate restores both, and typed precision survives the URL. */
 await viewport(1366,900,false);
 await nav('map.html',800);

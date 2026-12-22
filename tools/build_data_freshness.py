@@ -484,7 +484,7 @@ def collect(root: Path) -> list[dict]:
             "id": "matched",
             "title": "Matched cruises",
             "page": "map.html",
-            "page_label": "Map/Tracks",
+            "page_label": "Ship map",
             "files": ["data/cruise_index.json", "data/cruise_lines.json"],
             "covers": (
                 esc(ci_method)
@@ -505,7 +505,7 @@ def collect(root: Path) -> list[dict]:
             "id": "tracks",
             "title": "Cruise tracks",
             "page": "map.html",
-            "page_label": "Map/Tracks",
+            "page_label": "Ship map",
             "files": ["data/track_index.json"]
             + [f"data/{name}" for name in sorted(track_gen)],
             "covers": (
@@ -522,7 +522,7 @@ def collect(root: Path) -> list[dict]:
             "id": "ais",
             "title": "US-waters AIS",
             "page": "map.html",
-            "page_label": "Map/Tracks",
+            "page_label": "Ship map",
             "files": ["data/ais/index.json", "data/ais/all_years.json"],
             "covers": (
                 esc(fold_dashes(str(ais_index.get("source") or "")))
@@ -551,7 +551,7 @@ def collect(root: Path) -> list[dict]:
             "id": "ais_tracks",
             "title": WORLDWIDE_AIS_NAME,
             "page": "map.html",
-            "page_label": "Map/Tracks",
+            "page_label": "Ship map",
             "files": ["data/ais_tracks/manifest.json", "data/ais_tracks/README.md"],
             "covers": (
                 "Simplified vessel tracks in data/ais_tracks/. Source field: AIS position data. "

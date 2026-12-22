@@ -25,8 +25,10 @@ ok('external links that set target=_blank also set rel=noopener',(()=>{
   const bad=tags.filter(t=>/target="_blank"/.test(t)&&!/\brel="noopener"/.test(t));
   return bad.length===0;
 })());
-ok('about menu lists How to use this site immediately after About',
-  /\['about\.html','About'\],\['guide\.html','How to use this site'\]/.test(app));
+ok('Start here sits immediately after Home in the top nav',
+  /\['index\.html','Home'\],\s*\['guide\.html','Start here'\]/.test(app)
+  &&/\['about\.html','About'\],\['resources\.html','Resources'\]/.test(app)
+  &&!/\['guide\.html','How to use this site'\]/.test(app));
 ok('Home stays first in the top nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 ok('sitemap lists guide.html',sm.includes('https://researchvessels.org/guide.html'));
 ok('page has on-this-page landmarks for each top-level section',
@@ -105,9 +107,9 @@ ok('technicians section has an OceanBytes card with same-tab sister-site links',
   &&!/href="https:\/\/oceanbytes\.org\/[^"]*"[^>]*>[^<]*<span class="visually-hidden/.test(html));
 const mapSec=html.slice(html.indexOf('id="map"'),html.indexOf('id="schedules"'));
 ok('map section describes the Ship map, fleet filter, layers, playback, and deep links',
-  mapSec.includes('The page is the')
+  mapSec.includes('The menu item and the page are both called <a href="map.html">Ship map</a>.')
   &&mapSec.includes('>Ship map<')
-  &&mapSec.includes('The previous map is still titled Where were ships?')
+  &&mapSec.includes('The older map is titled Ship map (previous version).')
   &&mapSec.includes('2026 is the default')
   &&mapSec.includes('All years remains an option')
   &&mapSec.includes('Enter Lat/Lon opens the same form')
@@ -191,7 +193,9 @@ ok('map section documents the Ship map Datasets filter for Archive and Data type
   &&!mapSec.includes('Activity choices work together'));
 ok('map section leads with plain-language steps and keeps the technical reference in a details block',
   mapSec.includes('See where research ships have been, and find the cruises that crossed a place you care about.')
-  &&mapSec.includes('The map shows past voyages. It is not live tracking. In the menu it is called Map/Tracks.')
+  &&mapSec.includes('The map shows past voyages. It is not live tracking. The menu item and the page are both called <a href="map.html">Ship map</a>. The older map is titled Ship map (previous version).')
+  &&html.includes('This guide has its own place in the menu, called Start here.')
+  &&html.includes('href="#map">Ship map</a>')
   &&mapSec.includes('<h3 class="h5">Find one ship</h3>')
   &&mapSec.includes('<h3 class="h5">Find cruises in an area</h3>')
   &&mapSec.includes('map.html?year=2024&amp;box=-76,36,-69,42')

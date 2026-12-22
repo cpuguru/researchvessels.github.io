@@ -1979,6 +1979,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
  <div class="collapse navbar-collapse" id="mainNav"><ul class="navbar-nav ms-auto">
   <li class="nav-item"><a class="nav-link" href="/index.html">Home</a></li>
+  <li class="nav-item"><a class="nav-link" href="/guide.html">Start here</a></li>
   <li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle active" id="navShips" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="navShipsMenu">Ships</button><ul class="dropdown-menu dropdown-menu-dark" id="navShipsMenu" aria-labelledby="navShips">
    <li><a class="dropdown-item active" aria-current="page" href="/vessels.html">Vessels</a></li>
    <li><a class="dropdown-item" href="/fleet.html">Fleet</a></li>
@@ -1987,7 +1988,7 @@ def page_html(cat: Catalog, vid: str) -> str:
    <li><a class="dropdown-item" href="/institutions.html">Institutions</a></li>
    <li><a class="dropdown-item" href="/vans.html">Lab vans</a></li>
   </ul></li>
-  <li class="nav-item"><a class="nav-link" href="/map.html">Map/Tracks</a></li>
+  <li class="nav-item"><a class="nav-link" href="/map.html">Ship map</a></li>
   <li class="nav-item"><a class="nav-link" href="/schedule.html">Schedules</a></li>
   <li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" id="navScientists" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="navScientistsMenu">For scientists</button><ul class="dropdown-menu dropdown-menu-dark" id="navScientistsMenu" aria-labelledby="navScientists">
    <li><a class="dropdown-item" href="/ship-time.html">Get ship time</a></li>
@@ -2008,7 +2009,6 @@ def page_html(cat: Catalog, vid: str) -> str:
   </ul></li>
   <li class="nav-item dropdown"><button type="button" class="nav-link dropdown-toggle" id="navAbout" data-bs-toggle="dropdown" aria-expanded="false" aria-controls="navAboutMenu">About</button><ul class="dropdown-menu dropdown-menu-dark" id="navAboutMenu" aria-labelledby="navAbout">
    <li><a class="dropdown-item" href="/about.html">About</a></li>
-   <li><a class="dropdown-item" href="/guide.html">How to use this site</a></li>
    <li><a class="dropdown-item" href="/resources.html">Resources</a></li>
    <li><a class="dropdown-item" href="/data-standards.html">Data standards</a></li>
    <li><a class="dropdown-item" href="/faq.html">FAQ</a></li>
@@ -2245,8 +2245,10 @@ def self_test() -> int:
         "schedule section always present",
         'id="schedule"' in armstrong
         and "/schedule.html?kind=ship&amp;ship=MV-0690" in armstrong
-        and 'href="/map.html">Map/Tracks</a>' in armstrong
-        and armstrong.split("Map/Tracks", 1)[-1].split("For scientists", 1)[0].count('href="/schedule.html">Schedules</a>') == 1
+        and 'href="/map.html">Ship map</a>' in armstrong
+        and armstrong.count('href="/guide.html">Start here</a>') == 1
+        and 'href="/map.html">Map/Tracks</a>' not in armstrong
+        and armstrong.split('href="/map.html">Ship map</a>', 1)[-1].split("For scientists", 1)[0].count('href="/schedule.html">Schedules</a>') == 1
         and "Cruise schedules" in armstrong.split('id="navScientistsMenu"', 1)[-1].split("</ul>", 1)[0],
     )
     theme_i = armstrong.find('src="/assets/theme.js"')

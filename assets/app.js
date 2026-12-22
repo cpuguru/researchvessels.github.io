@@ -7,11 +7,12 @@
   const SCIENTISTS=[['ship-time.html','Get ship time'],['schedule.html','Cruise schedules'],['equipment-search.html','Equipment search'],['manuals.html','Manuals']];
   const TECHNICIANS=[['manuals.html','Manuals'],['equipment-search.html','Equipment search'],['data-standards.html','Data standards'],['vans.html','Lab vans'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
   const OPERATORS=[['operators.html','Operator portal'],['operators.html#update-h','Submit or correct a vessel'],['vehicle_condition_form.html','Uncrewed Vehicle Condition Form']];
-  const ABOUT=[['about.html','About'],['guide.html','How to use this site'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ'],['data-freshness.html','Data freshness']];
+  const ABOUT=[['about.html','About'],['resources.html','Resources'],['data-standards.html','Data standards'],['faq.html','FAQ'],['data-freshness.html','Data freshness']];
   const TOP=[
     ['index.html','Home'],
+    ['guide.html','Start here'],
     {id:'navShips',menu:'navShipsMenu',label:'Ships',items:SHIPS},
-    ['map.html','Map/Tracks'],
+    ['map.html','Ship map'],
     ['schedule.html','Schedules'],
     {id:'navScientists',menu:'navScientistsMenu',label:'For scientists',items:SCIENTISTS},
     {id:'navTechnicians',menu:'navTechniciansMenu',label:'For technicians',items:TECHNICIANS},
@@ -54,7 +55,7 @@
     ['ship-time.html','How to get ship time'],
     ['schedule.html','Schedules']
   ]);
-  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at eight. */
+  /* Theme menu: constant labels only, built with createElement (no innerHTML, no data). Lives beside the link list so nav tests that count .navbar-nav > .nav-item stay at nine. */
   const THEME_OPTS=Object.freeze([['light','Light'],['dark','Dark'],['auto','Auto']]);
   const themeNode=(tag,attrs)=>{
     const el=document.createElement(tag);
