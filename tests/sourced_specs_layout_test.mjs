@@ -10,10 +10,11 @@ const __OUT=process.env.RV_OUT||fileURLToPath(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
-const BEFORE_DT=3179;
+const BEFORE_DT=3173;
 // 3352 before 2026-12-11. Four per-value source links on MV-1419 cited only the dead C17 BHFM concept page. Those hrefs are gone. The values stay.
 // 3348 before 2026-12-15. Sixteen new timeline source links sit in this span: Belgica 5, Falkor (too) 3, Investigator 5, Nuyina 3.
-const BEFORE_SRC=3364;
+// 3364 before 2026-12-22. Six sourced rows left the Sharp and Daiber pages after the Stage A overlay corrections.
+const BEFORE_SRC=3358;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});
@@ -95,6 +96,30 @@ const mirai=specChunk(fs.readFileSync(path.join(dir,'MV-0201.html'),'utf8'));
 ok('international Mirai extra specs are grouped, not one dump',
   /data-spec-group="dimensions"/.test(mirai)&&/data-spec-group="tonnage"/.test(mirai)
   &&/data-spec-group="identity"/.test(mirai)&&/210\.0 m/.test(mirai)&&/Yokosuka/.test(mirai));
+
+const sharpHtml=fs.readFileSync(path.join(dir,'MV-0423.html'),'utf8');
+const sharp=specChunk(sharpHtml);
+ok('Hugh R. Sharp static page keeps UNOLS ITC tonnage and drops Daiber bleed',
+  /Gross tonnage<\/dt><dd[^>]*>496 \(Footnote 1: ITC is International Tonnage Convention\.\)/.test(sharpHtml)
+  &&/Bay Marine of Barrington, Rhode Island/.test(sharp)
+  &&/Delivery January 2006/.test(sharp)
+  &&!/speed: 18 knots/.test(sharp)
+  &&!/Fuel Capacity: 400 gallons/.test(sharp)
+  &&!/Delivered in June 2014/.test(sharp)
+  &&!/It has a m/.test(sharp));
+
+const daiberHtml=fs.readFileSync(path.join(dir,'MV-1177.html'),'utf8');
+const daiber=specChunk(daiberHtml);
+ok('Joanne Daiber static page keeps Newton Boats and drops Sharp bleed',
+  /Newton Boats/.test(daiber)
+  &&/Manufacturer: Newton Boats/.test(daiber)
+  &&/Cruising speed: 18 knots/.test(daiber)
+  &&/Fuel Capacity: 400 gallons/.test(daiber)
+  &&!/endurance of approximately 14 days/.test(daiber)
+  &&!/commissioned into service in May 2006/.test(daiber)
+  &&!/Dakota Creek Industries/.test(daiber)
+  &&!/depth_rating/.test(daiber)
+  &&!/>Speed<\/dt>/.test(daiber));
 
 const navHome=atlantis.split('id="mainNav"')[1]||'';
 ok('Home stays first in the nav',/<li class="nav-item"><a class="nav-link" href="\/index.html">Home<\/a><\/li>/.test(navHome));
@@ -191,6 +216,22 @@ const interactive=await ev(`(()=>{
   return {cards,rov:/ROV support/.test((host&&host.innerText)||''),h2:!!document.getElementById('sourced-specs-h'),inj};
 })()`);
 bok('interactive Atlantis page uses the same grouped cards',interactive&&interactive.cards.includes('dimensions')&&interactive.cards.includes('science_support')&&interactive.rov&&interactive.h2&&interactive.inj===0,interactive);
+
+await nav('vessel.html?id=MV-0423',2500);
+const sharpGt=await ev(`(()=>{
+  const dts=[...document.querySelectorAll('#specs-dl dt')];
+  const i=dts.findIndex(d=>d.textContent==='Gross tonnage');
+  const dd=i>=0?dts[i].nextElementSibling:null;
+  const src=dd&&dd.querySelector('a.rv-spec-src');
+  return {text:dd?dd.textContent:'',href:src?src.getAttribute('href'):'',target:src?src.getAttribute('target'):'',rel:src?src.getAttribute('rel'):'',html:dd?dd.innerHTML:''};
+})()`);
+bok('interactive Hugh R. Sharp gross tonnage matches the static ITC figure',
+  sharpGt&&/496/.test(sharpGt.text)&&/ITC is International Tonnage Convention/.test(sharpGt.text)
+  &&/as of 2015-08-18/.test(sharpGt.text)
+  &&sharpGt.href==='https://www.unols.org/sites/default/files/VesselSpecs_18Aug15.pdf'
+  &&sharpGt.target==='_blank'&&/noopener/.test(sharpGt.rel||'')
+  &&!/^256$/.test(String(sharpGt.text||'').trim()),
+  sharpGt);
 
 const code=t.done('sourced_specs_layout_test');
 t.close();

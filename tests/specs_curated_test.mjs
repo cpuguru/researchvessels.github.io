@@ -94,6 +94,48 @@ ok('Atlantis LOA confirm stays 83.515 m',atl.loa_m&&atl.loa_m.kind==='confirms'&
 ok('Atlantis lab space is a flagged replace of the WHOI figure',atl.lab_space_m2&&atl.lab_space_m2.kind==='replace'&&atl.lab_space_m2.needs_operator_confirmation&&Math.abs(atl.lab_space_m2.value-326.74)<1e-6&&atl.lab_space_m2.previous_value===361.39);
 ok('Atlantis ITC tonnage is flagged no-change',atl.gross_tonnage_itc&&atl.gross_tonnage_itc.kind==='confirms'&&atl.gross_tonnage_itc.value===3304&&atl.gross_tonnage_itc.needs_operator_confirmation);
 
+const sharp=((overlay.vessels['MV-0423']||{}).fields)||{};
+ok('Hugh R. Sharp overlay drops Daiber speed and fuel bleed',
+  !sharp.speed_kn&&!sharp.fuel_capacity_m3
+  &&sharp.endurance_days&&Number(sharp.endurance_days.value)===14
+  &&sharp.commissioned&&Number(sharp.commissioned.value)===2006
+  &&sharp.builder&&sharp.builder.value==='Dakota Creek Industries, Anacortes, Wash.'
+  &&sharp.propulsion_type&&sharp.supports_rov&&sharp.supports_rov.value===true);
+ok('Hugh R. Sharp delivered 2006 cites the Dakota Creek delivery line',
+  sharp.delivered&&Number(sharp.delivered.value)===2006
+  &&sharp.delivered.source_url==='https://dakotacreek.com/project/rv-hugh-r-sharp/'
+  &&sharp.delivered.published_text==='Delivery January 2006'
+  &&sharp.delivered.published&&sharp.delivered.published.text==='Delivery January 2006');
+ok('Hugh R. Sharp designer is the Bay Marine name, not a clipped sentence',
+  sharp.designer&&sharp.designer.value==='Bay Marine of Barrington, Rhode Island'
+  &&sharp.designer.source_url==='https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html'
+  &&sharp.designer.published_text==='designed by Bay Marine of Barrington, R.I.'
+  &&!/It has a m/.test(String(sharp.designer.value)));
+
+const daiber=((overlay.vessels['MV-1177']||{}).fields)||{};
+ok('Joanne Daiber overlay drops Sharp bleed and the glider depth rating',
+  !daiber.endurance_days&&!daiber.commissioned&&!daiber.speed_kn&&!daiber.hull_depth_m
+  &&daiber.speed_cruise_kn&&Number(daiber.speed_cruise_kn.value)===18
+  &&daiber.fuel_capacity_m3&&Math.abs(daiber.fuel_capacity_m3.value-1.51)<1e-6
+  &&daiber.delivered&&Number(daiber.delivered.value)===2014
+  &&daiber.propulsion_type);
+ok('Joanne Daiber builder is Newton Boats',
+  daiber.builder&&daiber.builder.value==='Newton Boats'
+  &&daiber.builder.published_text==='Manufacturer: Newton Boats'
+  &&daiber.builder.published&&daiber.builder.published.text==='Manufacturer: Newton Boats'
+  &&!/Dakota Creek/.test(String(daiber.builder.value)));
+
+const vessels=JSON.parse(readFileSync(root+'data/vessels.json','utf8'));
+const apiVessels=JSON.parse(readFileSync(root+'api/v1/vessels.json','utf8'));
+const sharpDir=vessels.find(v=>v.id==='MV-0423');
+const sharpApi=apiVessels.find(v=>v.id==='MV-0423');
+ok('directory and API keep Sharp gt 256 for audit provenance',
+  sharpDir&&String(sharpDir.gt)==='256'&&sharpApi&&String(sharpApi.gt)==='256');
+ok('interactive vessel page prefers sourced ITC gross tonnage with text nodes',
+  /gross_tonnage_itc/.test(vesselHtml)&&/RV_SPECS\.specsFor/.test(vesselHtml)&&/RV_SPECS\.formatValue/.test(vesselHtml)
+  &&/createTextNode/.test(vesselHtml)&&/add\('Gross tonnage',gtNode/.test(vesselHtml)
+  &&!/add\('Gross tonnage',v\.gt\)/.test(vesselHtml));
+
 const sav=((overlay.vessels['MV-0923']||{}).fields)||{};
 ok('Savannah LOA replace is 104 ft',sav.loa_m&&sav.loa_m.kind==='replace'&&Math.abs(sav.loa_m.value-31.699)<1e-6&&sav.loa_m.previous_value===28.042&&sav.loa_m.needs_operator_confirmation);
 

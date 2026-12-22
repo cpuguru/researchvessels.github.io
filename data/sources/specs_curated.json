@@ -5,9 +5,9 @@
  "extracted": "2026-12-05",
  "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review. 2026-12-06 quality pass: dropped truncated sentences, other-ship URL bleed, brochure year mix-ups, and endurance days stored as crew or scientist counts. Rewrote a value only when the same cited URL already prints the replacement.",
  "counts": {
-  "fill_empty": 190,
-  "no_spec_row": 100,
-  "new_field": 47,
+  "fill_empty": 189,
+  "no_spec_row": 96,
+  "new_field": 46,
   "confirms": 214,
   "replace": 33
  },
@@ -3603,23 +3603,6 @@
   "MV-0423": {
    "name": "Hugh R. Sharp",
    "fields": {
-    "speed_kn": {
-     "value": 18,
-     "unit": "kn",
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "speed: 18 knots",
-     "published": {
-      "text": "speed: 18 knots",
-      "number": 18,
-      "unit": "kn"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "fill_empty",
-     "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
     "endurance_days": {
      "value": 14,
      "unit": "day",
@@ -3637,39 +3620,22 @@
      "confidence": "high",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
-    "fuel_capacity_m3": {
-     "value": 1.51,
-     "unit": "m3",
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "Fuel Capacity: 400 gallons",
-     "published": {
-      "text": "Fuel Capacity: 400 gallons",
-      "number": 400,
-      "unit": "gal"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "new_field",
-     "confidence": "medium",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
     "delivered": {
-     "value": 2014,
+     "value": 2006,
      "unit": null,
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "Delivered in June 2014",
+     "source_url": "https://dakotacreek.com/project/rv-hugh-r-sharp/",
+     "published_text": "Delivery January 2006",
      "published": {
-      "text": "Delivered in June 2014",
-      "number": null,
+      "text": "Delivery January 2006",
+      "number": 2006,
       "unit": null
      },
-     "as_of": "2026-12-05",
+     "as_of": "2026-12-22",
      "as_of_basis": "retrieval_date",
      "basis": "retrieval_date",
      "kind": "fill_empty",
      "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
+     "source_sha256": "c0c36f54665e80c9e4ed5667a5e99656a3e2525ef24813d61cfac589b7409ff9"
     },
     "commissioned": {
      "value": 2006,
@@ -3689,12 +3655,12 @@
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
     "designer": {
-     "value": "Bay Marine of Barrington, R.I., and built by Dakota Creek Industries. It has a m",
+     "value": "Bay Marine of Barrington, Rhode Island",
      "unit": null,
      "source_url": "https://www1.udel.edu/PR/UDaily/2006/may/vessel050806.html",
-     "published_text": "designed by Bay Marine of Barrington, R.I., and built by Dakota Creek Industries. It has a m",
+     "published_text": "designed by Bay Marine of Barrington, R.I.",
      "published": {
-      "text": "designed by Bay Marine of Barrington, R.I., and built by Dakota Creek Industries. It has a m",
+      "text": "designed by Bay Marine of Barrington, R.I.",
       "number": null,
       "unit": null
      },
@@ -10474,40 +10440,6 @@
      "confidence": "high",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
-    "speed_kn": {
-     "value": 18,
-     "unit": "kn",
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "speed: 18 knots",
-     "published": {
-      "text": "speed: 18 knots",
-      "number": 18,
-      "unit": "kn"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
-    "endurance_days": {
-     "value": 14,
-     "unit": "day",
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "endurance of approximately 14 days",
-     "published": {
-      "text": "endurance of approximately 14 days",
-      "number": 14,
-      "unit": "day"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
     "fuel_capacity_m3": {
      "value": 1.51,
      "unit": "m3",
@@ -10526,12 +10458,12 @@
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
     "builder": {
-     "value": "Dakota Creek Industries in Anacortes, Wash., and commissioned into service in Ma",
+     "value": "Newton Boats",
      "unit": null,
      "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "built by Dakota Creek Industries in Anacortes, Wash., and commissioned into service in Ma",
+     "published_text": "Manufacturer: Newton Boats",
      "published": {
-      "text": "built by Dakota Creek Industries in Anacortes, Wash., and commissioned into service in Ma",
+      "text": "Manufacturer: Newton Boats",
       "number": null,
       "unit": null
      },
@@ -10559,23 +10491,6 @@
      "confidence": "high",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
     },
-    "commissioned": {
-     "value": 2006,
-     "unit": null,
-     "source_url": "https://www.udel.edu/academics/colleges/ceoe/research/marine-operations/",
-     "published_text": "commissioned into service in May 2006",
-     "published": {
-      "text": "commissioned into service in May 2006",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
     "propulsion_type": {
      "value": "Twin Cummins Diesel QSB 355 HP",
      "unit": null,
@@ -10592,23 +10507,6 @@
      "kind": "no_spec_row",
      "confidence": "high",
      "source_sha256": "6b0e29ca0eead34a5bcb558fa98cb0ef5f867a247189d8cc75029b938ca2bb0b"
-    },
-    "hull_depth_m": {
-     "value": 200,
-     "unit": "m",
-     "source_url": "https://slocum-data.marine.rutgers.edu/erddap/info/ud_476-20240709T1216-profile-sci-rt/index.html",
-     "published_text": "depth_rating | String | 200m",
-     "published": {
-      "text": "depth_rating | String | 200m",
-      "number": 200,
-      "unit": "m"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "a4a83bfb5c00d9b334ec15bb6fe63f40bdf3a1ce5cac4a454b64de13adc6a9ac"
     }
    }
   }

@@ -2546,6 +2546,41 @@ def self_test() -> int:
 
     packard_html = page_html(cat, "MV-0246")
     check_case("atlantis spec row count", sourced_dt_count(atlantis_html) == 49)
+    sharp_html = page_html(cat, "MV-0423")
+    sharp_specs = sharp_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in sharp_html else ""
+    check_case(
+        "hugh r sharp sourced specs drop daiber bleed",
+        "496 (Footnote 1: ITC is International Tonnage Convention.)" in sharp_html
+        and "Bay Marine of Barrington, Rhode Island" in sharp_specs
+        and "Delivery January 2006" in sharp_specs
+        and "Dakota Creek Industries, Anacortes, Wash." in sharp_specs
+        and "speed: 18 knots" not in sharp_specs
+        and "Fuel Capacity: 400 gallons" not in sharp_specs
+        and "Delivered in June 2014" not in sharp_specs
+        and "It has a m" not in sharp_specs
+        and '"speed_kn":18' not in sharp_html
+        and '"fuel_capacity_m3":1.51' not in sharp_html
+        and '"delivered":2006' in sharp_html,
+    )
+    daiber_html = page_html(cat, "MV-1177")
+    daiber_specs = daiber_html.split('id="sourced-specs"', 1)[-1] if 'id="sourced-specs"' in daiber_html else ""
+    check_case(
+        "joanne daiber sourced specs drop sharp bleed",
+        "Newton Boats" in daiber_specs
+        and "Manufacturer: Newton Boats" in daiber_specs
+        and "Cruising speed: 18 knots" in daiber_specs
+        and "Fuel Capacity: 400 gallons" in daiber_specs
+        and "Delivered in June 2014" in daiber_specs
+        and "endurance of approximately 14 days" not in daiber_specs
+        and "commissioned into service in May 2006" not in daiber_specs
+        and "Dakota Creek Industries" not in daiber_specs
+        and "depth_rating" not in daiber_specs
+        and ">Speed</dt>" not in daiber_specs
+        and '"speed_kn":18' not in daiber_html
+        and '"hull_depth_m":200' not in daiber_html
+        and '"endurance_days":14' not in daiber_html
+        and '"commissioned":2006' not in daiber_html,
+    )
     check_case(
         "packard drops the misread 10-day scientists figure",
         sourced_dt_count(packard_html) == 0 and 'id="sourced-specs"' not in packard_html,
