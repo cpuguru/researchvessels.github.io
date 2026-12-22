@@ -128,10 +128,11 @@ const ops=readText('operators.html');
 const apiStart=ops.indexOf('Your data, back to you');
 const apiEnd=ops.indexOf('id="embed-instructions"');
 const apiSec=apiStart>=0&&apiEnd>apiStart?ops.slice(apiStart,apiEnd):'';
+const laterStart=ops.indexOf('Ideas for later (not available now)');
+const laterSec=laterStart>=0?ops.slice(laterStart):'';
 ok('operators.html describes live static files and still-planned query endpoints',
   /<h3 class="h5 card-title">Public data API<\/h3>/.test(apiSec)
   &&apiSec.includes('Live now (static files)')
-  &&apiSec.includes('Still planned (not static files)')
   &&apiSec.includes('GET /api/v1/index.json')
   &&apiSec.includes('GET /api/v1/vessels.json')
 &&apiSec.includes('GET /api/v1/vessel_status.json')
@@ -141,16 +142,18 @@ ok('operators.html describes live static files and still-planned query endpoints
   &&apiSec.includes('the 2021-2025 worldwide AIS set')
   &&apiSec.includes('href="api/v1/index.json"')
   &&apiSec.includes('href="api/v1/README.md"')
-  &&apiSec.includes('GET /api/v1/vessels?operator=')
-  &&apiSec.includes('POST /api/v1/changes')
-  &&apiSec.includes('None of that is live')
+  &&laterSec.includes('Still planned (not static files)')
+  &&laterSec.includes('GET /api/v1/vessels?operator=')
+  &&laterSec.includes('POST /api/v1/changes')
+  &&laterSec.includes('None of that is live')
+  &&!apiSec.includes('Still planned (not static files)')
   &&!/Proposed API \(read is public/.test(ops));
 ok('operators API section external license link uses target=_blank rel=noopener',(()=>{
   const tags=apiSec.match(/<a\b[^>]*>/g)||[];
   const ext=tags.filter(t=>/https:\/\//.test(t));
   return ext.length>0&&ext.every(t=>/target="_blank"/.test(t)&&/\brel="noopener"/.test(t)&&!/noreferrer/.test(t));
 })());
-ok('operators API section does not write data with innerHTML',!/innerHTML/.test(apiSec));
+ok('operators API section does not write data with innerHTML',!/innerHTML/.test(apiSec)&&!/innerHTML/.test(laterSec));
 
 const authored=[
  'tools/build_api_v1.py',
@@ -160,11 +163,11 @@ const authored=[
  'tests/api_v1_test.mjs'
 ];
 const dashHits=authored.filter(rel=>DASH.test(readText(rel)));
-if(DASH.test(apiSec))dashHits.push('operators.html API section');
+if(DASH.test(apiSec)||DASH.test(laterSec))dashHits.push('operators.html API section');
 ok('new API copy has no em dash or en dash',dashHits.length===0,dashHits);
 
 const vendorHits=authored.filter(rel=>namesProvider(readText(rel)));
-if(namesProvider(apiSec))vendorHits.push('operators.html API section');
+if(namesProvider(apiSec)||namesProvider(laterSec))vendorHits.push('operators.html API section');
 ok('new API copy does not name a blocked vendor',vendorHits.length===0,vendorHits);
 ok('catalog copy uses the 2021-2025 worldwide AIS set',
   readText('api/v1/index.json').includes('the 2021-2025 worldwide AIS set')
