@@ -38,6 +38,15 @@ ok('h1 is unique and sections use h2 then h3',
   /<h3 id="g-vessels-h"/.test(html));
 ok('operators section uses Operator portal, not Operator profiles',
   html.includes('>Operator portal<')&&!html.includes('Operator profiles'));
+ok('guide copy matches the Stage C correction paths',
+  html.includes("To correct a ship's record, email ships@oceandata.org or use the fillable PDF on the operators page. You do not need an account.")
+  &&html.includes('You can preview your changes, download a PDF, or print. Then email them to us. The page does not send anything for you.')
+  &&html.includes("Mainly for: anyone who needs to correct a ship's record.")
+  &&html.includes("For a small fix, email ships@oceandata.org. For several changes, use the PDF form, or edit the ship's details on the operator page and email the result. <strong>Online submission is not open yet.</strong>")
+  &&!html.includes('Online submission forms and accounts are coming')
+  &&!html.includes('Submit for review on that form is disabled in this prototype')
+  &&!html.includes('Mainly for: operators sending a correction now, without waiting for accounts.')
+  &&!html.includes('The working path is the vessel editor on the operator portal.'));
 ok('schedules section describes kind tabs, ?kind= deep links, Host ship, and overlapping vans',
   /Tabs split the table by kind: Ships, Vans, Equipment, Aircraft, and Platforms/.test(html)
   &&html.includes('Only kinds that have entries appear')

@@ -314,7 +314,7 @@ const before=await ev(`(()=>{
   return {h1:shown(h1),title:h1?h1.textContent:'',main:shown(document.querySelector('main')),printing:document.body.classList.contains('core-printing')};
 })()`);
 ok('the Operators portal page stays visible in print media before its own print',
-  ship&&/Hugh R\. Sharp/.test(ship)&&before&&before.h1&&/Operator portal/.test(before.title)&&before.main&&before.printing===false,{ship,before});
+  ship&&/Hugh R\. Sharp/.test(ship)&&before&&before.h1&&/Correct or update a ship's record/.test(before.title)&&before.main&&before.printing===false,{ship,before});
 
 const portal=await ev(`(()=>{
   ${SHOWN}

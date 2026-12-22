@@ -24,16 +24,29 @@ const head=await ev(`(()=>{
     save,
     report:report.indexOf('not the fillable specification form')>=0,
     attach:mailNote.indexOf('does not attach a file')>=0,
-    plannedTop:(document.getElementById('update-h')||{}).compareDocumentPosition(document.querySelector('.rv-kicker'))&Node.DOCUMENT_POSITION_FOLLOWING
+    pdfBeforeEditor:(()=>{
+      const pdf=document.getElementById('specform-op-body');
+      const update=document.getElementById('update-h');
+      return !!(pdf&&update&&pdf.getBoundingClientRect().top<update.getBoundingClientRect().top);
+    })(),
+    reviewHidden:(()=>{
+      const review=document.getElementById('submit-review');
+      return !!(review&&(review.hidden||review.getClientRects().length===0));
+    })(),
+    submitHidden:(()=>{
+      const submit=document.getElementById('submit');
+      return !!(submit&&(submit.hidden||submit.getClientRects().length===0));
+    })()
   };
 })()`);
-ok('the selected vessel shows its name, operator and id above the planned cards',
-  head&&head.name==='Atlantis'&&/Woods Hole/.test(head.op)&&head.id==='MV-0112'&&head.pick==='MV-0112'&&head.plannedTop,head);
-ok('the three actions point at the editor, the profile report and the closed new-vessel form',
+ok('the selected vessel shows its name, operator and id, with the PDF form above the editor',
+  head&&head.name==='Atlantis'&&/Woods Hole/.test(head.op)&&head.id==='MV-0112'&&head.pick==='MV-0112'
+  &&head.pdfBeforeEditor&&head.reviewHidden&&head.submitHidden,head);
+ok('the three actions point at the editor, the profile report and the PDF form',
   head&&head.acts.length===3
   &&head.acts[0].text==='Correct one detail'&&head.acts[0].href==='#update-h'
   &&head.acts[1].text==='Review vessel specifications'&&head.acts[1].href==='#core-profile-report'
-  &&head.acts[2].text==='Add a missing vessel'&&head.acts[2].href==='#submit'
+  &&head.acts[2].text==='Add a missing vessel'&&head.acts[2].href==='#specform-op-body'
   &&head.save>=1&&head.report&&head.attach,head);
 
 const compared=await ev(`(()=>{
@@ -58,6 +71,11 @@ const compared=await ev(`(()=>{
   return {
     list,
     body,
+    note:(document.getElementById('diff')||{}).textContent||'',
+    download:(()=>{
+      const dl=document.getElementById('rv-suggestion-download');
+      return !!(dl&&dl.textContent==='Download suggestion (JSON)'&&/^blob:/.test(dl.getAttribute('href')||''));
+    })(),
     side:preview.left>form.left+200&&preview.top<form.bottom,
     emailAfter:emailTop>diffTop
   };
@@ -68,8 +86,49 @@ ok('preview lists the old and proposed length with its unit, and the email no lo
   &&compared.body.indexOf('attach it yourself')>=0
   &&compared.body.indexOf('is attached')<0
   &&compared.side,compared);
+ok('preview shows the unsent download note and a Download suggestion (JSON) link',
+  compared&&compared.download
+  &&compared.note.indexOf('Nothing has been sent. Download this file and email it to ships@oceandata.org. An editor will review it.')>=0,compared);
 
-const sizes=[[1440,900],[1280,800],[1024,768],[768,1024],[390,844]];
+await viewport(1280,800,false);
+await nav('operators.html?vessel=MV-0423#update-h',3500);
+const sharp=await ev(`(()=>{
+  const pick=document.getElementById('pick');
+  const name=(document.getElementById('core-vessel-name')||{}).textContent||'';
+  const len=document.getElementById('f-len');
+  const inc=document.getElementById('inc-core-specs');
+  const email=document.getElementById('eq-email');
+  if(len){const next=(Number(len.value)||0)+0.1;len.value=String(Math.round(next*10)/10);len.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(inc){inc.checked=true;inc.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(email){email.value='marineops@example.edu';email.dispatchEvent(new Event('input',{bubbles:true}))}
+  document.getElementById('preview').click();
+  const dl=document.getElementById('rv-suggestion-download');
+  const note=(document.getElementById('diff')||{}).textContent||'';
+  return {
+    pick:pick?pick.value:'',
+    name,
+    hash:location.hash,
+    download:!!(dl&&/^blob:/.test(dl.getAttribute('href')||'')),
+    note:note.indexOf('Nothing has been sent. Download this file and email it to ships@oceandata.org. An editor will review it.')>=0
+  };
+})()`);
+ok('operators.html?vessel=MV-0423#update-h selects Hugh R. Sharp and still previews a downloadable suggestion',
+  sharp&&sharp.pick==='MV-0423'&&/Hugh R\. Sharp/.test(sharp.name)&&sharp.hash==='#update-h'&&sharp.download&&sharp.note,sharp);
+
+await viewport(1440,900,false);
+await nav('operators.html?vessel=MV-0112#update-h',3500);
+await ev(`(()=>{
+  const len=document.getElementById('f-len');
+  const inc=document.getElementById('inc-core-specs');
+  const email=document.getElementById('eq-email');
+  if(len){len.value='83.6';len.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(inc){inc.checked=true;inc.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(email){email.value='marineops@example.edu';email.dispatchEvent(new Event('input',{bubbles:true}))}
+  document.getElementById('preview').click();
+  return true;
+})()`);
+
+const sizes=[[1440,900],[1280,800],[1024,768],[768,1024],[390,844],[375,812]];
 for(const [w,h] of sizes){
   await viewport(w,h,w<992);
   await sleep(300);

@@ -36,7 +36,7 @@
   {id:'core-service',title:'Ship service, data and vans',blurb:'Ship-service voltage, the underway data system, internet, and van positions, power and seawater.'},
   {id:'eq-editor',title:'Equipment cards',blurb:'Short cards for the gear this ship actually carries. Not a full inventory of every sensor. Do not enter serial numbers, deficiencies or condition ratings. Dimensions and other specs are in the sections above. Old equipment and specs links open this section.'},
   {id:'core-contacts',title:'Role mailboxes',blurb:'Carried over from the equipment editor. A role mailbox only (for example marineops@institution.edu), plus an optional web page. Do not enter a person\'s name. The address is for the editor and is not a field on the public vessel page.'},
-  {id:'core-review',title:'Send for review',blurb:'Include only the sections you want to send. Preview builds a suggestion for Doug. Nothing is published from this page. Questions: ships@oceandata.org.'}
+  {id:'core-review',title:'Send for review',blurb:'Include only the sections you want to send. Preview shows your suggested changes. Nothing is published from this page. Questions: ships@oceandata.org.'}
  ];
  const PARTS=['core-identity','core-specs','core-speed','core-capacity','core-propulsion','core-refit','core-service'].concat(CARD_TYPES,['core-contacts']);
 
@@ -1176,7 +1176,7 @@
   const cmp=comparisonList();
   const h3=h('h3',{class:'h5'},'Change set (not submitted)');
   const pre=h('pre',{class:'rv-code',id:'change-json'});pre.textContent=JSON.stringify(cs,null,2);
-  const note=h('p',{class:'small text-body-secondary'},'In production the registry part goes to POST /api/v1/changes and is reviewed before it is published. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
+  const note=h('p',{class:'small text-body-secondary'},'Nothing has been sent. Download this file and email it to ships@oceandata.org. An editor will review it. Included Core fields, including inspection, overhaul and drydock dates, are in core_profile.');
   const fname=('rv-suggestion-'+st.id+'-'+today()).replace(/[^A-Za-z0-9-]/g,'')+'.json';
   const dl=h('a',{class:'btn btn-outline-primary btn-sm',id:'rv-suggestion-download',download:fname,role:'button'},'Download suggestion (JSON)');
   try{const blobUrl=URL.createObjectURL(new Blob([JSON.stringify(cs,null,2)],{type:'application/json'}));previewBlobs.push(blobUrl);dl.setAttribute('href',blobUrl)}catch(err){}

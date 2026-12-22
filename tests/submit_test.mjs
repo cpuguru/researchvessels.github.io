@@ -44,8 +44,9 @@ ok('submit.js posts JSON with Turnstile token, honeypot, and form_opened_at fiel
   &&submitJs.includes('try_later')
   &&submitJs.includes('textContent')
   &&/createElement\('a'\)/.test(submitJs));
-ok('operators page hosts the online form beside the PDF card and the closed notice',
+ok('operators page hosts the hidden online form, the PDF card, and the closed notice',
   operatorsHtml.includes('id="submit"')
+  &&/id="submit"[^>]*\bhidden\b/.test(operatorsHtml)
   &&operatorsHtml.includes('id="rv-submit-form"')
   &&operatorsHtml.includes('id="specform-op-body"')
   &&operatorsHtml.includes('id="rv-submit-closed"')
@@ -60,8 +61,13 @@ ok('operators page hosts the online form beside the PDF card and the closed noti
   &&operatorsHtml.includes('id="rv-submit-send"')
   &&/id="rv-submit-send"[^>]*\bdisabled\b/.test(operatorsHtml)
   &&operatorsHtml.includes('aria-disabled="true"')
-  &&operatorsHtml.includes('The Core profile and spec builder stay on your device')
-  &&operatorsHtml.includes('Planned: once submissions open, an approved suggestion would update the public record')
+  &&operatorsHtml.includes("Correct or update a ship's record")
+  &&operatorsHtml.includes('Three ways to send a change')
+  &&operatorsHtml.includes('This page does not send anything for you. Online submission is not open yet.')
+  &&operatorsHtml.includes('You can choose any ship. Your edits are suggestions until an editor approves them.')
+  &&operatorsHtml.includes('What happens after you write to us')
+  &&operatorsHtml.includes('Ideas for later (not available now)')
+  &&!operatorsHtml.includes('The Core profile and spec builder stay on your device')
   &&!operatorsHtml.includes('The online form below sends what you submit')
   &&!/Nothing you enter here is sent/.test(operatorsHtml)
   &&!DASH.test(operatorsHtml)
@@ -83,19 +89,55 @@ ok('interactive and generated vessel pages have a Suggest a correction link',
 fs.mkdirSync(SHOTS,{recursive:true});
 await viewport(1280,800,false);
 await ev(`localStorage.setItem('rv-theme','light')`);
+await nav('operators.html',3000);
+const landing=await ev(`(()=>{
+  const ways=document.getElementById('ways-h');
+  const pdf=document.getElementById('specform-op-body');
+  const update=document.getElementById('update-h');
+  const submit=document.getElementById('submit');
+  const review=document.getElementById('submit-review');
+  const missing=[...document.querySelectorAll('[aria-label="What to do with this vessel"] a')].find(a=>a.textContent==='Add a missing vessel');
+  const pdfBox=pdf?pdf.getBoundingClientRect():null;
+  const updateBox=update?update.getBoundingClientRect():null;
+  const waysBox=ways?ways.getBoundingClientRect():null;
+  const hidden=el=>!!(el&&(el.hidden||el.getClientRects().length===0));
+  return {
+    title:document.title,
+    h1:(document.querySelector('main h1')||{}).textContent||'',
+    ways:ways?ways.textContent:'',
+    mail:!!document.querySelector('#ways-h')&&/ships@oceandata\\.org/.test((ways&&ways.parentElement&&ways.parentElement.textContent)||''),
+    pdfBeforeEditor:!!(pdfBox&&updateBox&&pdfBox.top<updateBox.top),
+    waysBeforePdf:!!(waysBox&&pdfBox&&waysBox.top<pdfBox.top),
+    submitHidden:hidden(submit),
+    reviewHidden:hidden(review),
+    missingHref:missing?missing.getAttribute('href'):'',
+    overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,
+    home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||''
+  };
+})()`);
+ok('operators landing puts email and the PDF form first, and hides the closed submit controls',
+  landing&&landing.title==="Correct or update a ship's record · ResearchVessels.org"
+  &&landing.h1==="Correct or update a ship's record"
+  &&landing.ways==='Three ways to send a change'&&landing.mail
+  &&landing.pdfBeforeEditor&&landing.waysBeforePdf
+  &&landing.submitHidden&&landing.reviewHidden
+  &&landing.missingHref==='#specform-op-body'
+  &&typeof landing.overflow==='number'&&landing.overflow<=1
+  &&landing.home==='Home',landing);
+await shot('operators_stage_c_1280.png',false);
+
 await nav('operators.html?vessel=MV-0112#submit',3000);
 const rendered=await ev(`(()=>{
   const form=document.getElementById('rv-submit-form');
   const closed=document.getElementById('rv-submit-closed');
   const pdf=document.getElementById('specform-op-body');
+  const submit=document.getElementById('submit');
   const acc=document.getElementById('core-acc');
   const panels=acc?[...acc.querySelectorAll('.accordion-collapse')]:[];
   const scripts=[...document.scripts].map(s=>s.src||'');
   const labels=[...form.querySelectorAll('label')].map(l=>l.getAttribute('for'));
   const live=document.getElementById('rv-submit-status');
   const btn=document.getElementById('rv-submit-send');
-  const banner=document.querySelector('#content > .alert-warning[role="note"]');
-  const r=form?form.getBoundingClientRect():null;
   return {
     form:!!form,
     closed:!!(closed&&/not open yet/i.test(closed.textContent||'')&&/Submit is turned off/i.test(closed.textContent||'')&&closed.querySelector('a[href="#specform-op-body"]')),
@@ -109,25 +151,20 @@ const rendered=await ev(`(()=>{
     hash:location.hash,
     open:panels.filter(p=>p.classList.contains('show')).length,
     expand:(document.getElementById('core-expand-all')||{}).textContent||'',
-    visible:!!(r&&r.bottom>0&&r.top<window.innerHeight),
+    hidden:!!(submit&&(submit.hidden||submit.getClientRects().length===0)),
     home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||'',
     btnDisabled:!!(btn&&btn.disabled),
     btnAria:btn?btn.getAttribute('aria-disabled'):null,
-    flag:window.RV_SUBMIT&&window.RV_SUBMIT.CONFIG&&window.RV_SUBMIT.CONFIG.SUBMISSIONS_OPEN===false,
-    banner:banner?banner.textContent:''
+    flag:window.RV_SUBMIT&&window.RV_SUBMIT.CONFIG&&window.RV_SUBMIT.CONFIG.SUBMISSIONS_OPEN===false
   };
 })()`);
-ok('online form renders with closed notice, labels, and #submit selected for Atlantis',
+ok('hidden online form keeps the closed notice, labels, and #submit selected for Atlantis',
   rendered&&rendered.form&&rendered.closed&&rendered.pdf&&rendered.submitJs&&rendered.turnstile===false
   &&rendered.live&&rendered.labels&&rendered.kind
   &&/MV-0112/.test(rendered.vessel)&&rendered.hash==='#submit'
-  &&rendered.open===0&&rendered.expand==='Expand all'&&rendered.visible
+  &&rendered.open===0&&rendered.expand==='Expand all'&&rendered.hidden
   &&rendered.home==='Home'
-  &&rendered.btnDisabled&&rendered.btnAria==='true'&&rendered.flag
-  &&/Core profile and spec builder stay on your device/.test(rendered.banner)
-  &&/once submissions open, an approved suggestion would update/.test(rendered.banner)
-  &&!/online form below sends what you submit/.test(rendered.banner)
-  &&!/Nothing you enter here is sent/.test(rendered.banner),rendered);
+  &&rendered.btnDisabled&&rendered.btnAria==='true'&&rendered.flag,rendered);
 
 await ev(`document.getElementById('submit').scrollIntoView({block:'start'})`);
 await sleep(200);
@@ -290,17 +327,53 @@ const stillExpand=await ev(`(()=>{
 ok('?expand=all still opens every Core profile section with the online form present',
   stillExpand&&stillExpand.open===10&&stillExpand.label==='Collapse all'&&stillExpand.form,stillExpand);
 
+await nav('operators.html?vessel=MV-0423#update-h',3500);
+const sharp=await ev(`(()=>{
+  const pick=document.getElementById('pick');
+  const name=(document.getElementById('core-vessel-name')||{}).textContent||'';
+  const len=document.getElementById('f-len');
+  const inc=document.getElementById('inc-core-specs');
+  const email=document.getElementById('eq-email');
+  if(len){len.value=String((Number(len.value)||0)+0.1);len.dispatchEvent(new Event('input',{bubbles:true}))}
+  if(inc){inc.checked=true;inc.dispatchEvent(new Event('change',{bubbles:true}))}
+  if(email){email.value='marineops@example.edu';email.dispatchEvent(new Event('input',{bubbles:true}))}
+  document.getElementById('preview').click();
+  const dl=document.getElementById('rv-suggestion-download');
+  const note=(document.getElementById('diff')||{}).textContent||'';
+  const review=document.getElementById('submit-review');
+  return {
+    pick:pick?pick.value:'',
+    name,
+    hash:location.hash,
+    preview:!!document.getElementById('change-json')||/Length overall/.test(note),
+    download:!!(dl&&dl.textContent==='Download suggestion (JSON)'&&/^blob:/.test(dl.getAttribute('href')||'')),
+    note:/Nothing has been sent\\. Download this file and email it to ships@oceandata\\.org\\. An editor will review it\\./.test(note),
+    reviewHidden:!!(review&&(review.hidden||review.getClientRects().length===0))
+  };
+})()`);
+ok('Hugh R. Sharp preview still works with Submit for review hidden, and Download suggestion (JSON) is offered',
+  sharp&&sharp.pick==='MV-0423'&&/Hugh R\. Sharp/.test(sharp.name)&&sharp.hash==='#update-h'
+  &&sharp.preview&&sharp.download&&sharp.note&&sharp.reviewHidden,sharp);
+
 await viewport(375,800,true);
-await nav('operators.html?vessel=MV-0112#submit',2500);
-await ev(`document.getElementById('submit').scrollIntoView({block:'start'})`);
-await sleep(200);
+await nav('operators.html',2500);
 const narrow=await ev(`(()=>{
   const overflow=document.documentElement.scrollWidth-document.documentElement.clientWidth;
-  const r=(document.getElementById('rv-submit-form')||{}).getBoundingClientRect?.()||null;
-  return {overflow,visible:!!(r&&r.width>0),home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||''};
+  const submit=document.getElementById('submit');
+  const review=document.getElementById('submit-review');
+  const pdf=document.getElementById('specform-op-body');
+  const update=document.getElementById('update-h');
+  return {
+    overflow,
+    submitHidden:!!(submit&&(submit.hidden||submit.getClientRects().length===0)),
+    reviewHidden:!!(review&&(review.hidden||review.getClientRects().length===0)),
+    pdfBeforeEditor:!!(pdf&&update&&pdf.getBoundingClientRect().top<update.getBoundingClientRect().top),
+    home:(document.querySelector('#mainNav .navbar-nav > .nav-item a.nav-link')||{}).textContent||''
+  };
 })()`);
-ok('online form reflows at 375px and Home stays first in the nav',
-  narrow&&typeof narrow.overflow==='number'&&narrow.overflow<=1&&narrow.visible&&narrow.home==='Home',narrow);
+ok('operators page reflows at 375px with no horizontal overflow and Home stays first in the nav',
+  narrow&&typeof narrow.overflow==='number'&&narrow.overflow<=1
+  &&narrow.submitHidden&&narrow.reviewHidden&&narrow.pdfBeforeEditor&&narrow.home==='Home',narrow);
 await shot('submit_form_375.png',false);
 
 const errors=t.T.errors.filter(e=>!/source map|sourcemap|challenges\\.cloudflare\\.com|turnstile/i.test(String(e)));

@@ -171,7 +171,8 @@ ok('operators.html has the embed heading, label, and iframe snippet',
   &&ops.btn==='Copy'&&ops.type==='button'
   &&/Finding the id:/.test(ops.sec)&&/MV-0423/.test(ops.sec)
   &&/Embeds are open to anyone/.test(ops.sec)
-  &&/Cloudflare Worker/.test(ops.sec)
+  &&!/Gating:/.test(ops.sec)
+  &&!/Cloudflare Worker/.test(ops.sec)
   &&ops.embedLinks&&ops.embedLinks.some(a=>a.href==='embed-demo.html')
   &&ops.embedLinks.every(newTab)
   &&ops.guru===false&&!DASH.test(ops.sec),ops&&{h:ops.h,label:ops.label,btn:ops.btn,code:ops.code,embedLinks:ops.embedLinks});

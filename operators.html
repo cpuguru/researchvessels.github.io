@@ -1,41 +1,60 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta property="og:locale" content="en"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob: https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; img-src 'self' data: blob: https://tiles.openfreemap.org; worker-src blob:; child-src blob: https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://tiles.openfreemap.org https://unpkg.com https://cloudflareinsights.com https://challenges.cloudflare.com https://researchvessels-api.dougwhite.workers.dev https://api.researchvessels.org; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
-<title>Operator portal (prototype) · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/operators.html">
-<meta name="description" content="Prototype operator portal: update vessel specs and contacts, preview a suggestion for editor review, and Core profile tools.">
+<title>Correct or update a ship's record · ResearchVessels.org</title><link rel="canonical" href="https://researchvessels.org/operators.html">
+<meta name="description" content="Send a correction for a research ship by email or PDF form, or preview changes to its details. Every change is reviewed before it is published.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Operator portal (prototype) · ResearchVessels.org">
-<meta property="og:description" content="Prototype operator portal: update vessel specs and contacts, preview a suggestion for editor review, and Core profile tools.">
+<meta property="og:title" content="Correct or update a ship's record · ResearchVessels.org">
+<meta property="og:description" content="Send a correction for a research ship by email or PDF form, or preview changes to its details. Every change is reviewed before it is published.">
 <meta property="og:url" content="https://researchvessels.org/operators.html">
 <meta property="og:image" content="https://researchvessels.org/assets/hero-sharp.jpg">
 <meta property="og:site_name" content="ResearchVessels.org">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Operator portal (prototype) · ResearchVessels.org">
-<meta name="twitter:description" content="Prototype operator portal: update vessel specs and contacts, preview a suggestion for editor review, and Core profile tools.">
+<meta name="twitter:title" content="Correct or update a ship's record · ResearchVessels.org">
+<meta name="twitter:description" content="Send a correction for a research ship by email or PDF form, or preview changes to its details. Every change is reviewed before it is published.">
 <meta name="twitter:image" content="https://researchvessels.org/assets/hero-sharp.jpg"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180">
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="assets/style.css?v=36980701f9">
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-<script src="assets/app.js?v=7b392c9848"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js?v=3aa9d677bb"></script><script src="assets/core_profile_report.js"></script><script src="assets/submit.js?v=1f309e2e05"></script>
+<script src="assets/app.js?v=7b392c9848"></script><script src="assets/external-links.js"></script><script src="assets/form-nosubmit.js" defer></script><script src="data/vessels.js"></script><script src="data/vessel_extra.js"></script><script src="data/vessel_status.js"></script><script src="data/rebuilds.js"></script><script src="data/vessel_links.js"></script><script src="assets/i18n/strings.en.js"></script><script src="assets/equipment_vocab.js"></script><script src="data/equipment.js"></script><script src="data/equipment/r2r/index.js"></script><script src="assets/equipment.js"></script><script src="assets/core_profile_demo.js"></script><script src="assets/core_profile.js?v=a42c4a9d60"></script><script src="assets/core_profile_report.js"></script><script src="assets/submit.js?v=1f309e2e05"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" integrity="sha384-en/ztfPSRkGfME4KIm05joYXynqzUgbsG5nMrj/xEFAHXkeZfO3yMK8QQ+mP7p1/" crossorigin="anonymous" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js" integrity="sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF" crossorigin="anonymous" defer></script></head>
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container-xl py-4 flex-grow-1">
-<h1 class="mb-3">Operator portal</h1>
-<div class="alert alert-warning" role="note"><strong>Prototype.</strong> The Core profile and spec builder stay on your device. You can save a section in this browser only. Preview builds a suggestion for review. Nothing is published until it is reviewed. Planned: once submissions open, an approved suggestion would update the public record, your API feed, and your website widgets.</div>
+<h1 class="mb-3">Correct or update a ship's record</h1>
+<p class="lead text-body-secondary">Choose the way that suits you. You do not need an account. An editor reviews every change before it is published.</p>
+
+<section class="card mb-4" aria-labelledby="ways-h"><div class="card-body">
+<h2 class="h4 card-title" id="ways-h">Three ways to send a change</h2>
+<ol class="mb-3">
+<li class="mb-2"><strong>Email a small correction.</strong> Write to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a> with the ship's name, what should change, and a source if you have one.</li>
+<li class="mb-2"><strong>Fill in the PDF form.</strong> Best for several changes or a ship we do not list. <a href="#specform-op-body">Get the PDF form</a>, save it, and email it to the same address.</li>
+<li><strong>Edit the ship's details on this page.</strong> Best if you want to compare old and new values. <a href="#update-h">Open the editor</a>, preview your changes, then email them yourself.</li>
+</ol>
+<p class="small text-body-secondary mb-0">This page does not send anything for you. Online submission is not open yet.</p>
+</div></section>
+
+<section class="card mt-4" aria-labelledby="specform-op-h"><div class="card-body" id="specform-op-body"></div></section>
 
 <section aria-labelledby="update-h">
-<h2 class="h4 mt-4 mb-3" id="update-h">Update a vessel</h2>
-<p>Submit a short, voluntary <strong>Core profile</strong> for your ship: facts plus cards for the gear you actually carry. It replaces the separate specs and on-board equipment editors, which now open the matching section of this form. Every field is optional. Values already on ResearchVessels.org are filled in so you can confirm or correct them, and changed fields are marked. Tick <strong>Include this section</strong> to send only the parts you want. Nothing is published until it is reviewed. Email <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
+<h2 class="h4 mt-4 mb-3" id="update-h">Edit the ship's details here</h2>
+<p>The form starts with what we already have. Change what is wrong and leave the rest. Every field is optional.</p>
+<ol>
+<li>Choose your ship.</li>
+<li>Edit the fields that need changing, and tick <strong>Include this section</strong> for each part you want to send.</li>
+<li>Select <strong>Preview change set</strong> to compare old and new values.</li>
+<li>Select <strong>Download suggestion (JSON)</strong>. Then attach that file to an email to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</li>
+</ol>
+<p class="small text-body-secondary">Your entries stay on this device until you send them. You can save a draft in this browser.</p>
 <p class="small">A full Ship Condition Form survey (the long condition form used for UNOLS inspections) is available separately at <a href="https://scf.researchvessels.org" id="scf-link">scf.researchvessels.org</a>.</p>
 <div class="row g-4 align-items-start">
 <div class="col-12 col-lg-7">
 <form id="f" class="card" novalidate data-rv-nosubmit><div class="card-body">
-<div class="row g-2 align-items-end mb-3"><div class="col-12"><label class="form-label fw-semibold small mb-1" for="core-vessel-filter">Search vessels</label><input class="form-control mb-2" id="core-vessel-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Name, operator, or id"><label class="form-label fw-semibold small mb-1" for="pick">Vessel</label><select class="form-select" id="pick"></select><p class="small text-body-secondary mb-0 mt-2">In production you would only see the vessels your account has rights to.</p></div></div>
+<div class="row g-2 align-items-end mb-3"><div class="col-12"><label class="form-label fw-semibold small mb-1" for="core-vessel-filter">Search vessels</label><input class="form-control mb-2" id="core-vessel-filter" type="search" autocomplete="off" spellcheck="false" placeholder="Name, operator, or id"><label class="form-label fw-semibold small mb-1" for="pick">Vessel</label><select class="form-select" id="pick"></select><p class="small text-body-secondary mb-0 mt-2">You can choose any ship. Your edits are suggestions until an editor approves them.</p></div></div>
 <dl class="row small mb-3" id="core-vessel-identity"><dt class="col-sm-4 col-lg-3">Name</dt><dd class="col-sm-8 col-lg-9" id="core-vessel-name"></dd><dt class="col-sm-4 col-lg-3">Operator</dt><dd class="col-sm-8 col-lg-9" id="core-vessel-operator"></dd><dt class="col-sm-4 col-lg-3">Id</dt><dd class="col-sm-8 col-lg-9 mb-0" id="core-vessel-id"></dd></dl>
-<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="What to do with this vessel"><a class="btn btn-primary" href="#update-h">Correct one detail</a><a class="btn btn-outline-primary" href="#core-profile-report">Review vessel specifications</a><a class="btn btn-outline-primary" href="#submit">Add a missing vessel</a></nav>
-<div class="mb-3" id="core-profile-report"><p class="small mb-2">Profile report. This PDF is the Core profile as filled in here. It is not the fillable specification form further down the page.</p><div class="d-flex flex-wrap gap-3 align-items-center rv-core-export"><button type="button" id="core-download-pdf" class="btn btn-primary" aria-label="Download PDF">Download PDF</button><button type="button" id="core-print" class="btn btn-primary" aria-label="Print">Print</button></div></div>
+<nav class="d-flex flex-wrap gap-2 mb-3" aria-label="What to do with this vessel"><a class="btn btn-primary" href="#update-h">Correct one detail</a><a class="btn btn-outline-primary" href="#core-profile-report">Review vessel specifications</a><a class="btn btn-outline-primary" href="#specform-op-body">Add a missing vessel</a></nav>
+<div class="mb-3" id="core-profile-report"><p class="small mb-2">Profile report. This PDF is the Core profile as filled in here. It is not the fillable specification form above.</p><div class="d-flex flex-wrap gap-3 align-items-center rv-core-export"><button type="button" id="core-download-pdf" class="btn btn-primary" aria-label="Download PDF">Download PDF</button><button type="button" id="core-print" class="btn btn-primary" aria-label="Print">Print</button></div></div>
 <div id="core-root"><noscript><p>The Core profile needs JavaScript.</p></noscript></div>
 </div></form>
 </div>
@@ -43,7 +62,7 @@
 <div class="card rv-core-preview" id="rv-core-preview"><div class="card-body">
 <h2 class="h5 card-title" id="core-preview-h">Preview</h2>
 <p class="small text-body-secondary">Old and proposed values appear here before the contact details in Send for review. On a wide screen this panel stays beside the editor.</p>
-<p class="d-flex flex-wrap gap-2"><button id="preview" type="button" class="btn btn-primary">Preview change set</button><button id="core-save-draft" type="button" class="btn btn-outline-secondary">Save draft in this browser</button><button id="submit-review" type="button" class="btn btn-outline-secondary" disabled title="Disabled in this prototype">Submit for review (disabled)</button></p>
+<p class="d-flex flex-wrap gap-2"><button id="preview" type="button" class="btn btn-primary">Preview change set</button><button id="core-save-draft" type="button" class="btn btn-outline-secondary">Save draft in this browser</button><button id="submit-review" type="button" class="btn btn-outline-secondary" hidden disabled title="Disabled in this prototype">Submit for review (disabled)</button></p>
 <p class="small mb-2">The email button opens a draft in your mail app. It does not attach a file. Download the JSON and attach that file yourself. Nothing is sent automatically.</p>
 <div id="diff" aria-live="polite"></div>
 </div></div>
@@ -51,31 +70,27 @@
 </div>
 </section>
 
-<div class="row g-4 mt-2">
-<div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">1 · Update once</div><h3 class="h5 card-title mt-1">One form for specs and contacts</h3><p class="card-text text-body-secondary">Planned: once submissions open, fields already on the record would be pre-filled. Every change would record who made it and the source, and would be reviewed before it is published.</p></div></div></div>
-<div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">2 · Use it in-house</div><h3 class="h5 card-title mt-1">Your data back, as JSON or CSV</h3><p class="card-text text-body-secondary">Planned: a private API key would give your fleet as JSON, CSV, or GeoJSON for schedulers, dashboards, and reports.</p></div></div></div>
-<div class="col-12 col-md-4"><div class="card h-100"><div class="card-body"><div class="rv-kicker">3 · Show it on your site</div><h3 class="h5 card-title mt-1">Embeddable widgets and feeds</h3><p class="card-text text-body-secondary">Planned: once submissions open, a snippet would show a ship card, the upcoming schedule, or a recent-track map on your own website, and would stay current after an approved update.</p></div></div></div>
-</div>
-
 <section class="card mt-5" aria-labelledby="eq-search-h"><div class="card-body">
 <h2 class="h5 card-title" id="eq-search-h">Search equipment across the fleet</h2>
 <p class="card-text">Filter the fleet by equipment category (for example a multibeam echosounder, or dynamic positioning). A ship is listed only when it has every category you select. Personal contact details are never shown.</p>
 <p class="mb-0"><a class="btn btn-outline-primary" href="equipment-search.html">Open equipment search</a></p>
 </div></section>
 
-<section class="card mt-4" aria-labelledby="eq-claim-h"><div class="card-body"><h3 class="h5 card-title" id="eq-claim-h">Who can update a vessel</h3>
-<ol class="small mb-2"><li><strong>Claim the vessel</strong> with your work email at the operator or owning institution. We send a sign-in link to that address.</li>
-<li><strong>We cross-check</strong> the operator against public fleet registries (UNOLS, EUROFLEETS/ERVO, POGO, IOC/IODE, national fleet lists).</li>
-<li><strong>An editor approves</strong> the claim. Several people can hold one vessel (marine superintendent, technicians, read-only), and claims move to the new operator when a ship is sold.</li></ol>
-<p class="small text-body-secondary mb-0">Every change is reviewed before it is published, and each field on the public page shows its source, who changed it (by role), and when. Personal contact details are never published; use role mailboxes.</p></div></section>
+<section class="card mt-4" aria-labelledby="eq-claim-h"><div class="card-body">
+<h3 class="h5 card-title" id="eq-claim-h">What happens after you write to us</h3>
+<ol class="small mb-2">
+<li>Anyone can send a correction. If you work for the ship's operator, please write from your work address.</li>
+<li>An editor checks the change and may ask you for a source.</li>
+<li>If it is approved, the public page is updated and shows where the information came from.</li>
+</ol>
+<p class="small text-body-secondary mb-0">We do not publish personal contact details. Please give a role mailbox, such as a marine operations address.</p>
+</div></section>
 
 <section class="card mt-4" aria-labelledby="vcf-op-h"><div class="card-body"><h3 class="h5 card-title" id="vcf-op-h">Uncrewed Vehicle Condition Form <span class="badge text-bg-warning align-middle">draft</span></h3>
 <p class="small mb-2">A printable pre-deployment checklist for gliders, AUVs, ROVs, USVs and floats: hull and pressure housing, battery chemistry and certification, communications, remote control and emergency abort, tracking and recovery aids, launch and recovery gear, sensor calibration dates, software and firmware, and insurance and permits (including foreign-waters consent).</p>
 <p class="small mb-0"><a class="btn btn-sm btn-outline-primary" href="vehicle_condition_form.html">Open the Uncrewed Vehicle Condition Form</a> <span class="text-body-secondary ms-2">It runs in your browser, saves nothing and sends nothing. You print it, download it or e-mail it yourself.</span></p></div></section>
 
-<section class="card mt-4" aria-labelledby="specform-op-h"><div class="card-body" id="specform-op-body"></div></section>
-
-<section class="card mt-4" aria-labelledby="rv-submit-h" id="submit"><div class="card-body" id="rv-submit-body">
+<section class="card mt-4" aria-labelledby="rv-submit-h" id="submit" hidden><div class="card-body" id="rv-submit-body">
 <h3 class="h5 card-title" id="rv-submit-h">Submit a vessel spec online</h3>
 <p class="small mb-3">Send a short correction or a new-vessel note for review. The full specification still goes by the <a href="#specform-op-body">fillable PDF and email</a> route to <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>. Nothing is published until it is reviewed.</p>
 <div class="alert alert-info mb-3" role="status" id="rv-submit-closed">Online submissions are not open yet, so Submit is turned off. Please use the <a class="alert-link" href="#specform-op-body">email and fillable PDF route</a> for now.</div>
@@ -197,16 +212,7 @@
 <tr><td><code>GET /api/v1/cruise_lines.geojson</code></td><td>Simplified matched cruise lines</td></tr>
 <tr><td><code>GET /api/v1/tracks/index.json</code></td><td>Public track layers, including the 2021-2025 worldwide AIS set</td></tr>
 </tbody></table></div>
-<h4 class="h6">Still planned (not static files)</h4>
-<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><caption class="visually-hidden">Planned API endpoints</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
-<tr><td><code>GET /api/v1/vessels?operator=…</code></td><td>Your fleet (JSON, CSV, or GeoJSON)</td></tr>
-<tr><td><code>GET /api/v1/vessels/{id}</code></td><td>One vessel with dated owner, operator, homeport, and flag history</td></tr>
-<tr><td><code>GET /api/v1/vessels/{id}/cruises?from=&amp;to=</code></td><td>Schedule (also as iCal)</td></tr>
-<tr><td><code>GET /api/v1/vessels/{id}/track?from=&amp;to=&amp;res=10m|raw</code></td><td>Track points or lines (GeoJSON)</td></tr>
-<tr><td><code>GET /api/v1/search/area?bbox=&amp;from=&amp;to=</code></td><td>Ships and cruises in an area</td></tr>
-<tr><td><code>POST /api/v1/changes</code></td><td>Submit a change set (reviewed before publishing)</td></tr>
-</tbody></table></div>
-<p class="small text-body-secondary mb-0">The planned items need a server or Worker: operator filters, per-vessel history, iCal, bbox search, POST changes, OpenAPI, yearly DOI snapshots, and a private operator key. None of that is live. The static files above are CC BY 4.0.</p></div></div></div>
+</div></div></div>
 <!-- embed.js is not in this build. To re-enable the sample, restore this card:
 <div class="col-12 col-lg-6"><div class="card h-100"><div class="card-body"><h3 class="h5 card-title">Embed a live ship card</h3>
 <pre class="rv-code" id="snip"></pre><p class="small text-body-secondary">Preview (rendered from this prototype's data):</p><div id="wprev"></div></div></div></div>
@@ -224,9 +230,28 @@ and render a preview into #wprev.
 <p class="mb-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="embed-copy">Copy</button></p>
 <pre class="rv-code mb-3" aria-labelledby="embed-snippet-label"><code id="embed-snippet"></code></pre>
 <p class="mb-2"><strong>Finding the id:</strong> Each vessel's id is shown in the vessel picker on this page and in its ResearchVessels.org link, for example MV-0423.</p>
-<p class="mb-2"><strong>Access:</strong> Embeds are open to anyone. No API key or sign-up is needed, and the embed shows only information that is already public on ResearchVessels.org.</p>
-<p class="mb-0"><strong>Gating:</strong> If restricted embeds are ever needed, they could be added with a small Cloudflare Worker that checks the requesting site. That is not in place today.</p>
+<p class="mb-0"><strong>Access:</strong> Embeds are open to anyone. No API key or sign-up is needed, and the embed shows only information that is already public on ResearchVessels.org.</p>
 </div></section>
+
+<details class="card mt-5"><summary class="card-body fw-semibold">Ideas for later (not available now)</summary>
+<div class="card-body pt-0">
+<p>These are ideas, not promises. None has a date.</p>
+<ul>
+<li>Sending changes directly from this page.</li>
+<li>Downloading one operator's fleet as a single file.</li>
+<li>Showing a ship's schedule or recent track on your own website.</li>
+</ul>
+<h4 class="h6">Still planned (not static files)</h4>
+<div class="table-responsive"><table class="table table-striped table-hover table-sm small mb-2"><caption class="visually-hidden">Planned API endpoints</caption><thead class="visually-hidden"><tr><th scope="col">Request</th><th scope="col">What it returns</th></tr></thead><tbody>
+<tr><td><code>GET /api/v1/vessels?operator=…</code></td><td>Your fleet (JSON, CSV, or GeoJSON)</td></tr>
+<tr><td><code>GET /api/v1/vessels/{id}</code></td><td>One vessel with dated owner, operator, homeport, and flag history</td></tr>
+<tr><td><code>GET /api/v1/vessels/{id}/cruises?from=&amp;to=</code></td><td>Schedule (also as iCal)</td></tr>
+<tr><td><code>GET /api/v1/vessels/{id}/track?from=&amp;to=&amp;res=10m|raw</code></td><td>Track points or lines (GeoJSON)</td></tr>
+<tr><td><code>GET /api/v1/search/area?bbox=&amp;from=&amp;to=</code></td><td>Ships and cruises in an area</td></tr>
+<tr><td><code>POST /api/v1/changes</code></td><td>Submit a change set (reviewed before publishing)</td></tr>
+</tbody></table></div>
+<p class="small text-body-secondary mb-0">The planned items need a server or Worker: operator filters, per-vessel history, iCal, bbox search, POST changes, OpenAPI, yearly DOI snapshots, and a private operator key. None of that is live. The static files above are CC BY 4.0.</p>
+</div></details>
 </main>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
@@ -246,7 +271,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   pick.append(o);
  });
  /* ?id= and ?vessel= are resolved in core_profile.js. An unknown or conflicting link does not select a vessel. */
- if(window.RV_CORE)RV_CORE.init({pick});
  const specHost=document.getElementById('specform-op-body');
  if(specHost){
   const h3=document.createElement('h3');
@@ -365,6 +389,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    specformLoad(()=>{if(window.RV_SPECFORM)window.RV_SPECFORM.downloadForVessel(id)},preBtn);
   });
  }
+ if(window.RV_CORE)RV_CORE.init({pick});
  const embedCode=document.getElementById('embed-snippet');
  const embedText='<!-- ResearchVessels.org Core profile embed. Replace DEMO-KAHUNA with a vessel id. -->\n<iframe src="https://researchvessels.org/embed.html?id=DEMO-KAHUNA"\n  title="Core profile: Big Kahuna (fictitious)"\n  width="100%" height="900" style="border:0" loading="lazy"></iframe>';
  if(embedCode)embedCode.textContent=embedText;
