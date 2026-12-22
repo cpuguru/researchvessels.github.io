@@ -122,7 +122,25 @@ document.addEventListener('DOMContentLoaded',()=>{
   add('Length',v.len?v.len+' m':'');
   add('Year built',v.built);
   {const rebuilt=document.createDocumentFragment();if(v.rebuilt_year){rebuilt.append(document.createTextNode(RV.rebuiltText(v)));if(rbHref){const src=h('a',{class:'small',href:rbHref},'source');if(rbTitle)src.setAttribute('title',rbTitle);rebuilt.append(document.createTextNode(' '),src)}}else rebuilt.append(h('span',{class:'text-body-secondary'},'not recorded'));add('Rebuilt',rebuilt,{breakText:true})}
-  add('Gross tonnage',v.gt);
+  {const gtNode=(()=>{
+    const fields=window.RV_SPECS&&typeof RV_SPECS.specsFor==='function'?RV_SPECS.specsFor(id):null;
+    const field=fields&&fields.gross_tonnage_itc;
+    if(field&&typeof field==='object'&&field.value!=null&&field.value!==''){
+     const frag=document.createDocumentFragment();
+     const text=typeof RV_SPECS.formatValue==='function'?RV_SPECS.formatValue('gross_tonnage_itc',field):String(field.value);
+     frag.append(document.createTextNode(String(text)));
+     const asOf=String(field.as_of||'');
+     if(/^\d{4}(-\d{2}){0,2}$/.test(asOf)){frag.append(document.createTextNode(' '),h('span',{class:'text-body-secondary'},'as of '+asOf))}
+     const href=RV.safeUrl(field.source_url);
+     if(href){
+      const src=h('a',{class:'small rv-spec-src',href},'source');
+      if(RV.isExternalHref&&RV.isExternalHref(href)){src.setAttribute('target','_blank');src.setAttribute('rel','noopener')}
+      frag.append(document.createTextNode(' '),src);
+     }
+     return frag;
+    }
+    return v.gt;
+   })();add('Gross tonnage',gtNode,{breakText:true})}
   add('Science berths',v.berths);
   if(inst||showSecondary){const site=document.createDocumentFragment();if(inst){site.append(h('a',{href:inst},shortUrl(inst).slice(0,60)));if(showSecondary)site.append(h('br'),h('span',{class:'small'},h('a',{href:web},String(v.url).replace(/^https?:\/\//,'').slice(0,50))))}else site.append(h('a',{href:web},String(v.url).replace(/^https?:\/\//,'').slice(0,50)));add('Website',site,{breakText:true})}
   if(wp)add('Wikipedia',h('a',{href:wp},'article'),{breakText:true});
