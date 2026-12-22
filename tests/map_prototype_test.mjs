@@ -110,7 +110,7 @@ const layerFresh=await ev(`(()=>{
   const homeOnly=(g.features||[]).filter(f=>f.properties&&f.properties.r==='n').length;
   return {ships:!!ships.checked,show:${P}.S.showShips,home:!!home.checked,showHome:${P}.S.showHome,homeDisabled:!!home.disabled,vis:${P}.S.map.getLayoutProperty('pt','visibility'),chip,note:note&&!note.hidden?note.textContent:'',homeNote:homeNote&&!homeNote.hidden?homeNote.textContent:'',rows:rows.length,rowsHidden:rows.every(el=>el.hidden),homeRowHidden:!!(homeRow&&homeRow.hidden),homeOnly};
 })()`);
-ok('vessel positions and home-port markers start off on a fresh load',!!(layerFresh&&layerFresh.ships===false&&layerFresh.show===false&&layerFresh.home===false&&layerFresh.showHome===false&&layerFresh.homeDisabled&&layerFresh.vis==='none'&&layerFresh.homeOnly===0&&layerFresh.chip.indexOf('Vessel positions')<0&&layerFresh.chip.indexOf('Home ports')<0&&/^BasemapAIS tracksCruise tracks/.test(layerFresh.chip)&&layerFresh.note==='Vessel positions are off.'&&layerFresh.homeNote==='Ships with no position are not shown at their home port.'&&layerFresh.rows>=4&&layerFresh.rowsHidden&&layerFresh.homeRowHidden),layerFresh);
+ok('vessel positions and home-port markers start off on a fresh load',!!(layerFresh&&layerFresh.ships===false&&layerFresh.show===false&&layerFresh.home===false&&layerFresh.showHome===false&&layerFresh.homeDisabled&&layerFresh.vis==='none'&&layerFresh.homeOnly===0&&layerFresh.chip.indexOf('Vessel positions')<0&&layerFresh.chip.indexOf('Home ports')<0&&/^Basemap/.test(layerFresh.chip)&&layerFresh.chip.indexOf('Cruise tracks')>=0&&layerFresh.chip.indexOf('AIS tracks')<0&&layerFresh.note==='Vessel positions are off.'&&layerFresh.homeNote==='Ships with no position are not shown at their home port.'&&layerFresh.rows>=4&&layerFresh.rowsHidden&&layerFresh.homeRowHidden),layerFresh);
 await showPositions();
 const positionsOn=await ev(`(()=>{
   const home=document.getElementById('ly-home');
@@ -142,6 +142,55 @@ const nTrk=await drawn('trk');
 ok('2026 cruise track lines are drawn',nTrk>0,{rendered:nTrk,source:await ev(`${P}.S.trkFC.features.length`)});
 ok('2026 simplified cruise lines stay empty',await ev(`${P}.S.tracksFC.features.length===0&&${P}.S.sources.lines.state==='ready'`));
 ok('2026 AIS day lines stay empty outside coverage',await ev(`${P}.S.aisFC.features.length===0&&${P}.S.sources.ais.state==='outsideCoverage'&&/outside worldwide AIS coverage/.test((document.getElementById('ly-ais-note')||{}).textContent||'')&&!(document.getElementById('ly-ais-note')||{}).hidden`));
+const show2026=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  const status=document.getElementById('mp-layer-status').textContent||'';
+  const note=document.getElementById('ly-ais-note');
+  return {chip,status,note:note?note.textContent:'',ais:${P}.S.ais,checked:document.getElementById('ly-ais').checked,state:${P}.S.sources.ais.state,n:${P}.S.aisFC.features.length,live:document.getElementById('mp-active').getAttribute('aria-live'),yearLive:document.getElementById('map-year-readout').getAttribute('aria-live')};
+})()`);
+ok('2026 Showing strip does not claim AIS tracks and names outside coverage',!!(show2026&&show2026.ais&&show2026.checked&&show2026.state==='outsideCoverage'&&show2026.n===0&&show2026.chip.indexOf('AIS tracks')<0&&show2026.chip.indexOf('AIS on, outside coverage')>=0&&show2026.chip.indexOf('failed')<0&&/No AIS day lines for this year/.test(show2026.status)&&show2026.status.indexOf('unavailable')<0&&show2026.live==='polite'),show2026);
+if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-legend-toggle');await sleep(200)}
+const legend2026=await ev(`(()=>{
+  const vis=el=>!!(el&&!el.hidden&&el.getClientRects().length);
+  const solid=document.querySelector('#mp-legend [data-track-legend="solid"]');
+  const join=document.querySelector('#mp-legend [data-track-legend="join"]');
+  const matched=document.querySelector('#mp-legend [data-track-legend="matched"]');
+  const ais=document.querySelector('#mp-legend [data-track-legend="ais"]');
+  const link=document.querySelector('#mp-legend-ais a[href="data-freshness.html#ais_tracks"]');
+  const jump=document.getElementById('mp-ais-year-jump');
+  const ships=[...document.querySelectorAll('#mp-legend [data-ship-legend]')];
+  return {
+    year:(document.getElementById('mp-legend-year')||{}).textContent||'',
+    tracksHead:(document.getElementById('mp-legend-tracks-h')||{}).textContent||'',
+    solid:vis(solid)&&/Solid recorded cruise line/.test(solid.textContent)&&!!solid.querySelector('.mp-line-solid'),
+    join:vis(join)&&/approximate connector/.test(join.textContent)&&!!join.querySelector('.mp-line-join'),
+    matchedHidden:!matched||matched.hidden,
+    aisHidden:!ais||ais.hidden,
+    active:/Registry status \\(Active, Listed, Unconfirmed and so on\\) is separate/.test(document.getElementById('mp-legend').textContent||''),
+    link:!!link&&link.getAttribute('href')==='data-freshness.html#ais_tracks',
+    jump:!!jump&&!jump.hidden&&jump.getAttribute('aria-label')==='Show worldwide AIS day lines for 2025',
+    shipsKept:ships.length>=4,
+    shipsOn:ships.filter(el=>el.getAttribute('data-key')!=='n').every(el=>!el.hidden)
+  };
+})()`);
+ok('2026 legend names the year, cruise samples, Active note, and AIS coverage link',!!(legend2026&&legend2026.year==='Year 2026'&&/Tracks drawn for 2026/.test(legend2026.tracksHead)&&legend2026.solid&&legend2026.join&&legend2026.matchedHidden&&legend2026.aisHidden&&legend2026.active&&legend2026.link&&legend2026.jump&&legend2026.shipsKept&&legend2026.shipsOn),legend2026);
+await ev(`document.getElementById('mp-ais-year-jump').focus()`);
+ok('2026 AIS year jump can take keyboard focus',await ev(`document.activeElement&&document.activeElement.id==='mp-ais-year-jump'&&document.activeElement.getAttribute('aria-label')==='Show worldwide AIS day lines for 2025'`));
+await send('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13,text:'\r'});
+await send('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13,nativeVirtualKeyCode:13});
+await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.S.ais===true&&document.getElementById('ly-ais').checked===true&&${P}.S.aisFC&&${P}.S.aisFC.features.length>0&&(${P}.S.sources.ais.state==='ready'||${P}.S.sources.ais.state==='partial')`,40000);
+const jump2025=await ev(`(()=>{
+  const chip=document.getElementById('mp-active-list').textContent||'';
+  const ais=document.querySelector('#mp-legend [data-track-legend="ais"]');
+  const matched=document.querySelector('#mp-legend [data-track-legend="matched"]');
+  return {year:${P}.S.year,ais:${P}.S.ais,checked:document.getElementById('ly-ais').checked,n:${P}.S.aisFC.features.length,chip,yearText:document.getElementById('map-year-value').textContent,legendYear:(document.getElementById('mp-legend-year')||{}).textContent||'',aisShown:!!(ais&&!ais.hidden&&/Worldwide AIS day line/.test(ais.textContent)&&ais.querySelector('.mp-line-ais')),matchedShown:!!(matched&&!matched.hidden&&/Matched cruise line/.test(matched.textContent)),focus:document.activeElement&&document.activeElement.id,jumpHidden:!!(document.getElementById('mp-ais-year-jump')&&document.getElementById('mp-ais-year-jump').hidden)};
+})()`);
+ok('quick jump from 2026 opens 2025, keeps AIS checked, and draws AIS day lines',!!(jump2025&&jump2025.year==='2025'&&jump2025.ais&&jump2025.checked&&jump2025.n>0&&jump2025.chip.indexOf('AIS tracks')>=0&&jump2025.chip.indexOf('outside coverage')<0&&jump2025.yearText==='2025'&&jump2025.legendYear==='Year 2025'&&jump2025.aisShown&&jump2025.jumpHidden),jump2025);
+ok('AIS year jump leaves keyboard focus on a remaining control',!!(jump2025&&(jump2025.focus==='ly-ais'||jump2025.focus==='map-year-prev')),jump2025);
+await ev(`${P}.goYear('2026')`);
+await waitFor(`${P}.S.year==='2026'&&!${P}.S.yearBusy&&${P}.S.sources.ais.state==='outsideCoverage'&&${P}.S.ais===true&&document.getElementById('ly-ais').checked===true`,30000);
+ok('returning to 2026 keeps the AIS checkbox on and stays outside coverage',await ev(`${P}.S.ais===true&&document.getElementById('ly-ais').checked===true&&${P}.S.sources.ais.state==='outsideCoverage'&&(document.getElementById('mp-active-list').textContent||'').indexOf('AIS on, outside coverage')>=0&&(document.getElementById('mp-active-list').textContent||'').indexOf('AIS tracks')<0`));
+if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')==='true'`)){await click('mp-legend-toggle');await sleep(150)}
 ok('year arrows are visible buttons',await ev(`(()=>{const a=document.getElementById('map-year-prev'),b=document.getElementById('map-year-next');const r=a.getBoundingClientRect();return !!a&&!!b&&a.getAttribute('aria-label')==='Previous year'&&b.getAttribute('aria-label')==='All years'&&b.title==='All years'&&!a.disabled&&!b.disabled&&r.width>=24&&r.height>=24})()`));
 await click('map-year-prev');
 await waitFor(`${P}.S.year==='2025'&&!${P}.S.yearBusy&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,30000);
@@ -817,7 +866,7 @@ const setShips=async(on)=>{
 const openLegend=async()=>{
   if(await ev(`document.getElementById('mp-legend-toggle').getAttribute('aria-expanded')!=='true'`)){await click('mp-legend-toggle');await sleep(250)}
 };
-for(const [w,h,mobile,name,mustFit] of [[1440,900,false,'1440x900',true],[1280,800,false,'1280x800',true],[1280,560,false,'1280x560',false],[1024,768,false,'1024x768',true],[768,1024,false,'768x1024',true],[390,844,true,'390x844',true],[390,667,true,'390x667',false]]){
+for(const [w,h,mobile,name,mustFit] of [[1440,900,false,'1440x900',true],[1280,800,false,'1280x800',true],[1280,560,false,'1280x560',false],[1024,768,false,'1024x768',false],[768,1024,false,'768x1024',true],[390,844,true,'390x844',true],[390,667,true,'390x667',false]]){
   await viewport(w,h,mobile);await sleep(200);
   await ev(`window.scrollTo(0,0);${P}.fitFrame()`);await sleep(200);
   const place=await showingPlace();
@@ -851,7 +900,7 @@ const showingRow=()=>ev(`(()=>{
   const ar=a.getBoundingClientRect();
   const hit=id=>{const n=document.getElementById(id);if(!n||n.hidden)return false;const b=n.getBoundingClientRect();if(b.width<2||b.height<2)return false;return !(ar.right<b.left+1||ar.left>b.right-1||ar.bottom<b.top+1||ar.top>b.bottom-1)};
   const text=document.getElementById('mp-active-list').textContent||'';
-  const full=['Basemap','Vessel positions','AIS tracks','Cruise tracks'].every(s=>text.includes(s));
+  const full=['Basemap','Vessel positions','Cruise tracks'].every(s=>text.includes(s))&&(/AIS tracks/.test(text)||/AIS on, outside coverage/.test(text)||/AIS failed to load/.test(text)||/AIS loading/.test(text));
   const overflow=a.scrollWidth>a.clientWidth+2||a.scrollHeight>a.clientHeight+2;
   const map=document.getElementById('map').getBoundingClientRect();
   const play=document.getElementById('mp-play').getBoundingClientRect();
@@ -1959,6 +2008,7 @@ await release('data/ais_tracks/manifest.json','fail');
 const aisFail=await waitFor(`${P}.S.sources.ais.state==='failed'&&document.getElementById('ly-ais-note')&&!document.getElementById('ly-ais-note').hidden&&document.getElementById('ly-ais-note').textContent.indexOf('file list could not be loaded')>=0&&${P}.S.trkFC.features.length>0`,20000);
 const aisInfo=await disc();
 ok('a blocked AIS file list is reported beside AIS and the cruise tracks remain',!!(aisFail&&aisInfo.trk>0&&aisInfo.note.indexOf('AIS tracks unavailable')>=0&&aisInfo.note.indexOf('Retry')>=0&&aisInfo.aisBtn),aisInfo);
+ok('a failed AIS load is not described as outside coverage',await ev(`(()=>{const chip=document.getElementById('mp-active-list').textContent||'';const status=document.getElementById('mp-layer-status').textContent||'';return ${P}.S.year==='2024'&&${P}.S.sources.ais.state==='failed'&&chip.indexOf('AIS failed to load')>=0&&chip.indexOf('outside coverage')<0&&chip.indexOf('AIS tracks')<0&&status.indexOf('AIS tracks unavailable')>=0&&status.indexOf('outside worldwide AIS coverage')<0})()`));
 await gate('data/ais_tracks/manifest.json','pass');
 await click('mp-retry-ais');
 const aisBack=await waitFor(`${P}.S.sources.ais.state==='ready'&&${P}.S.aisFC.features.length>0&&(!document.getElementById('ly-ais-note')||document.getElementById('ly-ais-note').hidden||document.getElementById('ly-ais-note').textContent.indexOf('unavailable')<0)`,40000);

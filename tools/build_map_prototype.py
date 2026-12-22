@@ -527,10 +527,11 @@ def render_html(data) -> str:
  <div class="card mp-legend shadow-sm small mp-min mp-shut" id="mp-legend">
   <div class="card-body p-2">
    <div class="d-flex align-items-start gap-1 mp-pop-head">
-    <h2 class="h6 mb-0" id="mp-legend-title">Marker shape and color: position age</h2>
+    <h2 class="h6 mb-0" id="mp-legend-title">Map legend</h2>
     {min_toggle("mp-legend-min", "mp-legend-body", False, "Expand legend panel")}
    </div>
    <div class="mp-min-body" id="mp-legend-body">
+   <p class="mb-1 fw-semibold" id="mp-legend-year">Year 2026</p>
    <p class="mb-1" id="mp-legend-ships">Vessel positions are off.</p>
    <p class="mb-1" id="mp-legend-home">Ships with no position are not shown at their home port.</p>
    <ul class="list-unstyled mb-1 mt-1" id="mp-legend-list">
@@ -539,6 +540,15 @@ def render_html(data) -> str:
      <li data-ship-legend hidden data-key="n"><span class="mp-sym" data-sym="n" aria-hidden="true"></span> No position, shown at home port <span class="text-body-secondary" data-count="n"></span></li>
      <li data-ship-legend hidden><span class="mp-sym" data-sym="c" aria-hidden="true"></span> Group of ships (click to zoom in)</li>
     </ul>
+   <p class="mb-1 fw-semibold" id="mp-legend-tracks-h">Tracks drawn for this year</p>
+   <ul class="list-unstyled mb-1 mt-1" id="mp-legend-tracks">
+     <li data-track-legend="solid"><span class="mp-line mp-line-solid" aria-hidden="true"></span> Solid recorded cruise line, click to open the ship</li>
+     <li data-track-legend="join"><span class="mp-line mp-line-join" aria-hidden="true"></span> Dashed approximate connector, click to open the ship</li>
+     <li data-track-legend="matched" hidden><span class="mp-line mp-line-matched" aria-hidden="true"></span> Matched cruise line, click to open the cruise</li>
+     <li data-track-legend="ais" hidden><span class="mp-line mp-line-ais" aria-hidden="true"></span> Worldwide AIS day line</li>
+    </ul>
+   <p class="mb-1" id="mp-legend-ais">AIS dates: 9 Aug 2021 to 17 Apr 2025. <a href="data-freshness.html#ais_tracks">Coverage dates</a></p>
+   <p class="mb-1" id="mp-legend-ais-jump"><button type="button" class="btn btn-sm btn-outline-secondary" id="mp-ais-year-jump" aria-label="Show worldwide AIS day lines for 2025">Show AIS day lines for 2025</button></p>
     <p class="mb-0 text-body-secondary">Registry status (Active, Listed, Unconfirmed and so on) is separate. It appears as a badge in each ship's details.</p>
    </div>
   </div>
@@ -639,7 +649,7 @@ def render_html(data) -> str:
  </div>
  </div>
 </div>
-<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS tracks, Cruise tracks</span><div id="mp-dataset-chips" class="mp-dataset-chips"></div><div id="mp-dataset-status" class="mp-dataset-status"></div></div>
+<div class="mp-active small" id="mp-active" aria-live="polite"><span class="fw-semibold">Showing:</span> <span id="mp-active-list">Basemap, AIS on, outside coverage, Cruise tracks</span><div id="mp-dataset-chips" class="mp-dataset-chips"></div><div id="mp-dataset-status" class="mp-dataset-status"></div></div>
 </div>
 <div class="mp-play border-top bg-body px-2 px-md-3 py-2" id="mp-play" role="group" aria-labelledby="mp-play-h">
  <div class="d-flex flex-wrap align-items-center gap-2">
@@ -734,7 +744,8 @@ def self_test() -> int:
         facet = json.loads(FLEET_FACETS.read_text(encoding="utf-8"))
         check("fleet facet release matches the summary directory", facet.get("release") == "e62b51c0ea58dbb8" and FLEET_FACETS.parent.name == "e62b51c0ea58dbb8")
         check("cruise records release matches the fleet file", "e62b51c0ea58dbb8" in (ROOT / "assets" / "cruise_records.js").read_text(encoding="utf-8"))
-    check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS tracks, Cruise tracks' in page)
+    check("vessel positions start off", 'id="ly-ships" checked' not in page and 'id="mp-legend-ships"' in page and "Vessel positions are off." in page and 'id="mp-active-list">Basemap, AIS on, outside coverage, Cruise tracks' in page)
+    check("legend names the active year and the tracks drawn", 'id="mp-legend-title">Map legend' in page and 'id="mp-legend-year">Year 2026' in page and 'data-track-legend="solid"' in page and "Solid recorded cruise line" in page and 'data-track-legend="join"' in page and "Dashed approximate connector" in page and 'data-track-legend="ais"' in page and "Worldwide AIS day line" in page and 'href="data-freshness.html#ais_tracks"' in page and 'id="mp-ais-year-jump"' in page and "Registry status (Active, Listed, Unconfirmed and so on) is separate." in page)
     check("home port markers start off", 'id="ly-home" checked' not in page and 'id="ly-home" disabled' in page and 'id="mp-legend-home"' in page and "not shown at their home port" in page)
     check("beacon before body end", page.rstrip().endswith("</script></body></html>"))
     js_v = asset_ver(JS_ASSET)
