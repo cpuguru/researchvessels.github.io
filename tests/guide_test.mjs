@@ -51,6 +51,12 @@ ok('schedules section describes kind tabs, ?kind= deep links, Host ship, and ove
   &&html.includes('East Coast Van Pool PDFs are named as sources'));
 ok('vessels section mentions sourced specifications grouped into cards',
   html.includes('sourced specifications grouped into cards'));
+ok('vessels section still documents the ship-page Datasets filter with Archive, Data type, Activity, and Apply',
+  html.includes("On a cruise-fleet ship, open Datasets under Where it's been")
+  &&html.includes('Archive, Data type, and Activity choices work together on cruise history, records, and tracks')
+  &&html.includes('Water column is its own Activity choice')
+  &&html.includes('Choose the boxes you want, then Apply')
+  &&html.includes('Clear datasets removes them'));
 ok('platforms section mentions column-header sort within groups, URL sort, and historical statuses',
   html.includes('Click a column heading to sort')
   &&html.includes('rows sort inside each institution group')
@@ -102,6 +108,7 @@ ok('map section describes the Ship map, fleet filter, layers, playback, and deep
   &&mapSec.includes('the 2021-2025 worldwide AIS set')
   &&mapSec.includes('Download list saves a CSV')
   &&mapSec.includes('cruise-tracks-2024.csv')
+  &&mapSec.includes('cruise-tracks-2024-dataset-filtered.csv')
   &&mapSec.includes('dashed lighter line')
   &&mapSec.includes('approximate straight connector')
   &&mapSec.includes('not evidence the ship sailed that line')
@@ -131,6 +138,33 @@ ok('map section describes the Ship map, fleet filter, layers, playback, and deep
   &&!/From year \/ To year/.test(mapSec)
   &&!/AIS Vessel menu/.test(mapSec)
   &&!/IOOS gliders and Argo floats/.test(mapSec));
+ok('map section documents the Ship map Datasets filter for Archive and Data type',
+  mapSec.includes('In Layers, Datasets opens a panel titled Find cruises with public data')
+  &&mapSec.includes('The groups on the Ship map are Archive and Data type')
+  &&mapSec.includes('Activity is not on this map')
+  &&mapSec.includes('Choose any archive and any data type')
+  &&mapSec.includes('A cruise must match both groups you use')
+  &&mapSec.includes('The data can be in different archives on the same cruise')
+  &&mapSec.includes('Several checked boxes in one group combine as OR')
+  &&mapSec.includes('Checking or unchecking a box applies immediately and leaves the panel open')
+  &&mapSec.includes('There is no Apply button')
+  &&mapSec.includes('Clear datasets appears when a filter is on')
+  &&mapSec.includes('Close dismisses the panel')
+  &&mapSec.includes('Unchecking every box also clears the filters and leaves the panel open')
+  &&mapSec.includes('The filters combine with Fleet and an active area box by AND')
+  &&mapSec.includes('Download list then saves only the matching cruises')
+  &&mapSec.includes('-dataset-filtered')
+  &&mapSec.includes('cruise-tracks-2024-dataset-filtered.csv')
+  &&mapSec.includes('JASADCP tracks are not covered by these filters')
+  &&mapSec.includes('AIS lines and ship positions are not filtered')
+  &&mapSec.includes('?dsV=1')
+  &&mapSec.includes('dsArchive')
+  &&mapSec.includes('dsDevice')
+  &&mapSec.includes('map.html?year=2018&amp;dsV=1&amp;dsDevice=ctd')
+  &&mapSec.includes('A shared dataset link withholds cruise tracks until Datasets is opened')
+  &&mapSec.includes('Activity filters are not available on the fleet map')
+  &&!mapSec.includes('then Apply')
+  &&!mapSec.includes('Activity choices work together'));
 ok('map canvas height is limited to div#map so the guide section is not a fixed-height box',
   /div#map\{position:relative;height:clamp\(260px,48vh,640px\)/.test(css)
   &&/div#map\.rv-map-sm\{height:clamp\(260px,45vh,480px\)\}/.test(css)
