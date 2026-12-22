@@ -24,9 +24,9 @@
 <body class="d-flex flex-column min-vh-100 bg-body-tertiary">
 <main id="content" class="container py-4 flex-grow-1">
 <h1 class="mb-2">How to use this site</h1>
-<p class="lead text-body-secondary">A short tour of ResearchVessels.org for first-time visitors. You do not need an account to read anything here.</p>
+<p class="lead text-body-secondary">New here? This page shows you how to find a ship, follow its past cruises, and reach the data it collected. You do not need an account.</p>
 <p>This site is one place that brings together research vessel information from scattered sources around the world, continuing the OCEANIC approach used for the WOCE Data and Information Unit and for GOSIC. See <a href="about.html">About</a> for that history.</p>
-<p>The yellow bar at the top is a beta note: the vessel list, older cruise schedules, and cruise tracks are real historical data. Spec values are still being checked with operators. To correct a ship's record, email ships@oceandata.org or use the fillable PDF on the operators page. You do not need an account.</p>
+<p>The yellow bar means the site is still being checked. The ship list, older cruise schedules and cruise tracks come from real historical records. Details such as length, speed and equipment are still being confirmed with operators, and some fields are marked where sources disagree. To correct a ship's record, email ships@oceandata.org or use the fillable PDF on the operators page. You do not need an account.</p>
 <p>Questions or a correction: <a href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</p>
 
 <nav aria-label="On this page" class="mb-4">
@@ -38,10 +38,11 @@
  <li class="nav-item"><a class="nav-link border" href="#technicians">For technicians</a></li>
  <li class="nav-item"><a class="nav-link border" href="#operators">For operators</a></li>
  <li class="nav-item"><a class="nav-link border" href="#about">About</a></li>
+ <li class="nav-item"><a class="nav-link border" href="#glossary">Glossary</a></li>
 </ul>
 </nav>
 
-<section class="mb-5" id="ships" aria-labelledby="ships-h">
+<section class="mb-5 rv-anchor" id="ships" aria-labelledby="ships-h">
 <h2 id="ships-h" class="h3 mb-3">Ships</h2>
 <p class="text-body-secondary">The Ships menu is the directory of research vessels and related platforms. It is for anyone who needs a ship's identity, specs, operator, or status, and for people browsing uncrewed vehicles, institutions, or portable lab vans.</p>
 
@@ -116,35 +117,80 @@
 </div></section>
 </section>
 
-<section class="mb-5" id="map" aria-labelledby="map-h">
-<h2 id="map-h" class="h3 mb-3"><a href="map.html">Map/Tracks</a></h2>
-<p>The menu label is Map/Tracks. The page is the <a href="map.html">Ship map</a>. The previous map is still titled Where were ships? Cruise tracks (R2R / NCEI) are on when the page opens. The year status also counts JASADCP tracks when that year has them. Worldwide AIS day lines from the 2021-2025 worldwide AIS set are on when the page opens, for ships that have no cruise track in the selected year. Vessel position markers are off. A ship with a cruise track in the selected year is drawn from that track, so its AIS day lines are not drawn. Ships with no cruise track in that year keep AIS day lines. For All years, AIS day lines are omitted for ships that have a cruise track in the AIS window (9 Aug 2021 to 17 Apr 2025). A year outside that coverage draws cruise tracks only. The AIS layer shows no day lines, and the status text says so. Matched cruise lines (level A or B) are drawn with the cruise tracks. Hover a line for the cruise id, ship, dates, and match level. Click it to open that ship. Uncrewed platforms starts off. It is listed under Add one at a time, with Ocean depth. Turning either one on turns cruise tracks off. A month window is not on this page.</p>
+<section class="mb-5 rv-anchor" id="map" aria-labelledby="map-h">
+<h2 id="map-h" class="h3 mb-3"><a href="map.html">Ship map</a></h2>
+<p>See where research ships have been, and find the cruises that crossed a place you care about. The map shows past voyages. It is not live tracking. In the menu it is called Map/Tracks.</p>
 <p class="small text-body-secondary">Mainly for: anyone asking which research ships were in an area.</p>
+
+<h3 class="h5">Find one ship</h3>
+<ol>
+<li>Open the <a href="map.html">Ship map</a>.</li>
+<li>Type a ship name, vessel ID, call sign, IMO, or MMSI. Type at least two characters.</li>
+<li>Choose the ship from the list, or open a link such as <code>map.html?ship=MV-0423</code>.</li>
+<li>To see one ship's tracks with its cruise tables, open that ship from <a href="vessels.html">Vessels</a>, go to Where it's been, and use show track on a cruise when tracks exist.</li>
+</ol>
+
+<h3 class="h5">Find cruises in an area</h3>
+<ol>
+<li>Choose a year, or All years.</li>
+<li>Click Draw an area, then drag a box on the map. You can also open Enter Lat/Lon and type the edges.</li>
+<li>The list shows cruises whose simplified tracks cross that box. Example: <a href="map.html?year=2024&amp;box=-76,36,-69,42">2024 cruises in a Mid-Atlantic box</a>.</li>
+<li>Download list saves those cruises as a CSV file.</li>
+</ol>
+
+<h3 class="h5">Show only cruises with public data</h3>
+<ol>
+<li>In Layers, open Datasets.</li>
+<li>Choose an archive, a data type, or both. A cruise must match both groups you use.</li>
+<li>The map updates as you tick or untick a box. There is no Apply button.</li>
+<li>Download list then saves only the matching cruises.</li>
+</ol>
+
+<h3 class="h5">Watch ships move day by day</h3>
+<ol>
+<li>Daily positions cover 9 Aug 2021 to 17 Apr 2025.</li>
+<li>Press Play, or step one day with the slider or the left and right arrow keys.</li>
+<li>Choose a date under Jump to date and press Go.</li>
+<li>Back to latest positions returns to the latest published positions.</li>
+</ol>
+
+<h3 class="h5">Keep in mind</h3>
+<ul>
+<li>The map shows past voyages. It is not live tracking.</li>
+<li>Cruise tracks and AIS day lines are simplified lines. Raw positions are not published.</li>
+<li>A schedule, a port call, or a dashed connector is not proof that a ship was observed on that line.</li>
+<li>Dates in an area search are for the whole cruise, not only the time inside the box.</li>
+<li>A year outside 2021 to 2025 draws cruise tracks only. Daily positions are not available for that year.</li>
+</ul>
+
+<details class="mt-3"><summary class="fw-semibold">Map reference: exact rules, links and settings</summary><div class="mt-3">
+<p>The menu label is Map/Tracks. The page is the <a href="map.html">Ship map</a>. The previous map is still titled Where were ships? Cruise tracks (R2R / NCEI) are on when the page opens. The year status also counts JASADCP tracks when that year has them. Worldwide AIS day lines from the 2021-2025 worldwide AIS set are on when the page opens, for ships that have no cruise track in the selected year. Vessel position markers are off. A ship with a cruise track in the selected year is drawn from that track, so its AIS day lines are not drawn. Ships with no cruise track in that year keep AIS day lines. For All years, AIS day lines are omitted for ships that have a cruise track in the AIS window (9 Aug 2021 to 17 Apr 2025). A year outside that coverage draws cruise tracks only. The AIS layer shows no day lines, and the status text says so. Matched cruise lines (level A or B) are drawn with the cruise tracks. Hover a line for the cruise id, ship, dates, and match level. Click it to open that ship. Uncrewed platforms starts off. It is listed under Add one at a time, with Ocean depth. Turning either one on turns cruise tracks off. A month window is not on this page.</p>
 <ol>
 <li>In Layers, Fleet lists UNOLS fleet, US Navy, NOAA, Schmidt Ocean Institute, US Coast Guard, and NSF. Leave every box unchecked to see every ship. Several checked groups combine as OR. A ship in any checked group is kept, and a ship in more than one group is counted once. The count under the list, and the Fleet chip, is the fleet size. Include retired ships adds retired members to that count. The box is available when Vessel positions is on. Cruise tracks for those ships stay in the list either way. A retired ship's position marker draws only when Vessel positions and Include retired ships are both on. A retired ship with no position also needs Ships with no position, at home port. The area box combines with the fleet by AND. It lists only cruise tracks for ships in the checked groups. A link such as <code>map.html?year=2020&amp;fleet=navy</code> keeps that fleet when the year or the area box changes, including All years. An unknown fleet id is ignored.</li>
 <li>In Layers, Datasets opens a panel titled Find cruises with public data. The groups on the Ship map are Archive and Data type. Activity is not on this map. The panel says Choose any archive and any data type. A cruise must match both groups you use. The data can be in different archives on the same cruise. Several checked boxes in one group combine as OR. Checking or unchecking a box applies immediately and leaves the panel open, so several boxes can be toggled in a row. There is no Apply button. Clear datasets appears when a filter is on, and it removes the filters. Close dismisses the panel. Unchecking every box also clears the filters and leaves the panel open. The filters combine with Fleet and an active area box by AND. Download list then saves only the matching cruises. When dataset filters are active, the CSV name adds -dataset-filtered, so 2024 is cruise-tracks-2024-dataset-filtered.csv. JASADCP tracks are not covered by these filters. A match means the cruise has public data of this kind. It does not show where along the track an instrument was used. AIS lines and ship positions are not filtered. A checked box writes <code>?dsV=1</code> with <code>dsArchive</code> and <code>dsDevice</code>, for example <code>map.html?year=2018&amp;dsV=1&amp;dsDevice=ctd</code>. A shared dataset link withholds cruise tracks until Datasets is opened. A link that includes an activity filter is not applied. The page says Activity filters are not available on the fleet map.</li>
 <li>Vessel positions, and Ships with no position, at home port, start off. Turn them on in Layers. Home-port markers stay disabled until vessel positions are on. The Daily positions bar follows the year above it. All years uses 9 Aug 2021 to 17 Apr 2025. A year outside that range has no daily positions. Press Play to play. The day slider, or the left and right arrow keys, steps a day. Choose a date under Jump to date and press Go. Back to latest positions returns to the latest positions. Play, stepping a day, choosing a date, or Go turns vessel positions on so that day is visible. Back to latest positions leaves the Vessel positions switch as it is. While a day is showing, the line names the day and how many ships are reporting, out of the ships in the daily file for the current fleet.</li>
-<li>On a screen 768 px wide or wider, Layers starts open. Narrower than 768 px, the Layers panel stays hidden until the Layers button opens it, and that button closes it again. The page chooses open or closed when it opens. A later resize keeps that choice: a closed panel is hidden on a phone and remains the header on a wider screen. Legend starts closed. The Layers and Legend buttons sit at the lower left corner of the map. The Layers button opens or closes the layers list. The Legend button shows or hides the legend. The caret in the legend header minimizes or expands the legend. On a wide screen the Layers caret does the same for the layers list. On a phone that caret is hidden, so the Layers button opens and closes the list. Opening Legend closes the layers list. Opening Layers closes the legend. Below the map, a slim full-width Showing row lists the layers that are on, at every screen size. An area search opens a results sheet. The caret in the panel header minimizes the results to the title. A new area search opens it again. A new search is a finished draw, Show tracks, or Search a wider area. A count refresh leaves a minimized sheet minimized. Escape closes the details panel. The Ship map opens a details panel for a click, not a popup. For a ship or a grouped ship list, the X in the panel header closes the panel and clears the selection. On the previous map, a click opens a popup, and that popup closes with the X.</li>
+<li>On a screen 768 px wide or wider, Layers starts open. Narrower than 768 px, the Layers panel stays hidden until the Layers button opens it, and that button closes it again. The page chooses open or closed when it opens. A later resize keeps that choice: a closed panel is hidden on a phone and remains the header on a wider screen. Legend starts closed. The Layers and Legend buttons sit at the lower left corner of the map. The Layers button opens or closes the layers list. The Legend button shows or hides the legend. The caret in the legend header minimizes or expands the legend. On a wide screen the Layers caret does the same for the layers list. On a phone that caret is hidden, so the Layers button opens and closes the list. Opening Legend closes the layers list. Opening Layers closes the legend. Below the map, a slim full-width Showing row lists the layers that are on, at every screen size. An area search opens a results sheet. On a phone that sheet sits under the map so Legend and Layers stay tappable. The caret in the panel header minimizes the results to the title. A new area search opens it again. A new search is a finished draw, Show tracks, or Search a wider area. A count refresh leaves a minimized sheet minimized. Escape closes the details panel. The Ship map opens a details panel for a click, not a popup. For a ship or a grouped ship list, the X in the panel header closes the panel and clears the selection. On the previous map, a click opens a popup, and that popup closes with the X.</li>
 <li>A drawn box filters cruise tracks. Click Draw an area, then drag a box on the map. The coordinate form opens with that box so the numbers can be changed. Enter Lat/Lon opens the same form. West and East may be from -180 to 360, and 186 is saved as -174. The area panel shows each edge with the places that were typed. When a box passes 85 degrees north or south, the panel says the flat map clips that edge. Closing the form leaves the box in place. Clear on the form does the same as Clear area. Clear area drops the box. The sheet lists cruises whose simplified tracks cross the box. It shows the cruise id, ship, dates, and source. Dates are for the whole cruise, not only the time inside the box. One year draws the tracks that cross the box. All years counts a cruise stored in two year files once, and dims tracks that miss the box. A connector longer than 5 degrees between two fixes is drawn as a dashed lighter line. When the area match is only that connector, the cruise row and the CSV note say it is an approximate straight connector and not evidence the ship sailed that line. The cruise count and the year status stay on the page. Download list saves a CSV. With a box, the file is the cruises in that box. With no box, it is every loaded cruise. Dataset filters limit that list to matching cruises. For 2024 the name is cruise-tracks-2024.csv, or cruise-tracks-2024-dataset-filtered.csv when dataset filters are active. The file starts with the column header and includes chief scientist, route, type, license, and a note. A blank cell means the cruise record has no value for that column. The Ship map uses <code>?box=</code> for an area (west, south, east, north). <code>?bbox=</code> opens the previous map.</li>
-<li>Use the year control to choose which year to draw. 2026 is the default. All years remains an option. The years are the ones present in the imported cruise tracks. Share a year with <code>?year=2022</code>. <code>?year=all</code> stays on the Ship map and selects All years. A year this map does not have opens the previous map. Open a ship with <code>?ship=</code> (for example <code>map.html?ship=MV-0423</code>). <code>?cruise=</code> opens the previous map. On that map, <code>map_classic.html?cruise=TN440</code> selects that cruise and its ship, and highlights matching day lines when they exist. <code>?tracks=off</code> turns cruise tracks off. <code>?tracks=on</code> turns them on. A month window, a camera, or another control from the previous map also opens that map. Search finds a ship by name, IMO, or MMSI. Type at least two characters. A list under the map names ships that have a published position, newest first. Cruise tracks and AIS day lines are simplified lines. Raw positions are not published.</li>
+<li>Use the year control to choose which year to draw. 2026 is the default. All years remains an option. The years are the ones present in the imported cruise tracks. Share a year with <code>?year=2022</code>. <code>?year=all</code> stays on the Ship map and selects All years. A year this map does not have opens the previous map. Open a ship with <code>?ship=</code> (for example <code>map.html?ship=MV-0423</code>). <code>?cruise=</code> opens the previous map. On that map, <code>map_classic.html?cruise=TN440</code> selects that cruise and its ship, and highlights matching day lines when they exist. <code>?tracks=off</code> turns cruise tracks off. <code>?tracks=on</code> turns them on. A month window, a camera, or another control from the previous map also opens that map. Search finds a ship by name, vessel ID, call sign, IMO, or MMSI. Type at least two characters. A list under the map names ships that have a published position, newest first. Cruise tracks and AIS day lines are simplified lines. Raw positions are not published.</li>
 <li>To see one ship's tracks with its cruise tables, open that ship from <a href="vessels.html">Vessels</a>, go to Where it's been, and use show track on a cruise when tracks exist.</li>
 </ol>
-<p>The older <a href="tracks.html">tracks.html</a> address redirects to <code>map.html?tracks=on</code>. Cruise tracks are already on when the map opens, and that link keeps them on. <code>?tracks=off</code> turns them off.</p>
+<p class="mb-0">The older <a href="tracks.html">tracks.html</a> address redirects to <code>map.html?tracks=on</code>. Cruise tracks are already on when the map opens, and that link keeps them on. <code>?tracks=off</code> turns them off.</p>
+</div></details>
 </section>
 
-<section class="mb-5" id="schedules" aria-labelledby="schedules-h">
+<section class="mb-5 rv-anchor" id="schedules" aria-labelledby="schedules-h">
 <h2 id="schedules-h" class="h3 mb-3"><a href="schedule.html">Schedules</a></h2>
 <p>The <a href="schedule.html">Schedules</a> page lists compiled cruise and van movements from public sources (R2R, Marine Facilities Planning, the West Coast Van Pool public feed, BSH, and Ifremer). East Coast Van Pool PDFs are named as sources and are not turned into rows. International files also include BSH (Germany) and Ifremer (France). Shipyard periods are listed on the schedule and on the ship page, and they are not drawn as cruise tracks on the map. Tabs split the table by kind: Ships, Vans, Equipment, Aircraft, and Platforms. Only kinds that have entries appear, with a count on each tab. Ships is the default. Equipment, aircraft, and platforms stay hidden until this ingest has rows for them. A year file loads only when you pick that year. This page does not take bookings (those fields are reserved and empty). Removed future rows are kept as cancelled, not deleted.</p>
 <p class="small text-body-secondary">Mainly for: anyone checking compiled cruise or van dates, and for jumping from a ship page into that ship's entries.</p>
 <ol>
-<li>Open <a href="schedule.html">Schedules</a>. The Ships tab is selected. Switch to Vans (or another tab when it has entries) to see that kind only. The Year menu for the selected tab defaults to the current calendar year when that year has entries for that tab; otherwise the next year with entries, or the latest past year. Use Free text to search a ship, van, title, or port. Optional Entry kind and Status filters appear when those values exist. Each tab remembers its own Year, Free text, and sort.</li>
+<li>Open <a href="schedule.html">Schedules</a>. The Ships tab is selected. Switch to Vans (or another tab when it has entries) to see that kind only. The Year menu for the selected tab defaults to the current calendar year when that year has entries for that tab; otherwise the next year with entries, or the latest past year. Use Search to find a ship, van, title, or port. Optional Type of entry and Status filters appear when those values exist. Each tab remembers its own Year, Search, and sort.</li>
 <li>Click a column heading to sort. Click the same heading again to reverse. The default is Dates ascending by start date. Ships keep Dates, Asset, Title / ports, and Source. Vans show Van, Host ship, Dates, and Source. Host ship names the ship that van sails on when the data lists it, with links to that ship's page and to that ship's schedule; when the host is unknown the cell says Not listed. Overlapping van rows are expected (a van can have back-to-back or overlapping assignments) and all of them display. While Dates is the sort, rows are grouped by month.</li>
-<li>To see one ship, open it from <a href="vessels.html">Vessels</a> and follow All compiled schedule entries for this ship. That uses <code>?kind=ship&amp;ship=MV-####</code>, fills Free text with the ship name, opens the Ships tab, limits Year to years that have entries for that ship, and still defaults to the current year when that year is in the list. A van id in <code>?ship=</code> (or <a href="vans.html">Lab vans</a> linking to <code>?kind=van</code>) opens the Vans tab the same way. Clearing Free text drops the ship or van filter and restores that tab's full year list.</li>
+<li>To see one ship, open it from <a href="vessels.html">Vessels</a> and follow All compiled schedule entries for this ship. That uses <code>?kind=ship&amp;ship=MV-####</code>, fills Search with the ship name, opens the Ships tab, limits Year to years that have entries for that ship, and still defaults to the current year when that year is in the list. A van id in <code>?ship=</code> (or <a href="vans.html">Lab vans</a> linking to <code>?kind=van</code>) opens the Vans tab the same way. Clearing Search drops the ship or van filter and restores that tab's full year list.</li>
 </ol>
 <p class="mb-0">Each ship page can also show a short Next / Recent preview of compiled entries, plus the older legacy cruise table (1990-2015) and, for some ships, R2R cruise history. Sources for the compiled table are listed at the bottom of the Schedules page. R2R ingest is credited; do not treat that ingest as CC0.</p>
 </section>
 
-<section class="mb-5" id="scientists" aria-labelledby="scientists-h">
+<section class="mb-5 rv-anchor" id="scientists" aria-labelledby="scientists-h">
 <h2 id="scientists-h" class="h3 mb-3">For scientists</h2>
 <p class="text-body-secondary">This menu points to ship-time instructions, the compiled cruise and van table, equipment search, and instrument manuals.</p>
 
@@ -193,7 +239,7 @@
 </div></section>
 </section>
 
-<section class="mb-5" id="technicians" aria-labelledby="technicians-h">
+<section class="mb-5 rv-anchor" id="technicians" aria-labelledby="technicians-h">
 <h2 id="technicians-h" class="h3 mb-3">For technicians</h2>
 <p class="text-body-secondary">The same manuals, equipment search, and lab vans as above, plus data-format links, OceanBytes shipboard technology articles, and a printable uncrewed-vehicle checklist.</p>
 
@@ -246,7 +292,7 @@
 </div></section>
 </section>
 
-<section class="mb-5" id="operators" aria-labelledby="operators-h">
+<section class="mb-5 rv-anchor" id="operators" aria-labelledby="operators-h">
 <h2 id="operators-h" class="h3 mb-3">For operators</h2>
 <p class="text-body-secondary">The operators page is a prototype portal for updating a ship record (Core profile, PDF, and a closed online form). It is not a public directory of operator organizations. Use <a href="institutions.html">Institutions</a> for that list.</p>
 
@@ -278,7 +324,7 @@
 </div></section>
 </section>
 
-<section class="mb-5" id="about" aria-labelledby="about-h">
+<section class="mb-5 rv-anchor" id="about" aria-labelledby="about-h">
 <h2 id="about-h" class="h3 mb-3">About</h2>
 <p class="text-body-secondary">Background, related links, technician data-format links, and common questions. This guide sits in the same menu, just after About.</p>
 
@@ -307,6 +353,171 @@
 <li>For history, license, and what the status labels mean, stay on <a href="about.html">About ResearchVessels.org</a>.</li>
 <li>To reuse the registry, read the license section and credit: Data compiled by Doug White / researchvessels.org, plus each fact's original source where one is shown.</li>
 </ol>
+</div></section>
+</section>
+
+<section class="mb-5 rv-anchor" id="glossary" aria-labelledby="glossary-h">
+<h2 id="glossary-h" class="h3 mb-3">Glossary</h2>
+<p class="text-body-secondary">Ocean science uses a lot of abbreviations. Here is what the main ones on this site mean. Each link goes to the source where we checked the name or meaning (all 52 entries checked December 22, 2026).</p>
+<nav aria-label="Glossary groups"><ul class="list-inline small">
+ <li class="list-inline-item"><a href="#gl-start">Start with these</a></li>
+ <li class="list-inline-item"><a href="#gl-ids">Ship numbers, ports and size</a></li>
+ <li class="list-inline-item"><a href="#gl-data">Where the data is kept</a></li>
+ <li class="list-inline-item"><a href="#gl-orgs">Organizations</a></li>
+ <li class="list-inline-item"><a href="#gl-vehicles">Vehicles and submersibles</a></li>
+ <li class="list-inline-item"><a href="#gl-instruments">Instruments in equipment search</a></li>
+ <li class="list-inline-item"><a href="#gl-history">History, sharing and licenses</a></li>
+</ul></nav>
+
+<section class="card mb-3 rv-anchor" id="gl-start" aria-labelledby="gl-start-h"><div class="card-body">
+<h3 id="gl-start-h" class="h5 card-title">Start with these</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-r2r">R2R</dt>
+<dd class="col-sm-9"><a href="https://www.rvdata.us/about" target="_blank" rel="noopener">Rolling Deck to Repository</a><br>A U.S. program that collects, documents and shares routine data from academic research ships.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-unols">UNOLS</dt>
+<dd class="col-sm-9"><a href="https://www.unols.org/what-unols" target="_blank" rel="noopener">University-National Oceanographic Laboratory System</a><br>The organization that coordinates the U.S. academic research fleet.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ais">AIS</dt>
+<dd class="col-sm-9"><a href="https://www.imo.org/en/OurWork/Safety/Pages/AIS.aspx" target="_blank" rel="noopener">Automatic Identification System</a><br>Radio signals that ships send to report who and where they are. The positions on this site are past records, not live.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ctd">CTD</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/what-we-do/explore/instruments/instruments-sensors-samplers/conductivity-temperature-depth-ctd-sensors/" target="_blank" rel="noopener">Conductivity, temperature, depth</a><br>An instrument lowered through the water. It measures conductivity (used to work out saltiness), temperature and depth.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-adcp">ADCP</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/what-we-do/explore/instruments/instruments-sensors-samplers/acoustic-doppler-current-profiler-adcp/" target="_blank" rel="noopener">Acoustic Doppler current profiler</a><br>An instrument that uses sound to measure how fast the water is moving at different depths.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-doi">DOI</dt>
+<dd class="col-sm-9"><a href="https://www.doi.org/the-identifier/what-is-a-doi/" target="_blank" rel="noopener">Digital object identifier</a><br>A lasting link to something such as a dataset, a cruise record or a paper.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-ids" aria-labelledby="gl-ids-h"><div class="card-body">
+<h3 id="gl-ids-h" class="h5 card-title">Ship numbers, ports and size</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-fofc">FOFC</dt>
+<dd class="col-sm-9"><a href="https://www.unols.org/sites/default/files/2001fic_charting_the_future.pdf" target="_blank" rel="noopener">Federal Oceanographic Facilities Committee</a><br>A U.S. committee whose report described the Global, Ocean, Regional and Local ship classes used in our size filter.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ices">ICES</dt>
+<dd class="col-sm-9"><a href="https://www.ices.dk/about-ICES/who-we-are/Pages/Who-we-are.aspx" target="_blank" rel="noopener">International Council for the Exploration of the Sea</a><br>An intergovernmental marine science organization. Its ship codes, shown here as "ICES platform code", help match data to the right ship.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-imo">IMO</dt>
+<dd class="col-sm-9"><a href="https://www.imo.org/en/ourwork/iiis/pages/imo-identification-number-schemes.aspx" target="_blank" rel="noopener">International Maritime Organization</a><br>The United Nations agency for shipping safety. A ship's IMO number stays with it even if its name, flag or owner changes.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-itc">ITC</dt>
+<dd class="col-sm-9"><a href="https://www.imo.org/en/About/Conventions/Pages/International-Convention-on-Tonnage-Measurement-of-Ships.aspx" target="_blank" rel="noopener">International Tonnage Convention</a><br>Short name for the international rules on measuring a ship's tonnage. Tonnage describes size by enclosed space, not weight.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-mmsi">MMSI</dt>
+<dd class="col-sm-9"><a href="https://www.navcen.uscg.gov/maritime-mobile-service-identity" target="_blank" rel="noopener">Maritime Mobile Service Identity</a><br>A nine-digit number used by a ship's radio equipment, including AIS.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-un-locode">UN/LOCODE</dt>
+<dd class="col-sm-9"><a href="https://unstats.un.org/unsd/classifications/Family/Detail/1042" target="_blank" rel="noopener">United Nations Code for Trade and Transport Locations</a><br>Short codes for ports and other transport places.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-data" aria-labelledby="gl-data-h"><div class="card-body">
+<h3 id="gl-data-h" class="h5 card-title">Where the data is kept</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-bco-dmo">BCO-DMO</dt>
+<dd class="col-sm-9"><a href="https://www.bco-dmo.org/" target="_blank" rel="noopener">Biological and Chemical Oceanography Data Management Office</a><br>An archive for ocean biology and chemistry data, funded by the U.S. National Science Foundation.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-cchdo">CCHDO</dt>
+<dd class="col-sm-9"><a href="https://cchdo.ucsd.edu/" target="_blank" rel="noopener">CLIVAR and Carbon Hydrographic Data Office</a><br>An archive of high quality water measurements made from ships.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-erddap"><a href="https://erddap.github.io/" target="_blank" rel="noopener">ERDDAP</a></dt>
+<dd class="col-sm-9">A data server that lets people download parts of scientific datasets in common file formats.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-gebco">GEBCO</dt>
+<dd class="col-sm-9"><a href="https://www.gebco.net/" target="_blank" rel="noopener">General Bathymetric Chart of the Oceans</a><br>The source of the ocean depth layer on our map.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-jasadcp">JASADCP</dt>
+<dd class="col-sm-9"><a href="https://uhslc.soest.hawaii.edu/sadcp/" target="_blank" rel="noopener">Joint Archive for Shipboard ADCP</a><br>An archive of ocean current measurements made from ships.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-mgds">MGDS</dt>
+<dd class="col-sm-9"><a href="https://www.marine-geo.org/" target="_blank" rel="noopener">Marine Geoscience Data System</a><br>A collection of seafloor and geophysical data.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ncei">NCEI</dt>
+<dd class="col-sm-9"><a href="https://www.ncei.noaa.gov/" target="_blank" rel="noopener">National Centers for Environmental Information</a><br>The NOAA archive for U.S. ocean, weather and climate data.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-seadatanet"><a href="https://www.seadatanet.org/" target="_blank" rel="noopener">SeaDataNet</a></dt>
+<dd class="col-sm-9">A European network for managing ocean and marine data. This site uses some of its standard terms.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-usap-dc">USAP-DC</dt>
+<dd class="col-sm-9"><a href="https://www.usap-dc.org/" target="_blank" rel="noopener">U.S. Antarctic Program Data Center</a><br>An archive for data from U.S. Antarctic research.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-orgs" aria-labelledby="gl-orgs-h"><div class="card-body">
+<h3 id="gl-orgs-h" class="h5 card-title">Organizations</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-boem">BOEM</dt>
+<dd class="col-sm-9"><a href="https://www.boem.gov/about-boem" target="_blank" rel="noopener">Bureau of Ocean Energy Management</a><br>A U.S. agency and one source of the AIS records used here.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-bsh">BSH</dt>
+<dd class="col-sm-9"><a href="https://www.bsh.de/EN/The_BSH/the_bsh_node.html" target="_blank" rel="noopener">Federal Maritime and Hydrographic Agency</a><br>A German government agency. The letters come from its German name.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-gmso">GMSO</dt>
+<dd class="col-sm-9"><a href="https://gmsoresearchvessels.com/" target="_blank" rel="noopener">Greenwater Marine Sciences Offshore</a><br>A company that supplies crewed research vessels. Our record for the Cosmo lists it as the operator.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ifremer"><a href="https://www.ifremer.fr/en" target="_blank" rel="noopener">Ifremer</a></dt>
+<dd class="col-sm-9">France's national ocean research institute.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-jamstec">JAMSTEC</dt>
+<dd class="col-sm-9"><a href="https://www.jamstec.go.jp/e/" target="_blank" rel="noopener">Japan Agency for Marine-Earth Science and Technology</a><br>A Japanese research agency that operates ships and deep sea vehicles.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-mfp">MFP</dt>
+<dd class="col-sm-9"><a href="https://www.marinefacilitiesplanning.com/" target="_blank" rel="noopener">Marine Facilities Planning</a><br>An online system for requesting and scheduling ship time. One source of our schedules.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ndbc">NDBC</dt>
+<dd class="col-sm-9"><a href="https://www.ndbc.noaa.gov/" target="_blank" rel="noopener">National Data Buoy Center</a><br>The NOAA center that runs ocean buoys.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-noaa">NOAA</dt>
+<dd class="col-sm-9"><a href="https://www.noaa.gov/about-our-agency" target="_blank" rel="noopener">National Oceanic and Atmospheric Administration</a><br>The U.S. agency for weather, oceans and fisheries. It runs its own research ships.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-nsf">NSF</dt>
+<dd class="col-sm-9"><a href="https://www.nsf.gov/about" target="_blank" rel="noopener">U.S. National Science Foundation</a><br>A U.S. agency that funds research, including many cruises listed here.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-omao">OMAO</dt>
+<dd class="col-sm-9"><a href="https://www.omao.noaa.gov/" target="_blank" rel="noopener">Office of Marine and Aviation Operations</a><br>The NOAA office that operates its ships and aircraft.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-pogo">POGO</dt>
+<dd class="col-sm-9"><a href="https://pogo-ocean.org/" target="_blank" rel="noopener">Partnership for Observation of the Global Ocean</a><br>An international group of ocean research institutions.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ukri-and-nerc">UKRI and NERC</dt>
+<dd class="col-sm-9"><a href="https://www.ukri.org/councils/nerc/" target="_blank" rel="noopener">UK Research and Innovation; Natural Environment Research Council</a><br>UK public research funders. NERC is part of UKRI.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-whoi">WHOI</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/" target="_blank" rel="noopener">Woods Hole Oceanographic Institution</a><br>A U.S. ocean research institution in Massachusetts.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-vehicles" aria-labelledby="gl-vehicles-h"><div class="card-body">
+<h3 id="gl-vehicles-h" class="h5 card-title">Vehicles and submersibles</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-auv">AUV</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/what-we-do/explore/underwater-vehicles/auvs/" target="_blank" rel="noopener">Autonomous underwater vehicle</a><br>An underwater robot that follows its own program, without a cable.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-hov">HOV</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hov-alvin/" target="_blank" rel="noopener">Human occupied vehicle</a><br>A submersible that carries people, such as Alvin.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-hrov">HROV</dt>
+<dd class="col-sm-9"><a href="https://www.whoi.edu/what-we-do/explore/underwater-vehicles/hybrid-vehicles/nereid-under-ice/" target="_blank" rel="noopener">Hybrid remotely operated vehicle</a><br>An underwater robot that combines features of an ROV and an AUV.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-rov">ROV</dt>
+<dd class="col-sm-9"><a href="https://oceanservice.noaa.gov/facts/auv-rov.html" target="_blank" rel="noopener">Remotely operated vehicle</a><br>An underwater robot joined to a ship by cable and steered by a pilot.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-usv">USV</dt>
+<dd class="col-sm-9"><a href="https://oceanexplorer.noaa.gov/technology/usv/" target="_blank" rel="noopener">Uncrewed surface vehicle or vessel</a><br>A robotic boat that works at the surface.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-instruments" aria-labelledby="gl-instruments-h"><div class="card-body">
+<h3 id="gl-instruments-h" class="h5 card-title">Instruments in equipment search</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-gnss">GNSS</dt>
+<dd class="col-sm-9"><a href="https://www.gps.gov/node/209" target="_blank" rel="noopener">Global navigation satellite system</a><br>The general name for satellite positioning. GPS is one example.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-hdss">HDSS</dt>
+<dd class="col-sm-9"><a href="https://scripps.ucsd.edu/ships/revelle/scientific-equipment" target="_blank" rel="noopener">Hydrographic Doppler Sonar System</a><br>A sonar on the Roger Revelle that measures ocean currents.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-ssv">SSV</dt>
+<dd class="col-sm-9"><a href="https://www.rvdata.us/data_types" target="_blank" rel="noopener">Sound velocity profiler</a><br>A device type in the R2R list. It measures the speed of sound in seawater near the hull. Multibeam sonar needs this to work out depth.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-tsg">TSG</dt>
+<dd class="col-sm-9"><a href="https://www.rvdata.us/data_types" target="_blank" rel="noopener">Thermosalinograph</a><br>Measures the temperature and saltiness of surface water as the ship moves.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-uhdas">UHDAS</dt>
+<dd class="col-sm-9"><a href="https://currents.soest.hawaii.edu/docs/adcp_doc/index.html" target="_blank" rel="noopener">University of Hawaii Data Acquisition System</a><br>Software that collects ADCP data on ships.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-usbl">USBL</dt>
+<dd class="col-sm-9"><a href="https://www.rvdata.us/data_types" target="_blank" rel="noopener">Ultra short baseline</a><br>A sound based system for locating equipment under water.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-xbt">XBT</dt>
+<dd class="col-sm-9"><a href="https://oceanexplorer.noaa.gov/technology/xbts/" target="_blank" rel="noopener">Expendable bathythermograph</a><br>A small probe dropped from a ship once. It measures temperature as it sinks.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="gl-history" aria-labelledby="gl-history-h"><div class="card-body">
+<h3 id="gl-history-h" class="h5 card-title">History, sharing and licenses</h3>
+<dl class="row mb-0">
+<dt class="col-sm-3 rv-anchor" id="term-cc-by-4-0">CC BY 4.0</dt>
+<dd class="col-sm-9"><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">Creative Commons Attribution 4.0 International</a><br>You may use the material if you give credit and follow the license.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-cc0">CC0</dt>
+<dd class="col-sm-9"><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">Creative Commons CC0 1.0 Universal</a><br>A public domain dedication. The owner gives up copyright as far as the law allows.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-fair">FAIR</dt>
+<dd class="col-sm-9"><a href="https://www.go-fair.org/fair-principles/" target="_blank" rel="noopener">Findable, accessible, interoperable, reusable</a><br>Goals for sharing data so that people and computers can find it and use it.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-gosic">GOSIC</dt>
+<dd class="col-sm-9"><a href="https://www.oceandata.org/gosic.html">Global Observing Systems Information Center</a><br>An information service for global observing programs.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-oceanic">OCEANIC</dt>
+<dd class="col-sm-9"><a href="https://www.oceandata.org/history.html">Ocean Information Center</a><br>The University of Delaware center, founded by Ferris Webster, where this ship database began.</dd>
+<dt class="col-sm-3 rv-anchor" id="term-woce">WOCE</dt>
+<dd class="col-sm-9"><a href="https://www.ncei.noaa.gov/products/world-ocean-circulation-experiment" target="_blank" rel="noopener">World Ocean Circulation Experiment</a><br>An international study of how the ocean moves.</dd>
+</dl>
+</div></section>
+
+<section class="card mb-3 rv-anchor" id="vessel-counts" aria-labelledby="vessel-counts-h"><div class="card-body">
+<h3 id="vessel-counts-h" class="h5 card-title">Why do I see 1,547 in one place and 1,560 in another?</h3>
+<p class="mb-0">The vessel data file (<code>data/vessels.json</code>) has 1,560 entries, and the vessel directory shows 1,547 of them. The other 13 are submersibles and robotic vehicles in <code>data/vessel_extra.json</code> (<code>platform_aliases</code>), such as Alvin and Jason, that now have their own pages under <a href="platforms.html">Platforms</a>, so we leave them out of the directory to avoid listing them twice. Counts checked December 22, 2026.</p>
 </div></section>
 </section>
 

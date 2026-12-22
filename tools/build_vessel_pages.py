@@ -2015,7 +2015,7 @@ def page_html(cat: Catalog, vid: str) -> str:
   </ul></li>
  </ul></div>
 </div></nav>
-<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta. The vessel registry, legacy cruise schedules, and cruise tracks are real historical data. Vessel spec values are being confirmed with operators (some fields are flagged where published sources differ). Online submissions are not open yet. To update a record now, use the <a class="alert-link" href="/operators.html#specform-op-body">fillable PDF form</a> or email <a class="alert-link" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</div>
+<div class="alert alert-warning rounded-0 border-0 border-bottom small text-center py-1 mb-0" role="note">Beta: ship details are still being checked with operators, and some published sources disagree. See a mistake? <a class="alert-link" href="/operators.html#specform-op-body">Use the PDF form</a> or email <a class="alert-link" href="mailto:ships@oceandata.org">ships@oceandata.org</a>.</div>
 <main id="content" class="container py-4 flex-grow-1">
 <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2"><li class="breadcrumb-item"><a href="/vessels.html">Vessel directory</a></li><li class="breadcrumb-item active" aria-current="page">{esc(name)}</li></ol></nav>
 <h1 class="mb-2">{esc(name)}</h1>
@@ -2260,12 +2260,13 @@ def self_test() -> int:
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
     check_case(
         "beta banner",
-        "Beta." in armstrong
+        "Beta:" in armstrong
         and "Prototype." not in armstrong
         and "mockups" not in armstrong
         and "Sailwx" not in armstrong
         and 'href="/operators.html#specform-op-body"' in armstrong
-        and 'target="_blank"' not in armstrong.split("fillable PDF form", 1)[0][-400:],
+        and "Use the PDF form" in armstrong
+        and 'target="_blank"' not in armstrong.split("Use the PDF form", 1)[0][-400:],
     )
     sikuliaq = page_html(cat, "MV-0988")
     check_case(
