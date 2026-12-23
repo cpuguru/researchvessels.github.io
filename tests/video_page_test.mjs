@@ -53,6 +53,8 @@ ok('the page is noindex, has the title, the caption, and an HTML5 video',
   &&html.includes('>Download the MP4</a>'));
 ok('the page source has no em dash, en dash, innerHTML, or a blocked name',
   !dash.test(html)&&!/innerHTML/.test(html)&&!namesProvider(html));
+ok('the video page CSP allows data: images so the Bootstrap menu icon can load',
+  /img-src 'self' data:;/.test(html)&&!/img-src 'self';/.test(html));
 const linked=[];
 for(const rel of ['sitemap.xml','assets/app.js','index.html','robots.txt']){
  const text=fs.readFileSync(path.join(__ROOT,rel),'utf8');
@@ -107,6 +109,41 @@ const AXE=`axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wca
 const axeRes=await send('Runtime.evaluate',{expression:AXE,awaitPromise:true,returnByValue:true});
 const axeVal=axeRes.result&&axeRes.result.result&&axeRes.result.result.value;
 ok('axe-core reports no WCAG 2.2 AA violations on the video page',axeVal&&axeVal.n===0,axeVal&&axeVal.n?axeVal.rules:axeVal);
+
+await viewport(375,800,true);
+await nav('video/',1500);
+const menu=await ev(`(async()=>{
+  const btn=document.querySelector('.navbar-toggler');
+  const icon=document.querySelector('.navbar-toggler-icon');
+  if(!btn||!icon)return {missing:true};
+  const cs=getComputedStyle(icon);
+  const bg=cs.backgroundImage||'';
+  const m=bg.match(/url\\("([^"]+)"\\)/);
+  const dataUrl=!!(m&&m[1].startsWith('data:image/svg+xml'));
+  let loaded=false, nw=0, nh=0;
+  if(dataUrl){
+    loaded=await new Promise(resolve=>{
+      const img=new Image();
+      img.onload=()=>{nw=img.naturalWidth;nh=img.naturalHeight;resolve(true)};
+      img.onerror=()=>resolve(false);
+      img.src=m[1];
+    });
+  }
+  const r=icon.getBoundingClientRect();
+  return {
+    btnDisplay:getComputedStyle(btn).display,
+    bg, dataUrl, loaded, nw, nh,
+    w:r.width, h:r.height,
+    csp:(document.querySelector('meta[http-equiv="Content-Security-Policy"]')||{}).content||''
+  };
+})()`);
+const imgSrcErrors=(t.T.errors||[]).filter(e=>/img-src/i.test(String(e)));
+ok('at 375px the hamburger icon loads from a data: SVG and the page reports no img-src CSP errors',
+  menu&&!menu.missing&&menu.btnDisplay!=='none'&&menu.dataUrl&&menu.loaded
+  &&menu.w>=16&&menu.h>=16&&/img-src 'self' data:/.test(menu.csp)
+  &&imgSrcErrors.length===0,
+  {menu,imgSrcErrors,errors:t.T.errors});
+await t.shot('video_375_hamburger.png',false);
 
 await viewport(320,800,true);
 await nav('video/',1200);
