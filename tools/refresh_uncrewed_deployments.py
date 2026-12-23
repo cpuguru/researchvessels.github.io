@@ -8,6 +8,7 @@ Run by hand from the repo root:
     python3 tools/refresh_uncrewed_deployments.py --self-test
     python3 tools/refresh_uncrewed_deployments.py --dry-run
     python3 tools/refresh_uncrewed_deployments.py --out-dir /tmp/uncrewed-snap --summary-json /tmp/uncrewed-summary.json
+    python3 tools/refresh_uncrewed_deployments.py --now 2026-12-19T12:00:00Z --dry-run
 
 The script writes only those two snapshot files, unless --out-dir names
 another directory. Review the diff, then commit and push yourself. Nothing
@@ -232,6 +233,16 @@ def parse_utc(value):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=datetime.timezone.utc)
     return dt.astimezone(datetime.timezone.utc)
+
+
+def parse_now(value):
+    """Return an aware UTC datetime. None keeps the live clock."""
+    if value is None:
+        return None
+    dt = parse_utc(value)
+    if dt is None:
+        raise RefreshError("invalid --now timestamp: " + str(value))
+    return dt
 
 
 def finite_number(value):
@@ -1653,7 +1664,7 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
         out_buf = io.StringIO()
         err_buf = io.StringIO()
         with redirect_stdout(out_buf), redirect_stderr(err_buf):
-            code = main(argv, fetch=fetch)
+            code = main(argv, fetch=fetch, now=now)
         return code, out_buf.getvalue(), err_buf.getvalue()
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -1832,6 +1843,7 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
         check("allow large drop override", code == 0)
         check("out-dir wrote json", (out_dir / JSON_NAME).is_file())
         check("out-dir wrote js", (out_dir / JS_NAME).is_file())
+        check("self-test pins fixture clock", json.loads((out_dir / JSON_NAME).read_text(encoding="utf-8")).get("generated") == "2026-12-19T12:00:00Z")
         written_json = (out_dir / JSON_NAME).read_text(encoding="utf-8")
         written_js = (out_dir / JS_NAME).read_text(encoding="utf-8")
         check("out-dir js json parity", payloads_match(written_json, written_js))
@@ -1884,7 +1896,7 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
     return 1 if fails else 0
 
 
-def main(argv=None, fetch=get):
+def main(argv=None, fetch=get, now=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--out-dir", metavar="DIR", help="write snapshot files into DIR instead of data/")
@@ -1892,12 +1904,16 @@ def main(argv=None, fetch=get):
     ap.add_argument("--dry-run", action="store_true", help="fetch, sanity-check, and summarize without writing snapshot files")
     ap.add_argument("--summary-json", metavar="PATH", help="write a JSON diff summary to PATH")
     ap.add_argument("--allow-large-drop", action="store_true", help="allow a sharp glider, Argo, drifter, or buoy count drop")
+    ap.add_argument("--now", metavar="ISO", help="UTC timestamp used as the current time")
     args = ap.parse_args(argv)
     if args.self_test:
         return self_test()
     try:
+        if now is None:
+            now = parse_now(args.now)
         refresh(
             fetch=fetch,
+            now=now,
             out_dir=args.out_dir,
             baseline=args.baseline,
             dry_run=args.dry_run,

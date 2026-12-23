@@ -61,7 +61,7 @@ if(process.env.BASE){
     await mouse('mousePressed',p.x,p.y);await mouse('mouseReleased',p.x,p.y);await sleep(500);
     return p;
   };
-  const findIcon=async kind=>ev(`(()=>{const m=${P}.S.map;const fs=m.queryRenderedFeatures({layers:['plat-pt']}).filter(f=>f.properties.k===${JSON.stringify(kind)});for(const f of fs){const p=m.project(f.geometry.coordinates);const top=(m.queryRenderedFeatures([p.x,p.y],{layers:['plat-pt']})||[])[0];if(!top||top.properties.k!==${JSON.stringify(kind)})continue;const rec=${P}.S.platRecs[f.properties.j];if(rec)return {j:f.properties.j,c:f.geometry.coordinates,name:rec.name,k:rec.k,time:rec.time,day:rec.day,id:rec.id,type:rec.type,stationName:rec.stationName,owner:rec.owner}}return null})()`);
+  const findIcon=async(kind,preferJ)=>ev(`(()=>{const m=${P}.S.map;const canvas=m.getCanvas();const r=canvas.getBoundingClientRect();const want=${JSON.stringify(kind)};const prefer=${preferJ==null?'null':Number(preferJ)};const uncovered=p=>{const el=document.elementFromPoint(r.left+p.x,r.top+p.y);return !!(el&&(el===canvas||canvas.contains(el)))};const fs=m.queryRenderedFeatures({layers:['plat-pt']}).filter(f=>f.properties.k===want);const ordered=prefer==null?fs:[...fs.filter(f=>f.properties.j===prefer),...fs.filter(f=>f.properties.j!==prefer)];for(const f of ordered){const p=m.project(f.geometry.coordinates);const top=(m.queryRenderedFeatures([p.x,p.y],{layers:['plat-pt']})||[])[0];if(!top||top.properties.k!==want)continue;if(!uncovered(p))continue;const rec=${P}.S.platRecs[f.properties.j];if(rec)return {j:f.properties.j,c:f.geometry.coordinates,name:rec.name,k:rec.k,time:rec.time,day:rec.day,id:rec.id,type:rec.type,stationName:rec.stationName,owner:rec.owner}}return null})()`);
   const zoomToIcon=async kind=>{
     const recs=await ev(`${P}.S.platRecs.filter(x=>x.k===${JSON.stringify(kind)})`);
     if(!recs||!recs.length)return null;
@@ -78,7 +78,7 @@ if(process.env.BASE){
   const tapIcon=async(hit,useTouch)=>{
     await ev(`void ${P}.S.map.jumpTo({center:[${hit.c[0]},${hit.c[1]}],zoom:Math.max(${P}.S.map.getZoom(),5.5)})`);
     await idle();
-    const fresh=await findIcon(hit.k)||hit;
+    const fresh=await findIcon(hit.k,hit.j)||hit;
     if(useTouch){
       const p=await pointFor(fresh.c);
       await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:p.x,y:p.y}]});
@@ -87,7 +87,7 @@ if(process.env.BASE){
     }
     let panel=await panelState();
     if(!panel||panel.hidden||panel.kind!=='plat'||panel.title!==fresh.name){
-      const again=await findIcon(hit.k)||fresh;
+      const again=await findIcon(hit.k,fresh.j)||fresh;
       await clickMap(again.c);
       panel=await panelState();
       return {hit:again,panel};
