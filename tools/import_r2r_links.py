@@ -438,6 +438,7 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             data_rows[str(row["cruise_id"]).strip()].append(row)
 
     rules = load_ngdc_corrections() if corrections is None else corrections
+    file_dois, vessels_with_cruise_file = cruise_file_dois()
     dropped = Counter()
     bundles = {}
     seen_ids = defaultdict(set)
@@ -505,6 +506,21 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
         # later from data/r2r/cruises by --fill-cruises. A reviewed NGDC drop
         # keeps the cruise row, with an empty data list, so the chief is not
         # discarded with the dead URL.
+        # A cruise listed only because it names a chief has no report, award,
+        # or repository link, so it keeps the cruise DOI the same way
+        # --fill-cruises stores it for a cruise it adds: the DOI from
+        # data/r2r/cruises when the vessel has a cruise file, otherwise the
+        # DOI from the bulk cruise list. Otherwise a rebuild would list the
+        # cruise without its DOI, and --fill-cruises skips cruise ids that
+        # are already listed. A reviewed NGDC drop keeps its empty data list.
+        if chief and not reports and not award_links and not data_links and not reviewed_drop:
+            if vid in vessels_with_cruise_file:
+                doi_source = file_dois.get((vid, cid))
+            else:
+                doi_source = cruise.get("cruise_doi")
+            doi_href = cruise_doi_href(doi_source)
+            if doi_href:
+                add_link(data_links, "DOI", doi_href, allow, dropped)
         if reports or award_links or data_links or chief or reviewed_drop:
             bundle["rows"].append({
                 "id": cid,
@@ -849,6 +865,20 @@ def directory_inputs():
     return vessels, status, equipment, R.load_r2r_js()
 
 
+def cruise_file_dois(directory=None) -> tuple:
+    """Cruise DOI per (vessel id, cruise id) from data/r2r/cruises, plus the vessels that have a cruise file."""
+    base = CRUISE_DIR if directory is None else Path(directory)
+    dois = {}
+    vessels = set()
+    for path in sorted(base.glob("MV-*.json")):
+        vessels.add(path.stem)
+        cru = json.loads(path.read_text(encoding="utf-8"))
+        for rec in cru.get("cruises") or []:
+            if isinstance(rec, list) and len(rec) >= 6 and rec[0]:
+                dois[(path.stem, str(rec[0]))] = rec[5]
+    return dois, vessels
+
+
 def cruise_doi_href(doi) -> str:
     text = "" if doi is None else str(doi).strip()
     text = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", text, flags=re.I)
@@ -872,18 +902,41 @@ def fill_doc(doc: dict, cruises: list, allow: dict) -> int:
     """Append cruise-file rows that the link snapshot does not already list.
 
     Existing rows are left in place. Counts and as_of are not changed.
+    One exception: an existing row that lists a chief but has no report,
+    award, or data link gets the cruise DOI from the cruise file, unless
+    the cruise is a reviewed NGDC drop. A snapshot rebuilt by build_links()
+    before it stored that DOI is repaired this way.
     """
     existing = doc.get("links") if isinstance(doc.get("links"), list) else []
     have = set()
+    by_id = {}
     for row in existing:
         if isinstance(row, list) and row and ROW_ID.fullmatch(str(row[0] or "")):
             have.add(str(row[0]))
+            by_id.setdefault(str(row[0]), row)
+    rules = None
+    supplemented = 0
     added = []
     for rec in cruises:
         if not isinstance(rec, list) or len(rec) < 6:
             continue
         cid = str(rec[0] or "")
-        if not ROW_ID.fullmatch(cid) or cid in have:
+        if not ROW_ID.fullmatch(cid):
+            continue
+        if cid in have:
+            row = by_id.get(cid)
+            if (
+                isinstance(row, list) and len(row) == 6
+                and row[5] and not row[2] and not row[3] and not row[4]
+            ):
+                if rules is None:
+                    rules = load_ngdc_corrections()
+                rule = rules.get(cid)
+                doi = cruise_doi_href(rec[5])
+                kept = allow_url(doi, allow) if doi else ""
+                if kept and not (rule and rule.get("action") == "drop"):
+                    row[4] = [["DOI", kept]]
+                    supplemented += 1
             continue
         doi = cruise_doi_href(rec[5])
         data = None
@@ -894,13 +947,13 @@ def fill_doc(doc: dict, cruises: list, allow: dict) -> int:
         added.append([cid, depart_day(rec[3]), None, None, data, None])
         have.add(cid)
     if not added:
-        return 0
+        return supplemented
     added.sort(key=lambda row: (row[1], row[0]))
     doc["links"] = list(existing) + added
     note = str(doc.get("note") or "")
     if FILL_NOTE.strip() not in note:
         doc["note"] = note.rstrip() + FILL_NOTE
-    return len(added)
+    return len(added) + supplemented
 
 
 def fill_cruises() -> int:
@@ -1190,7 +1243,46 @@ def self_test() -> int:
     check("ghost ship is unmatched", any(row["r2r_id"] == "Ghost Ship" for row in result["review"]["unmatched"]))
     check("atlantis ii matches the stored id and is flagged", files["MV-0113"]["outside_catalog"] is True and files["MV-0113"]["links"][0][5] == ["Sclater, John", "SIO"] and any(row["r2r_id"] == "Atlantis II" for row in result["review"]["matched_outside_catalog"]))
     check("sharp counts", sharp["counts"]["cruises"] == 3 and sharp["counts"]["with_doi"] == 2 and sharp["counts"]["cruises_with_report"] == 1 and sharp["counts"]["named_chiefs"] == 2 and sharp["counts"]["chiefs"] == 2)
-    check("chief without a link is stored with name and institution", "HRS3" in by_id and by_id["HRS3"] == ["HRS3", "2022-03-01", None, None, None, ["Only, Chief", "UDel"]] and "orcid.org" not in blob)
+    check("chief without a link is stored with name, institution, and cruise DOI", "HRS3" in by_id and by_id["HRS3"] == ["HRS3", "2022-03-01", None, None, [["DOI", "https://doi.org/10.7284/124"]], ["Only, Chief", "UDel"]] and "orcid.org" not in blob)
+    rebuilt = json.loads(dump(sharp))
+    refill_rows = [
+        ["HRS3", "Only chief", "op_science", "2022-03-01", "2022-03-05", "10.7284/124", "https://www.rvdata.us/search/cruise/HRS3", "2026-12-04"],
+        ["HRS2", "No chief", "op_science", "2021-05-01", "2021-05-02", "", "https://www.rvdata.us/search/cruise/HRS2", "2026-12-04"],
+    ]
+    refill = fill_doc(rebuilt, refill_rows, allow)
+    rebuilt_by_id = {row[0]: row for row in rebuilt["links"]}
+    check("fill after a rebuild keeps the chief-only DOI and chief without a second row", refill == 0 and rebuilt_by_id["HRS3"] == ["HRS3", "2022-03-01", None, None, [["DOI", "https://doi.org/10.7284/124"]], ["Only, Chief", "UDel"]] and [row[0] for row in rebuilt["links"]].count("HRS3") == 1)
+    nodoi_files, _, _ = build_links(
+        [{"cruise_id": "HRS4", "vessel_id": "Hugh R. Sharp", "depart_date": "2023-04-01", "cruise_doi": None, "chief_scientist": "Nodo, Chief"}],
+        [], [], [], {"HRS4": [{"person_name": "Nodo, Chief", "institution_acronym": "UDel"}]},
+        [{"r2r_id": "Hugh R. Sharp", "vessel_id": "MV-0100", "status": "matched"}],
+        {"MV-0100": "Hugh R. Sharp"}, allow, "2026-12-08",
+    )
+    nodoi = {row[0]: row for row in nodoi_files["MV-0100"]["links"]}
+    check("chief-only cruise without a DOI stays listed with no data link", nodoi.get("HRS4") == ["HRS4", "2023-04-01", None, None, None, ["Nodo, Chief", "UDel"]])
+    stale = {
+        "note": "Link snapshot only.",
+        "links": [
+            ["HRS3", "2022-03-01", None, None, None, ["Only, Chief", "UDel"]],
+            ["HRS5", "2023-05-01", None, None, None, ["Only, Chief", "UDel"]],
+            ["AE0801", "2008-01-14", None, None, None, ["Knap, Anthony", "BIOS"]],
+            ["HRS1", "2020-01-02", [["Cruise report", "https://service.rvdata.us/data/cruise/HRS1/doc/a.pdf"]], None, None, ["Kirchman, David", "UDel"]],
+            ["KEEP2", "2020-02-02", None, None, [["BCO-DMO", "https://www.bco-dmo.org/deployment/2"]], ["Kept, Chief", "WHOI"]],
+        ],
+    }
+    stale_rows = [
+        ["HRS3", "Only chief", "op_science", "2022-03-01", "2022-03-05", "10.7284/124", "", "2026-12-04"],
+        ["HRS5", "Only chief, no doi", "op_science", "2023-05-01", "2023-05-05", None, "", "2026-12-04"],
+        ["AE0801", "Reviewed drop", "op_science", "2008-01-14", "2008-02-01", "10.7284/903161", "", "2026-12-04"],
+        ["HRS1", "Report", "op_science", "2020-01-02", "2020-01-09", "10.7284/123", "", "2026-12-04"],
+        ["KEEP2", "Data", "op_science", "2020-02-02", "2020-02-09", "10.7284/125", "", "2026-12-04"],
+    ]
+    stale_n = fill_doc(stale, stale_rows, allow)
+    stale_by_id = {row[0]: row for row in stale["links"]}
+    check("fill restores the cruise DOI on a listed chief-only row that lost it", stale_n == 1 and stale_by_id["HRS3"][4] == [["DOI", "https://doi.org/10.7284/124"]] and stale_by_id["HRS3"][5] == ["Only, Chief", "UDel"] and len(stale["links"]) == 5 and fill_doc(stale, stale_rows, allow) == 0)
+    check("fill leaves a chief-only row without a cruise file DOI empty", stale_by_id["HRS5"][4] is None)
+    check("fill does not add a DOI to a reviewed NGDC drop", stale_by_id["AE0801"][4] is None)
+    check("fill does not add a DOI beside a report or an existing data link", stale_by_id["HRS1"][4] is None and stale_by_id["KEEP2"][4] == [["BCO-DMO", "https://www.bco-dmo.org/deployment/2"]])
     check("cruise with no link and no chief is not added by the build", "HRS2" in by_id and by_id["HRS2"][5] is None)
     check("phase 2 note replaces the phase 1 chief limit", PHASE2_CHIEF_NOTE in sharp["note"] and PHASE1_CHIEF_NOTE not in sharp["note"])
     check("name is not a match key", not any(item.get("match") == "name" for item in files.values()))
@@ -1243,7 +1335,7 @@ def self_test() -> int:
     ngdc_files, _, ngdc_dropped = build_links(
         [
             {"cruise_id": "7TOW05WT", "vessel_id": "Thomas Washington", "depart_date": "1970-01-01"},
-            {"cruise_id": "AE0801", "vessel_id": "Atlantic Explorer", "depart_date": "2008-01-01", "chief_scientist": "Knap, Anthony"},
+            {"cruise_id": "AE0801", "vessel_id": "Atlantic Explorer", "depart_date": "2008-01-01", "cruise_doi": "10.7284/903161", "chief_scientist": "Knap, Anthony"},
         ],
         [],
         [],
@@ -1265,6 +1357,7 @@ def self_test() -> int:
     ae = {row[0]: row for row in ngdc_files["MV-0110"]["links"]}["AE0801"]
     check("7TOW05WT replaces the dead NGDC url", tow[4] == [[rules["7TOW05WT"]["label"], rules["7TOW05WT"]["url"]], ["SESAR", "https://app.geosamples.org/sample/igsn"]])
     check("AE0801 drops the dead NGDC url", ae[4] is None and ae[5] == ["Knap, Anthony", "BIOS"] and ngdc_dropped["ngdc_reviewed"] == 1)
+    check("reviewed NGDC drop keeps its empty data list and gets no cruise DOI", ae[4] is None and "doi.org" not in dump(ngdc_files["MV-0110"]))
     check("committed snapshots match the corrections", ngdc_snapshot_failures(rules) == [])
     print("SELF-TEST OK")
     return 0
