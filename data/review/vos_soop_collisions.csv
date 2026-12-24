@@ -1,9 +1,12 @@
 kind,call_sign,oceanops_name,oceanops_imo,oceanops_country,oceanops_vos_status,oceanops_networks,registry_id,registry_name,registry_imo,registry_country,registry_cs_field
+"same call sign, different vessel (possible call sign reuse)",DBBI,ATAIR,9835496,Germany,OPERATIONAL,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-0107,Atair,8521426,Germany,cs
 "same call sign, different vessel (possible call sign reuse)",DBBA,DENEB,9079470,Germany,OPERATIONAL,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-1430,Atair (1962),,Germany,cs
 "same call sign, different vessel (possible call sign reuse)",WTED,BELL M. SHIMADA,9349069,United States,INACTIVE,SOT; VOS; VOS-NMHS_OPERATED,MV-0199,Chapman,7907051,United States,cs
 "same call sign, different vessel (possible call sign reuse)",DBFM,MEERKATZE,7600574,Germany,CLOSED,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-0217,Clupea,9573359,Germany,cs
+"same call sign, different vessel (possible call sign reuse)",UBNR,PROFESSOR KHROMOV,8010350,Russian Federation,CLOSED,SOT; VOS; VOS-NMHS_OPERATED,MV-0844,PROFESSOR KHROMOV,8726325,Russia,cs
 "same call sign, different vessel (possible call sign reuse)",PCDE,ADMIRALENGRACHT,8811924,Netherlands,CLOSED,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-1274,SEAZIP FIX,8019409,Netherlands,cs
 "same call sign, different vessel (possible call sign reuse)",DILS,SAMARIA,9182643,Germany,CLOSED,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-0923,Savannah,8992651,United States,cs_former
+"same call sign, different vessel (possible call sign reuse)",DBBI,ATAIR,8521426,Germany,CLOSED,E-SURFMAR; EOOS; SOT; VOS; VOS-NMHS_OPERATED,MV-0108,Atair (IV),9835496,Germany,cs
 "same call sign, different vessel (possible call sign reuse)",YJQA8,RUBIN PEARL,9104158,Vanuatu,CLOSED,SOT; VOS; VOS-NMHS_OPERATED,MV-0679,Nautilus,9223708,Vanuatu,cs
 "same call sign, different vessel (possible call sign reuse)",WBN6512,STALWART,7507382,United States,CLOSED,SOT; VOS; VOS-NMHS_COOPERATIVE,MV-0341,Fulmar,,United States,cs
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different IMO/call sign (distinct hull likely); different country",DBHK,TRITON,9123025,Germany,REGISTERED,E-SURFMAR;EOOS;SOT;VOS;VOS-NMHS_OPERATED,MV-1087,Triton,4906551,United Kingdom,
@@ -31,6 +34,7 @@ kind,call_sign,oceanops_name,oceanops_imo,oceanops_country,oceanops_vos_status,o
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different country, no IMO/call sign conflict",D6A2203,BELGICA,9149304,Germany,CLOSED,ATLANTOS;E-SURFMAR;EOOS;SOT;VOS;VOS-INDEPENDENT;VOS-NMHS_OPERATED,MV-1442,Belgica (1884),,Belgium,
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different country, no IMO/call sign conflict",D6A2203,BELGICA,9149304,Germany,CLOSED,ATLANTOS;E-SURFMAR;EOOS;SOT;VOS;VOS-INDEPENDENT;VOS-NMHS_OPERATED,MV-1442,Belgica (1884),,Belgium,
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different country, no IMO/call sign conflict",D6A2203,BELGICA,9149304,Germany,CLOSED,ATLANTOS;E-SURFMAR;EOOS;SOT;VOS;VOS-INDEPENDENT;VOS-NMHS_OPERATED,MV-1442,Belgica (1884),,Belgium,
+"same name as registry vessel (OceanOPS ship NOT matched to it): same name, different IMO/call sign (distinct hull likely); different country",UBNR,PROFESSOR KHROMOV,8010350,Russian Federation,CLOSED,SOT;VOS;VOS-NMHS_OPERATED,MV-0844,PROFESSOR KHROMOV,8726325,Russia,
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different IMO/call sign (distinct hull likely); different country",8PPK,POLAR STAR,6905745,Barbados,CLOSED,SOT;VOS;VOS-NMHS_OPERATED,MV-0818,Polar Star,,United States,
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different IMO/call sign (distinct hull likely); different country",8PPK,POLAR STAR,6905745,Barbados,CLOSED,SOT;VOS;VOS-NMHS_OPERATED,MV-0819,Polar Star,7367471,United States,
 "same name as registry vessel (OceanOPS ship NOT matched to it): same name, different country, no IMO/call sign conflict",DH2020,ALDEBARAN,,Germany,INACTIVE,E-SURFMAR;EOOS;SOT;VOS;VOS-NMHS_OPERATED,MV-0039,Aldebaran,,Mexico,

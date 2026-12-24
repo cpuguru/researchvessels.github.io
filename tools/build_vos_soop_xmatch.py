@@ -24,8 +24,10 @@ Options:
   --stats           print summary counts as JSON
 
 The matching, tier, and ranking rules are the ones used for issue 139 on
-8 December 2026. One correction: name-collision rows now carry the registry
-IMO and country of the registry record they name (PR 284 review).
+8 December 2026. Two corrections: name-collision rows now carry the registry
+IMO and country of the registry record they name (PR 284 review), and a pair
+whose records both carry an IMO, with different values, is never confirmed or
+probable; it is a collision (PR 284 review, round 2).
 
 Python standard library only.
 """
@@ -211,7 +213,13 @@ def match_registry(ships, reg):
             nn_eq = nname(e["name"]) in names
             sim = difflib.SequenceMatcher(None, nname(e["name"]), nname(r["name"])).ratio()
             cty = (r.get("country") or "").lower() == (e["country"] or "").lower()
-            if how.startswith("callsign"):
+            reg_imo = str(r.get("imo") or "").strip()
+            imo_conflict = bool(imo and reg_imo and reg_imo != imo)
+            if imo_conflict:
+                # Both records carry an IMO and they differ: a different hull, even when the
+                # call sign was reused by a similarly named ship (PR 284 review, round 2).
+                conf = "mismatch"
+            elif how.startswith("callsign"):
                 conf = "confirmed" if (imo_eq or nn_eq) else ("probable" if sim >= 0.8 else "mismatch")
             else:
                 conf = "imo_match_callsign_differs"
@@ -521,6 +529,12 @@ def generate(snapshot, reg):
     return files, stats
 
 
+def read_outputs(files):
+    """Parse the four generated CSVs. An empty CSV (no rows) reads back as an empty list."""
+    return tuple(list(csv.DictReader(io.StringIO(files[k].decode("utf-8"))))
+                 for k in ("overlap", "collisions", "candidates", "nonvos"))
+
+
 def self_test():
     checks = []
 
@@ -556,10 +570,7 @@ def self_test():
         {"id": "MV-0005", "name": "Echo", "cs": None, "imo": None, "country": "United States", "status": "Unconfirmed"},
     ]
     files, stats = generate(snap, reg)
-    ov = list(csv.DictReader(io.StringIO(files["overlap"].decode("utf-8"))))
-    col = list(csv.DictReader(io.StringIO(files["collisions"].decode("utf-8"))))
-    cand = list(csv.DictReader(io.StringIO(files["candidates"].decode("utf-8"))))
-    nv = list(csv.DictReader(io.StringIO(files["nonvos"].decode("utf-8"))))
+    ov, col, cand, nv = read_outputs(files)
     ok("overlap has the two call sign + IMO matches", sorted(o["registry_id"] for o in ov) == ["MV-0001", "MV-0002"])
     cs_col = [c for c in col if c["kind"].startswith("same call sign")]
     ok("same call sign with different name and IMO is a collision", [c["registry_id"] for c in cs_col] == ["MV-0004"])
@@ -572,6 +583,99 @@ def self_test():
     ok("non-VOS ocean ship listed", [r["name"] for r in nv] == ["FOXTROT"])
     ok("platform without ship ignored", stats["oceanops_ship_records"] == 6)
     ok("csv uses CRLF line endings", files["overlap"].count(b"\r\n") >= 3)
+
+    # Reused call signs and IMO disagreement (PR 284 review, round 2).
+    def pairs(rows):
+        return sorted((o["registry_id"], o["oceanops_ship_id"]) for o in rows)
+
+    def imo_conflicts(rows):
+        return [o for o in rows if o["registry_imo"].strip() and o["oceanops_imo"].strip()
+                and o["registry_imo"].strip() != o["oceanops_imo"].strip()]
+
+    empty_ext = {"jasadcp": [], "uhdas": [], "mgds": [], "bcodmo": {"rows": []}, "cchdo": {"prefixes": {}}}
+    # Two hulls reuse call sign DBBI and share the name ATAIR, as in the registry and OceanOPS.
+    snap2 = {"oceanops": {"VOS": {"rows": [
+        prow("Q1", "OPERATIONAL", ["VOS"], "VOS-DE", ship(101, "ATAIR", "DBBI", "9835496", country="Germany")),
+        prow("Q2", "CLOSED", ["VOS"], "VOS-DE", ship(102, "ATAIR", "DBBI", "8521426", country="Germany")),
+        prow("Q0", "OPERATIONAL", ["VOS"], "VOS-US", ship(199, "FILLER", "WF0", "9000199")),
+    ]}}, "external": empty_ext}
+    reg2 = [
+        {"id": "MV-0107", "name": "Atair", "cs": "DBBI", "imo": "8521426", "country": "Germany", "status": "Unconfirmed"},
+        {"id": "MV-0108", "name": "Atair (IV)", "cs": "DBBI", "imo": "9835496", "country": "Germany", "status": "Unconfirmed"},
+    ]
+    f2, s2 = generate(snap2, reg2)
+    ov2 = list(csv.DictReader(io.StringIO(f2["overlap"].decode("utf-8"))))
+    col2 = list(csv.DictReader(io.StringIO(f2["collisions"].decode("utf-8"))))
+    ok("reused call sign: each OceanOPS ship matches only its own IMO hull",
+       pairs(ov2) == [("MV-0107", "102"), ("MV-0108", "101")])
+    ok("reused call sign: own IMO matches are call sign + IMO", all(o["match_basis"] == "call sign + IMO" for o in ov2))
+    ok("reused call sign: cross pairs are call sign collisions",
+       sorted((c["registry_id"], c["oceanops_imo"]) for c in col2 if c["kind"].startswith("same call sign"))
+       == [("MV-0107", "9835496"), ("MV-0108", "8521426")])
+    ok("reused call sign: no overlap row has two different IMOs", not imo_conflicts(ov2))
+
+    # Same call sign and same or similar name, but both IMOs present and different, and no hull with the OceanOPS IMO.
+    snap3 = {"oceanops": {"VOS": {"rows": [
+        prow("Q3", "CLOSED", ["VOS"], "VOS-NZ", ship(201, "PROFESSOR KHROMOV", "UBNR", "8010350", country="Russian Federation")),
+        prow("Q4", "CLOSED", ["VOS"], "VOS-DE", ship(202, "ATAIR", "DBBI", "8521426", country="Germany")),
+        prow("Q5", "CLOSED", ["VOS"], "VOS-XX", ship(203, "GOLF I", "WG5", None)),
+        prow("Q0", "OPERATIONAL", ["VOS"], "VOS-US", ship(299, "FILLER", "WF0", "9000199")),
+    ]}}, "external": empty_ext}
+    reg3 = [
+        {"id": "MV-0844", "name": "PROFESSOR KHROMOV", "cs": "UBNR", "imo": "8726325", "country": "Russia", "status": "Unconfirmed"},
+        {"id": "MV-0108", "name": "Atair (IV)", "cs": "DBBI", "imo": "9835496", "country": "Germany", "status": "Unconfirmed"},
+        {"id": "MV-0400", "name": "Golf", "cs": "WG5", "imo": "9000400", "country": "United States", "status": "Listed"},
+    ]
+    f3, s3 = generate(snap3, reg3)
+    ov3 = list(csv.DictReader(io.StringIO(f3["overlap"].decode("utf-8"))))
+    col3 = list(csv.DictReader(io.StringIO(f3["collisions"].decode("utf-8"))))
+    cs3 = {(c["registry_id"], c["oceanops_name"]) for c in col3 if c["kind"].startswith("same call sign")}
+    ok("call sign + same name with different IMOs is not an overlap", ("MV-0844", "201") not in pairs(ov3))
+    ok("call sign + same name with different IMOs is a collision", ("MV-0844", "PROFESSOR KHROMOV") in cs3)
+    ok("call sign + similar name with different IMOs is not an overlap", ("MV-0108", "202") not in pairs(ov3))
+    ok("call sign + similar name with different IMOs is a collision", ("MV-0108", "ATAIR") in cs3)
+    ok("same call sign and similar name without an OceanOPS IMO still matches",
+       ("MV-0400", "203") in pairs(ov3))
+
+    # Name match reached through a former call sign, with both IMOs present and different.
+    snap4 = {"oceanops": {"VOS": {"rows": [
+        prow("Q6", "OPERATIONAL", ["VOS"], "VOS-XX", ship(301, "HOTEL", "WH9", "9000302")),
+        prow("Q7", "OPERATIONAL", ["VOS"], "VOS-XX", ship(302, "INDIA", "WI9", "9000304")),
+        prow("Q8", "OPERATIONAL", ["VOS"], "VOS-US", ship(303, "JULIET", "WJ3", "9000305")),
+        prow("Q0", "OPERATIONAL", ["VOS"], "VOS-US", ship(399, "FILLER", "WF0", "9000199")),
+    ]}}, "external": empty_ext}
+    reg4 = [
+        {"id": "MV-0301", "name": "Hotel", "cs": "WH1", "cs_former": "WH9", "imo": "9000301",
+         "country": "United States", "status": "Listed"},
+        {"id": "MV-0302", "name": "India Explorer", "cs": "WI1", "cs_former": "WI9", "imo": "9000303",
+         "country": "United States", "status": "Listed"},
+        {"id": "MV-0305", "name": "Juliet", "cs": "WJ3", "imo": "9000305", "country": "United States", "status": "Listed"},
+    ]
+    f4, s4 = generate(snap4, reg4)
+    ov4 = list(csv.DictReader(io.StringIO(f4["overlap"].decode("utf-8"))))
+    col4 = list(csv.DictReader(io.StringIO(f4["collisions"].decode("utf-8"))))
+    ok("former call sign + name with different IMOs is not an overlap",
+       pairs(ov4) == [("MV-0305", "303")])
+    ok("former call sign + name with different IMOs is a collision on cs_former",
+       sorted((c["registry_id"], c["registry_cs_field"]) for c in col4 if c["kind"].startswith("same call sign"))
+       == [("MV-0301", "cs_former"), ("MV-0302", "cs_former")])
+
+    # IMO lookup path: same IMO with a different call sign stays an IMO-only match.
+    ships5 = build_ships(load_platforms(snap4))
+    m5 = match_registry(ships5, [{"id": "MV-0303", "name": "Hotel", "cs": "WH0", "imo": "9000302",
+                                  "country": "United States", "status": "Listed"}])
+    ok("IMO match with different call sign is kept", [(m["reg"]["id"], m["conf"]) for m in m5]
+       == [("MV-0303", "imo_match_callsign_differs")])
+
+    # Committed inputs: no overlap row pairs two different non-empty IMOs.
+    if os.path.exists(DEFAULT_SNAPSHOT) and os.path.exists(DEFAULT_REGISTRY):
+        fr, sr = generate(load_json(DEFAULT_SNAPSHOT), load_json(DEFAULT_REGISTRY))
+        ovr = list(csv.DictReader(io.StringIO(fr["overlap"].decode("utf-8"))))
+        ok("committed inputs: no overlap row has two different IMOs", ovr and not imo_conflicts(ovr))
+        ok("committed inputs: each Atair hull keeps only its own IMO match",
+           pairs([o for o in ovr if o["registry_id"] in ("MV-0107", "MV-0108")]) == [("MV-0107", "1005615"), ("MV-0108", "1023722")])
+        ok("committed inputs: Professor Khromov IMO disagreement is not an overlap",
+           not any(o["registry_id"] == "MV-0844" for o in ovr))
     failed = [n for n, c in checks if not c]
     for n, c in checks:
         print(("ok   " if c else "FAIL ") + n)

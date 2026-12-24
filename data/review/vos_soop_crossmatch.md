@@ -8,9 +8,9 @@ This file records a read-only cross-match of OceanOPS ship metadata (VOS, SOOP/X
 
 | File | Contents | Rows |
 |---|---|---|
-| `data/review/vos_soop_registry_overlap.csv` | Registry ships found in OceanOPS ship metadata, with match basis, VOS programme and status, and ocean programmes | 202 rows for 200 registry ships |
-| `data/review/vos_soop_candidates_ocean_ranked.csv` | VOS ships not in the registry that have some ocean or research evidence (tiers 1, 2, 3, 3w and 4), ranked by score | 143 |
-| `data/review/vos_soop_collisions.csv` | Same call sign with a different vessel (7), and same name as a registry vessel without a call sign or IMO match (41 rows for 24 OceanOPS ships). The name rows carry the registry IMO and country of the named registry record when the registry has them | 48 |
+| `data/review/vos_soop_registry_overlap.csv` | Registry ships found in OceanOPS ship metadata, with match basis, VOS programme and status, and ocean programmes | 199 rows for 199 registry ships |
+| `data/review/vos_soop_candidates_ocean_ranked.csv` | VOS ships not in the registry that have some ocean or research evidence (tiers 1, 2, 3, 3w and 4), ranked by score | 144 |
+| `data/review/vos_soop_collisions.csv` | Same call sign with a different vessel (10), including 3 pairs whose records both carry an IMO with different values, and same name as a registry vessel without a call sign or IMO match (42 rows for 25 OceanOPS ships). The name rows carry the registry IMO and country of the named registry record when the registry has them | 52 |
 | `data/review/vos_soop_nonvos_ocean_not_in_registry.csv` | Ships in OceanOPS SOOP/XBT, TSG or GOSUD records that are not in the VOS network and not in the registry | 45 |
 
 The 8,191 VOS ships with no ocean or research evidence in the sources checked are counted only and are not listed.
@@ -73,7 +73,7 @@ Raw files behind the committed snapshot:
 - OceanOPS ship records come largely from WMO Pub47 and include errors and stale entries. A ship appearing in OceanOPS is not independent verification of its call sign, IMO or flag, so OceanOPS is not a standalone citable source for vessel identifiers.
 - External lists used only as leads: BCO-DMO platforms, CCHDO cruises, JASADCP ship inventory, UHDAS installation list, MGDS platform vocabulary. Their hits are name matches and were not confirmed by IMO or call sign. NCEI was not checked.
 - OceanOPS was not downloaded again for the 24 December refresh. Changes on OceanOPS since 8 December 2026 are not reflected.
-- Matching: a registry ship counts as found when its call sign (or former call sign) equals an OceanOPS call sign, confirmed by IMO or name, or when the IMO equals and the call sign differs. The same call sign with a different name and IMO is a collision, not a match. 551 of the 1,560 registry records have neither a call sign nor an IMO, so they can only be found by name.
+- Matching: a registry ship counts as found when its call sign (or former call sign) equals an OceanOPS call sign, confirmed by IMO or name, or when the IMO equals and the call sign differs. The same call sign with a different name and IMO is a collision, not a match. Since the round 2 review of PR 284, a pair whose records both carry an IMO, with different values, is also a collision, even when the call sign and the name agree. This matters when a call sign is reused by similarly named hulls. 551 of the 1,560 registry records have neither a call sign nor an IMO, so they can only be found by name.
 
 ## Counts: 8 December 2026 vs 24 December 2026
 
@@ -81,22 +81,22 @@ Raw files behind the committed snapshot:
 |---|---|---|
 | OceanOPS VOS platforms | 17,134 (4,025 with no ship record) | 17,134 (same snapshot) |
 | Distinct VOS ships | 8,525 (1,359 with an OPERATIONAL VOS platform) | 8,525 (same snapshot) |
-| Registry ships found in OceanOPS | 178 (173 in VOS, 5 only in SOOP/XBT, TSG or GO-SHIP) | 200 (195 in VOS, 5 only in SOOP/XBT, TSG or GO-SHIP) |
-| Match basis (overlap rows) | 152 call sign + IMO, 10 call sign + name, 4 call sign + similar name, 14 IMO only (180 rows) | 172 call sign + IMO, 10 call sign + name, 3 call sign + similar name, 17 IMO only (202 rows) |
+| Registry ships found in OceanOPS | 178 (173 in VOS, 5 only in SOOP/XBT, TSG or GO-SHIP) | 199 (194 in VOS, 5 only in SOOP/XBT, TSG or GO-SHIP) |
+| Match basis (overlap rows) | 152 call sign + IMO, 10 call sign + name, 4 call sign + similar name, 14 IMO only (180 rows) | 172 call sign + IMO, 8 call sign + name, 2 call sign + similar name, 17 IMO only (199 rows) |
 | Matched registry ships with ocean programmes / XBT / TSG or GOSUD / ASAP | 23 / 12 / 11 / 10 | 25 / 14 / 11 / 11 |
-| VOS ships not in the registry | 8,356 | 8,334 |
+| VOS ships not in the registry | 8,356 | 8,335 |
 | Tier 1: OceanOPS ocean programme and external hit | 3 | 2 |
 | Tier 2: OceanOPS ocean programme only | 69 | 68 |
-| Tier 3: external hit, no OceanOPS ocean programme | 14 | 11 |
+| Tier 3: external hit, no OceanOPS ocean programme | 14 | 12 |
 | Tier 3w: weak name-only external hit on a generic name | 23 | 22 |
 | Tier 4: research type only, no ocean sampling evidence found | 52 | 40 |
-| Candidates with ocean or research evidence (tiers 1 to 4) | 161 | 143 |
+| Candidates with ocean or research evidence (tiers 1 to 4) | 161 | 144 |
 | No ocean or research evidence found (counted only) | 8,195 (1,263 OPERATIONAL) | 8,191 (1,261 OPERATIONAL) |
 | Non-VOS ocean ships not in the registry | 45 | 45 |
-| Same call sign, different vessel | 5 | 7 |
-| Country differs between registry and OceanOPS flag (matched ships) | 10 | 13 |
+| Same call sign, different vessel | 5 | 10 |
+| Country differs between registry and OceanOPS flag (matched ships) | 10 | 12 |
 
-Between `c49148d` and `0cfacd57`, 362 registry ids were added and 1 was removed (MV-0869 R/V Cosmo, merged into MV-0235). No overlap pair from 8 December was lost. The registry status vocabulary also changed in that period (now Active, Listed, Unconfirmed, Retired, Under Construction, Dormant). The 200 matched registry ships are now 88 Listed, 74 Unconfirmed, 22 Retired and 16 Active.
+Between `c49148d` and `0cfacd57`, 362 registry ids were added and 1 was removed (MV-0869 R/V Cosmo, merged into MV-0235). No overlap pair from 8 December was lost by the registry growth. The round 2 correction below later removed three overlap rows whose IMOs disagreed. The registry status vocabulary also changed in that period (now Active, Listed, Unconfirmed, Retired, Under Construction, Dormant). After the round 2 correction described below, 199 matched registry ships remain: 88 Listed, 73 Unconfirmed, 22 Retired and 16 Active.
 
 ## VOS ships that entered the registry since 8 December
 
@@ -140,6 +140,22 @@ Nothing below was changed in the registry.
 
 In the first commit of these files, the 41 name rows in `data/review/vos_soop_collisions.csv` left `registry_imo` and `registry_country` empty. The generator now fills both from `data/vessels.json`: all 41 rows have a registry country, and 21 have a registry IMO. No other column or row changed.
 
+### Call sign matches with different IMOs (round 2 review of PR 284)
+
+The round 2 review found three overlap rows in which the registry record and the OceanOPS ship both carry an IMO, and the IMOs differ. In each case the call sign was shared and the names were the same or similar, so the earlier rule counted the pair as confirmed or probable. The generator now treats any pair with two different non-empty IMOs as a collision, on every match path. No overlap row now pairs two different non-empty IMOs.
+
+| Registry record | OceanOPS ship | Earlier basis | Now |
+|---|---|---|---|
+| MV-0107 Atair, DBBI, IMO 8521426 | 1023722 ATAIR, DBBI, IMO 9835496, OPERATIONAL | call sign + name | Collision. MV-0107 keeps its match to 1005615 ATAIR, IMO 8521426 (call sign + IMO) |
+| MV-0108 Atair (IV), DBBI, IMO 9835496 | 1005615 ATAIR, DBBI, IMO 8521426, CLOSED | call sign + similar name | Collision. MV-0108 keeps its match to 1023722 ATAIR, IMO 9835496 (call sign + IMO) |
+| MV-0844 PROFESSOR KHROMOV, UBNR, IMO 8726325 | 32748 PROFESSOR KHROMOV, UBNR, IMO 8010350, CLOSED | call sign + name | Collision. MV-0844 no longer has an OceanOPS match |
+
+The two Atair hulls share call sign DBBI, and each OceanOPS ATAIR record was paired with both registry hulls by call sign. The IMO lookup did not cause the cross-match: it only adds a registry record that the call sign lookup did not already find, and here the call sign lookup found both hulls. Because the names agreed or were similar, the cross pairs were accepted even though the IMOs disagreed. Each hull's correct match by IMO is unchanged.
+
+The OceanOPS PROFESSOR KHROMOV (32748, IMO 8010350) is now a VOS ship not in the registry. It is tier 3 (a CCHDO name hit) and rank 99 in the candidate list, with a note that it has the same name as MV-0844 but a different IMO. It is also listed twice in the collisions file, once as a call sign collision and once as a same-name row. The two Atair cross pairs appear only as call sign collisions, because both OceanOPS ATAIR ships still match their own registry hull.
+
+Effect on the counts: overlap rows 202 to 199, matched registry ships 200 to 199, call sign collisions 7 to 10, name rows 41 to 42, and candidates 143 to 144. No other overlap, candidate, collision or non-VOS row changed, apart from candidate ranks 99 to 143, which each moved down by one.
+
 ### IMO-only matches on records added since 8 December
 
 | Registry id | Registry record | OceanOPS ship | Note |
@@ -150,13 +166,16 @@ In the first commit of these files, the 41 name rows in `data/review/vos_soop_co
 
 The 14 IMO-only matches listed in issue 139 on older records are unchanged.
 
-### Same call sign, different vessel (7)
+### Same call sign, different vessel (10)
 
 | Call sign | OceanOPS ship (IMO, flag) | Registry vessel (IMO) | Registry field |
 |---|---|---|---|
+| DBBI | ATAIR (9835496, Germany) | MV-0107 Atair (8521426) | cs |
 | WTED | BELL M. SHIMADA (9349069, United States) | MV-0199 Chapman (7907051) | cs |
 | DBFM | MEERKATZE (7600574, Germany) | MV-0217 Clupea (9573359) | cs |
 | DILS | SAMARIA (9182643, Germany) | MV-0923 Savannah (8992651) | cs_former |
+| UBNR | PROFESSOR KHROMOV (8010350, Russian Federation) | MV-0844 PROFESSOR KHROMOV (8726325) | cs |
+| DBBI | ATAIR (8521426, Germany) | MV-0108 Atair (IV) (9835496) | cs |
 | YJQA8 | RUBIN PEARL (9104158, Vanuatu) | MV-0679 Nautilus (9223708) | cs |
 | WBN6512 | STALWART (7507382, United States) | MV-0341 Fulmar (no IMO) | cs |
 | DBBA | DENEB (9079470, Germany) | MV-1430 Atair (1962) (no IMO) | cs |
@@ -182,9 +201,9 @@ Nine more unmatched VOS ships with no ocean or research evidence carry the same 
 - `data/positions.json` holds historical Sailwx.info positions from 2008 to 2014. 91 vessels have positions marked as VOS weather reports, and 77 of them are in the OceanOPS overlap.
 - These legacy flags and positions were not reconciled with the OceanOPS overlap in this pass.
 
-## Remaining research-typed candidates (37)
+## Remaining research-typed candidates (38)
 
-These 37 candidates are typed as Research Vessels in OceanOPS and are not in the registry by call sign or IMO. 36 are tier 4 (research type only, no ocean sampling evidence found) and 1 is tier 2 (YWAM LIBERTY, OceanTraX and SOOP). By VOS status: 6 OPERATIONAL, 9 REGISTERED, 6 INACTIVE, 16 CLOSED. They are held for possible future additions, which would each need a primary source. Being typed as a research vessel in OceanOPS is not itself confirmation.
+These 38 candidates are typed as Research Vessels in OceanOPS and are not in the registry by call sign or IMO. 36 are tier 4 (research type only, no ocean sampling evidence found), 1 is tier 3 (PROFESSOR KHROMOV, a CCHDO name hit), and 1 is tier 2 (YWAM LIBERTY, OceanTraX and SOOP). By VOS status: 6 OPERATIONAL, 9 REGISTERED, 6 INACTIVE, 17 CLOSED. They are held for possible future additions, which would each need a primary source. Being typed as a research vessel in OceanOPS is not itself confirmation.
 
 | Rank | Tier | Name | Call sign | IMO | Flag | VOS status | Registry name note |
 |---|---|---|---|---|---|---|---|
@@ -208,22 +227,23 @@ These 37 candidates are typed as Research Vessels in OceanOPS and are not in the
 | 74 | 4 | BOLD EXPLORER | YJWN3 | 8835085 | United States | INACTIVE | |
 | 81 | 4 | DAGMAR AAEN | DIXX | | Germany | INACTIVE | |
 | 97 | 4 | PACIFIC TRACKER | WQVZ | 6507921 | United States | INACTIVE | |
-| 101 | 4 | SAMUDRA KAUSTUBH | VWSM | 8316778 | India | INACTIVE | |
-| 109 | 4 | XUE LONG | BNSK | 8877899 | China | INACTIVE | possible duplicate of MV-1159 |
-| 112 | 4 | ALASKA PROVIDER | WDE7478 | 8213225 | United States | CLOSED | |
-| 113 | 4 | ARCTIC SEAL | WDH5747 | 7716945 | United States | CLOSED | |
-| 114 | 4 | BRUNO ILLING | DBMI | 6818617 | Germany | CLOSED | |
-| 117 | 4 | DENNY TIDE | WZH2523 | 7121140 | United States | CLOSED | |
-| 119 | 4 | HICKORY | NXZJ | 9259965 | United States | CLOSED | |
-| 120 | 4 | MEERKATZE | DBFM | 7600574 | Germany | CLOSED | same name as MV-1208 Meerkatze, different hull |
-| 121 | 4 | OCEAN PIONEER | WDC9491 | 7366477 | United States | CLOSED | |
-| 123 | 4 | PACIFIC COLLECTOR | KVWA | 7738474 | United States | CLOSED | |
-| 125 | 4 | RIDLEY THOMAS | V7JK2 | 8112744 | Marshall Islands | CLOSED | |
-| 126 | 4 | SALSABIL | SSDL | 8815138 | Egypt | CLOSED | |
-| 127 | 4 | SAMUDRA RATNAKAR | AVWP | 9639581 | India | CLOSED | |
-| 128 | 4 | SAMUDRA SHAUDHIKAMA | VWSK | 8316766 | India | CLOSED | |
-| 129 | 4 | SATSUMASEIUN MARU | JIQR | 9258258 | Japan | CLOSED | same name as MV-0920, different IMO |
-| 130 | 4 | SEA STORM | WDC7865 | 8103042 | United States | CLOSED | |
-| 133 | 4 | YU KUN | BQHZ | 9378137 | China | CLOSED | |
+| 99 | 3 | PROFESSOR KHROMOV | UBNR | 8010350 | Russian Federation | CLOSED | same name as MV-0844, different IMO (see round 2 note) |
+| 102 | 4 | SAMUDRA KAUSTUBH | VWSM | 8316778 | India | INACTIVE | |
+| 110 | 4 | XUE LONG | BNSK | 8877899 | China | INACTIVE | possible duplicate of MV-1159 |
+| 113 | 4 | ALASKA PROVIDER | WDE7478 | 8213225 | United States | CLOSED | |
+| 114 | 4 | ARCTIC SEAL | WDH5747 | 7716945 | United States | CLOSED | |
+| 115 | 4 | BRUNO ILLING | DBMI | 6818617 | Germany | CLOSED | |
+| 118 | 4 | DENNY TIDE | WZH2523 | 7121140 | United States | CLOSED | |
+| 120 | 4 | HICKORY | NXZJ | 9259965 | United States | CLOSED | |
+| 121 | 4 | MEERKATZE | DBFM | 7600574 | Germany | CLOSED | same name as MV-1208 Meerkatze, different hull |
+| 122 | 4 | OCEAN PIONEER | WDC9491 | 7366477 | United States | CLOSED | |
+| 124 | 4 | PACIFIC COLLECTOR | KVWA | 7738474 | United States | CLOSED | |
+| 126 | 4 | RIDLEY THOMAS | V7JK2 | 8112744 | Marshall Islands | CLOSED | |
+| 127 | 4 | SALSABIL | SSDL | 8815138 | Egypt | CLOSED | |
+| 128 | 4 | SAMUDRA RATNAKAR | AVWP | 9639581 | India | CLOSED | |
+| 129 | 4 | SAMUDRA SHAUDHIKAMA | VWSK | 8316766 | India | CLOSED | |
+| 130 | 4 | SATSUMASEIUN MARU | JIQR | 9258258 | Japan | CLOSED | same name as MV-0920, different IMO |
+| 131 | 4 | SEA STORM | WDC7865 | 8103042 | United States | CLOSED | |
+| 134 | 4 | YU KUN | BQHZ | 9378137 | China | CLOSED | |
 
 The other 106 remaining candidates are not typed as Research Vessels in OceanOPS. They are listed in `data/review/vos_soop_candidates_ocean_ranked.csv`.
