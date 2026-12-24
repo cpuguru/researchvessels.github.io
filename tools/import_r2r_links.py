@@ -2,7 +2,9 @@
 """Build dated R2R link files for directory ships that already have an MV id.
 
 Phase 1 of the R2R cruise-content plan. One bulk snapshot, no per-cruise calls,
-no new vessel ids. Reads the public list endpoints (about six GETs, one second
+no new vessel ids. Phase 2 (issue 136) stores the chief scientist name and
+institution on every cruise that names one, not only on cruises that also
+have a report, award, or repository link. Reads the public list endpoints (about six GETs, one second
 apart) or an offline directory, then writes data/r2r/links/MV-XXXX.json.
 
 The bare https://service.rvdata.us/api/cruise/ list is only cruise id and name.
@@ -28,6 +30,7 @@ drops those URLs. Other links on the same cruise are left as stored.
     python3 tools/import_r2r_links.py --self-test
     python3 tools/import_r2r_links.py --check
     python3 tools/import_r2r_links.py --fill-cruises
+    python3 tools/import_r2r_links.py --fill-chiefs --offline /path/to/dumps
     python3 tools/import_r2r_links.py --offline /path/to/dumps
 
 --fill-cruises does not use the network. It appends cruises from
@@ -35,6 +38,13 @@ data/r2r/cruises that are missing from the link snapshot. Existing rows,
 counts, and the snapshot as-of date stay as they are. A new row keeps the
 departure date and, when the cruise file has one, the cruise DOI. No chief
 scientist is stored on an added row.
+
+--fill-chiefs is the Phase 2 pass. It reads the bulk cruise list and the
+bulk chief list from --offline DIR (it does not use the network) and fills
+an empty chief cell on a committed row when R2R names a chief for that
+cruise. Chief cells that are already stored stay as they are. Links, rows,
+other counts, the snapshot as-of date, and the reviewed NGDC corrections
+stay as they are. Run --fill-cruises first so every cruise is listed.
 
 Offline dumps are vessel.json, cruise.json (full cruise model; cruise_full.json
 is also accepted), document.json, award.json, related_data.json, and
@@ -82,6 +92,13 @@ FILL_NOTE = (
     "data/r2r/cruises (cruise list as of 2026-12-04) with the departure date "
     "and the cruise DOI when that file has one. No chief scientist is stored "
     "on those added rows."
+)
+PHASE1_CHIEF_NOTE = "and only on a cruise that has a report, award, or repository link."
+PHASE2_CHIEF_NOTE = "for every cruise that R2R names one for."
+PHASE2_NOTE = (
+    " Phase 2 (issue 136): chief scientist name and institution are stored for "
+    "every listed cruise that R2R names a chief for, including cruises with no "
+    "report, award, or repository link."
 )
 VESSEL_PAGE = "https://www.rvdata.us/search/vessel/"
 UA = "researchvessels-data-batch/1.0 (ships@oceandata.org)"
@@ -421,6 +438,7 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             data_rows[str(row["cruise_id"]).strip()].append(row)
 
     rules = load_ngdc_corrections() if corrections is None else corrections
+    file_dois, vessels_with_cruise_file = cruise_file_dois()
     dropped = Counter()
     bundles = {}
     seen_ids = defaultdict(set)
@@ -482,12 +500,28 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
         year = year_of(cruise.get("depart_date"))
         if year:
             bundle["years"].append(year)
-        # Chief name and institution ride on cruises that have a kept link.
-        # A chief with no report, award, or repository link stays in the count
-        # only. Phase 1 is the link snapshot. A reviewed NGDC drop is different:
-        # the cruise row stays, with an empty data list, so the chief is not
+        # Phase 2 (issue 136): chief name and institution are stored on every
+        # cruise that names a chief, with or without a report, award, or
+        # repository link. A cruise with no kept link and no chief is listed
+        # later from data/r2r/cruises by --fill-cruises. A reviewed NGDC drop
+        # keeps the cruise row, with an empty data list, so the chief is not
         # discarded with the dead URL.
-        if reports or award_links or data_links or (reviewed_drop and chief):
+        # A cruise listed only because it names a chief has no report, award,
+        # or repository link, so it keeps the cruise DOI the same way
+        # --fill-cruises stores it for a cruise it adds: the DOI from
+        # data/r2r/cruises when the vessel has a cruise file, otherwise the
+        # DOI from the bulk cruise list. Otherwise a rebuild would list the
+        # cruise without its DOI, and --fill-cruises skips cruise ids that
+        # are already listed. A reviewed NGDC drop keeps its empty data list.
+        if chief and not reports and not award_links and not data_links and not reviewed_drop:
+            if vid in vessels_with_cruise_file:
+                doi_source = file_dois.get((vid, cid))
+            else:
+                doi_source = cruise.get("cruise_doi")
+            doi_href = cruise_doi_href(doi_source)
+            if doi_href:
+                add_link(data_links, "DOI", doi_href, allow, dropped)
+        if reports or award_links or data_links or chief or reviewed_drop:
             bundle["rows"].append({
                 "id": cid,
                 "dep": dep,
@@ -549,7 +583,7 @@ def build_links(cruises, documents, awards, related, people, decisions, names, a
             "columns": COLUMNS,
             "note": (
                 "Link snapshot only. Chief scientist is name and institution, "
-                "and only on a cruise that has a report, award, or repository link. "
+                "for every cruise that R2R names one for. "
                 "No other person fields are stored. URLs are https and limited "
                 "to R2R, NSF award pages, and the repository host allowlist."
             ),
@@ -831,6 +865,20 @@ def directory_inputs():
     return vessels, status, equipment, R.load_r2r_js()
 
 
+def cruise_file_dois(directory=None) -> tuple:
+    """Cruise DOI per (vessel id, cruise id) from data/r2r/cruises, plus the vessels that have a cruise file."""
+    base = CRUISE_DIR if directory is None else Path(directory)
+    dois = {}
+    vessels = set()
+    for path in sorted(base.glob("MV-*.json")):
+        vessels.add(path.stem)
+        cru = json.loads(path.read_text(encoding="utf-8"))
+        for rec in cru.get("cruises") or []:
+            if isinstance(rec, list) and len(rec) >= 6 and rec[0]:
+                dois[(path.stem, str(rec[0]))] = rec[5]
+    return dois, vessels
+
+
 def cruise_doi_href(doi) -> str:
     text = "" if doi is None else str(doi).strip()
     text = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", text, flags=re.I)
@@ -854,18 +902,41 @@ def fill_doc(doc: dict, cruises: list, allow: dict) -> int:
     """Append cruise-file rows that the link snapshot does not already list.
 
     Existing rows are left in place. Counts and as_of are not changed.
+    One exception: an existing row that lists a chief but has no report,
+    award, or data link gets the cruise DOI from the cruise file, unless
+    the cruise is a reviewed NGDC drop. A snapshot rebuilt by build_links()
+    before it stored that DOI is repaired this way.
     """
     existing = doc.get("links") if isinstance(doc.get("links"), list) else []
     have = set()
+    by_id = {}
     for row in existing:
         if isinstance(row, list) and row and ROW_ID.fullmatch(str(row[0] or "")):
             have.add(str(row[0]))
+            by_id.setdefault(str(row[0]), row)
+    rules = None
+    supplemented = 0
     added = []
     for rec in cruises:
         if not isinstance(rec, list) or len(rec) < 6:
             continue
         cid = str(rec[0] or "")
-        if not ROW_ID.fullmatch(cid) or cid in have:
+        if not ROW_ID.fullmatch(cid):
+            continue
+        if cid in have:
+            row = by_id.get(cid)
+            if (
+                isinstance(row, list) and len(row) == 6
+                and row[5] and not row[2] and not row[3] and not row[4]
+            ):
+                if rules is None:
+                    rules = load_ngdc_corrections()
+                rule = rules.get(cid)
+                doi = cruise_doi_href(rec[5])
+                kept = allow_url(doi, allow) if doi else ""
+                if kept and not (rule and rule.get("action") == "drop"):
+                    row[4] = [["DOI", kept]]
+                    supplemented += 1
             continue
         doi = cruise_doi_href(rec[5])
         data = None
@@ -876,13 +947,13 @@ def fill_doc(doc: dict, cruises: list, allow: dict) -> int:
         added.append([cid, depart_day(rec[3]), None, None, data, None])
         have.add(cid)
     if not added:
-        return 0
+        return supplemented
     added.sort(key=lambda row: (row[1], row[0]))
     doc["links"] = list(existing) + added
     note = str(doc.get("note") or "")
     if FILL_NOTE.strip() not in note:
         doc["note"] = note.rstrip() + FILL_NOTE
-    return len(added)
+    return len(added) + supplemented
 
 
 def fill_cruises() -> int:
@@ -960,6 +1031,74 @@ def ngdc_snapshot_failures(rules: dict) -> list:
         if not ok:
             fails.append(cid + " replacement url is not in the snapshot")
     return fails
+
+
+def chief_lookup(cruises: list, chiefs: list) -> dict:
+    """Chief name and institution per R2R cruise id, from the bulk lists."""
+    people = index_people(chiefs)
+    out = {}
+    for cruise in cruises:
+        if not isinstance(cruise, dict):
+            continue
+        cid = str(cruise.get("cruise_id") or "").strip()
+        if not cid or not R.CRUISE_ID_RE.fullmatch(cid):
+            continue
+        pair = chief_pair(cruise, people.get(cid, []))
+        if pair:
+            out[cid] = pair
+    return out
+
+
+def phase2_note(note: str) -> str:
+    text = str(note or "")
+    text = text.replace(PHASE1_CHIEF_NOTE, PHASE2_CHIEF_NOTE)
+    if PHASE2_NOTE.strip() not in text:
+        text = text.rstrip() + PHASE2_NOTE
+    return text
+
+
+def fill_chiefs_doc(doc: dict, lookup: dict) -> int:
+    """Fill empty chief cells from the bulk lists. Stored chiefs stay."""
+    filled = 0
+    for row in doc.get("links") or []:
+        if not isinstance(row, list) or len(row) != 6 or row[5] is not None:
+            continue
+        pair = lookup.get(str(row[0] or ""))
+        if pair:
+            row[5] = [pair[0], pair[1]]
+            filled += 1
+    counts = doc.get("counts")
+    if isinstance(counts, dict):
+        counts["chiefs"] = sum(1 for row in doc.get("links") or [] if isinstance(row, list) and len(row) == 6 and row[5])
+    doc["note"] = phase2_note(doc.get("note") or "")
+    return filled
+
+
+def fill_chiefs(offline: Path) -> int:
+    """Phase 2: store chiefs on committed rows that have none. No network."""
+    bulk = load_offline(offline)
+    lookup = chief_lookup(bulk["cruise"], bulk["person_chief"])
+    index_path = OUT_DIR / "index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    total = 0
+    for path in sorted(OUT_DIR.glob("MV-*.json")):
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        n = fill_chiefs_doc(doc, lookup)
+        path.write_text(dump(doc), encoding="utf-8")
+        meta = (index.get("vessels") or {}).get(doc.get("id"))
+        if isinstance(meta, dict):
+            meta["chiefs"] = doc["counts"]["chiefs"]
+        total += n
+        print(path.stem, "filled", n, "chiefs", doc["counts"]["chiefs"])
+    index["counts"]["chiefs"] = sum(
+        int(meta.get("chiefs") or 0) for meta in (index.get("vessels") or {}).values()
+    )
+    index["note"] = phase2_note(index.get("note") or "")
+    served = sum(gzip_size(path.read_bytes()) for path in OUT_DIR.glob("MV-*.json"))
+    index["served_gzip_bytes"] = served
+    index_path.write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print("filled", total, "chiefs", index["counts"]["chiefs"], "named", index["counts"].get("named_chiefs"), "gzip", served)
+    return 0
 
 
 def check_committed() -> int:
@@ -1103,8 +1242,49 @@ def self_test() -> int:
     check("mgds https kept on the second cruise", by_id["HRS2"][4][0][0] == "MGDS")
     check("ghost ship is unmatched", any(row["r2r_id"] == "Ghost Ship" for row in result["review"]["unmatched"]))
     check("atlantis ii matches the stored id and is flagged", files["MV-0113"]["outside_catalog"] is True and files["MV-0113"]["links"][0][5] == ["Sclater, John", "SIO"] and any(row["r2r_id"] == "Atlantis II" for row in result["review"]["matched_outside_catalog"]))
-    check("sharp counts", sharp["counts"]["cruises"] == 3 and sharp["counts"]["with_doi"] == 2 and sharp["counts"]["cruises_with_report"] == 1 and sharp["counts"]["named_chiefs"] == 2 and sharp["counts"]["chiefs"] == 1)
-    check("chief without a link is counted and not stored", "HRS3" not in by_id and "Only, Chief" not in blob and "orcid.org" not in blob)
+    check("sharp counts", sharp["counts"]["cruises"] == 3 and sharp["counts"]["with_doi"] == 2 and sharp["counts"]["cruises_with_report"] == 1 and sharp["counts"]["named_chiefs"] == 2 and sharp["counts"]["chiefs"] == 2)
+    check("chief without a link is stored with name, institution, and cruise DOI", "HRS3" in by_id and by_id["HRS3"] == ["HRS3", "2022-03-01", None, None, [["DOI", "https://doi.org/10.7284/124"]], ["Only, Chief", "UDel"]] and "orcid.org" not in blob)
+    rebuilt = json.loads(dump(sharp))
+    refill_rows = [
+        ["HRS3", "Only chief", "op_science", "2022-03-01", "2022-03-05", "10.7284/124", "https://www.rvdata.us/search/cruise/HRS3", "2026-12-04"],
+        ["HRS2", "No chief", "op_science", "2021-05-01", "2021-05-02", "", "https://www.rvdata.us/search/cruise/HRS2", "2026-12-04"],
+    ]
+    refill = fill_doc(rebuilt, refill_rows, allow)
+    rebuilt_by_id = {row[0]: row for row in rebuilt["links"]}
+    check("fill after a rebuild keeps the chief-only DOI and chief without a second row", refill == 0 and rebuilt_by_id["HRS3"] == ["HRS3", "2022-03-01", None, None, [["DOI", "https://doi.org/10.7284/124"]], ["Only, Chief", "UDel"]] and [row[0] for row in rebuilt["links"]].count("HRS3") == 1)
+    nodoi_files, _, _ = build_links(
+        [{"cruise_id": "HRS4", "vessel_id": "Hugh R. Sharp", "depart_date": "2023-04-01", "cruise_doi": None, "chief_scientist": "Nodo, Chief"}],
+        [], [], [], {"HRS4": [{"person_name": "Nodo, Chief", "institution_acronym": "UDel"}]},
+        [{"r2r_id": "Hugh R. Sharp", "vessel_id": "MV-0100", "status": "matched"}],
+        {"MV-0100": "Hugh R. Sharp"}, allow, "2026-12-08",
+    )
+    nodoi = {row[0]: row for row in nodoi_files["MV-0100"]["links"]}
+    check("chief-only cruise without a DOI stays listed with no data link", nodoi.get("HRS4") == ["HRS4", "2023-04-01", None, None, None, ["Nodo, Chief", "UDel"]])
+    stale = {
+        "note": "Link snapshot only.",
+        "links": [
+            ["HRS3", "2022-03-01", None, None, None, ["Only, Chief", "UDel"]],
+            ["HRS5", "2023-05-01", None, None, None, ["Only, Chief", "UDel"]],
+            ["AE0801", "2008-01-14", None, None, None, ["Knap, Anthony", "BIOS"]],
+            ["HRS1", "2020-01-02", [["Cruise report", "https://service.rvdata.us/data/cruise/HRS1/doc/a.pdf"]], None, None, ["Kirchman, David", "UDel"]],
+            ["KEEP2", "2020-02-02", None, None, [["BCO-DMO", "https://www.bco-dmo.org/deployment/2"]], ["Kept, Chief", "WHOI"]],
+        ],
+    }
+    stale_rows = [
+        ["HRS3", "Only chief", "op_science", "2022-03-01", "2022-03-05", "10.7284/124", "", "2026-12-04"],
+        ["HRS5", "Only chief, no doi", "op_science", "2023-05-01", "2023-05-05", None, "", "2026-12-04"],
+        ["AE0801", "Reviewed drop", "op_science", "2008-01-14", "2008-02-01", "10.7284/903161", "", "2026-12-04"],
+        ["HRS1", "Report", "op_science", "2020-01-02", "2020-01-09", "10.7284/123", "", "2026-12-04"],
+        ["KEEP2", "Data", "op_science", "2020-02-02", "2020-02-09", "10.7284/125", "", "2026-12-04"],
+    ]
+    stale_n = fill_doc(stale, stale_rows, allow)
+    stale_by_id = {row[0]: row for row in stale["links"]}
+    check("fill restores the cruise DOI on a listed chief-only row that lost it", stale_n == 1 and stale_by_id["HRS3"][4] == [["DOI", "https://doi.org/10.7284/124"]] and stale_by_id["HRS3"][5] == ["Only, Chief", "UDel"] and len(stale["links"]) == 5 and fill_doc(stale, stale_rows, allow) == 0)
+    check("fill leaves a chief-only row without a cruise file DOI empty", stale_by_id["HRS5"][4] is None)
+    check("fill does not add a DOI to a reviewed NGDC drop", stale_by_id["AE0801"][4] is None)
+    check("fill does not add a DOI beside a report or an existing data link", stale_by_id["HRS1"][4] is None and stale_by_id["KEEP2"][4] == [["BCO-DMO", "https://www.bco-dmo.org/deployment/2"]])
+    check("cruise with no link and no chief is not added by the build", "HRS2" in by_id and by_id["HRS2"][5] is None)
+    check("phase 2 note replaces the phase 1 chief limit", PHASE2_CHIEF_NOTE in sharp["note"] and PHASE1_CHIEF_NOTE not in sharp["note"])
     check("name is not a match key", not any(item.get("match") == "name" for item in files.values()))
     sample = {
         "schema": SCHEMA,
@@ -1125,6 +1305,25 @@ def self_test() -> int:
     by_fill = {row[0]: row for row in sample["links"]}
     check("fill keeps the existing row and appends missing cruises", n_added == 2 and by_fill["KEEP1"][2][0][0] == "Cruise report" and by_fill["KEEP1"][5] == ["Knox, Robert", "SIO"] and by_fill["NEW1"] == ["NEW1", "2026-03-10", None, None, [["DOI", "https://doi.org/10.7284/911452"]], None] and by_fill["NEW2"][4] is None and by_fill["NEW2"][5] is None and sample["as_of"] == "2026-12-08" and sample["counts"]["cruises"] == 2)
     check("fill does not invent a chief or a second copy", "Only, Chief" not in dump(sample) and [row[0] for row in sample["links"]].count("NEW1") == 1)
+    lookup = chief_lookup(cruises, chiefs)
+    phase1_doc = {
+        "note": (
+            "Link snapshot only. Chief scientist is name and institution, "
+            "and only on a cruise that has a report, award, or repository link."
+            + FILL_NOTE
+        ),
+        "counts": {"chiefs": 1},
+        "links": [
+            ["HRS1", "2020-01-02", [["Cruise report", "https://service.rvdata.us/data/cruise/HRS1/doc/a.pdf"]], None, None, ["Kept, Chief", "WHOI"]],
+            ["HRS3", "2022-03-01", None, None, [["DOI", "https://doi.org/10.7284/124"]], None],
+            ["HRS2", "2021-05-01", None, None, None, None],
+        ],
+    }
+    filled = fill_chiefs_doc(phase1_doc, lookup)
+    filled_by_id = {row[0]: row for row in phase1_doc["links"]}
+    check("fill chiefs stores a chief on a cruise with no link", filled == 1 and filled_by_id["HRS3"][5] == ["Only, Chief", "UDel"] and filled_by_id["HRS3"][4] == [["DOI", "https://doi.org/10.7284/124"]])
+    check("fill chiefs keeps a stored chief and leaves an unnamed cruise empty", filled_by_id["HRS1"][5] == ["Kept, Chief", "WHOI"] and filled_by_id["HRS2"][5] is None and phase1_doc["counts"]["chiefs"] == 2)
+    check("fill chiefs updates the note once", PHASE1_CHIEF_NOTE not in phase1_doc["note"] and PHASE2_CHIEF_NOTE in phase1_doc["note"] and phase1_doc["note"].count(PHASE2_NOTE.strip()) == 1 and fill_chiefs_doc(phase1_doc, lookup) == 0 and phase1_doc["note"].count(PHASE2_NOTE.strip()) == 1)
     moved = [{"status": "matched", "r2r_id": "Cape Hatteras", "vessel_id": "MV-0177", "match": "imo", "candidates": ["MV-0177"], "reason": ""}]
     apply_prior(moved, {"Cape Hatteras": "MV-0178"})
     check("committed cruise ship is not silently replaced", moved[0]["status"] == "ambiguous" and moved[0]["vessel_id"] is None and moved[0]["candidates"] == ["MV-0177", "MV-0178"])
@@ -1136,7 +1335,7 @@ def self_test() -> int:
     ngdc_files, _, ngdc_dropped = build_links(
         [
             {"cruise_id": "7TOW05WT", "vessel_id": "Thomas Washington", "depart_date": "1970-01-01"},
-            {"cruise_id": "AE0801", "vessel_id": "Atlantic Explorer", "depart_date": "2008-01-01", "chief_scientist": "Knap, Anthony"},
+            {"cruise_id": "AE0801", "vessel_id": "Atlantic Explorer", "depart_date": "2008-01-01", "cruise_doi": "10.7284/903161", "chief_scientist": "Knap, Anthony"},
         ],
         [],
         [],
@@ -1158,6 +1357,7 @@ def self_test() -> int:
     ae = {row[0]: row for row in ngdc_files["MV-0110"]["links"]}["AE0801"]
     check("7TOW05WT replaces the dead NGDC url", tow[4] == [[rules["7TOW05WT"]["label"], rules["7TOW05WT"]["url"]], ["SESAR", "https://app.geosamples.org/sample/igsn"]])
     check("AE0801 drops the dead NGDC url", ae[4] is None and ae[5] == ["Knap, Anthony", "BIOS"] and ngdc_dropped["ngdc_reviewed"] == 1)
+    check("reviewed NGDC drop keeps its empty data list and gets no cruise DOI", ae[4] is None and "doi.org" not in dump(ngdc_files["MV-0110"]))
     check("committed snapshots match the corrections", ngdc_snapshot_failures(rules) == [])
     print("SELF-TEST OK")
     return 0
@@ -1168,10 +1368,15 @@ def main(argv=None) -> int:
     parser.add_argument("--self-test", action="store_true", help="run fixture checks and do not write files or use the network")
     parser.add_argument("--check", action="store_true", help="validate committed link files and do not use the network")
     parser.add_argument("--fill-cruises", action="store_true", help="list cruises from data/r2r/cruises that the link snapshot omits; no network")
+    parser.add_argument("--fill-chiefs", action="store_true", help="Phase 2: fill empty chief cells on committed rows from --offline dumps; no network")
     parser.add_argument("--offline", metavar="DIR", help="read bulk JSON dumps from DIR")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
+    if args.fill_chiefs:
+        if not args.offline:
+            raise SystemExit("--fill-chiefs needs --offline DIR with the bulk cruise and chief lists")
+        return fill_chiefs(Path(args.offline))
     if args.fill_cruises:
         return fill_cruises()
     if args.check:

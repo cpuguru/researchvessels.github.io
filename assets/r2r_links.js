@@ -230,7 +230,8 @@
   }
 
   /* Cruises present in the link file but absent from an older r2r.js catalog.
-     Name, route, type, and chief stay blank. The cruise DOI, when stored, is the DOI link. */
+     Name, route, and type stay blank. The chief comes from the link row when it has one.
+     The cruise DOI, when stored, is the DOI link. */
   function supplement(doc, ids) {
     const have = new Set((ids || []).map((id) => String(id)));
     const rows = (doc && Array.isArray(doc.links) ? doc.links : []).map(unpack).filter(Boolean);

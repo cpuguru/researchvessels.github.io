@@ -87,7 +87,25 @@ for(const id of ids){
 }
 ok('every link file keeps schema credit as_of and allowlisted https links',bad.length===0,bad.slice(0,8).join(' | '));
 ok('served gzip stays within the cruise list budget',index.served_gzip_bytes<=GZIP_BUDGET&&index.served_gzip_bytes>100000&&Math.abs(gzip-index.served_gzip_bytes)<5000,'recorded '+index.served_gzip_bytes+' node '+gzip);
-ok('chief cells are name and institution on linked cruises only',chiefRows===index.counts.chiefs&&chiefRows>0&&chiefRows<index.counts.named_chiefs,'stored '+chiefRows+' named '+index.counts.named_chiefs);
+let chiefNoLink=0,chiefOnLink=0,badChiefCount=[];
+for(const id of ids){
+ const doc=JSON.parse(read('data/r2r/links/'+id+'.json'));
+ let stored=0;
+ for(const row of doc.links){
+  if(row[5]==null)continue;
+  stored++;
+  if(row[2]||row[3]||row[4])chiefOnLink++;else chiefNoLink++;
+ }
+ if(stored!==doc.counts.chiefs)badChiefCount.push(id);
+}
+ok('chief cells are name and institution for every cruise R2R names a chief for',
+ chiefRows===index.counts.chiefs&&chiefRows===index.counts.named_chiefs&&badChiefCount.length===0,'stored '+chiefRows+' named '+index.counts.named_chiefs+' '+badChiefCount.slice(0,5).join(' '));
+ok('chiefs are stored on cruises with no report, award, or repository link',
+ chiefNoLink>0&&chiefOnLink>0,'no link '+chiefNoLink+' with link '+chiefOnLink);
+const naina=JSON.parse(read('data/r2r/links/MV-1193.json'));
+const hot48=naina.links.find(r=>r[0]==='HOT-048');
+ok("HOT-048 is listed for Na'Ina with its DOI and chief",
+ hot48&&hot48[1]==='1993-07-24'&&JSON.stringify(hot48[4])===JSON.stringify([['DOI','https://doi.org/10.7284/907017']])&&JSON.stringify(hot48[5])===JSON.stringify(['Tupas, Luis','Hawaii'])&&naina.links.length===2);
 
 ok('review has no unmatched or ambiguous ships and keeps the five outside-catalog matches',
  review.unmatched.length===0&&review.ambiguous.length===0
@@ -99,8 +117,8 @@ ok('Cape Hatteras link file is MV-0177 with the 44 cruises',
 const revelle=JSON.parse(read('data/r2r/links/MV-0893.json'));
 const rr=revelle.links.find(r=>r[0]==='RR2602');
 const kept=revelle.links.find(r=>r[0]==='DELV01RR');
-ok('RR2602 is listed from the cruise file with its departure and DOI and no chief',
- rr&&rr[1]==='2026-03-10'&&rr[2]==null&&rr[3]==null&&JSON.stringify(rr[4])===JSON.stringify([['DOI','https://doi.org/10.7284/911452']])&&rr[5]==null);
+ok('RR2602 is listed from the cruise file with its departure, DOI, and chief',
+ rr&&rr[1]==='2026-03-10'&&rr[2]==null&&rr[3]==null&&JSON.stringify(rr[4])===JSON.stringify([['DOI','https://doi.org/10.7284/911452']])&&JSON.stringify(rr[5])===JSON.stringify(['Barbero Munoz, Leticia','Miami']));
 ok('an existing Revelle link row is unchanged',
  kept&&kept[1]==='1996-07-08'&&JSON.stringify(kept[4])===JSON.stringify([['UCSD GDC','https://doi.org/10.6075/J0DR2SX4'],['UCSD GDC','https://doi.org/10.6075/J0FT8J9F']])&&JSON.stringify(kept[5])===JSON.stringify(['Knox, Robert','SIO']));
 const sikDoc=JSON.parse(read('data/r2r/links/MV-0988.json'));
