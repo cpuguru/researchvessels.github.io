@@ -678,6 +678,22 @@
     {
      "title": "NERC C17 33MI Mt. Mitchell",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33MI/"
+    },
+    {
+     "title": "ICES SHIPC 31M7 MT. MITCHELL",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/8d846452-e276-40ea-afa5-7eb46db90193"
+    },
+    {
+     "title": "NERC C17 31M7",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31M7/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "31M7",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31M7/",
+     "note": "SHIPC 31M7 MT. MITCHELL (United States): same IMO 6710932; SHIPC 33MI notes name 31M7 as the NOAA Ship MT. MITCHELL code"
     }
    ]
   },
@@ -3516,6 +3532,18 @@
      "value": "R230",
      "source_url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf",
      "note": "OEAB briefing, March 2026: \"NOAA Ship Discoverer (R-230)\""
+    },
+    {
+     "label": "ICES platform code",
+     "value": "39DD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/39DD/",
+     "note": "SHIPC 39DD Discoverer (United States): IMO 9928293, commissioned 2026, new NOAA ship"
+    },
+    {
+     "label": "IMO",
+     "value": "9928293",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/39DD/",
+     "note": "SHIPC 39DD Discoverer (United States), keel laid in 2022"
     }
    ],
    "specs": [
@@ -3573,6 +3601,14 @@
     {
      "title": "OEAB: NOAA Ship Discoverer update (Mar 2026)",
      "url": "https://oeab.noaa.gov/wp-content/uploads/2026/04/9-Discoverer-Update-March-2026-Suhre.pdf"
+    },
+    {
+     "title": "ICES SHIPC 39DD Discoverer",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/133088a7-560b-417e-95e7-07ef62ef7e13"
+    },
+    {
+     "title": "NERC C17 39DD",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/39DD/"
     }
    ],
    "relations": [
@@ -9932,6 +9968,22 @@
     {
      "title": "R2R vessel catalog (CC0)",
      "url": "https://service.rvdata.us/api/vessel/"
+    },
+    {
+     "title": "ICES SHIPC 14AI Alpha Crucis",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/6ecd43b3-f031-4d20-bed5-e3a532fe8334"
+    },
+    {
+     "title": "NERC C17 14AI",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/14AI/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "14AI",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/14AI/",
+     "note": "SHIPC 14AI Alpha Crucis (Brazil): same IMO 7319008 and call sign PQ3082, previous name Moana Wave"
     }
    ]
   },
@@ -35357,6 +35409,128 @@
     {
      "title": "IRSO 2022 presentation: French oceanographic fleet overview",
      "url": "https://irso.info/wp-content/uploads/5.-Overview-of-the-Fleet-IFREMER-Goulwen-Peltier.pdf"
+    }
+   ]
+  },
+  "MV-0563": {
+   "sources": [
+    {
+     "title": "ICES SHIPC 314J SAMUEL P. LEE",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/36a351a1-6cab-4027-b4b7-53d820f6310b"
+    },
+    {
+     "title": "NERC C17 314J",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/314J/"
+    },
+    {
+     "title": "ICES SHIPC 572N ANTARES",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/af202df3-69ce-45d7-93a1-efa286e7f6a4"
+    },
+    {
+     "title": "NERC C17 572N",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/572N/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "314J",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/314J/",
+     "note": "SHIPC 314J SAMUEL P. LEE: IMO 8428466 and call sign NDXA match this record"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "572N",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/572N/",
+     "note": "SHIPC 572N ANTARES (Mexico): same IMO 8428466, built as S.P.Lee in 1968, became Antares in 1992"
+    }
+   ]
+  },
+  "MV-0390": {
+   "sources": [
+    {
+     "title": "ICES SHIPC 58B4 ACC MOSBY",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/a40d96ca-d11e-4a53-937f-d4daad9ee503"
+    },
+    {
+     "title": "NERC C17 58B4",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58B4/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "58B4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58B4/",
+     "note": "SHIPC 58B4 ACC MOSBY: same IMO 7922233 and call sign LJIT, built as HAAKON MOSBY, became ACC MOSBY in 2017"
+    }
+   ]
+  },
+  "MV-0814": {
+   "sources": [
+    {
+     "title": "ICES SHIPC 58PD Polar Duke",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/a667b06c-22ef-473e-883e-fbbd5516e529"
+    },
+    {
+     "title": "NERC C17 58PD",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58PD/"
+    },
+    {
+     "title": "ICES SHIPC 18PK POLAR DUKE",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/08b9a417-ae0a-49da-b553-b67d8c49a41a"
+    },
+    {
+     "title": "NERC C17 18PK",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18PK/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former ICES platform code",
+     "value": "58PD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58PD/",
+     "note": "SHIPC 58PD Polar Duke (Norway): same IMO 8200838 and call sign LACS4"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "18PK",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18PK/",
+     "note": "SHIPC 18PK POLAR DUKE (Canada): same IMO 8200838, Canadian flag charter 1984 to 1988"
+    }
+   ]
+  },
+  "MV-0218": {
+   "sources": [
+    {
+     "title": "ICES SHIPC 06JR Clupea",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/c4e3f7cb-f295-4ce4-85ae-47fb50298034"
+    },
+    {
+     "title": "NERC C17 06JR",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06JR/"
+    },
+    {
+     "title": "ICES SHIPC 06JS Clupea",
+     "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/125a6f15-5bf0-4020-8cea-1152b8e98b6d"
+    },
+    {
+     "title": "NERC C17 06JS",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06JS/"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "06JR",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06JR/",
+     "note": "SHIPC 06JR Clupea (Germany): call sign DBFN and built 1949 match this record"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "06JS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06JS/",
+     "note": "SHIPC 06JS Clupea: call sign YARZ, 1983 to 1991; SHIPC notes say same ship as 06JR"
     }
    ]
   }

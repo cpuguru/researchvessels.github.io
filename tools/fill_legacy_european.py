@@ -60,12 +60,24 @@ PHONE_RES = (
 # Livonia NODC_Code ESLW may be a call sign, not an ICES platform code.
 # Lee 314J is an ICES SHIPC named collision (Samuel P. Lee / Antares).
 # Khromov 90CI is a Russia pass collision (two IMOs, one call sign); ices stayed empty.
-HOLD_ICES = {(301, "ESLW"), (247, "314J"), (32, "90CI")}
+# Researcher 3175 and Explorer 74EX were filled by this pass on 2026-12-08 and
+# removed later (issue 141): 3175 is the US Researcher (later Malcolm Baldrige)
+# and 74EX is the UK DAFS Explorer, not the Philippines ships MV-0880 and MV-0305.
+HOLD_ICES = {(301, "ESLW"), (247, "314J"), (32, "90CI"), (145, "3175"), (144, "74EX")}
 HOLD_ICES_REASON = {
     (301, "ESLW"): "ESLW may be a call sign, not an ICES platform code. Not written.",
+    (145, "3175"): (
+        "Removed from MV-0880 Researcher (Philippines, built 1966): SHIPC 3175 is the "
+        "US Researcher, later Malcolm Baldrige, built 1968. Not written again."
+    ),
+    (144, "74EX"): (
+        "Removed from MV-0305 Explorer (Philippines, built 1984): SHIPC 74EX is the "
+        "UK DAFS Explorer, in service 1966 to 1984. Not written again."
+    ),
     (247, "314J"): (
         "ICES SHIPC held 314J as a named collision (Samuel P. Lee / Antares vs "
-        "MV-0563 Lee). Existing empty ICES was kept. Not written."
+        "MV-0563 Lee). This pass did not write it. Issue 141 later set 314J on "
+        "MV-0563 from ICES SHIPC, because IMO 8428466 and call sign NDXA match."
     ),
     (32, "90CI"): (
         "Russia pass held PROFESSOR KHROMOV MV-0844 as a named collision "
@@ -463,6 +475,8 @@ def check() -> None:
     result = classify(vessels, extra, status, cruises, european)
     still = []
     by_id = {v["id"]: v for v in vessels}
+    reverted = load_json(APPLIED_JSON).get("later_removed") or []
+    reverted_keys = {(r["vessel_id"], r["field"], r["value"]) for r in reverted}
     for item in result["fills"]:
         rec = by_id.get(item["vessel_id"]) or {}
         if empty(rec.get(item["field"])):
@@ -472,6 +486,10 @@ def check() -> None:
     stored = load_json(APPLIED_JSON).get("fills") or []
     for item in stored:
         rec = by_id.get(item["vessel_id"]) or {}
+        if (item["vessel_id"], item["field"], item["value"]) in reverted_keys:
+            if not empty(rec.get(item["field"])):
+                raise SystemExit(f"{item['vessel_id']} {item['field']} was removed later but is filled again")
+            continue
         if rec.get(item["field"]) != item["value"]:
             raise SystemExit(f"{item['vessel_id']} {item['field']} does not match applied.json")
         if SRC_TOKEN not in str(rec.get("src") or ""):
@@ -491,10 +509,12 @@ def check() -> None:
     if not any(h.get("value") == "ESLW" and h.get("legacy_name") == "Livonia" for h in held_codes):
         raise SystemExit("Livonia ESLW is missing from the review file")
     lee = by_id.get("MV-0563") or {}
-    if lee.get("ices") == "314J":
-        raise SystemExit("Lee 314J was written as ICES")
+    if lee.get("ices") != "314J":
+        raise SystemExit("Lee 314J from the issue 141 review is missing")
     if not any(h.get("value") == "314J" and h.get("vessel_id") == "MV-0563" for h in held_codes):
         raise SystemExit("Lee 314J is missing from the review file")
+    if {(r["vessel_id"], r["value"]) for r in reverted} != {("MV-0880", "3175"), ("MV-0305", "74EX")}:
+        raise SystemExit("expected the two issue 141 removals in applied.json later_removed")
     khromov = by_id.get("MV-0844") or {}
     if khromov.get("ices") == "90CI":
         raise SystemExit("Khromov 90CI was written as ICES")

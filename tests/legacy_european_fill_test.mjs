@@ -51,6 +51,7 @@ const sandbox={window:{}};
 vm.runInNewContext(jsRaw,sandbox,{filename:'vessels.js'});
 const review=JSON.parse(readFileSync(root+'data/review/legacy_european_candidates.json','utf8'));
 const applied=JSON.parse(readFileSync(root+'data/sources/legacy_european/applied.json','utf8'));
+const removed=new Set((applied.later_removed||[]).map(r=>r.vessel_id+'|'+r.value));
 const tool=readFileSync(root+'tools/fill_legacy_european.py','utf8');
 const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
 const ids=vessels.map(v=>v.id);
@@ -64,7 +65,8 @@ ok('no new vessel records; ICES SHIPC and Canada/AU/NZ ids were not written',
   &&applied.fills.every(f=>Number(f.vessel_id.slice(3))<1486));
 ok('only empty ICES cells were filled; other fields were not overwritten',
   applied.fills.length===166&&applied.fills.every(f=>f.field==='ices')
-  &&applied.fills.every(f=>by[f.vessel_id]&&by[f.vessel_id].ices===f.value)
+  &&applied.fills.every(f=>by[f.vessel_id]&&(removed.has(f.vessel_id+'|'+f.value)?!by[f.vessel_id].ices:by[f.vessel_id].ices===f.value))
+  &&removed.size===2&&removed.has('MV-0880|3175')&&removed.has('MV-0305|74EX')
   &&applied.fills.every(f=>String(by[f.vessel_id].src||'').includes('legacy researchvessels.org database'))
   &&review.counts.conflicts===202
   &&review.counts.held_identifier_codes===3
@@ -84,8 +86,8 @@ ok('Livonia ESLW was held and not written as ICES',
   by['MV-0577']&&by['MV-0577'].ices!=='ESLW'&&!by['MV-0577'].ices
   &&review.held_identifier_codes.some(h=>h.legacy_name==='Livonia'&&h.value==='ESLW')
   &&!applied.fills.some(f=>f.vessel_id==='MV-0577'));
-ok('Lee 314J was held as a SHIPC named collision and not written as ICES',
-  by['MV-0563']&&by['MV-0563'].ices!=='314J'&&!by['MV-0563'].ices
+ok('Lee 314J was held by the European pass and later set from ICES SHIPC in the issue 141 review',
+  by['MV-0563']&&by['MV-0563'].ices==='314J'&&(by['MV-0563'].ices_former||[]).join()==='572N'
   &&review.held_identifier_codes.some(h=>h.vessel_id==='MV-0563'&&h.value==='314J')
   &&!applied.fills.some(f=>f.vessel_id==='MV-0563'));
 ok('Khromov 90CI was held as a Russia named collision and not written as ICES',
