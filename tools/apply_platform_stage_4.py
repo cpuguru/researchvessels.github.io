@@ -17,7 +17,8 @@ institutions or sitemap entries.
   python3 tools/apply_platform_stage_4.py --validate  check stored records
   python3 tools/apply_platform_stage_4.py --check     fail if re-applying would change any output file
 
-After applying, run python3 tools/build_api_v1.py to refresh api/v1/platforms.json.
+After applying, run python3 tools/build_api_v1.py to refresh api/v1/platforms.json,
+then python3 tools/build_home.py and python3 tools/build_data_freshness.py.
 """
 from __future__ import annotations
 
@@ -369,7 +370,7 @@ def build_records(mfr: dict) -> list:
         "specs": [
             spec("Length", 2, "m", "scripps-spraydata-about", "length", "Spray Data: \"2 meters Long from nose to tail\"."),
             spec("Mass", 110, "lb", "scripps-spraydata-about", "mass", "Spray Data: \"110 lbs Two people can lift it\"."),
-            spec("Depth", 1000, "m", "scripps-idg-spray", "depth_rating", "IDG: \"In typical use, Spray cycles from the surface to 1000 m\". Operating depth, not stated as a rating."),
+            spec("Operating depth", 1000, "m", "scripps-idg-spray", None, "IDG: \"In typical use, Spray cycles from the surface to 1000 m\". Operating depth, not stated as a rating."),
         ],
         "depth_rating_m": None,
         "endurance": {
@@ -399,7 +400,7 @@ def build_records(mfr: dict) -> list:
             aff("scripps", "developer", "scripps-idg-spray", None),
         ],
     })
-    p["provenance"]["gaps"] = ["fleet size", "ownership"]
+    p["provenance"]["gaps"] = ["fleet size", "ownership", "depth rating"]
     out.append(p)
 
     # UW APL Seaglider fleet

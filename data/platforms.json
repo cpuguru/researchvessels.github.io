@@ -24469,13 +24469,13 @@
      "canon": "mass"
     },
     {
-     "label": "Depth",
+     "label": "Operating depth",
      "value": 1000,
      "unit": "m",
      "basis": "operator_published_class_level",
      "source_id": "scripps-idg-spray",
      "comment": "IDG: \"In typical use, Spray cycles from the surface to 1000 m\". Operating depth, not stated as a rating.",
-     "canon": "depth_rating"
+     "canon": null
     }
    ],
    "sensors": [
@@ -24586,7 +24586,8 @@
     "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
     "gaps": [
      "fleet size",
-     "ownership"
+     "ownership",
+     "depth rating"
     ]
    },
    "countries": [

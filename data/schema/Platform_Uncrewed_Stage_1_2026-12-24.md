@@ -18,7 +18,7 @@ Stage 1 adds US gaps and Canadian fleets approved for this stage. Granularity is
 
 Quantity is stored only when the operator states a fleet size or lists the fleet units. IOOS Glider DAC unit counts are used only as activity evidence, not as fleet size.
 
-`scripps-spray` is distinct from `whoi-spray`, which is the WHOI Spray record.
+`scripps-spray` is distinct from `whoi-spray`, which is the WHOI Spray record. The Scripps Spray 1000 m figure is stored as operating depth, not as a depth rating.
 
 `ooi-moorings` follows the IMOS mooring convention: the record describes the moored arrays, not individual instruments. No mooring count is stored.
 
