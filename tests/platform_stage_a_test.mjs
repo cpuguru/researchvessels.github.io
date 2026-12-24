@@ -35,7 +35,7 @@ function parseAssign(js, name){
 }
 
 ok('schema_version stays 0.5-draft',plat.schema_version==='0.5-draft',plat.schema_version);
-ok('generated date is 2026-12-07',plat.generated==='2026-12-07'&&inst.generated==='2026-12-07',{p:plat.generated,i:inst.generated});
+ok('generated date is 2026-12-24',plat.generated==='2026-12-24'&&inst.generated==='2026-12-24',{p:plat.generated,i:inst.generated});
 
 const statuses=[...new Set(plat.platforms.map(p=>p.status))];
 ok('no platform has status Listed',!statuses.includes('Listed')&&!plat.platforms.some(p=>p.status==='Listed'),statuses);

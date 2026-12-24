@@ -78,7 +78,7 @@ const cruise=JSON.parse(cruiseApi.toString('utf8'));
 const index=JSON.parse(readText('api/v1/index.json'));
 const tracks=JSON.parse(readText('api/v1/tracks/index.json'));
 ok('vessels.json is a public registry array',Array.isArray(vessels)&&vessels.length>0&&vessels.every(v=>v&&typeof v.id==='string'));
-ok('platforms.json keeps the public platforms list',Array.isArray(platforms.platforms)&&platforms.platforms.length===145&&platforms.license==='CC BY 4.0');
+ok('platforms.json keeps the public platforms list',Array.isArray(platforms.platforms)&&platforms.platforms.length===152&&platforms.license==='CC BY 4.0');
 ok('cruise_lines.geojson is a FeatureCollection whose features match data/',cruise.type==='FeatureCollection'&&Array.isArray(cruise.features)&&cruise.features.length===928);
 ok('index.json has version, generated timestamp, and the site license',
   index.schema==='rv-api/1'&&index.version==='1'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(index.generated)
