@@ -88,3 +88,5 @@ Recovered rows: 11605. Matched to one legacy cruise: 9776. Chief scientists adde
 - 2007 has nine ships that linked to STRS with no captures: Atlantic Explorer, Blue Heron, Cape Hatteras, Endeavor, Hugh R. Sharp, Marcus G. Langseth, Pelican, Savannah, and Walton Smith. That is why 2007 has fewer rows.
 - `pelican_93.pdf` was linked from the August 2019 capture of the 1993 page, was plain text with no link on the 15 March 2026 capture, returned 404 on the live site, and has no Wayback CDX record.
 - 2008 and later schedules (STRS, then Marine Facilities Planning) were not part of this recovery.
+
+`r2r_phase2_review.md` is the 2026-12-24 review note for R2R cruise content Phase 2 (issue 136). It records the chief scientist fill for every named cruise on the 50 matched vessels (4,037 stored before, 9,307 after), the Na'Ina cruise HOT-048 that was counted but not listed, three bounding boxes with mirrored longitudes (HRS1713, LMG9902, LMG9903), and the 76 listed cruises with no DOI. It also notes that departure and arrival ports are shown in the PR 237 cruise summaries and that Phases 3 to 5 stay deferred. Nothing in it was corrected in the data.

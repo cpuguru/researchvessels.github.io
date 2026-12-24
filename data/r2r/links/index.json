@@ -22,7 +22,7 @@
   "data",
   "chief"
  ],
- "note": "One file per matched directory ship. Built from the R2R bulk list endpoints. Chief scientist is name and institution only. No new MV ids are created. Cruises with no report, award, or repository link are listed from data/r2r/cruises (cruise list as of 2026-12-04) with the departure date and the cruise DOI when that file has one. No chief scientist is stored on those added rows.",
+ "note": "One file per matched directory ship. Built from the R2R bulk list endpoints. Chief scientist is name and institution only. No new MV ids are created. Cruises with no report, award, or repository link are listed from data/r2r/cruises (cruise list as of 2026-12-04) with the departure date and the cruise DOI when that file has one. No chief scientist is stored on those added rows. Phase 2 (issue 136): chief scientist name and institution are stored for every listed cruise that R2R names a chief for, including cruises with no report, award, or repository link.",
  "counts": {
   "catalog_vessels": 45,
   "cruise_vessels": 50,
@@ -38,7 +38,7 @@
   "report_links": 898,
   "award_links": 2531,
   "data_links": 3427,
-  "chiefs": 4037,
+  "chiefs": 9307,
   "named_chiefs": 9307,
   "stored_r2r_id_conflicts": 0
  },
@@ -84,7 +84,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 75,
-   "chiefs": 71,
+   "chiefs": 77,
    "named_chiefs": 77
   },
   "MV-0052": {
@@ -105,7 +105,7 @@
    "report_links": 5,
    "award_links": 0,
    "data_links": 6,
-   "chiefs": 11,
+   "chiefs": 88,
    "named_chiefs": 88
   },
   "MV-0110": {
@@ -126,7 +126,7 @@
    "report_links": 0,
    "award_links": 518,
    "data_links": 69,
-   "chiefs": 360,
+   "chiefs": 533,
    "named_chiefs": 533
   },
   "MV-0112": {
@@ -147,7 +147,7 @@
    "report_links": 22,
    "award_links": 169,
    "data_links": 107,
-   "chiefs": 158,
+   "chiefs": 294,
    "named_chiefs": 294
   },
   "MV-0113": {
@@ -189,7 +189,7 @@
    "report_links": 0,
    "award_links": 67,
    "data_links": 18,
-   "chiefs": 67,
+   "chiefs": 380,
    "named_chiefs": 380
   },
   "MV-0177": {
@@ -210,7 +210,7 @@
    "report_links": 1,
    "award_links": 13,
    "data_links": 1,
-   "chiefs": 11,
+   "chiefs": 37,
    "named_chiefs": 37
   },
   "MV-0215": {
@@ -231,7 +231,7 @@
    "report_links": 0,
    "award_links": 27,
    "data_links": 0,
-   "chiefs": 26,
+   "chiefs": 155,
    "named_chiefs": 155
   },
   "MV-0233": {
@@ -252,7 +252,7 @@
    "report_links": 5,
    "award_links": 0,
    "data_links": 0,
-   "chiefs": 5,
+   "chiefs": 8,
    "named_chiefs": 8
   },
   "MV-0295": {
@@ -273,7 +273,7 @@
    "report_links": 5,
    "award_links": 115,
    "data_links": 25,
-   "chiefs": 105,
+   "chiefs": 249,
    "named_chiefs": 249
   },
   "MV-0309": {
@@ -294,7 +294,7 @@
    "report_links": 2,
    "award_links": 53,
    "data_links": 6,
-   "chiefs": 52,
+   "chiefs": 379,
    "named_chiefs": 379
   },
   "MV-0311": {
@@ -315,7 +315,7 @@
    "report_links": 47,
    "award_links": 4,
    "data_links": 6,
-   "chiefs": 45,
+   "chiefs": 86,
    "named_chiefs": 86
   },
   "MV-0312": {
@@ -336,7 +336,7 @@
    "report_links": 32,
    "award_links": 0,
    "data_links": 9,
-   "chiefs": 29,
+   "chiefs": 34,
    "named_chiefs": 34
   },
   "MV-0324": {
@@ -357,7 +357,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 0,
-   "chiefs": 0,
+   "chiefs": 6,
    "named_chiefs": 6
   },
   "MV-0398": {
@@ -378,7 +378,7 @@
    "report_links": 25,
    "award_links": 13,
    "data_links": 17,
-   "chiefs": 32,
+   "chiefs": 79,
    "named_chiefs": 79
   },
   "MV-0423": {
@@ -399,7 +399,7 @@
    "report_links": 1,
    "award_links": 71,
    "data_links": 7,
-   "chiefs": 73,
+   "chiefs": 347,
    "named_chiefs": 347
   },
   "MV-0497": {
@@ -420,7 +420,7 @@
    "report_links": 2,
    "award_links": 9,
    "data_links": 100,
-   "chiefs": 92,
+   "chiefs": 196,
    "named_chiefs": 196
   },
   "MV-0523": {
@@ -462,7 +462,7 @@
    "report_links": 17,
    "award_links": 151,
    "data_links": 182,
-   "chiefs": 253,
+   "chiefs": 469,
    "named_chiefs": 469
   },
   "MV-0527": {
@@ -483,7 +483,7 @@
    "report_links": 8,
    "award_links": 32,
    "data_links": 51,
-   "chiefs": 54,
+   "chiefs": 149,
    "named_chiefs": 149
   },
   "MV-0560": {
@@ -504,7 +504,7 @@
    "report_links": 271,
    "award_links": 90,
    "data_links": 72,
-   "chiefs": 135,
+   "chiefs": 188,
    "named_chiefs": 188
   },
   "MV-0600": {
@@ -525,7 +525,7 @@
    "report_links": 134,
    "award_links": 162,
    "data_links": 64,
-   "chiefs": 126,
+   "chiefs": 138,
    "named_chiefs": 138
   },
   "MV-0611": {
@@ -546,7 +546,7 @@
    "report_links": 3,
    "award_links": 0,
    "data_links": 68,
-   "chiefs": 66,
+   "chiefs": 133,
    "named_chiefs": 133
   },
   "MV-0620": {
@@ -567,7 +567,7 @@
    "report_links": 10,
    "award_links": 28,
    "data_links": 691,
-   "chiefs": 313,
+   "chiefs": 359,
    "named_chiefs": 359
   },
   "MV-0677": {
@@ -588,7 +588,7 @@
    "report_links": 217,
    "award_links": 149,
    "data_links": 142,
-   "chiefs": 141,
+   "chiefs": 214,
    "named_chiefs": 214
   },
   "MV-0680": {
@@ -609,7 +609,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 46,
-   "chiefs": 46,
+   "chiefs": 156,
    "named_chiefs": 156
   },
   "MV-0690": {
@@ -630,7 +630,7 @@
    "report_links": 3,
    "award_links": 73,
    "data_links": 49,
-   "chiefs": 87,
+   "chiefs": 158,
    "named_chiefs": 158
   },
   "MV-0695": {
@@ -651,7 +651,7 @@
    "report_links": 6,
    "award_links": 31,
    "data_links": 11,
-   "chiefs": 26,
+   "chiefs": 116,
    "named_chiefs": 116
   },
   "MV-0741": {
@@ -672,7 +672,7 @@
    "report_links": 15,
    "award_links": 119,
    "data_links": 17,
-   "chiefs": 100,
+   "chiefs": 306,
    "named_chiefs": 306
   },
   "MV-0751": {
@@ -693,7 +693,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 0,
-   "chiefs": 0,
+   "chiefs": 31,
    "named_chiefs": 31
   },
   "MV-0789": {
@@ -714,7 +714,7 @@
    "report_links": 1,
    "award_links": 74,
    "data_links": 10,
-   "chiefs": 74,
+   "chiefs": 559,
    "named_chiefs": 559
   },
   "MV-0812": {
@@ -735,7 +735,7 @@
    "report_links": 2,
    "award_links": 12,
    "data_links": 1,
-   "chiefs": 12,
+   "chiefs": 353,
    "named_chiefs": 353
   },
   "MV-0817": {
@@ -756,7 +756,7 @@
    "report_links": 1,
    "award_links": 0,
    "data_links": 0,
-   "chiefs": 1,
+   "chiefs": 3,
    "named_chiefs": 3
   },
   "MV-0874": {
@@ -777,7 +777,7 @@
    "report_links": 0,
    "award_links": 29,
    "data_links": 23,
-   "chiefs": 45,
+   "chiefs": 150,
    "named_chiefs": 150
   },
   "MV-0889": {
@@ -798,7 +798,7 @@
    "report_links": 4,
    "award_links": 0,
    "data_links": 0,
-   "chiefs": 4,
+   "chiefs": 8,
    "named_chiefs": 8
   },
   "MV-0890": {
@@ -819,7 +819,7 @@
    "report_links": 0,
    "award_links": 48,
    "data_links": 4,
-   "chiefs": 44,
+   "chiefs": 498,
    "named_chiefs": 498
   },
   "MV-0893": {
@@ -840,7 +840,7 @@
    "report_links": 12,
    "award_links": 89,
    "data_links": 316,
-   "chiefs": 197,
+   "chiefs": 320,
    "named_chiefs": 320
   },
   "MV-0894": {
@@ -861,7 +861,7 @@
    "report_links": 12,
    "award_links": 1,
    "data_links": 9,
-   "chiefs": 21,
+   "chiefs": 40,
    "named_chiefs": 40
   },
   "MV-0913": {
@@ -882,7 +882,7 @@
    "report_links": 3,
    "award_links": 63,
    "data_links": 20,
-   "chiefs": 61,
+   "chiefs": 169,
    "named_chiefs": 169
   },
   "MV-0923": {
@@ -903,7 +903,7 @@
    "report_links": 0,
    "award_links": 104,
    "data_links": 6,
-   "chiefs": 103,
+   "chiefs": 433,
    "named_chiefs": 433
   },
   "MV-0988": {
@@ -924,7 +924,7 @@
    "report_links": 2,
    "award_links": 92,
    "data_links": 24,
-   "chiefs": 80,
+   "chiefs": 149,
    "named_chiefs": 149
   },
   "MV-1063": {
@@ -945,7 +945,7 @@
    "report_links": 25,
    "award_links": 117,
    "data_links": 74,
-   "chiefs": 108,
+   "chiefs": 218,
    "named_chiefs": 218
   },
   "MV-1065": {
@@ -966,7 +966,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 487,
-   "chiefs": 207,
+   "chiefs": 210,
    "named_chiefs": 210
   },
   "MV-1083": {
@@ -1008,7 +1008,7 @@
    "report_links": 3,
    "award_links": 8,
    "data_links": 18,
-   "chiefs": 27,
+   "chiefs": 116,
    "named_chiefs": 116
   },
   "MV-1189": {
@@ -1029,7 +1029,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 46,
-   "chiefs": 46,
+   "chiefs": 61,
    "named_chiefs": 61
   },
   "MV-1190": {
@@ -1050,7 +1050,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 294,
-   "chiefs": 294,
+   "chiefs": 324,
    "named_chiefs": 324
   },
   "MV-1191": {
@@ -1071,7 +1071,7 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 203,
-   "chiefs": 201,
+   "chiefs": 302,
    "named_chiefs": 302
   },
   "MV-1192": {
@@ -1113,9 +1113,9 @@
    "report_links": 0,
    "award_links": 0,
    "data_links": 2,
-   "chiefs": 1,
+   "chiefs": 2,
    "named_chiefs": 2
   }
  },
- "served_gzip_bytes": 217855
+ "served_gzip_bytes": 250310
 }
