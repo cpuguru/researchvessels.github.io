@@ -57,14 +57,34 @@ ok('step 1 filled 9 IMOs and 3 call signs, Ferrel former call sign WTEZ',
   &&by['MV-0338'].imo==='8717025'&&by['MV-0338'].cs==='JHOK'
   &&by['MV-0318'].cs==='WDD2305'&&by['MV-0318'].cs_former==='WTEZ'
   &&by['MV-0318'].ices_former&&by['MV-0318'].ices_former.includes('318L'));
-ok('named collisions were not overwritten',
-  by['MV-0563'].ices===undefined&&by['MV-0772'].ices===undefined&&by['MV-0708'].ices===undefined
+ok('named collisions still held after the issue 141 review were not overwritten',
+  by['MV-0772'].ices===undefined&&by['MV-0772'].ices_former===undefined&&by['MV-0708'].ices===undefined
   &&by['MV-0247'].ices==='31JD'&&!(by['MV-0247'].ices_former||[]).includes('32I1')
   &&by['MV-0046'].ices==='06A6'&&by['MV-0622'].ices==='06M3'
   &&by['MV-0121'].ices==='082G'&&by['MV-1003'].ices==='06BE'
-  &&by['MV-0051'].ices==='32MW'&&!(by['MV-0051'].ices_former||[]).includes('14AI')
+  &&by['MV-0051'].ices==='32MW'
   &&by['MV-0655'].ices==='KEMT'&&by['MV-0680'].ices==='SV16'
   &&by['MV-0772'].cs==='CWBH');
+ok('issue 141 review: Lee 314J with former 572N, Clupea (Germany) 06JR with former 06JS, Discoverer 39DD and IMO 9928293',
+  by['MV-0563'].ices==='314J'&&(by['MV-0563'].ices_former||[]).join()==='572N'
+  &&by['MV-0563'].imo==='8428466'&&by['MV-0563'].cs==='NDXA'
+  &&by['MV-0218'].ices==='06JR'&&(by['MV-0218'].ices_former||[]).join()==='06JS'&&by['MV-0218'].cs==='DBFN'
+  &&by['MV-0262'].ices==='39DD'&&by['MV-0262'].imo==='9928293'&&by['MV-0262'].status==='Under Construction'
+  &&vessels.filter(v=>String(v.imo)==='9928293').map(v=>v.id).join()==='MV-0262');
+ok('issue 141 review: former codes 14AI, 58B4, 58PD and 18PK, 31M7 on the matching hull only',
+  (by['MV-0051'].ices_former||[]).join()==='14AI'
+  &&by['MV-0390'].ices==='58AA'&&(by['MV-0390'].ices_former||[]).join()==='58B4'
+  &&by['MV-0814'].ices==='58DI'&&(by['MV-0814'].ices_former||[]).join()==='58PD,18PK'
+  &&by['MV-0651'].ices==='33MI'&&(by['MV-0651'].ices_former||[]).join()==='31M7');
+ok('issue 141 review: wrong legacy European fills 3175 and 74EX removed from the Philippines ships',
+  by['MV-0880'].ices===undefined&&by['MV-0880'].ices_former===undefined&&by['MV-0880'].country==='Philippines'
+  &&by['MV-0305'].ices===undefined&&by['MV-0305'].ices_former===undefined&&by['MV-0305'].country==='Philippines'
+  &&!vessels.some(v=>v.ices==='3175'||(v.ices_former||[]).includes('3175'))
+  &&!vessels.some(v=>v.ices==='74EX'||(v.ices_former||[]).includes('74EX'))
+  &&by['MV-0594']&&by['MV-0594'].ices===undefined);
+ok('issue 141 review: held list records a disposition for every held group',
+  ['## Disposition of every held group (issue 141 review)','Applied in this PR','Removed from #159 fills','Parked','platforms.json']
+    .every(t=>read('data/review/ices_shipc_held.md').includes(t)));
 ok('R2R blank IMOs and Onnuri were not filled from SHIPC',
   ['MV-0207','MV-0264','MV-0341','MV-0466','MV-0698','MV-1133','MV-1156'].every(id=>by[id].imo===undefined)
   &&by['MV-0754'].imo==='9011583'&&by['MV-0890'].imo==='8128747');

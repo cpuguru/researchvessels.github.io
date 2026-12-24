@@ -1165,5 +1165,21 @@
    "legacy_ship_id": 505,
    "legacy_name": "Richardson Point"
   }
+ ],
+ "later_removed": [
+  {
+   "vessel_id": "MV-0880",
+   "field": "ices",
+   "value": "3175",
+   "removed_by": "issue 141 review",
+   "reason": "SHIPC 3175 is the US Researcher (later Malcolm Baldrige, built 1968, call sign WTER). MV-0880 is the Philippines Researcher built 1966. ICES left empty and held so this pass does not write 3175 again."
+  },
+  {
+   "vessel_id": "MV-0305",
+   "field": "ices",
+   "value": "74EX",
+   "removed_by": "issue 141 review",
+   "reason": "SHIPC 74EX is the UK DAFS Explorer, in service 1966 to 1984. MV-0305 is the Philippines Explorer built 1984. ICES left empty and held so this pass does not write 74EX again."
+  }
  ]
 }
