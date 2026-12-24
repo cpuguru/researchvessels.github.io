@@ -2,8 +2,8 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.2-draft",
- "generated": "2026-12-07",
- "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set. 2026-12-07 leftovers from PR #100 Stage B: added hmrg (parent uh-manoa).",
+ "generated": "2026-12-24",
+ "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set. 2026-12-07 leftovers from PR #100 Stage B: added hmrg (parent uh-manoa). 2026-12-24 uncrewed Stage 1: added uw-apl, ooi, c-proof, dfo, otn.",
  "types": [
   "center",
   "college",
@@ -1183,7 +1183,7 @@
     "ndsf-jason"
    ],
    "vessel_ids": [],
-   "platform_count_direct": 1
+   "platform_count_direct": 3
   },
   {
    "institution_id": "argo-ast",
@@ -1285,7 +1285,7 @@
     "scripps"
    ],
    "vessel_ids": [],
-   "platform_count_direct": 1
+   "platform_count_direct": 2
   },
   {
    "institution_id": "aad",
@@ -2418,6 +2418,123 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 0
+  },
+  {
+   "institution_id": "uw-apl",
+   "name": "Applied Physics Laboratory, University of Washington",
+   "short_name": "APL-UW",
+   "parent_id": null,
+   "type": "lab",
+   "country": "US",
+   "url": "https://apl.uw.edu/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "APL-UW",
+    "University of Washington Applied Physics Laboratory"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "The Integrative Observational Platforms (IOP) group at APL-UW develops Seaglider. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "apl-uw-home",
+    "uw-apl-iop-seaglider"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "ooi",
+   "name": "Ocean Observatories Initiative",
+   "short_name": "OOI",
+   "parent_id": null,
+   "type": "national_facility",
+   "country": "US",
+   "url": "https://oceanobservatories.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "OOI",
+    "NSF Ocean Observatories Initiative"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "NSF major facility. OOI says its 5 arrays are operated by WHOI, OSU and UW. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "ooi-about"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 2
+  },
+  {
+   "institution_id": "c-proof",
+   "name": "Canadian-Pacific Robotic Ocean Observing Facility",
+   "short_name": "C-PROOF",
+   "parent_id": null,
+   "type": "facility",
+   "country": "CA",
+   "url": "https://cproof.uvic.ca/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "C-PROOF",
+    "Canadian Pacific Robotic Ocean Observing Facility"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "DFO says the initiative is led at the University of Victoria. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "cproof-about",
+    "dfo-cproof"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "dfo",
+   "name": "Fisheries and Oceans Canada",
+   "short_name": "DFO",
+   "parent_id": null,
+   "type": "government_agency",
+   "country": "CA",
+   "url": "https://www.dfo-mpo.gc.ca/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "DFO",
+    "DFO MPO",
+    "Fisheries and Oceans Canada"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Funded C-PROOF through the Partnership Fund (DFO project page). No ROR lookup was done for this stage.",
+   "source_ids": [
+    "dfo-cproof"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "otn",
+   "name": "Ocean Tracking Network",
+   "short_name": "OTN",
+   "parent_id": null,
+   "type": "program",
+   "country": "CA",
+   "url": "https://oceantrackingnetwork.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "OTN"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operates Slocum gliders and Wave Gliders. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "otn-gliders"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 2
   }
  ]
 }

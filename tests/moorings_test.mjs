@@ -18,9 +18,9 @@ const URL_OK=u=>typeof u==='string'&&/^https:\/\/[^\s<>"]+$/.test(u);
 await viewport(1280,900,false);
 
 /* ---- data: class, records, status ---- */
-ok('platforms.json: schema 0.5-draft, "mooring" in vehicle_classes, exactly seven mooring records (the seven ids)',
- PD.schema_version==='0.5-draft'&&PD.vehicle_classes.includes('mooring')&&PL.filter(p=>p.platform_class==='mooring').length===7&&JSON.stringify(PL.filter(p=>p.platform_class==='mooring').map(p=>p.platform_id).sort())===JSON.stringify(IDS.slice().sort()),PL.length);
-ok('non-mooring records have no part_of and none of them is a mooring',PL.filter(p=>!IDS.includes(p.platform_id)).every(p=>p.part_of===undefined&&p.platform_class!=='mooring'));
+ok('platforms.json: schema 0.5-draft, "mooring" in vehicle_classes, the seven IMOS mooring records plus ooi-moorings (uncrewed Stage 1)',
+ PD.schema_version==='0.5-draft'&&PD.vehicle_classes.includes('mooring')&&PL.filter(p=>p.platform_class==='mooring').length===8&&JSON.stringify(PL.filter(p=>p.platform_class==='mooring').map(p=>p.platform_id).sort())===JSON.stringify(IDS.concat(['ooi-moorings']).sort()),PL.length);
+ok('non-mooring records have no part_of and none of them is a mooring',PL.filter(p=>!IDS.includes(p.platform_id)&&p.platform_id!=='ooi-moorings').every(p=>p.part_of===undefined&&p.platform_class!=='mooring'));
 ok('SOTS, SOFS and SAZ47 are Active; the EAC, ITF, Mertz Polynya and Totten Polynya arrays are Retired; every status has a basis and a date',
  ['imos-sots','imos-sots-sofs','imos-sots-saz47'].every(i=>B[i].status==='Active')&&RET.every(i=>B[i].status==='Retired')&&IDS.every(i=>B[i].status_basis&&/^\d{4}(-\d{2}(-\d{2})?)?$/.test(B[i].status_date)),IDS.map(i=>B[i].status+' '+B[i].status_date));
 ok('retirement dates: EAC 2022-07 (last recovery), ITF 2015-10, Mertz and Totten 2015-01; EAC basis names the 2022 vs 2023 source conflict',
@@ -78,7 +78,7 @@ ok('the class list, class names, vehicle classes and the class filter all know "
 ok('platforms.html lead mentions deep-water moorings',/deep-water moorings/.test(s.lead),s.lead);
 await nav('platforms.html?class=mooring&autonomy=all',3000);
 s=await ev(`(()=>({ids:[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id),groups:[...document.querySelectorAll('#rows tr.inst-group')].map(t=>t.dataset.inst),grouped:document.getElementById('group')?.checked,count:document.getElementById('count').textContent,badge:[...document.querySelectorAll('#rows tr[data-id] .badge')].filter(b=>b.textContent==='mooring').length,part:[...document.querySelectorAll('#rows [data-part-of]')].map(e=>e.dataset.partOf),a:${AUDIT}}))()`);
-ok('platforms.html?class=mooring lists exactly the seven moorings, grouped by institution, each with a class badge; the two children say "part of" the SOTS record ('+s.count+')',[...new Set(s.ids)].length===7&&IDS.every(i=>s.ids.includes(i))&&s.grouped&&s.groups.length>0&&s.badge===s.ids.length&&s.part.length>0&&s.part.every(x=>x==='imos-sots')&&s.a.ext===s.a.extOk&&s.a.intBad===0,s);
+ok('platforms.html?class=mooring lists exactly the seven IMOS moorings and ooi-moorings, grouped by institution, each with a class badge; the two children say "part of" the SOTS record ('+s.count+')',[...new Set(s.ids)].length===8&&IDS.concat(['ooi-moorings']).every(i=>s.ids.includes(i))&&s.grouped&&s.groups.length>0&&s.badge===s.ids.length&&s.part.length>0&&s.part.every(x=>x==='imos-sots')&&s.a.ext===s.a.extOk&&s.a.intBad===0,s);
 await shot('platforms_mooring.png');
 await nav('platforms.html?class=mooring&status=Retired&autonomy=all',3000);
 s=await ev(`[...document.querySelectorAll('#rows tr[data-id]')].map(r=>r.dataset.id)`);
@@ -137,7 +137,7 @@ s=await ev(`(()=>{const m=document.querySelector('main');return {ids:[...m.query
 ok('RV Investigator page lists SOTS, SOFS, SAZ47 and the EAC array as moorings it services',['imos-sots','imos-sots-sofs','imos-sots-saz47','imos-eac-array'].every(i=>s.ids.includes(i))&&s.cls>=4,s.ids);
 await nav('uncrewed.html',3500);
 s=await ev(`(()=>{const r=document.querySelector('tr[data-class="mooring"]');return {row:r?r.innerText.replace(/\\s+/g,' '):null,lead:document.querySelector('.lead').innerText}})()`);
-ok('uncrewed.html has a Mooring class row counting seven platform records, and the lead mentions moorings',s.row&&/Mooring/.test(s.row)&&/\b7\b/.test(s.row)&&/moorings/.test(s.lead),s);
+ok('uncrewed.html has a Mooring class row counting eight platform records, and the lead mentions moorings',s.row&&/Mooring/.test(s.row)&&/\b8\b/.test(s.row)&&/moorings/.test(s.lead),s);
 await nav('index.html',3500);
 s=await waitEv(t,`(()=>{if(typeof RV==='undefined'||!RV.vessels)throw new Error('RV not loaded');
  const n=document.querySelector('#stat-platforms .rv-stat')?.textContent;if(!n)throw new Error('stat-platforms not rendered');

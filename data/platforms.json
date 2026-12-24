@@ -2,8 +2,8 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
- "generated": "2026-12-07",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md.",
+ "generated": "2026-12-24",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 1): added 7 fleet records for US gaps (Scripps Spray, APL-UW Seagliders, OOI gliders and OOI moored arrays) and Canada (C-PROOF gliders, OTN Slocum gliders and OTN Wave Gliders), collection International. See data/schema/Platform_Uncrewed_Stage_1_2026-12-24.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -2852,6 +2852,209 @@
    "published": "2026-07-07",
    "accessed": "2026-12-08",
    "note": "SOI press release. Doldrums expedition last dive used ROV SuBastian from R/V Falkor (too)."
+  },
+  "scripps-idg-spray": {
+   "source_id": "scripps-idg-spray",
+   "title": "The Underwater Glider Spray (Instrument Development Group, Scripps)",
+   "url": "https://idg.ucsd.edu/instruments/spray/",
+   "publisher": "Instrument Development Group, Scripps Institution of Oceanography",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "scripps-spraydata-about": {
+   "source_id": "scripps-spraydata-about",
+   "title": "About the Spray Glider (Spray Data)",
+   "url": "https://spraydata.ucsd.edu/about/spray-glider",
+   "publisher": "Instrument Development Group, Scripps Institution of Oceanography",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ioos-dac-scripps-spray": {
+   "source_id": "ioos-dac-scripps-spray",
+   "title": "IOOS Glider DAC ERDDAP: sp013-20261012T1606 metadata (Spray Glider, Scripps Institution of Oceanography)",
+   "url": "https://gliders.ioos.us/erddap/info/sp013-20261012T1606/index.html",
+   "publisher": "U.S. IOOS Glider Data Assembly Center",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Catalog query https://gliders.ioos.us/erddap/tabledap/allDatasets.html checked 2026-12-24."
+  },
+  "uw-apl-iop-seaglider": {
+   "source_id": "uw-apl-iop-seaglider",
+   "title": "Seaglider (Integrative Observational Platforms, APL-UW)",
+   "url": "https://iop.apl.washington.edu/seaglider.php",
+   "publisher": "Applied Physics Laboratory, University of Washington",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "apl-uw-home": {
+   "source_id": "apl-uw-home",
+   "title": "APL-UW Website home",
+   "url": "https://apl.uw.edu/",
+   "publisher": "Applied Physics Laboratory, University of Washington",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ioos-dac-uw-apl": {
+   "source_id": "ioos-dac-uw-apl",
+   "title": "IOOS Glider DAC ERDDAP: sg263-20261202T1825 metadata (Seaglider, University of Washington Applied Physics Laboratory)",
+   "url": "https://gliders.ioos.us/erddap/info/sg263-20261202T1825/index.html",
+   "publisher": "U.S. IOOS Glider Data Assembly Center",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Catalog query https://gliders.ioos.us/erddap/tabledap/allDatasets.html checked 2026-12-24."
+  },
+  "ooi-gliders": {
+   "source_id": "ooi-gliders",
+   "title": "Gliders (OOI platforms and nodes)",
+   "url": "https://oceanobservatories.org/marine-technologies/gliders/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ooi-moorings": {
+   "source_id": "ooi-moorings",
+   "title": "Moorings (OOI platforms and nodes)",
+   "url": "https://oceanobservatories.org/moorings/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ooi-about": {
+   "source_id": "ooi-about",
+   "title": "About OOI",
+   "url": "https://oceanobservatories.org/about-ooi/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ooi-arrays": {
+   "source_id": "ooi-arrays",
+   "title": "Arrays (OOI)",
+   "url": "https://oceanobservatories.org/research-arrays/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ooi-endurance-redeploy-2026": {
+   "source_id": "ooi-endurance-redeploy-2026",
+   "title": "Three Moorings Redeployed at OOI's Coastal Endurance Array",
+   "url": "https://oceanobservatories.org/2026/10/three-moorings-redeployed-at-oois-coastal-endurance-array/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "news",
+   "published": "2026-10-23",
+   "accessed": "2026-12-24"
+  },
+  "ooi-descoping-2026": {
+   "source_id": "ooi-descoping-2026",
+   "title": "NSF OOI Descoping Update for the Community",
+   "url": "https://oceanobservatories.org/2026/05/nsf-ooi-descoping-update-for-the-community/",
+   "publisher": "NSF Ocean Observatories Initiative",
+   "source_type": "news",
+   "published": "2026-05-22",
+   "accessed": "2026-12-24"
+  },
+  "nsf-ooi-update-2026": {
+   "source_id": "nsf-ooi-update-2026",
+   "title": "Update on Ocean Observatories Initiative (NSF news)",
+   "url": "https://www.nsf.gov/news/update-ocean-observatories-initiative",
+   "publisher": "U.S. National Science Foundation",
+   "source_type": "news",
+   "published": "2026-06-18",
+   "accessed": "2026-12-24"
+  },
+  "ioos-dac-ooi": {
+   "source_id": "ioos-dac-ooi",
+   "title": "IOOS Glider DAC ERDDAP: ce_384-20261202T1916 metadata (Slocum Glider, OOI Coastal Endurance)",
+   "url": "https://gliders.ioos.us/erddap/info/ce_384-20261202T1916/index.html",
+   "publisher": "U.S. IOOS Glider Data Assembly Center",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Catalog query https://gliders.ioos.us/erddap/tabledap/allDatasets.html checked 2026-12-24."
+  },
+  "cproof-platforms": {
+   "source_id": "cproof-platforms",
+   "title": "Platforms (C-PROOF)",
+   "url": "https://cproof.uvic.ca/platforms/",
+   "publisher": "Canadian-Pacific Robotic Ocean Observing Facility (C-PROOF)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "cproof-about": {
+   "source_id": "cproof-about",
+   "title": "About C-PROOF",
+   "url": "https://cproof.uvic.ca/about.html",
+   "publisher": "Canadian-Pacific Robotic Ocean Observing Facility (C-PROOF)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "cproof-observatory": {
+   "source_id": "cproof-observatory",
+   "title": "Observatory (C-PROOF)",
+   "url": "https://cproof.uvic.ca/observatory/",
+   "publisher": "Canadian-Pacific Robotic Ocean Observing Facility (C-PROOF)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "dfo-cproof": {
+   "source_id": "dfo-cproof",
+   "title": "Canadian-Pacific Robotic Ocean Observing Facility (C-PROOF), DFO project page",
+   "url": "https://www.dfo-mpo.gc.ca/science/partnerships-partenariats/research-recherche/its-sit/projects-projets/062-eng.html",
+   "publisher": "Fisheries and Oceans Canada",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Date modified 2018-09-26."
+  },
+  "ioos-dac-cproof": {
+   "source_id": "ioos-dac-cproof",
+   "title": "IOOS Glider DAC ERDDAP: dfo-bumblebee998-20260717T0000 metadata (Slocum Glider, C-PROOF)",
+   "url": "https://gliders.ioos.us/erddap/info/dfo-bumblebee998-20260717T0000/index.html",
+   "publisher": "U.S. IOOS Glider Data Assembly Center",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Catalog query https://gliders.ioos.us/erddap/tabledap/allDatasets.html checked 2026-12-24."
+  },
+  "otn-gliders": {
+   "source_id": "otn-gliders",
+   "title": "Gliders (Ocean Tracking Network)",
+   "url": "https://oceantrackingnetwork.org/gliders/",
+   "publisher": "Ocean Tracking Network",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "otn-newsletter-spring-2026": {
+   "source_id": "otn-newsletter-spring-2026",
+   "title": "Beyond the Buoy: OTN spring highlights (OTN newsletter, spring 2026)",
+   "url": "https://mailchi.mp/768a64ae97a4/beyond-the-buoy-spring-2026",
+   "publisher": "Ocean Tracking Network",
+   "source_type": "news",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "otn-newsletter-autumn-2026": {
+   "source_id": "otn-newsletter-autumn-2026",
+   "title": "Beyond the Buoy: OTN Symposium, field season recap, and data resources (OTN newsletter, autumn 2026)",
+   "url": "https://mailchi.mp/d1cc06a4473e/otn-newsletter-autumn2026",
+   "publisher": "Ocean Tracking Network",
+   "source_type": "news",
+   "published": null,
+   "accessed": "2026-12-24"
   }
  },
  "platforms": [
@@ -24221,6 +24424,801 @@
    "depth_rating_m": null,
    "endurance": null,
    "survey_speed_kn": null
+  },
+  {
+   "platform_id": "scripps-spray",
+   "name": "Scripps Spray gliders",
+   "display_name": "Scripps Spray gliders",
+   "aliases": [],
+   "distinct_from": [
+    "whoi-spray"
+   ],
+   "platform_class": "glider",
+   "model": "Spray",
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "IOOS Glider DAC catalog (checked 2026-12-24): Scripps Institution of Oceanography Spray datasets with data through 2026-12-24, for example sp013-20261012T1606, sp041-20261123T1857, sp055-20260930T1713, sp064-20261203T1708 and sp207-20261123T1915. 15 Scripps Spray glider units have datasets ending on or after 2025-12-24.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 2,
+     "unit": "m",
+     "basis": "operator_published_class_level",
+     "source_id": "scripps-spraydata-about",
+     "comment": "Spray Data: \"2 meters Long from nose to tail\".",
+     "canon": "length"
+    },
+    {
+     "label": "Mass",
+     "value": 110,
+     "unit": "lb",
+     "basis": "operator_published_class_level",
+     "source_id": "scripps-spraydata-about",
+     "comment": "Spray Data: \"110 lbs Two people can lift it\".",
+     "canon": "mass"
+    },
+    {
+     "label": "Operating depth",
+     "value": 1000,
+     "unit": "m",
+     "basis": "operator_published_class_level",
+     "source_id": "scripps-idg-spray",
+     "comment": "IDG: \"In typical use, Spray cycles from the surface to 1000 m\". Operating depth, not stated as a rating.",
+     "canon": null
+    }
+   ],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "Water temperature and salinity",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Spray Data lists Water Temperature and Salinity among Spray Glider Measurements.",
+     "source_id": "scripps-spraydata-about"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Chlorophyll",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "scripps-spraydata-about"
+    },
+    {
+     "kind": "backscatter",
+     "name": "Backscatter",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "scripps-spraydata-about"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Oxygen",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "scripps-spraydata-about"
+    },
+    {
+     "kind": "current meter",
+     "name": "Velocity",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "scripps-spraydata-about"
+    }
+   ],
+   "applications": [
+    "California Glider Network",
+    "Gulf Stream"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "portal",
+     "label": "Spray Data (spraydata.ucsd.edu)",
+     "url": "https://spraydata.ucsd.edu/",
+     "source_id": "scripps-idg-spray"
+    },
+    {
+     "type": "erddap",
+     "label": "IOOS Glider DAC ERDDAP catalog",
+     "url": "https://gliders.ioos.us/erddap/tabledap/allDatasets.html",
+     "source_id": "ioos-dac-scripps-spray"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Fleet record for the Spray gliders operated by the Instrument Development Group at Scripps. WHOI also operates Spray gliders (whoi-spray); WHOI Spray datasets in the IOOS Glider DAC are not counted here.",
+    "Spray Data lists active projects California Glider Network and Gulf Stream, and support from NOAA GOMO, US IOOS, SCCOOS, CeNCOOS, the Office of Naval Research and the National Science Foundation."
+   ],
+   "source_ids": [
+    "scripps-idg-spray",
+    "scripps-spraydata-about",
+    "ioos-dac-scripps-spray"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "scripps",
+     "role": "operator",
+     "source_id": "scripps-idg-spray",
+     "note": "IDG: \"The Instrument Development Group at Scripps Institution of Oceanography has developed the underwater glider Spray.\""
+    },
+    {
+     "institution_id": "scripps",
+     "role": "developer",
+     "source_id": "scripps-idg-spray",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "fleet size",
+     "ownership",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": {
+    "value": null,
+    "unit": null,
+    "text": "3-5 months",
+    "kind": "mission",
+    "basis": "operator_published_class_level",
+    "source_id": "scripps-idg-spray",
+    "comment": "IDG: \"Typical deployment duration is 3-5 months, depending on sensor suite, stratification, dive depth, and profiling speed.\""
+   },
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "uw-apl-seagliders",
+   "name": "APL-UW Seagliders",
+   "display_name": "APL-UW Seagliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": "Seaglider",
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "IOOS Glider DAC catalog (checked 2026-12-24): University of Washington Applied Physics Laboratory datasets sg263-20260831T1514 (ends 2026-12-02) and sg263-20261202T1825 (ends 2026-12-04); sg272-20260203T1845 ends 2026-08-31.",
+   "specs": [
+    {
+     "label": "Nominal displacement",
+     "value": 70,
+     "unit": "kg",
+     "basis": "operator_published_class_level",
+     "source_id": "uw-apl-iop-seaglider",
+     "comment": "IOP page: \"Nominal displacement is 70kg.\" Stated for SGX.",
+     "canon": "displacement"
+    }
+   ],
+   "sensors": [],
+   "applications": [
+    "Washington Coast La Push Glider Line (NANOOS), per IOOS Glider DAC metadata"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "erddap",
+     "label": "IOOS Glider DAC ERDDAP catalog",
+     "url": "https://gliders.ioos.us/erddap/tabledap/allDatasets.html",
+     "source_id": "ioos-dac-uw-apl"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Fleet record for Seagliders operated by the Integrative Observational Platforms (IOP) group at APL-UW. The IOP page describes Seaglider development and support; it does not list fleet units.",
+    "IOP: SGX is the latest generation, with 60% more battery capacity than earlier generations, and has completed multiple year-long missions, including over-winter, under-ice Arctic deployments."
+   ],
+   "source_ids": [
+    "uw-apl-iop-seaglider",
+    "ioos-dac-uw-apl"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "uw-apl",
+     "role": "operator",
+     "source_id": "ioos-dac-uw-apl",
+     "note": "IOOS Glider DAC institution field: University of Washington Applied Physics Laboratory."
+    },
+    {
+     "institution_id": "uw-apl",
+     "role": "developer",
+     "source_id": "uw-apl-iop-seaglider",
+     "note": "IOP: Seaglider is a family of buoyancy driven autonomous underwater vehicles developed at the University of Washington."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "fleet size",
+     "ownership",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "ooi-gliders",
+   "name": "OOI gliders",
+   "display_name": "OOI gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": "Slocum G2",
+   "model_note": "IOOS Glider DAC metadata for ce_384-20261202T1916 gives platform_type \"Slocum Glider\" and platform model \"Teledyne Webb Research Slocum G2 Glider\"; CGSN dataset cp_340-20261111T1448 gives platform_type \"Slocum Glider\".",
+   "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "IOOS Glider DAC catalog (checked 2026-12-24): OOI Coastal Endurance datasets ce_320-20261003T1834, ce_384-20261202T1916 and ce_871-20261202T1815 and OOI CGSN datasets cp_340-20261111T1448 and cp_380-20261209T1435 have data through 2026-12-23 or 2026-12-24.",
+   "specs": [],
+   "sensors": [],
+   "applications": [
+    "Mobile sampling across the OOI Coastal Endurance, Pioneer, Global Irminger Sea and Station Papa arrays"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "erddap",
+     "label": "IOOS Glider DAC ERDDAP catalog",
+     "url": "https://gliders.ioos.us/erddap/tabledap/allDatasets.html",
+     "source_id": "ioos-dac-ooi"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Fleet record for OOI gliders. OOI: gliders are used throughout the Coastal Endurance and Pioneer and Global Irminger Sea and Station Papa Arrays; OOI lists mobile asset sites CP15MOAS, CE05MOAS, GI05MOAS and GP05MOAS.",
+    "OOI: glider speeds are about one tenth of those of the OOI AUVs, about 25 to 35 centimeters/second.",
+    "OOI (22 May 2026) described an NSF descoping plan to recover the Endurance, Pioneer, Irminger Sea and Station Papa arrays. NSF (18 June 2026) said it will not proceed with further removal or descoping of equipment from the remaining arrays and will continue operations including planned maintenance."
+   ],
+   "source_ids": [
+    "ooi-gliders",
+    "ioos-dac-ooi",
+    "ooi-descoping-2026",
+    "nsf-ooi-update-2026"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "ooi",
+     "role": "operator",
+     "source_id": "ooi-gliders",
+     "note": null
+    },
+    {
+     "institution_id": "nsf",
+     "role": "funder",
+     "source_id": "ooi-about",
+     "note": "OOI: a major facility fully funded by the U.S. National Science Foundation."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "fleet size",
+     "depth rating",
+     "endurance"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": null
+  },
+  {
+   "platform_id": "ooi-moorings",
+   "name": "OOI moored arrays",
+   "display_name": "OOI moored arrays",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "mooring",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": null,
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "OOI news (23 October 2026): during the October 3-5 Endurance Array 25 expedition aboard the R/V Sally Ride, the Oregon State University team redeployed three of the array's seven moorings, and data from the redeployed moorings are now flowing; the remaining four moorings are scheduled for redeployment in spring 2027.",
+   "specs": [],
+   "sensors": [],
+   "applications": [
+    "Coastal cross-shelf time series (Endurance and Pioneer arrays)",
+    "High-latitude time series (Irminger Sea and Station Papa arrays)"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Fleet record for the OOI moorings, following the IMOS mooring convention of describing an observatory or array rather than an individual instrument.",
+    "OOI moorings page lists flanking subsurface moorings (Irminger Sea and Station Papa), profiler moorings (Pioneer MAB, Endurance, Irminger Sea, Regional Cabled Array, Station Papa) and surface and shallow water moorings (Pioneer MAB, Endurance, Irminger Sea). No mooring count is stored because the page lists sites, not a current in-water total.",
+    "OOI (22 May 2026) described an NSF descoping plan with final Endurance Array recovery scheduled for June 2026. NSF (18 June 2026) said the Endurance Array had been removed from the water and that plans were being developed to redeploy the equipment after servicing. OOI (23 October 2026) reported three Endurance moorings redeployed.",
+    "OOI: subsurface flanking moorings communicate and send data to shore via an acoustic link to nearby gliders."
+   ],
+   "source_ids": [
+    "ooi-moorings",
+    "ooi-arrays",
+    "ooi-endurance-redeploy-2026",
+    "ooi-descoping-2026",
+    "nsf-ooi-update-2026",
+    "ooi-about"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "ooi",
+     "role": "operator",
+     "source_id": "ooi-moorings",
+     "note": null
+    },
+    {
+     "institution_id": "nsf",
+     "role": "funder",
+     "source_id": "ooi-about",
+     "note": "OOI: a major facility fully funded by the U.S. National Science Foundation."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "mooring count",
+     "status of Pioneer, Irminger Sea and Station Papa moorings in late 2026"
+    ]
+   },
+   "countries": [
+    "US"
+   ],
+   "autonomy": "fully autonomous",
+   "autonomy_basis": "Moored observatory: instruments record on site without real-time piloting.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "cproof-gliders",
+   "name": "C-PROOF gliders (Slocum and SeaExplorer)",
+   "display_name": "C-PROOF gliders (Slocum and SeaExplorer)",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": "Slocum G2, G3P, G3S; SeaExplorer X2",
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 13,
+   "quantity_note": "13 gliders named on the C-PROOF Platforms page \"Meet the Fleet\" list (checked 2026-12-24): dfo-walle652, dfo-eva035, dfo-rosie713, dfo-bb046, dfo-mike579, dfo-k999, dfo-maria997, dfo-marvin1003, dfo-hal1002, dfo-bumblebee998, dfo-kitt1097, dfo-colin1142, skookum-346.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "IOOS Glider DAC catalog (checked 2026-12-24): C-PROOF datasets dfo-bumblebee998-20260717T0000 and dfo-maria997-20260717T0000 end 2026-08-26, dfo-eva035-20260806T0000 ends 2026-08-23, and dfo-colin1142-20260708T0000 ends 2026-08-14.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "Temperature and salinity (CTD)",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Fleet list sensor column.",
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Dissolved oxygen",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Chlorophyll fluorescence",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "CDOM",
+     "name": "CDOM",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "backscatter",
+     "name": "Backscatter",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "nitrate",
+     "name": "Nitrate",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Listed for dfo-rosie713.",
+     "source_id": "cproof-platforms"
+    },
+    {
+     "kind": "turbulence",
+     "name": "Microrider microstructure",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Listed for dfo-mike579 and dfo-kitt1097.",
+     "source_id": "cproof-platforms"
+    }
+   ],
+   "applications": [
+    "Line P",
+    "Calvert Line",
+    "Southern Line (Tofino)"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "erddap",
+     "label": "IOOS Glider DAC ERDDAP catalog",
+     "url": "https://gliders.ioos.us/erddap/tabledap/allDatasets.html",
+     "source_id": "ioos-dac-cproof"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Fleet record for the C-PROOF gliders. The fleet list includes Slocum and SeaExplorer gliders.",
+    "C-PROOF Observatory page: deployments started in 2019 and ramped up in late 2022; since then C-PROOF has often had three gliders in the water at all times.",
+    "DFO project page: DFO provided $520,000 over two years via the Partnership Fund to the University of Victoria, where the C-PROOF initiative is led."
+   ],
+   "source_ids": [
+    "cproof-platforms",
+    "cproof-about",
+    "cproof-observatory",
+    "dfo-cproof",
+    "ioos-dac-cproof"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "c-proof",
+     "role": "operator",
+     "source_id": "cproof-observatory",
+     "note": "C-PROOF pages describe the glider missions and fleet as its own."
+    },
+    {
+     "institution_id": "dfo",
+     "role": "funder",
+     "source_id": "dfo-cproof",
+     "note": "DFO provided Partnership Fund support to the University of Victoria for C-PROOF. Glider names on the fleet list use the prefix dfo-; ownership is not stated."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "ownership",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "CA"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "otn-slocum-gliders",
+   "name": "OTN Slocum gliders",
+   "display_name": "OTN Slocum gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": "Slocum",
+   "model_note": null,
+   "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
+   "serial_number": null,
+   "quantity": 11,
+   "quantity_note": "OTN gliders page: OTN operates \"eleven Teledyne Webb Slocum gliders and three Liquid Robotics Wave Gliders\".",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "OTN spring 2026 newsletter: one of OTN's Slocum gliders was deployed in mid-February and recovered toward the end of March to monitor the spring phytoplankton bloom. OTN autumn 2026 newsletter: OTN's glider team recently completed an 85-day mission between Iceland and Greenland with a hydrophone-equipped Slocum glider.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "animal telemetry",
+     "name": "Tracking units that detect tagged animals",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "otn-gliders"
+    },
+    {
+     "kind": "passive acoustic",
+     "name": "Hydrophone",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Autumn 2026 newsletter: hydrophone-equipped Slocum glider.",
+     "source_id": "otn-newsletter-autumn-2026"
+    }
+   ],
+   "applications": [
+    "Animal tracking with mobile acoustic receivers",
+    "North Atlantic right whale monitoring",
+    "Oceanographic monitoring in Atlantic Canada and the Arctic"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "OTN gliders page: OTN's gliders have completed over 200 missions, travelling more than 189,654 km; from 2011 to the end of 2024 they were in the water for a combined 6,744 days.",
+    "OTN Slocum gliders are primarily deployed in the Northwest Atlantic Ocean and have also worked in the Arctic and Pacific oceans (OTN gliders page)."
+   ],
+   "source_ids": [
+    "otn-gliders",
+    "otn-newsletter-spring-2026",
+    "otn-newsletter-autumn-2026"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "otn",
+     "role": "operator",
+     "source_id": "otn-gliders",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "depth rating",
+     "endurance"
+    ]
+   },
+   "countries": [
+    "CA"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "otn-wave-gliders",
+   "name": "OTN Wave Gliders",
+   "display_name": "OTN Wave Gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "USV",
+   "model": "Wave Glider",
+   "model_note": null,
+   "manufacturer": "Liquid Robotics",
+   "manufacturer_id": "liquid-robotics",
+   "serial_number": null,
+   "quantity": 3,
+   "quantity_note": "OTN gliders page: OTN operates \"eleven Teledyne Webb Slocum gliders and three Liquid Robotics Wave Gliders\".",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-24",
+   "status_basis": "No dated Wave Glider use confirmed. The OTN gliders page (checked 2026-12-24) describes OTN's Wave Gliders in the present tense; no dated Wave Glider mission was found.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "acoustic modem",
+     "name": "Subsurface acoustic modem",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "otn-gliders"
+    }
+   ],
+   "applications": [
+    "Remote offload of data from bottom-moored tracking stations",
+    "Weather and sea-surface observations"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "OTN: Wave Gliders are solar and wave powered."
+   ],
+   "source_ids": [
+    "otn-gliders"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "otn",
+     "role": "operator",
+     "source_id": "otn-gliders",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-24",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 1 research from public operator pages and the IOOS Glider DAC); not checked by the operator.",
+    "gaps": [
+     "dated use"
+    ]
+   },
+   "countries": [
+    "CA"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Uncrewed surface vehicle: typically supervised from shore or a support ship.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
   }
  ],
  "status_labels": {
