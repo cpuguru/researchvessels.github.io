@@ -11529,7 +11529,7 @@
      },
      {
       "title": "UNOLS Fleet Improvement Plan 2009",
-      "url": "https://www.marine.usf.edu/documents/Fleet_Improvement_Plan_2009_Final.pdf"
+      "url": "https://www.unols.org/sites/default/files/Fleet_Improvement_Plan_2009_Final.pdf"
      },
      {
       "title": "ICES / NERC C17 33H7",
@@ -11655,7 +11655,7 @@
     },
     {
      "title": "UNOLS Fleet Improvement Plan 2009",
-     "url": "https://www.marine.usf.edu/documents/Fleet_Improvement_Plan_2009_Final.pdf"
+     "url": "https://www.unols.org/sites/default/files/Fleet_Improvement_Plan_2009_Final.pdf"
     },
     {
      "title": "UNOLS FIC past trends fleet table",
@@ -30422,7 +30422,7 @@
     },
     {
      "title": "Canadian Coast Guard Fleet Database",
-     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+     "url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
     }
    ],
    "identifiers": [
@@ -30468,7 +30468,7 @@
     },
     {
      "title": "Canadian Coast Guard Fleet Database",
-     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+     "url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
     }
    ],
    "identifiers": [
@@ -30514,7 +30514,7 @@
     },
     {
      "title": "Canadian Coast Guard Fleet Database",
-     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+     "url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
     }
    ],
    "identifiers": [
@@ -30555,7 +30555,7 @@
     },
     {
      "title": "Canadian Coast Guard Fleet Database",
-     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+     "url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
     }
    ],
    "identifiers": [
@@ -35473,10 +35473,6 @@
      "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/a667b06c-22ef-473e-883e-fbbd5516e529"
     },
     {
-     "title": "NERC C17 58PD",
-     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58PD/"
-    },
-    {
      "title": "ICES SHIPC 18PK POLAR DUKE",
      "url": "https://vocab.ices.dk/services/api/CodeDetail/7f9a91e1-fb57-464a-8eb0-697e4b0235b5/08b9a417-ae0a-49da-b553-b67d8c49a41a"
     },
@@ -35489,7 +35485,6 @@
     {
      "label": "Former ICES platform code",
      "value": "58PD",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58PD/",
      "note": "SHIPC 58PD Polar Duke (Norway): same IMO 8200838 and call sign LACS4"
     },
     {

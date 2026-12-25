@@ -337,6 +337,7 @@ ICES_NO_CONCEPT_PAGE = frozenset({
     "2MXC",
     "39JD",
     "57AV",
+    "58PD",
     "61KK",
     "90YQ",
     "90YR",

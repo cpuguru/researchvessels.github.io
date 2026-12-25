@@ -333,7 +333,7 @@
    "status_basis": "NERC C17 18NE has no decommissioned date. CCGS Alfred Needler is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18NE; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0043": {
    "legacy_status": "active",
@@ -1420,7 +1420,7 @@
    "status_basis": "NERC C17 18CN has no decommissioned date. CCGS Calanus II is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18CN; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0172": {
    "legacy_status": "active",
@@ -2795,7 +2795,7 @@
    "status_basis": "NERC C17 18FC has no decommissioned date. CCGS Frederick G. Creed is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18FC; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0336": {
    "legacy_status": "active",
@@ -2921,7 +2921,7 @@
    "status_basis": "NERC C17 18E4 has no decommissioned date. CCGS GC-03 is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18E4; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0352": {
    "legacy_status": "active",
@@ -5095,7 +5095,7 @@
    "status_basis": "NERC C17 18MH has no decommissioned date. CCGS Matthew is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18MH; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0611": {
    "legacy_status": "active",
@@ -5714,7 +5714,7 @@
    "status_basis": "NERC C17 18NA has no decommissioned date. CCGS Navicula is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18NA; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-0687": {
    "legacy_status": "active",
@@ -8834,7 +8834,7 @@
    "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Teleost on the active fleet list. NERC C17 18TL is a current research-vessel code, IMO 8714346, call sign CGCB. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18TL; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1055": {
    "legacy_status": "active",
@@ -9406,7 +9406,7 @@
    "status_basis": "NERC C17 18RK has no decommissioned date. CCGS W. E. Ricker is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18RK; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1125": {
    "legacy_status": "active",
@@ -12395,7 +12395,7 @@
    "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Otter Bay on the active fleet list. NERC C17 18D3 is a current research-vessel code, length 13.4 m, built 1992, call sign CG3262, MMSI 316001290. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18D3; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1487": {
    "legacy_status": "active",
@@ -12403,7 +12403,7 @@
    "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Neocaligus on the active fleet list. NERC C17 18QX is a current research-vessel code, length 18.8 m, built 1989. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18QX; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1488": {
    "legacy_status": "active",
@@ -12411,7 +12411,7 @@
    "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names SIGMA T on the active fleet list. NERC C17 18T2 is a current research-vessel code, length 12.1 m, built 2008, MMSI 316012656. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18T2; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1489": {
    "legacy_status": "active",
@@ -12419,7 +12419,7 @@
    "status_basis": "The Canadian Coast Guard Fleet Database HTML (fetched 2026-12-08) names Viola M. Davidson on the active fleet list. NERC C17 18AU is a current research-vessel code, length 18.5 m, built 2010, call sign CGEC. Overlay is Listed.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18AU; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1490": {
    "legacy_status": "active",
@@ -12523,7 +12523,7 @@
    "status_basis": "NERC C17 18HU has no decommissioned date. CCGS Hudson is not named on the Canadian Coast Guard Fleet Database HTML fetched 2026-12-08. CCGS Naalak Nappaaluk (C17 18QK) is the current offshore oceanographic science vessel. Overlay is Retired.",
    "status_date": "2026-12-08",
    "status_source": "NERC C17 18HU; CCG Fleet Database",
-   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/vessels"
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
   },
   "MV-1503": {
    "legacy_status": "out of service",
