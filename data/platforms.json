@@ -2611,7 +2611,7 @@
   "uib-gosars-archive": {
    "source_id": "uib-gosars-archive",
    "title": "G.O. Sars / Aglantha (University of Bergen, National Library of Norway archive)",
-   "url": "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/en",
+   "url": "https://nettarkivet.nb.no/search/20221027103108mp_/http://www.uib.no/gosars/english/index.html",
    "publisher": "University of Bergen / National Library of Norway",
    "source_type": "operator_page",
    "published": null,
@@ -2745,15 +2745,6 @@
    "published": null,
    "accessed": "2026-12-06",
    "note": "Pass 1: not read in full. No values taken from this URL."
-  },
-  "idsse-hov-2024": {
-   "source_id": "idsse-hov-2024",
-   "title": "IDSSE human-occupied vehicles (English)",
-   "url": "https://english.idsse.cas.cn/pf/uv/202412/t20241219_895484.html",
-   "publisher": "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences",
-   "source_type": "operator_page",
-   "published": null,
-   "accessed": "2026-12-06"
   },
   "idsse-instruments": {
    "source_id": "idsse-instruments",
@@ -22672,20 +22663,19 @@
     "Builder not named."
    ],
    "source_ids": [
-    "idsse-hov-2024",
     "idsse-instruments"
    ],
    "affiliations": [
     {
      "institution_id": "idsse",
      "role": "owner",
-     "source_id": "idsse-hov-2024",
+     "source_id": "idsse-instruments",
      "note": "Delivered to IDSSE November 2017"
     },
     {
      "institution_id": "idsse",
      "role": "operator",
-     "source_id": "idsse-hov-2024",
+     "source_id": "idsse-instruments",
      "note": null
     }
    ],
@@ -22847,14 +22837,13 @@
     "Builder not named."
    ],
    "source_ids": [
-    "idsse-hov-2024",
     "idsse-instruments"
    ],
    "affiliations": [
     {
      "institution_id": "idsse",
      "role": "operator",
-     "source_id": "idsse-hov-2024",
+     "source_id": "idsse-instruments",
      "note": null
     }
    ],

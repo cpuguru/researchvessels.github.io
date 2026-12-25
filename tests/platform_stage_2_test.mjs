@@ -136,7 +136,6 @@ const DIRECT=[
   'https://niwa.co.nz/coasts/other-research-instruments/dtis-deep-towed-imaging-system',
   'https://www.ndsc.org.cn/News/Details/d2e3de15-331b-47b4-8fc6-e540d26f38d5',
   'https://www.ndsc.org.cn/News/Details/94bf9063-a988-49d6-895a-80625efb3f65',
-  'https://english.idsse.cas.cn/pf/uv/202412/t20241219_895484.html',
   'https://english.idsse.cas.cn/research/dset/ddt/scientific_instruments/',
   'https://niot.res.in/niot_deepseatech_en.php',
   'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2104039&lang=1&reg=3',

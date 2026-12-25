@@ -207,7 +207,7 @@ def sources_add() -> list:
         src_rec("marum-mebo200-system", "MARUM-MeBo200 system description", "https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200/MARUM-MeBo200-System-description.html", "MARUM, University of Bremen"),
         src_rec("geomar-anton-luise-overview", "AUV Anton and Luise (GEOMAR)", "https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise", "GEOMAR"),
         src_rec("iqua-girona500-datasheet", "Girona 500 datasheet (IQUA Robotics)", "https://iquarobotics.com/wp-content/uploads/2026/03/Datasheet-GIRONA-500-LR.pdf", "IQUA Robotics", "manufacturer_page", note="Opened 2026-12-06; values were not copied from this datasheet."),
-        src_rec("uib-gosars-archive", "G.O. Sars / Aglantha (University of Bergen, National Library of Norway archive)", "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/en", "University of Bergen / National Library of Norway"),
+        src_rec("uib-gosars-archive", "G.O. Sars / Aglantha (University of Bergen, National Library of Norway archive)", "https://nettarkivet.nb.no/search/20221027103108mp_/http://www.uib.no/gosars/english/index.html", "University of Bergen / National Library of Norway"),
         src_rec("uib-gosars-rov", "G.O. Sars ROV Aglantha equipment page (University of Bergen archive)", "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/english/specs/equipment/ROV.html", "University of Bergen / National Library of Norway"),
         src_rec("imr-mareco-2004", "MAR-ECO 2004 cruise report, Table 3.1 (IMR)", "https://www.hi.no/resources/publikasjoner/toktrapporter/2004/nr.20_cruise-report_mar-eco_leg2_g.o.sars.pdf", "Institute of Marine Research", "report", published="2004"),
         src_rec("ofeg-aglantha", "Aglantha ROV (OFEG)", "https://www.ofeg.org/np4/62.html", "OFEG"),
@@ -217,7 +217,6 @@ def sources_add() -> list:
         src_rec("niwa-dtis", "DTIS Deep Towed Imaging System (NIWA)", "https://niwa.co.nz/coasts/other-research-instruments/dtis-deep-towed-imaging-system", "NIWA / Earth Sciences New Zealand"),
         src_rec("ndsc-jiaolong", "Jiaolong maximum dive depth (NDSC)", "https://www.ndsc.org.cn/News/Details/d2e3de15-331b-47b4-8fc6-e540d26f38d5", "National Deep Sea Center (China)", published="2018-12-10"),
         src_rec("ndsc-jiaolong-alt", "Jiaolong (NDSC news, not read in full)", "https://www.ndsc.org.cn/News/Details/94bf9063-a988-49d6-895a-80625efb3f65", "National Deep Sea Center (China)", note="Pass 1: not read in full. No values taken from this URL."),
-        src_rec("idsse-hov-2024", "IDSSE human-occupied vehicles (English)", "https://english.idsse.cas.cn/pf/uv/202412/t20241219_895484.html", "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences"),
         src_rec("idsse-instruments", "IDSSE scientific instruments (combined spec table)", "https://english.idsse.cas.cn/research/dset/ddt/scientific_instruments/", "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences"),
         src_rec("niot-deepseatech", "NIOT deep sea technologies (ROSUB 6000)", "https://niot.res.in/niot_deepseatech_en.php", "National Institute of Ocean Technology"),
     ]
@@ -994,14 +993,13 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
 
     p = blank_record(
         "idsse-shenhaiyongshi", "Shenhaiyongshi", "HOV", "Listed",
-        "idsse-hov-2024", collection="International", countries=["CN"],
+        "idsse-instruments", collection="International", countries=["CN"],
         data_completeness="partial",
         status_basis=listed_basis("778 dives by 13 December 2024; no 2026 use checked. Listed is the safer label."),
     )
-    ensure_source_id(p, "idsse-instruments")
     p["affiliations"] = [
-        aff("idsse", "owner", "idsse-hov-2024", "Delivered to IDSSE November 2017"),
-        aff("idsse", "operator", "idsse-hov-2024", None),
+        aff("idsse", "owner", "idsse-instruments", "Delivered to IDSSE November 2017"),
+        aff("idsse", "operator", "idsse-instruments", None),
     ]
     p["commissioned"] = 2017
     p["depth_rating_m"] = depth_rated(4500, "idsse-instruments", "Operating depth.")
@@ -1027,12 +1025,11 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
 
     p = blank_record(
         "idsse-fendouzhe", "Fendouzhe", "HOV", "Listed",
-        "idsse-hov-2024", collection="International", countries=["CN"],
+        "idsse-instruments", collection="International", countries=["CN"],
         data_completeness="partial",
         status_basis=listed_basis("In service March 2021. 336 dives by 13 December 2024."),
     )
-    ensure_source_id(p, "idsse-instruments")
-    p["affiliations"] = [aff("idsse", "operator", "idsse-hov-2024", None)]
+    p["affiliations"] = [aff("idsse", "operator", "idsse-instruments", None)]
     p["commissioned"] = 2021
     p["depth_rating_m"] = depth_rated(
         11000, "idsse-instruments",

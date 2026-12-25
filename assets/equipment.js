@@ -418,8 +418,8 @@
   const sp=h('div',{class:'mt-4'},h('h3',{class:'h6'},S('eq.public.specsTitle')),dl);
   if(rec&&typeof rec.ices_code==='string'&&/^[0-9A-Z]{4}$/.test(rec.ices_code)){
    const code=rec.ices_code;
-   /* Same 13 C17 ids as tools/build_vessel_pages.py. Concept URL 404 and no Wayback snapshot on 2026-12-11. */
-   const noPage=new Set(['299C','2MXC','39JD','57AV','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
+   /* Same C17 ids as tools/build_vessel_pages.py. Concept URL 404 and no Wayback snapshot. */
+   const noPage=new Set(['299C','2MXC','39JD','57AV','58PD','61KK','90YQ','90YR','BHFM','CIRF','MLUR','PBXD','PBYQ','STAT']);
    const href='https://vocab.nerc.ac.uk/collection/C17/current/'+code+'/';
    const shown=noPage.has(code)?code:h('a',{href:href,rel:'noopener'},code);
    dl.append(h('dt',{class:'col-5 col-md-3 fw-normal text-body-secondary'},'ICES ship code (C17)'),h('dd',{class:'col-7 col-md-9 mb-1'},shown));
