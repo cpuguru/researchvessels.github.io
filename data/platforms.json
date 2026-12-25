@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
  "generated": "2026-12-24",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 1): added 7 fleet records for US gaps (Scripps Spray, APL-UW Seagliders, OOI gliders and OOI moored arrays) and Canada (C-PROOF gliders, OTN Slocum gliders and OTN Wave Gliders), collection International. See data/schema/Platform_Uncrewed_Stage_1_2026-12-24.md.",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 1): added 7 fleet records for US gaps (Scripps Spray, APL-UW Seagliders, OOI gliders and OOI moored arrays) and Canada (C-PROOF gliders, OTN Slocum gliders and OTN Wave Gliders), collection International. See data/schema/Platform_Uncrewed_Stage_1_2026-12-24.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 2): triaged the 61 uncrewed platform records with status Unknown; 17 changed to Active and 1 to Dormant where a dated primary source was checked, and 43 stay Unknown. See data/schema/Platform_Uncrewed_Stage_2_2026-12-24.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -3055,6 +3055,171 @@
    "source_type": "news",
    "published": null,
    "accessed": "2026-12-24"
+  },
+  "rca-visions26-goodbye": {
+   "source_id": "rca-visions26-goodbye",
+   "title": "Saying Goodbye Once Again (OOI Regional Cabled Array, VISIONS 26)",
+   "url": "https://interactiveoceans.washington.edu/08/2026/saying-goodbye-once-again/",
+   "publisher": "OOI Regional Cabled Array, University of Washington",
+   "source_type": "news",
+   "published": "2026-08-18",
+   "accessed": "2026-12-24"
+  },
+  "ioos-dac-whoi-spray": {
+   "source_id": "ioos-dac-whoi-spray",
+   "title": "IOOS Glider DAC ERDDAP: sp211-20261104T1712 metadata (Spray Glider, Woods Hole Oceanographic Institution)",
+   "url": "https://gliders.ioos.us/erddap/info/sp211-20261104T1712/index.html",
+   "publisher": "U.S. IOOS Glider Data Assembly Center",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Catalog query https://gliders.ioos.us/erddap/tabledap/allDatasets.html checked 2026-12-24."
+  },
+  "ooi-expedition-remus600": {
+   "source_id": "ooi-expedition-remus600",
+   "title": "REMUS 600 AUVs Deployed to Deliver High-Resolution Ocean Observations (OOI Expedition)",
+   "url": "https://www2.whoi.edu/site/ooi-expedition/emus-600-auvs-deployed-to-deliver-high-resolution-ocean-observations/",
+   "publisher": "Ocean Observatories Initiative, Woods Hole Oceanographic Institution",
+   "source_type": "news",
+   "published": "2026-05-06",
+   "accessed": "2026-12-24"
+  },
+  "ifremer-redecor26": {
+   "source_id": "ifremer-redecor26",
+   "title": "A bord de la campagne Redecor26",
+   "url": "https://www.ifremer.fr/fr/ressources/bord-de-la-campagne-redecor26",
+   "publisher": "Ifremer",
+   "source_type": "news",
+   "published": "2026-09-09",
+   "accessed": "2026-12-24"
+  },
+  "ifremer-momarsat2026-report": {
+   "source_id": "ifremer-momarsat2026-report",
+   "title": "MOMARSAT 2026 operational cruise report",
+   "url": "https://archimer.ifremer.fr/doc/01104/121529/138551.pdf",
+   "publisher": "Ifremer (Archimer)",
+   "source_type": "report",
+   "published": "2026",
+   "accessed": "2026-12-24"
+  },
+  "bodc-glider-catalogue": {
+   "source_id": "bodc-glider-catalogue",
+   "title": "BODC deployment catalogue: glider and Autosub campaigns",
+   "url": "https://platforms.bodc.ac.uk/deployment-catalogue/",
+   "publisher": "British Oceanographic Data Centre",
+   "source_type": "data_centre",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Campaign and deployment inventory read 2026-12-24 through the catalogue data service."
+  },
+  "polomints-robots-2026": {
+   "source_id": "polomints-robots-2026",
+   "title": "The rise of the robots: how autonomous vehicles are transforming polar science (POLOMINTS news)",
+   "url": "https://polomints.ac.uk/the-rise-of-the-robots-how-autonomous-vehicles-are-transforming-polar-science/",
+   "publisher": "POLOMINTS project, British Antarctic Survey",
+   "source_type": "news",
+   "published": "2026-08-11",
+   "accessed": "2026-12-24"
+  },
+  "geomar-phoca-deployments": {
+   "source_id": "geomar-phoca-deployments",
+   "title": "ROV PHOCA: Einsaetze, Chronologie, Statistik und Publikationen",
+   "url": "https://www.geomar.de/st/rovphoca/einsaetze-chronologie",
+   "publisher": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "fdir-msm145-report": {
+   "source_id": "fdir-msm145-report",
+   "title": "Short cruise report MSM145 (ALONGate3), 28 July to 16 August 2026",
+   "url": "https://www.fiskeridir.no/english/marine-scientific-research/cruises-2026/_/attachment/download/990f06b1-84ba-471f-93d3-ad4c66030944:000282dd3b3a034af7dff7dc90aa8e45f1290352/ShortCruiseReport_MSM-145.pdf",
+   "publisher": "Norwegian Directorate of Fisheries (cruise report archive)",
+   "source_type": "report",
+   "published": "2026",
+   "accessed": "2026-12-24"
+  },
+  "marum-expeditions-2026": {
+   "source_id": "marum-expeditions-2026",
+   "title": "MARUM expeditions 2026",
+   "url": "https://www.marum.de/2026.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "imos-gliders-chari-2026": {
+   "source_id": "imos-gliders-chari-2026",
+   "title": "IMOS Ocean Gliders (presentation by Charitha Pattiaratchi and the UWA glider team)",
+   "url": "https://imos.org.au/wp-content/uploads/2026/03/DAY3_08_CHARI.pdf",
+   "publisher": "IMOS Ocean Gliders facility, University of Western Australia",
+   "source_type": "report",
+   "published": "2026-03",
+   "accessed": "2026-12-24"
+  },
+  "noaa-d2-deployed-ex2605": {
+   "source_id": "noaa-d2-deployed-ex2605",
+   "title": "Deep Discoverer Deployed (2026 Cook Islands ROV Exploration, EX2605)",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/deep-discoverer-deployed/",
+   "publisher": "NOAA Ocean Exploration",
+   "source_type": "official_media",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "noaa-seirios-launch-ex2603": {
+   "source_id": "noaa-seirios-launch-ex2603",
+   "title": "Launching ROV Seirios (2026 ROV Shakedown, EX2603)",
+   "url": "https://oceanexplorer.noaa.gov/multimedia/launching-rov-seirios/",
+   "publisher": "NOAA Ocean Exploration",
+   "source_type": "official_media",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "mbari-rough-seas-2026": {
+   "source_id": "mbari-rough-seas-2026",
+   "title": "Roll with the weather: a successful expedition in rough seas",
+   "url": "https://www.mbari.org/news/roll-with-the-weather-a-successful-expedition-in-rough-seas/",
+   "publisher": "Monterey Bay Aquarium Research Institute",
+   "source_type": "news",
+   "published": "2026-12-13",
+   "accessed": "2026-12-24"
+  },
+  "mbari-submarine-volcano-2026": {
+   "source_id": "mbari-submarine-volcano-2026",
+   "title": "Diving into the deep to explore a submarine volcano",
+   "url": "https://www.mbari.org/news/diving-into-the-deep-to-explore-a-submarine-volcano/",
+   "publisher": "Monterey Bay Aquarium Research Institute",
+   "source_type": "news",
+   "published": "2026-11-06",
+   "accessed": "2026-12-24"
+  },
+  "mbari-lrauv-nowrdc-2026": {
+   "source_id": "mbari-lrauv-nowrdc-2026",
+   "title": "Innovative MBARI technology offers a bold new vision for monitoring ocean health",
+   "url": "https://www.mbari.org/news/innovative-mbari-technology-offers-a-bold-new-vision-for-monitoring-ocean-health/",
+   "publisher": "Monterey Bay Aquarium Research Institute",
+   "source_type": "news",
+   "published": "2026-11-19",
+   "accessed": "2026-12-24"
+  },
+  "ropos-adelie-2026": {
+   "source_id": "ropos-adelie-2026",
+   "title": "Endurance Energy's Adelie 2026 Expedition",
+   "url": "https://www.ropos.com/index.php/news-and-media/66-endurance-energy-s-adelie-2026-expedition",
+   "publisher": "Canadian Scientific Submersible Facility (CSSF-ROPOS)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24"
+  },
+  "ropos-schedule-2026": {
+   "source_id": "ropos-schedule-2026",
+   "title": "CSSF-ROPOS 2026 operations schedule",
+   "url": "https://www.ropos.com/index.php/operations-schedule",
+   "publisher": "Canadian Scientific Submersible Facility (CSSF-ROPOS)",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-24",
+   "note": "Schedule page last updated 13 October 2026."
   }
  },
  "platforms": [
@@ -6886,9 +7051,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-08-18",
+   "status_basis": "OOI Regional Cabled Array post dated 2026-08-18 (VISIONS 26): ROV Jason completed 19 dives (J2-1775 to J2-1793) spanning 2900 m to 80 m water depth.",
    "specs": [
     {
      "label": "Depth rating",
@@ -7059,7 +7224,8 @@
     "ndsf-jason",
     "ndsf-jason-spec",
     "ndsf-about",
-    "whoi-jason-ndsf"
+    "whoi-jason-ndsf",
+    "rca-visions26-goodbye"
    ],
    "affiliations": [
     {
@@ -7164,7 +7330,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -7870,9 +8036,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "Model described on WHOI's REMUS page and the OSL lab site; WHOI does not publish a per-unit inventory.",
+   "status": "Active",
+   "status_date": "2026-05-06",
+   "status_basis": "OOI Expedition post dated 2026-05-06: the Pioneer cruise had a successful launch of the REMUS 600 AUV, and these AUVs are operated during each Pioneer turn cruise (image credit WHOI). Class-level record.",
    "specs": [
     {
      "label": "Depth rating",
@@ -7921,7 +8087,8 @@
    ],
    "source_ids": [
     "whoi-remus",
-    "whoi-osl"
+    "whoi-osl",
+    "ooi-expedition-remus600"
    ],
    "affiliations": [
     {
@@ -7946,7 +8113,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -8625,9 +8792,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "Described on WHOI pages; no unit list or dated deployments checked.",
+   "status": "Active",
+   "status_date": "2026-12-24",
+   "status_basis": "IOOS Glider DAC catalog (checked 2026-12-24): Woods Hole Oceanographic Institution Spray Glider dataset sp211-20261104T1712 (project Gliders in the Gulf Stream) runs 2026-11-04 to 2026-12-24; sp213-20260916T1514 ends 2026-11-22.",
    "specs": [
     {
      "label": "Depth rating",
@@ -8699,7 +8866,8 @@
    "notes": [],
    "source_ids": [
     "whoi-spray",
-    "whoi-olh-uv"
+    "whoi-olh-uv",
+    "ioos-dac-whoi-spray"
    ],
    "affiliations": [
     {
@@ -8718,7 +8886,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -9901,9 +10069,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-09-09",
+   "status_basis": "Ifremer, 9 September 2026: campaign REDECOR-2026 ran in two legs, 30 July to 16 August 2026 off Ireland and 16 to 25 August 2026, and included dives with H-ROV Ariane.",
    "specs": [
     {
      "label": "Depth rating",
@@ -9993,7 +10161,8 @@
    "source_ids": [
     "fof-ariane",
     "onisep-ifr-table",
-    "ifr-ariane-detail"
+    "ifr-ariane-detail",
+    "ifremer-redecor26"
    ],
    "affiliations": [
     {
@@ -10030,7 +10199,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -10079,9 +10248,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "Ifremer: commissioned into the French Oceanographic Fleet in 2024; first dive 2022.",
+   "status": "Active",
+   "status_date": "2026-09-12",
+   "status_basis": "MOMARSAT 2026 operational report (cruise 26 August to 12 September 2026): AUV UlyX made 12 night dives for seafloor mapping; the operation log starts with ULYX dive PL1 on 26/08/26.",
    "specs": [
     {
      "label": "Depth rating",
@@ -10207,7 +10376,8 @@
    "source_ids": [
     "fof-ulyx",
     "onisep-ifr-table",
-    "ifr-ulyx-detail"
+    "ifr-ulyx-detail",
+    "ifremer-momarsat2026-report"
    ],
    "affiliations": [
     {
@@ -10277,7 +10447,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -10691,9 +10861,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "NOC reports harbour acceptance tests in Loch Ness and a DY200 Whittard Canyon survey; dates not fully read.",
+   "status": "Active",
+   "status_date": "2026-10-21",
+   "status_basis": "BODC deployment catalogue, campaign AASI Autosub Science Trials (18 September to 21 October 2026): multiple deployments of Autosub5 in the North Sea in September/October 2026 from RRS James Cook JC297. Earlier, NORA cruise report DY200 (23 September to 12 October 2025) lists Autosub 5 AUV trials.",
    "specs": [
     {
      "label": "Depth rating",
@@ -10733,7 +10903,8 @@
    "notes": [],
    "source_ids": [
     "noc-a5",
-    "noc-auv"
+    "noc-auv",
+    "bodc-glider-catalogue"
    ],
    "affiliations": [
     {
@@ -10762,7 +10933,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -10999,9 +11170,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "NOC gliders page describes current use; unit counts not on the page read.",
+   "status": "Active",
+   "status_date": "2026-12-09",
+   "status_basis": "BODC deployment catalogue (checked 2026-12-24): Ellett Array 17b deployed Seaglider Scapa on 2026-12-09 and is marked active; MOGli 19 deployed a Slocum glider on 2026-11-19; AASI Science Trials deployed 4 Slocum gliders and 1 Seaglider in October 2026. No dated 2026 Wave Glider use was found for this fleet.",
    "specs": [],
    "sensors": [],
    "applications": [],
@@ -11013,7 +11184,8 @@
     "Longest continuous NOC autonomous mission: a Slocum glider for over 10 months (CUSTARD)."
    ],
    "source_ids": [
-    "noc-gliders"
+    "noc-gliders",
+    "bodc-glider-catalogue"
    ],
    "affiliations": [
     {
@@ -11032,7 +11204,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -11640,9 +11812,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "BAS marine-robotics page for RRS Sir David Attenborough lists the capability; no unit list.",
+   "status": "Active",
+   "status_date": "2026-08-11",
+   "status_basis": "POLOMINTS news dated 2026-08-11, reposted from the BAS website: BAS oceanographer Alex Brearley currently has a glider fleet patrolling Ryder Bay off Rothera for POLOMINTS. BODC lists POLOMINTS (January to May 2026, two Slocum G3 gliders and a Seaglider) and POLOMINTS 2 (from 2026-12-21, including platform BAS_OMG). Evidence covers the gliders, not the Autosub or wave glider parts of this record.",
    "specs": [],
    "sensors": [],
    "applications": [],
@@ -11653,7 +11825,9 @@
     "BAS uses NOC Autosubs and its own gliders from RRS Sir David Attenborough; the page does not give a unit inventory."
    ],
    "source_ids": [
-    "bas-marine-robotics"
+    "bas-marine-robotics",
+    "polomints-robots-2026",
+    "bodc-glider-catalogue"
    ],
    "affiliations": [
     {
@@ -11672,7 +11846,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -11897,9 +12071,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-08-16",
+   "status_basis": "MSM145 short cruise report (28 July to 16 August 2026, ALONGate3): ROV dives provided habitat imagery and sampling, and the participant list names two GEOMAR team members for ROV PHOCA. The GEOMAR PHOCA deployment list shows MSM145 (summer 2026) under planned deployments.",
    "specs": [
     {
      "label": "Depth rating",
@@ -11965,7 +12139,9 @@
    "notes": [],
    "source_ids": [
     "geomar-phoca",
-    "geomar-brochure"
+    "geomar-brochure",
+    "fdir-msm145-report",
+    "geomar-phoca-deployments"
    ],
    "affiliations": [
     {
@@ -12014,7 +12190,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -12364,9 +12540,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-09-23",
+   "status_basis": "MARUM expeditions 2026 list: MSM146 (FS Maria S. Merian, 19.08. to 23.09.26, Baffin Bay) lists ROV SQUID.",
    "specs": [
     {
      "label": "Depth rating",
@@ -12481,7 +12657,8 @@
    "photos": [],
    "notes": [],
    "source_ids": [
-    "marum-squid"
+    "marum-squid",
+    "marum-expeditions-2026"
    ],
    "affiliations": [
     {
@@ -12512,7 +12689,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -13195,9 +13372,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "ANFOG fleet page (undated).",
+   "status": "Active",
+   "status_date": "2026-12-14",
+   "status_basis": "AODN IMOS Ocean Gliders real-time deployments (checked 2026-12-24): Slocum glider deployments in progress, including Yamba-20261126 (SL994, 2026-11-26 to 2026-12-14) and Esperance20261126 (SL1212, to 2026-12-10). Delayed-mode Slocum deployments include TwoRocks20261028 (to 2026-11-12).",
    "specs": [
     {
      "label": "Length",
@@ -13389,7 +13566,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -13438,9 +13615,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "ANFOG fleet page (undated).",
+   "status": "Dormant",
+   "status_date": "2018-03-10",
+   "status_basis": "AODN IMOS Ocean Gliders delayed-mode deployments (checked 2026-12-24): the latest Seaglider deployment is Brisbane20180306A (SG540, 2018-03-06 to 2018-03-10), and no Seaglider appears in the real-time deployments. An IMOS Ocean Gliders presentation (March 2026) lists the current fleet of 8 as 4 Slocum G2, 3 Slocum G3 and 1 on order. No source says the Seagliders were retired, so Dormant, not Retired.",
    "specs": [
     {
      "label": "Depth rating",
@@ -13548,7 +13725,8 @@
     "aodn-portal",
     "aodn-gliders-delayed",
     "aodn-gliders-realtime",
-    "imos-conditions"
+    "imos-conditions",
+    "imos-gliders-chari-2026"
    ],
    "affiliations": [
     {
@@ -13579,7 +13757,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -14741,9 +14919,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "NOAA page updated 2026-05-22; over 400 dives with Seirios (fact sheet).",
+   "status": "Active",
+   "status_date": "2026-08",
+   "status_basis": "NOAA Ocean Exploration image caption: Deep Discoverer is deployed for the first dive of the 2026 Cook Islands ROV Exploration cruise (EX2605, July and August 2026).",
    "specs": [
     {
      "label": "Depth rating",
@@ -14879,7 +15057,8 @@
    "source_ids": [
     "noaa-d2",
     "noaa-rov-factsheet",
-    "gfoe-dd-seirios"
+    "gfoe-dd-seirios",
+    "noaa-d2-deployed-ex2605"
    ],
    "affiliations": [
     {
@@ -14922,7 +15101,7 @@
    "collection": "NOAA",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -14961,9 +15140,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "NOAA page updated 2026-04-08.",
+   "status": "Active",
+   "status_date": "2026-05",
+   "status_basis": "NOAA Ocean Exploration image caption: Seirios follows its partner into the water during the first dive of the 2026 ROV Shakedown (EX2603, May 2026).",
    "specs": [
     {
      "label": "Depth rating",
@@ -15050,7 +15229,8 @@
    "source_ids": [
     "noaa-seirios",
     "noaa-rov-factsheet",
-    "gfoe-dd-seirios"
+    "gfoe-dd-seirios",
+    "noaa-seirios-launch-ex2603"
    ],
    "affiliations": [
     {
@@ -15093,7 +15273,7 @@
    "collection": "NOAA",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -19909,9 +20089,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-12-10",
+   "status_basis": "MBARI expedition log published 2026-12-13: on December 10 the team launched ROV Doc Ricketts at Sur Ridge to deploy a time-lapse camera.",
    "specs": [
     {
      "label": "Depth rating",
@@ -19982,7 +20162,8 @@
    "notes": [],
    "source_ids": [
     "mbari-doc-ricketts",
-    "mbari-tiburon-legacy"
+    "mbari-tiburon-legacy",
+    "mbari-rough-seas-2026"
    ],
    "affiliations": [
     {
@@ -20019,7 +20200,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -20060,9 +20241,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-11-06",
+   "status_basis": "MBARI expedition log published 2026-11-06 (HYDROSENSE): the team arrived on October 29 and has completed four MiniROV dives around Kolumbo and Santorini.",
    "specs": [
     {
      "label": "Depth rating",
@@ -20082,7 +20263,8 @@
    "photos": [],
    "notes": [],
    "source_ids": [
-    "mbari-minirov"
+    "mbari-minirov",
+    "mbari-submarine-volcano-2026"
    ],
    "affiliations": [
     {
@@ -20101,7 +20283,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -20461,9 +20643,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-10-15",
+   "status_basis": "MBARI news dated 2026-11-19 on the NOWRDC field demonstration: from September 21 to October 15 MBARI deployed six LRAUVs in stages across the north bay and two survey circles; an earlier phase ran August 3 to 13.",
    "specs": [
     {
      "label": "Range",
@@ -20496,7 +20678,8 @@
    "photos": [],
    "notes": [],
    "source_ids": [
-    "mbari-lrauv"
+    "mbari-lrauv",
+    "mbari-lrauv-nowrdc-2026"
    ],
    "affiliations": [
     {
@@ -20521,7 +20704,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22899,9 +23082,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-09-28",
+   "status_basis": "CSSF-ROPOS: Endurance Energy's Adelie 2026 Expedition, September 4 to 28, 2026, at Axial Seamount, where the team and ROPOS surveyed and marked well head locations and connected Adelie to the OOI Regional Cabled Array. The 2026 schedule (updated 13 October 2026) marks the mission completed.",
    "specs": [
     {
      "label": "Depth rating",
@@ -22975,7 +23158,9 @@
     "The vessel directory used to list this as MV-0896. That entry was merged into this record; old links open this page."
    ],
    "source_ids": [
-    "cssf-ropos-spec"
+    "cssf-ropos-spec",
+    "ropos-adelie-2026",
+    "ropos-schedule-2026"
    ],
    "affiliations": [
     {
@@ -23000,7 +23185,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-24",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
