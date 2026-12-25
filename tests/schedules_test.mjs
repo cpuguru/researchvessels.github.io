@@ -22,7 +22,9 @@ function runPy(args){
 const lib=runPy([root+'tools/schedules_lib.py']);
 ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&/SELF-TEST OK/.test(lib.out)
   &&/ok diff added/.test(lib.out)&&/ok future not deleted/.test(lib.out)&&/ok cheap match/.test(lib.out)
-  &&/ok mfp nested in-port dates/.test(lib.out),lib.out.slice(-800));
+  &&/ok mfp nested in-port dates/.test(lib.out)
+  &&/ok assigned FlexLocation wins over requested ships/.test(lib.out)
+  &&/ok untitled in-port science day is skipped/.test(lib.out),lib.out.slice(-800));
 
 for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
@@ -111,9 +113,11 @@ ok('UNOLS Atlantis MFP rows stay on MV-0112',atlMfp.length>=1&&atlMfp.every(e=>e
 const aeMfp=mfp.entries.filter(e=>e.asset&&/atlantic explorer/i.test(e.asset.name_as_published||''));
 ok('UNOLS Atlantic Explorer MFP rows stay on MV-0110',aeMfp.length>=1&&aeMfp.every(e=>e.asset.id==='MV-0110'));
 const usAliases=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_us_aliases.json','utf8'));
-ok('US MFP aliases are confirmed Atlantis and Atlantic Explorer mappings',
+ok('US MFP aliases are confirmed Atlantis, Atlantic Explorer, and UW Rachel Carson mappings',
   usAliases.ships.some(s=>s.id==='MV-0112'&&/9105798/.test(s.note||'')&&/WHOI/.test(s.note||''))
   &&usAliases.ships.some(s=>s.id==='MV-0110'&&/8120014/.test(s.note||'')&&/Bermuda Biological/.test(s.note||''))
+  &&usAliases.ships.some(s=>s.id==='MV-0874'&&/9261463/.test(s.note||'')&&/University of Washington/.test(s.note||'')&&/MBARI/.test(s.note||'')&&/MV-0873/.test(s.note||''))
+  &&!usAliases.ships.some(s=>s.id==='MV-0873')
   &&!/pending/i.test(JSON.stringify(usAliases)));
 const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));
 const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');

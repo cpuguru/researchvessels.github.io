@@ -921,7 +921,42 @@ def retained_removed_from_source(entry: dict) -> bool:
     return entry.get("status") == "cancelled" and (entry.get("status_basis") or "") == REMOVED_FROM_SOURCE_BASIS
 
 
-def mfp_ship_names(row: dict) -> list:
+def _unique_clean_names(names: list) -> list:
+    out = []
+    seen = set()
+    for name in names:
+        text = clean_text(name, 160)
+        if text and text.lower() not in seen:
+            seen.add(text.lower())
+            out.append(text)
+    return out
+
+
+def _mfp_flexlocation_name(block) -> str | None:
+    if not isinstance(block, dict):
+        return None
+    fl = ((block.get("k") or {}).get("FlexLocation") or {})
+    if not isinstance(fl, dict):
+        return None
+    return fl.get("Name") or fl.get("ShortName")
+
+
+def mfp_assigned_ship_names(row: dict) -> list:
+    """Ship names from the nested event FlexLocation, then cruise and in-port blocks."""
+    names = []
+    nested = mfp_nested_event(row)
+    names.append(_mfp_flexlocation_name(nested))
+    for parent_key in ("h", "i"):
+        parent = row.get(parent_key) or {}
+        if not isinstance(parent, dict):
+            continue
+        for key in ("d", "e"):
+            names.append(_mfp_flexlocation_name(parent.get(key)))
+    return _unique_clean_names(names)
+
+
+def mfp_requested_ship_names(row: dict) -> list:
+    """Requested ships from row C. These are not the assigned hull."""
     names = []
     ships = row.get("C") or []
     if isinstance(ships, dict):
@@ -932,27 +967,26 @@ def mfp_ship_names(row: dict) -> list:
         loc = item.get("b") or item.get("FlexLocation") or {}
         if isinstance(loc, dict):
             names.append(loc.get("Name") or loc.get("ShortName") or loc.get("Prefix"))
-    cruise = row.get("h") or {}
-    if isinstance(cruise, dict):
-        for key in ("d", "e"):
-            block = cruise.get(key) or {}
-            if not isinstance(block, dict):
-                continue
-            fl = ((block.get("k") or {}).get("FlexLocation") or {})
-            if isinstance(fl, dict):
-                names.append(fl.get("Name") or fl.get("ShortName"))
-    nested = mfp_nested_event(row)
-    fl = ((nested.get("k") or {}).get("FlexLocation") or {})
-    if isinstance(fl, dict):
-        names.append(fl.get("Name") or fl.get("ShortName"))
-    out = []
-    seen = set()
-    for name in names:
-        text = clean_text(name, 160)
-        if text and text.lower() not in seen:
-            seen.add(text.lower())
-            out.append(text)
-    return out
+    return _unique_clean_names(names)
+
+
+def mfp_ship_names(row: dict) -> list:
+    """Assigned FlexLocation names win. Requested ships are used only when none is assigned."""
+    assigned = mfp_assigned_ship_names(row)
+    if assigned:
+        return assigned
+    return mfp_requested_ship_names(row)
+
+
+def mfp_row_title(row: dict) -> str | None:
+    workflow = row.get("z") if isinstance(row.get("z"), dict) else {}
+    return clean_text(row.get("N") or workflow.get("Name"), 300)
+
+
+def mfp_skip_untitled_in_port(row: dict) -> bool:
+    """True for an in-port science day with no cruise title. Named legs stay."""
+    event = str(row.get("M") or "").strip().lower()
+    return event == "in-port science day" and not mfp_row_title(row)
 
 
 def mfp_funding(row: dict) -> tuple[str | None, str | None]:
@@ -2269,6 +2303,43 @@ def self_test() -> int:
     }
     ns, ne, np = mfp_start_end(nested)
     ok("mfp nested in-port dates", ns == "2027-03-17" and ne == "2027-03-18" and np == "date")
+    assigned_row = {
+        "C": [
+            {"b": {"Name": "RV  Taani"}},
+            {"b": {"Name": "RV Atlantis"}},
+        ],
+        "h": {
+            "d": {"k": {"FlexLocation": {"Name": "RV Rachel Carson", "ShortName": "Rachel Carson"}}},
+            "e": {"k": {"FlexLocation": {"Name": "RV Rachel Carson"}}},
+        },
+        "M": "At Sea for Science",
+        "N": "Endeavour EXTEND",
+    }
+    ok(
+        "assigned FlexLocation wins over requested ships",
+        mfp_ship_names(assigned_row) == ["RV Rachel Carson"]
+        and mfp_requested_ship_names(assigned_row)[0] == "RV Taani",
+    )
+    requested_only = {"C": [{"b": {"Name": "RV Savannah"}}], "M": "At Sea for Science", "N": "SEFIS"}
+    ok("requested ship is used when none is assigned", mfp_ship_names(requested_only) == ["RV Savannah"])
+    untitled_in_port = {
+        "C": [{"b": {"Name": "RV Savannah"}}],
+        "M": "In-port Science Day",
+        "N": None,
+        "i": {"d": {"b": "11/13/2026", "c": "11/13/2026", "k": {"FlexLocation": {"Name": "RV Savannah"}}}},
+    }
+    named_in_port = dict(untitled_in_port, N="In-port Science Day")
+    named_leg = {
+        "C": [{"b": {"Name": "RV Savannah"}}],
+        "M": "Science",
+        "N": "SEFIS",
+        "h": {"d": {"k": {"FlexLocation": {"Name": "RV Savannah"}}}},
+    }
+    untitled_cruise = {"C": [{"b": {"Name": "RV Savannah"}}], "M": "At Sea for Science", "N": None}
+    ok("untitled in-port science day is skipped", mfp_skip_untitled_in_port(untitled_in_port))
+    ok("named in-port science day is kept", not mfp_skip_untitled_in_port(named_in_port))
+    ok("named science leg is kept", not mfp_skip_untitled_in_port(named_leg))
+    ok("untitled at-sea cruise is not treated as an in-port day", not mfp_skip_untitled_in_port(untitled_cruise))
     ok("unambiguous mdy parses alone", parse_mfp_date("3/17/2027") == "2027-03-17")
     ok("unambiguous dmy parses alone", parse_mfp_date("31/01/2027") == "2027-01-31")
     ok("ambiguous date is not guessed", parse_mfp_date("02/03/2027") is None)

@@ -81,6 +81,8 @@ def resolve_ship(name: str, idx: dict, aliases: dict) -> tuple[str | None, str]:
 
 
 def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str, locale: str | None = None, aliases: dict | None = None) -> tuple[dict | None, dict | None]:
+    if S.mfp_skip_untitled_in_port(row):
+        return None, None
     names = S.mfp_ship_names(row)
     name = names[0] if names else None
     if name and S.looks_like_aircraft(name):
@@ -118,7 +120,7 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
             "programme": programme,
         }
     kind = S.mfp_kind(row.get("M"))
-    title = S.clean_text(row.get("N") or (row.get("z") or {}).get("Name"), 300)
+    title = S.mfp_row_title(row)
     pi = S.clean_text(row.get("k"), 160)
     inst = S.match_institution(row.get("j") or "", idx)
     eid = S.mfp_row_id(programme, app_id, title, start, asset_id, name, kind)
@@ -351,6 +353,109 @@ def self_test() -> int:
     b = S.mfp_row_id("unols", None, None, "2026-12-12", "MV-0923", "RV Savannah", "standby")
     ok("same date two ships are two ids", a != b and a.endswith(":MV-0690:maintenance") and b.endswith(":MV-0923:standby"))
     ok("numeric cruise application id is unchanged", S.mfp_row_id("unols", 7788, "Outreach", "2027-04-19", "MV-1063", "T") == "mfp:unols:7788")
+    real = S.directory_indexes(S.ROOT)
+    real_aliases = load_aliases(S.ROOT, set(real["names"]))
+    vid, reason = resolve_ship("RV Rachel Carson", real, real_aliases)
+    ok("MFP alias maps RV Rachel Carson to the UW ship", vid == "MV-0874" and reason == "reviewed_alias")
+    vid, reason = resolve_ship("Rachel Carson", real, real_aliases)
+    ok("MFP alias maps Rachel Carson to MV-0874", vid == "MV-0874" and reason == "reviewed_alias")
+    ok(
+        "MFP alias does not select the MBARI Rachel Carson",
+        resolve_ship("RV Rachel Carson", real, real_aliases)[0] != "MV-0873"
+        and real["by_name"].get("rachel carson") == ["MV-0873", "MV-0874"],
+    )
+    assigned_row = {
+        "c": 4720,
+        "M": "At Sea for Science",
+        "N": "Endeavour EXTEND",
+        "o": "2026-06-15T07:00:00Z",
+        "p": "2026-09-15T07:00:00Z",
+        "C": [{"b": {"Name": "RV  Taani"}}, {"b": {"Name": "RV Atlantis"}}],
+        "h": {
+            "d": {"b": "8/3/2026", "k": {"FlexLocation": {"Name": "RV Rachel Carson"}}},
+            "e": {"c": "8/18/2026", "k": {"FlexLocation": {"Name": "RV Rachel Carson"}}},
+        },
+        "z": {"Name": "Endeavour EXTEND"},
+        "k": "William Wilcock",
+        "j": "UW",
+    }
+    assigned_entry, assigned_note = row_entry(
+        assigned_row, "unols", real, "2026-12-21T15:55:34Z", UNOLS_URL, locale="mdy", aliases=real_aliases
+    )
+    ok(
+        "assigned Rachel Carson wins over requested Taani",
+        assigned_entry
+        and assigned_entry["asset"]["id"] == "MV-0874"
+        and assigned_entry["asset"]["name_as_published"] == "RV Rachel Carson"
+        and assigned_entry["asset"]["id"] != "MV-1043"
+        and assigned_note is None,
+        assigned_entry,
+    )
+    untitled_in_port = {
+        "M": "In-port Science Day",
+        "N": None,
+        "C": [{"b": {"Name": "RV Savannah"}}],
+        "i": {
+            "d": {
+                "b": "11/13/2026",
+                "c": "11/13/2026",
+                "k": {"FlexLocation": {"Name": "RV Savannah"}},
+            }
+        },
+    }
+    skipped_entry, skipped_note = row_entry(
+        untitled_in_port, "unols", real, "2026-12-21T15:55:34Z", UNOLS_URL, locale="mdy", aliases=real_aliases
+    )
+    ok("untitled Savannah in-port science day is not imported", skipped_entry is None and skipped_note is None)
+    named_in_port = dict(untitled_in_port, N="In-port Science Day")
+    named_entry, _named_note = row_entry(
+        named_in_port, "unols", real, "2026-12-21T15:55:34Z", UNOLS_URL, locale="mdy", aliases=real_aliases
+    )
+    ok(
+        "named in-port science day stays a cruise",
+        named_entry
+        and named_entry["entry_kind"] == "cruise"
+        and named_entry["title"] == "In-port Science Day"
+        and named_entry["asset"]["id"] == "MV-0923",
+        named_entry,
+    )
+    named_leg = {
+        "c": 6083,
+        "M": "Science",
+        "N": "SEFIS",
+        "o": "2025-07-22T06:00:00Z",
+        "p": "2025-07-22T06:00:00Z",
+        "C": [{"b": {"Name": "RV Savannah"}}],
+        "h": {"d": {"k": {"FlexLocation": {"Name": "RV Savannah"}}}},
+    }
+    leg_entry, _leg_note = row_entry(
+        named_leg, "unols", real, "2026-12-21T15:55:34Z", UNOLS_URL, locale="mdy", aliases=real_aliases
+    )
+    ok(
+        "named science leg is still imported",
+        leg_entry and leg_entry["title"] == "SEFIS" and leg_entry["asset"]["id"] == "MV-0923",
+        leg_entry,
+    )
+    carson_row = {
+        "c": 5682,
+        "M": "At Sea for Science",
+        "N": "IRISS-USV",
+        "o": "2026-07-01T06:00:00Z",
+        "p": "2026-08-01T06:00:00Z",
+        "C": [{"b": {"Name": "RV Rachel Carson"}}],
+        "h": {"d": {"k": {"FlexLocation": {"Name": "RV Rachel Carson"}}}},
+    }
+    carson_entry, carson_note = row_entry(
+        carson_row, "unols", real, "2026-12-21T15:55:34Z", UNOLS_URL, locale="mdy", aliases=real_aliases
+    )
+    ok(
+        "MFP RV Rachel Carson row is MV-0874",
+        carson_entry
+        and carson_entry["asset"]["id"] == "MV-0874"
+        and carson_entry["asset"]["name_as_published"] == "RV Rachel Carson"
+        and carson_note is None,
+        carson_entry,
+    )
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))
