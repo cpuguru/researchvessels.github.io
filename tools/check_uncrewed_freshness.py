@@ -141,6 +141,7 @@ def check_snapshot(json_path, js_path=None, now=None, max_age_days=DEFAULT_MAX_A
     drifters = item_count(payload, "drifters")
     saildrones = item_count(payload, "saildrones")
     buoys = item_count(payload, "buoys")
+    voto_gliders = item_count(payload, "voto_gliders")
     js_file, js_required = resolve_js_path(json_path, js_path)
     if js_required and (js_file is None or not js_file.is_file()):
         raise CheckError("missing js twin: " + str(js_path))
@@ -156,22 +157,23 @@ def check_snapshot(json_path, js_path=None, now=None, max_age_days=DEFAULT_MAX_A
         twin_drifters = item_count(twin, "drifters")
         twin_saildrones = item_count(twin, "saildrones")
         twin_buoys = item_count(twin, "buoys")
-        if twin_gliders != gliders or twin_argo != argo or twin_drifters != drifters or twin_saildrones != saildrones or twin_buoys != buoys:
+        twin_voto = item_count(twin, "voto_gliders")
+        if twin_gliders != gliders or twin_argo != argo or twin_drifters != drifters or twin_saildrones != saildrones or twin_buoys != buoys or twin_voto != voto_gliders:
             raise CheckError(
-                "js/json count mismatch: json gliders {0} argo {1} drifters {2} saildrones {3} buoys {4}; js gliders {5} argo {6} drifters {7} saildrones {8} buoys {9}".format(
-                    gliders, argo, drifters, saildrones, buoys, twin_gliders, twin_argo, twin_drifters, twin_saildrones, twin_buoys
+                "js/json count mismatch: json gliders {0} argo {1} drifters {2} saildrones {3} buoys {4} voto_gliders {5}; js gliders {6} argo {7} drifters {8} saildrones {9} buoys {10} voto_gliders {11}".format(
+                    gliders, argo, drifters, saildrones, buoys, voto_gliders, twin_gliders, twin_argo, twin_drifters, twin_saildrones, twin_buoys, twin_voto
                 )
             )
     age = age_days(generated, now)
     stale = age > float(max_age_days)
     stamp = str(generated_raw)
     if stale:
-        line = "WARNING: uncrewed snapshot is {0:.1f} days old (max {1:g}); generated {2}; gliders {3}; argo {4}; drifters {5}; saildrones {6}; buoys {7}".format(
-            age, float(max_age_days), stamp, gliders, argo, drifters, saildrones, buoys
+        line = "WARNING: uncrewed snapshot is {0:.1f} days old (max {1:g}); generated {2}; gliders {3}; argo {4}; drifters {5}; saildrones {6}; buoys {7}; voto_gliders {8}".format(
+            age, float(max_age_days), stamp, gliders, argo, drifters, saildrones, buoys, voto_gliders
         )
         return (2 if strict else 0), line, True
-    line = "OK age_days={0:.3f} max_age_days={1:g} generated={2} gliders={3} argo={4} drifters={5} saildrones={6} buoys={7}".format(
-        age, float(max_age_days), stamp, gliders, argo, drifters, saildrones, buoys
+    line = "OK age_days={0:.3f} max_age_days={1:g} generated={2} gliders={3} argo={4} drifters={5} saildrones={6} buoys={7} voto_gliders={8}".format(
+        age, float(max_age_days), stamp, gliders, argo, drifters, saildrones, buoys, voto_gliders
     )
     return 0, line, False
 
@@ -190,6 +192,8 @@ def write_pair(
     js_saildrone_n=None,
     buoy_n=3,
     js_buoy_n=None,
+    voto_n=2,
+    js_voto_n=None,
 ):
     dest = Path(directory)
     dest.mkdir(parents=True, exist_ok=True)
@@ -210,7 +214,11 @@ def write_pair(
         "source": "test",
         "items": [{"id": "41{0:03d}".format(i), "type": "buoy"} for i in range(buoy_n)],
     }
-    payload = {"generated": generated, "gliders": gliders, "argo": argo, "drifters": drifters, "saildrones": saildrones, "buoys": buoys}
+    voto_gliders = {
+        "source": "test",
+        "items": [{"id": "SEA0{0:02d}_M1_R".format(i)} for i in range(voto_n)],
+    }
+    payload = {"generated": generated, "gliders": gliders, "argo": argo, "drifters": drifters, "saildrones": saildrones, "buoys": buoys, "voto_gliders": voto_gliders}
     json_path = dest / "uncrewed_deployments.json"
     js_path = dest / "uncrewed_deployments.js"
     json_path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
@@ -238,6 +246,10 @@ def write_pair(
         "buoys": {
             "source": "test",
             "items": [{"id": "41{0:03d}".format(i), "type": "buoy"} for i in range(buoy_n if js_buoy_n is None else js_buoy_n)],
+        },
+        "voto_gliders": {
+            "source": "test",
+            "items": [{"id": "SEA0{0:02d}_M1_R".format(i)} for i in range(voto_n if js_voto_n is None else js_voto_n)],
         },
     }
     js_path.write_text(
@@ -377,6 +389,29 @@ def self_test():
         check("fresh line includes drifters", code == 0 and "drifters=4" in out)
         check("fresh line includes saildrones", code == 0 and "saildrones=2" in out)
         check("fresh line includes buoys", code == 0 and "buoys=3" in out)
+        check("fresh line includes voto gliders", code == 0 and "voto_gliders=2" in out)
+
+        voto_count_dir = tmp_path / "voto-count-mismatch"
+        voto_count_json, _voto_count_js = write_pair(
+            voto_count_dir, "2026-12-20T12:00:00Z", 3, 5, js_voto_n=1
+        )
+        code, out, err = run_check(["--path", str(voto_count_json), "--now", now])
+        check("js json voto count mismatch", code == 1 and "mismatch" in (err + out) and "voto_gliders" in (err + out))
+
+        missing_voto_dir = tmp_path / "missing-voto"
+        missing_voto_json, _missing_voto_js = write_pair(missing_voto_dir, "2026-12-20T12:00:00Z", 3, 5)
+        payload = json.loads(missing_voto_json.read_text(encoding="utf-8"))
+        del payload["voto_gliders"]
+        missing_voto_json.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+        code, out, err = run_check(["--path", str(missing_voto_json), "--now", now])
+        check("missing voto gliders", code == 1 and "voto_gliders" in (err + out))
+
+        empty_voto_dir = tmp_path / "empty-voto"
+        empty_voto_json, _empty_voto_js = write_pair(
+            empty_voto_dir, "2026-12-20T12:00:00Z", 3, 5, voto_n=0
+        )
+        code, out, err = run_check(["--path", str(empty_voto_json), "--now", now])
+        check("empty voto gliders list is valid", code == 0 and "voto_gliders=0" in out)
 
         code, out, err = run_check(["--path", str(tmp_path / "no-such.json"), "--now", now])
         check("missing file", code == 1)

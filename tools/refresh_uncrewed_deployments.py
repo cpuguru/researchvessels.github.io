@@ -75,6 +75,18 @@ Sources (public, no keys):
    observation timestamp that is not later than the UTC generation time.
    Station IDs are matched without regard to letter case. Positions come
    from the latest observation and are rounded to 0.01 degrees.
+ - Voice of the Ocean Foundation (VOTO) gliders from the VOTO ERDDAP
+   (https://erddap.observations.voiceoftheocean.org/erddap/tabledap/allDatasets.json).
+   Only real-time trajectory datasets named like SEA055_M112_R or
+   SHW003_M16_R, with institution VOTO, are considered. A deployment is
+   kept when its catalog maxTime is within the last 3 days. The final rows
+   of a VOTO trajectory often have empty coordinates, so the position is
+   the latest row that has both latitude and longitude. A VOTO deployment
+   is dropped when the IOOS Glider DAC list already has the same glider
+   serial and deployment day. VOTO gliders are stored in their own
+   voto_gliders block, and the Ship map draws them with the Gliders
+   checkbox and icon. A count of 0 is valid between deployments. VOTO data
+   are CC BY 4.0 and need the Voice of the Ocean Foundation acknowledgement.
 
 Positions are rounded to 0.01 degrees (about 1 km), which is plenty for a
 world map and keeps the file small.
@@ -171,6 +183,36 @@ NDBC_NOTE = (
 )
 NDBC_KEEP_TYPES = frozenset({"buoy", "tao", "dart"})
 NDBC_STATION_ID = re.compile(r"^[A-Za-z0-9]{3,12}$")
+VOTO_DAYS = 3
+VOTO_TABLEDAP = "https://erddap.observations.voiceoftheocean.org/erddap/tabledap/"
+VOTO_CATALOG = (
+    VOTO_TABLEDAP
+    + "allDatasets.json?datasetID,title,institution,cdm_data_type,minTime,maxTime"
+)
+VOTO_CATALOG_PAGE = VOTO_TABLEDAP + "allDatasets.html"
+VOTO_PAGE = "https://erddap.observations.voiceoftheocean.org/erddap/index.html"
+VOTO_CATALOG_COLUMNS = ("datasetID", "title", "institution", "cdm_data_type", "minTime", "maxTime")
+VOTO_DATASET_ID = re.compile(r"^(?:SEA|SHW)\d+_M\d+_R$")
+VOTO_INSTITUTION = "Voice of the Ocean Foundation"
+VOTO_SOURCE = (
+    "Glider positions: Voice of the Ocean Foundation (VOTO) ERDDAP, "
+    "https://voiceoftheocean.org."
+)
+VOTO_LICENSE = "Creative Commons Attribution 4.0 (CC BY 4.0)"
+VOTO_ACKNOWLEDGEMENT = (
+    "This study used data collected and made freely available by Voice of the Ocean "
+    "Foundation (https://voiceoftheocean.org) accessed from "
+    "https://erddap.observations.voiceoftheocean.org/erddap/index.html"
+)
+VOTO_NOTE = (
+    "Only VOTO real-time trajectory datasets (dataset IDs such as SEA055_M112_R) are included. "
+    "A deployment is kept when its catalog maxTime is within the last 3 days. "
+    "The position is the latest row with valid coordinates, because the final rows of a "
+    "VOTO trajectory can have empty coordinates. A VOTO deployment is left out when the "
+    "IOOS Glider DAC list already has the same glider serial and deployment day. "
+    "The Ship map shows these gliders with the Gliders checkbox and icon. "
+    "A count of 0 is valid between deployments."
+)
 JS_MARKER = "window.RV_DEPLOYMENTS="
 JS_HEADER = (
     "/* Generated from data/uncrewed_deployments.json by tools/refresh_uncrewed_deployments.py. Do not edit. */\n"
@@ -532,6 +574,157 @@ def collect_saildrones(fetch, now):
     }
 
 
+def voto_catalog_rows(payload):
+    label = "VOTO allDatasets catalog"
+    rows = catalog_table_rows(payload, label)
+    names = payload.get("table", {}).get("columnNames") if isinstance(payload, dict) else None
+    if not isinstance(names, list) or [str(name) for name in names] != list(VOTO_CATALOG_COLUMNS):
+        raise RefreshError(label + " query returned invalid data")
+    if not rows:
+        raise RefreshError(label + " query returned invalid data")
+    return rows, [str(name) for name in names]
+
+
+def voto_row_fields(row, columns):
+    label = "VOTO allDatasets catalog"
+    if not isinstance(row, (list, tuple)) or len(row) < len(VOTO_CATALOG_COLUMNS):
+        raise RefreshError(label + " query returned invalid data")
+    rec = {}
+    for i, name in enumerate(columns):
+        if i < len(row):
+            rec[str(name)] = row[i]
+    missing = [name for name in VOTO_CATALOG_COLUMNS if name not in rec]
+    if missing:
+        raise RefreshError(label + " query returned invalid data")
+    return tuple(rec[name] for name in VOTO_CATALOG_COLUMNS)
+
+
+def is_voto_realtime_trajectory(dataset_id, institution, cdm_data_type):
+    did = str(dataset_id or "").strip()
+    if not VOTO_DATASET_ID.match(did):
+        return False
+    if str(institution or "").strip().upper() != "VOTO":
+        return False
+    return str(cdm_data_type or "").strip().lower() == "trajectory"
+
+
+def voto_position_query(dataset_id):
+    """Latest row of a VOTO deployment that has both coordinates.
+
+    The final rows of a VOTO real-time trajectory often have empty latitude
+    and longitude (QC flag 4), so the query skips rows with missing
+    coordinates and keeps the last valid position.
+    """
+    return (
+        VOTO_TABLEDAP
+        + urllib.parse.quote(str(dataset_id))
+        + ".json?time,latitude,longitude&latitude!=NaN&longitude!=NaN&orderByMax(%22time%22)"
+    )
+
+
+def voto_deployment_key(dataset_id, title, start):
+    """Return (serial, YYYYMMDD) for a VOTO deployment, for IOOS duplicate checks."""
+    did = str(dataset_id or "").strip().upper()
+    serial = did.split("_", 1)[0] if "_" in did else ""
+    day = ""
+    m = re.search(r"(\d{8})T\d{4}", str(title or ""))
+    if m:
+        day = m.group(1)
+    else:
+        stamp = parse_utc(start)
+        if stamp is not None:
+            day = stamp.strftime("%Y%m%d")
+    if not serial or not day:
+        return None
+    return serial, day
+
+
+def ioos_deployment_keys(gliders):
+    keys = set()
+    for item in gliders or []:
+        if not isinstance(item, dict):
+            continue
+        text = (str(item.get("id") or "") + " " + str(item.get("title") or "")).upper()
+        for serial, day in re.findall(r"(S[EH][AW]\d{3})[-_](\d{8})T\d{4}", text):
+            keys.add((serial, day))
+    return keys
+
+
+def dedupe_voto_against_ioos(items, gliders):
+    """Drop a VOTO deployment when the IOOS Glider DAC already lists the same serial and deployment day."""
+    keys = ioos_deployment_keys(gliders)
+    kept = []
+    dropped = []
+    for item in items:
+        key = voto_deployment_key(item.get("id"), item.get("title"), item.get("start"))
+        if key is not None and key in keys:
+            dropped.append(str(item.get("id") or ""))
+            continue
+        kept.append(item)
+    return kept, dropped
+
+
+def collect_voto_gliders(fetch, now):
+    payload = fetch_required(fetch, VOTO_CATALOG, "VOTO allDatasets catalog query failed")
+    catalog_rows, catalog_columns = voto_catalog_rows(payload)
+    items = []
+    dropped_coords = []
+    dropped_future = []
+    dropped_time = []
+    dropped_stale = []
+    for row in catalog_rows:
+        did, title, inst, cdm, t0, t1 = voto_row_fields(row, catalog_columns)
+        if not is_voto_realtime_trajectory(did, inst, cdm):
+            continue
+        if parse_utc(t1) is None:
+            raise RefreshError("VOTO catalog maxTime is missing or invalid for " + str(did))
+        if not recent_max_time(t1, now, VOTO_DAYS):
+            dropped_stale.append(str(did))
+            continue
+        pos = fetch_required(
+            fetch,
+            voto_position_query(did),
+            "VOTO dataset query failed for " + str(did),
+        )
+        data_rows = catalog_table_rows(pos, "VOTO dataset " + str(did))
+        if not data_rows:
+            dropped_coords.append(str(did))
+            continue
+        last = data_rows[0]
+        if not isinstance(last, (list, tuple)) or len(last) < 3:
+            raise RefreshError("VOTO dataset " + str(did) + " query returned invalid data")
+        t, lat, lon = last[0], last[1], last[2]
+        if not valid_coords(lat, lon):
+            dropped_coords.append(str(did))
+            continue
+        stamp = parse_utc(t)
+        if stamp is None:
+            dropped_time.append(str(did))
+            continue
+        if stamp > now:
+            dropped_future.append(str(did))
+            continue
+        items.append(
+            {
+                "id": str(did),
+                "title": title,
+                "institution": VOTO_INSTITUTION,
+                "start": t0,
+                "time": t,
+                "lat": round(float(lat), 2),
+                "lon": round(float(lon), 2),
+            }
+        )
+    items.sort(key=lambda x: x["id"])
+    return items, {
+        "coords": dropped_coords,
+        "future": dropped_future,
+        "time": dropped_time,
+        "stale": dropped_stale,
+        "ioos_duplicate": [],
+    }
+
+
 def ndbc_text(payload, label):
     if payload is None:
         raise RefreshError(label + " is empty")
@@ -778,10 +971,11 @@ def collect_argo(fetch, now):
     return ar, {"future": dropped_future, "coords": dropped_coords, "time": dropped_time}
 
 
-def snapshot_payload(gl, ar, stamp, dr=None, sd=None, bu=None):
+def snapshot_payload(gl, ar, stamp, dr=None, sd=None, bu=None, vo=None):
     drifters = [] if dr is None else dr
     saildrones = [] if sd is None else sd
     buoys = [] if bu is None else bu
+    voto_gliders = [] if vo is None else vo
     return {
         "about": "Snapshot of active uncrewed deployments for the map layer on map.html. Generated by tools/refresh_uncrewed_deployments.py. Positions are the latest reported, rounded to 0.01 degrees. Not a navigation aid.",
         "generated": stamp,
@@ -828,6 +1022,16 @@ def snapshot_payload(gl, ar, stamp, dr=None, sd=None, bu=None):
             "fields": ["id", "type", "lat", "lon", "time", "name", "owner"],
             "items": buoys,
         },
+        "voto_gliders": {
+            "source": VOTO_SOURCE,
+            "url": VOTO_PAGE,
+            "license": VOTO_LICENSE,
+            "acknowledgement": VOTO_ACKNOWLEDGEMENT,
+            "note": VOTO_NOTE,
+            "as_of": stamp,
+            "window_days": VOTO_DAYS,
+            "items": voto_gliders,
+        },
         "sources": {
             "drifters": {
                 "attribution": DRIFTER_SOURCE,
@@ -849,6 +1053,14 @@ def snapshot_payload(gl, ar, stamp, dr=None, sd=None, bu=None):
                 "observations": NDBC_OBS,
                 "license": NDBC_LICENSE,
                 "note": NDBC_NOTE,
+            },
+            "voto_gliders": {
+                "attribution": VOTO_SOURCE,
+                "url": VOTO_PAGE,
+                "dataset": VOTO_CATALOG,
+                "license": VOTO_LICENSE,
+                "acknowledgement": VOTO_ACKNOWLEDGEMENT,
+                "note": VOTO_NOTE,
             },
         },
     }
@@ -943,6 +1155,7 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
     drifters = item_count(out, "drifters")
     saildrones = item_count(out, "saildrones")
     buoys = item_count(out, "buoys")
+    voto_gliders = item_count(out, "voto_gliders")
     zero_rows = gliders == 0 or argo == 0 or drifters == 0 or buoys == 0
     if gliders == 0:
         errors.append("gliders count is 0; refusing to write snapshot")
@@ -956,6 +1169,8 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
         errors.append("saildrones block is missing; refusing to write snapshot")
     if not isinstance(out.get("buoys"), dict) or not isinstance((out.get("buoys") or {}).get("items"), list):
         errors.append("buoys block is missing; refusing to write snapshot")
+    if not isinstance(out.get("voto_gliders"), dict) or not isinstance((out.get("voto_gliders") or {}).get("items"), list):
+        errors.append("voto_gliders block is missing; refusing to write snapshot")
     large_drop = False
     if baseline is not None:
         old_gliders = item_count(baseline, "gliders")
@@ -1005,23 +1220,28 @@ def sanity_check(out, baseline, allow_large_drop, json_text, js_text):
         "js_json_parity": parity,
         "saildrones": saildrones,
         "buoys": buoys,
+        "voto_gliders": voto_gliders,
         "errors": errors,
     }
     return status
 
 
-def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity):
+def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity, vo_drop=None):
     new_gliders = item_count(out, "gliders")
     new_argo = item_count(out, "argo")
     new_drifters = item_count(out, "drifters")
     new_saildrones = item_count(out, "saildrones")
     new_buoys = item_count(out, "buoys")
+    new_voto = item_count(out, "voto_gliders")
+    if vo_drop is None:
+        vo_drop = {"coords": [], "future": [], "time": [], "stale": [], "ioos_duplicate": []}
     old_generated = None
     old_gliders = None
     old_argo = None
     old_drifters = None
     old_saildrones = None
     old_buoys = None
+    old_voto = None
     added = []
     removed = []
     if baseline is not None:
@@ -1031,6 +1251,7 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sa
         old_drifters = item_count(baseline, "drifters")
         old_saildrones = item_count(baseline, "saildrones")
         old_buoys = item_count(baseline, "buoys")
+        old_voto = item_count(baseline, "voto_gliders") if isinstance(baseline.get("voto_gliders"), dict) else None
         old_ids = set(glider_ids(baseline))
         new_ids = set(glider_ids(out))
         added = sorted(new_ids - old_ids)
@@ -1053,6 +1274,9 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sa
         "old_buoys": old_buoys,
         "new_buoys": new_buoys,
         "buoy_delta": None if old_buoys is None else new_buoys - old_buoys,
+        "old_voto_gliders": old_voto,
+        "new_voto_gliders": new_voto,
+        "voto_glider_delta": None if old_voto is None else new_voto - old_voto,
         "added_glider_ids": added,
         "removed_glider_ids": removed,
         "dropped": {
@@ -1074,12 +1298,17 @@ def build_summary(out, baseline, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sa
             "buoy_coords": len(bu_drop["coords"]),
             "buoy_future": len(bu_drop["future"]),
             "buoy_time": len(bu_drop["time"]),
+            "voto_coords": len(vo_drop["coords"]),
+            "voto_future": len(vo_drop["future"]),
+            "voto_time": len(vo_drop["time"]),
+            "voto_stale": len(vo_drop["stale"]),
+            "voto_ioos_duplicate": len(vo_drop["ioos_duplicate"]),
         },
         "sanity": sanity,
     }
 
 
-def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, out_dir):
+def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, out_dir, vo_drop=None):
     stamp = summary["new_generated"]
     if summary["old_gliders"] is None:
         print(
@@ -1136,6 +1365,27 @@ def print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry
             len(bu_drop["time"]),
         )
     )
+    if vo_drop is None:
+        vo_drop = {"coords": [], "future": [], "time": [], "stale": [], "ioos_duplicate": []}
+    if summary["old_voto_gliders"] is None:
+        print("voto gliders {0}".format(summary["new_voto_gliders"]))
+    else:
+        print(
+            "voto gliders {0} -> {1} ({2:+d})".format(
+                summary["old_voto_gliders"], summary["new_voto_gliders"], summary["voto_glider_delta"]
+            )
+        )
+    print(
+        "dropped voto coords {0}  dropped voto future {1}  dropped voto time {2}  dropped voto stale {3}  dropped voto ioos duplicate {4}".format(
+            len(vo_drop["coords"]),
+            len(vo_drop["future"]),
+            len(vo_drop["time"]),
+            len(vo_drop["stale"]),
+            len(vo_drop["ioos_duplicate"]),
+        )
+    )
+    if vo_drop["ioos_duplicate"]:
+        print("voto ids dropped as IOOS duplicates: " + ", ".join(vo_drop["ioos_duplicate"]))
     if gl_drop["delayed"]:
         print("delayed glider ids dropped: " + ", ".join(gl_drop["delayed"]))
     if ar_drop["future"]:
@@ -1180,16 +1430,19 @@ def refresh(
     dr, dr_drop = collect_drifters(fetch, now)
     sd, sd_drop = collect_saildrones(fetch, now)
     bu, bu_drop = collect_buoys(fetch, now)
+    vo, vo_drop = collect_voto_gliders(fetch, now)
+    vo, vo_dupes = dedupe_voto_against_ioos(vo, gl)
+    vo_drop["ioos_duplicate"] = vo_dupes
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
-    out = snapshot_payload(gl, ar, stamp, dr, sd, bu)
+    out = snapshot_payload(gl, ar, stamp, dr, sd, bu, vo)
     json_text = snapshot_json_text(out)
     js_text = snapshot_js_text(out)
     baseline_path = resolve_baseline_path(baseline)
     baseline_payload = load_baseline(baseline_path) if baseline_path is not None else None
     sanity = sanity_check(out, baseline_payload, allow_large_drop, json_text, js_text)
-    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity)
+    summary = build_summary(out, baseline_payload, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, sanity, vo_drop)
     dest = Path(out_dir) if out_dir else (ROOT / "data")
-    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, dest if out_dir else None)
+    print_diff_summary(summary, gl_drop, ar_drop, dr_drop, sd_drop, bu_drop, dry_run, dest if out_dir else None, vo_drop)
     if summary_json:
         write_summary_json(summary_json, summary)
     if not sanity["ok"]:
@@ -1452,6 +1705,10 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
     check("snapshot stores saildrone license summary", sample["saildrones"]["license"] == SAILDRONE_LICENSE)
     check("snapshot saildrone note names NOAA-funded PMEL missions", "NOAA-funded" in sample["saildrones"]["note"] and "PMEL ERDDAP" in sample["saildrones"]["note"])
     check("snapshot saildrone window is 3 days", sample["saildrones"]["window_days"] == 3)
+    check("snapshot stores VOTO attribution", sample["sources"]["voto_gliders"]["attribution"] == VOTO_SOURCE)
+    check("snapshot stores VOTO CC BY 4.0 license", sample["voto_gliders"]["license"] == VOTO_LICENSE and "CC BY 4.0" in sample["voto_gliders"]["license"])
+    check("snapshot stores VOTO acknowledgement", "made freely available by Voice of the Ocean" in sample["voto_gliders"]["acknowledgement"])
+    check("snapshot voto window is 3 days", sample["voto_gliders"]["window_days"] == 3)
     check("snapshot stores NDBC attribution", sample["sources"]["buoys"]["attribution"] == NDBC_SOURCE)
     check("snapshot stores NDBC license summary", sample["buoys"]["license"] == NDBC_LICENSE)
     check("snapshot buoy note names offshore types", "buoy, tao, and dart" in sample["buoys"]["note"] and "Coastal fixed" in sample["buoys"]["note"])
@@ -1476,7 +1733,20 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
 44009    38.461  -74.703 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     MM    MM    MM    MM    MM   MM     MM
 """
 
-    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None, saildrone_rows=None, saildrone_extra=None, ndbc_xml=None, ndbc_obs=None):
+    healthy_voto_rows = [
+        ["SEA055_M112_R", "sea055_20261207T1034_R M112 Kaprifol", "VOTO", "Trajectory", "2026-12-07T10:35:09Z", "2026-12-19T08:28:52Z"],
+        ["SHW003_M16_R", "shw003_20261206T1334_R M16 Carson", "VOTO", "Trajectory", "2026-12-06T13:38:11Z", "2026-12-19T05:35:19Z"],
+    ]
+    healthy_voto_extra = {
+        voto_position_query("SEA055_M112_R"): {
+            "table": {"rows": [["2026-12-19T08:28:52Z", 60.0469, 19.5597]]}
+        },
+        voto_position_query("SHW003_M16_R"): {
+            "table": {"rows": [["2026-12-19T05:33:23Z", 55.4016, 16.1583]]}
+        },
+    }
+
+    def catalog_with(glider_rows, argo_rows, extra=None, drifter_rows=None, saildrone_rows=None, saildrone_extra=None, ndbc_xml=None, ndbc_obs=None, voto_rows=None, voto_extra=None):
         cat = {
             "https://gliders.ioos.us/erddap/tabledap/allDatasets.json?datasetID,title,institution,minTime,maxTime&maxTime%3E=now-3days": {
                 "table": {"rows": glider_rows}
@@ -1498,7 +1768,14 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
             },
             NDBC_XML: healthy_ndbc_xml if ndbc_xml is None else ndbc_xml,
             NDBC_OBS: healthy_ndbc_obs if ndbc_obs is None else ndbc_obs,
+            VOTO_CATALOG: {
+                "table": {
+                    "columnNames": list(VOTO_CATALOG_COLUMNS),
+                    "rows": healthy_voto_rows if voto_rows is None else voto_rows,
+                }
+            },
         }
+        cat.update(healthy_voto_extra if voto_extra is None else voto_extra)
         if extra:
             cat.update(extra)
         if saildrone_extra:
@@ -1537,6 +1814,57 @@ OIL1     28.000  -90.000 2026 12 19 11 00  MM    MM    MM   MM  MM   MM  MM     
             "table": {"columnNames": ["time", "latitude", "longitude"], "rows": [["2026-12-19T11:00:00Z", -45.72, -30.88]]}
         },
     }
+    voto_rows = [
+        ["SEA055_M112_R", "sea055_20261207T1034_R M112 Kaprifol", "VOTO", "Trajectory", "2026-12-07T10:35:09Z", "2026-12-19T08:28:52Z"],
+        ["SHW003_M16_R", "shw003_20261206T1334_R M16 Carson", "VOTO", "Trajectory", "2026-12-06T13:38:11Z", "2026-12-19T05:35:19Z"],
+        ["SEA069_M73_R", "sea069_20261222T0943_R M73 Kalmus", "VOTO", "Trajectory", "2026-12-17T09:44:27Z", "2026-12-19T11:42:44Z"],
+        ["SEA068_M57_R", "sea068_20261118T1219_R M57 Aster", "VOTO", "Trajectory", "2026-11-18T12:17:49Z", "2026-12-15T04:32:03Z"],
+        ["SEA055_M112_D", "sea055_20261207T1034_D M112 Kaprifol", "VOTO", "Trajectory", "2026-12-07T10:35:09Z", "2026-12-19T08:28:52Z"],
+        ["nrt_SEA055_M112", "KaprifolSEA055-20261207T1037", "Voice of the Ocean Foundation", "TimeSeries", "2026-12-07T10:35:09Z", "2026-12-19T08:28:52Z"],
+        ["SEA079_M52_R", "sea079_20261215T0827_R M52 Minna", "VOTO", "Trajectory", "2026-12-15T08:27:38Z", "2026-12-19T05:50:11Z"],
+        ["SEA077_M55_R", "sea077_20261019T1817_R M55 Smilla", "VOTO", "Trajectory", "2026-12-16T19:15:36Z", "2026-12-19T07:48:14Z"],
+        ["SEA067_M96_R", "sea067_20261029T1307_R M96 Marviol", "VOTO", "Trajectory", "2026-12-16T14:19:34Z", "2026-12-19T09:44:43Z"],
+        ["SEA044_M20_R", "sea044_20260812T1310_R M20 Selma", "VOTO", "Trajectory", "2026-12-16T13:21:43Z", "2026-12-19T16:39:09Z"],
+    ]
+    voto_catalog = {
+        VOTO_CATALOG: {"table": {"columnNames": list(VOTO_CATALOG_COLUMNS), "rows": voto_rows}},
+        voto_position_query("SEA055_M112_R"): {"table": {"rows": [["2026-12-19T08:28:52Z", 60.0469, 19.5597]]}},
+        voto_position_query("SHW003_M16_R"): {"table": {"rows": [["2026-12-19T05:33:23Z", 55.4016, 16.1583]]}},
+        voto_position_query("SEA069_M73_R"): {"table": {"rows": []}},
+        voto_position_query("SEA079_M52_R"): {"table": {"rows": [["2026-12-20T05:48:38Z", 58.357, 19.8927]]}},
+        voto_position_query("SEA077_M55_R"): {"table": {"rows": [["2026-12-19T07:48:14Z", None, 19.1]]}},
+        voto_position_query("SEA067_M96_R"): {"table": {"rows": [["not-a-time", 57.1, 19.1]]}},
+        voto_position_query("SEA044_M20_R"): {"table": {"rows": [["2026-12-19T06:00:00Z", 58.5, 18.5]]}},
+    }
+
+    def voto_fetch(url):
+        if url not in voto_catalog:
+            raise AssertionError("unexpected url " + url)
+        return voto_catalog[url]
+
+    vo, vo_drop = collect_voto_gliders(voto_fetch, now)
+    vo_ids = [x["id"] for x in vo]
+    check("collect keeps recent VOTO real-time trajectories", vo_ids == ["SEA044_M20_R", "SEA055_M112_R", "SHW003_M16_R"])
+    check("voto coords rounded", vo[1]["lat"] == 60.05 and vo[1]["lon"] == 19.56)
+    check("voto institution is Voice of the Ocean Foundation", all(x["institution"] == VOTO_INSTITUTION for x in vo))
+    check("collect drops stale voto", vo_drop["stale"] == ["SEA068_M57_R"])
+    check("collect drops voto with no valid coordinates", vo_drop["coords"] == ["SEA069_M73_R", "SEA077_M55_R"])
+    check("collect drops future voto", vo_drop["future"] == ["SEA079_M52_R"])
+    check("collect drops bad voto time", vo_drop["time"] == ["SEA067_M96_R"])
+    check("voto delayed and nrt copies are not queried", "SEA055_M112_D" not in vo_ids and "nrt_SEA055_M112" not in vo_ids)
+    check("voto position query skips rows without coordinates", "latitude!=NaN&longitude!=NaN" in voto_position_query("SEA055_M112_R"))
+    check("voto id helper keeps real-time trajectory", is_voto_realtime_trajectory("SEA055_M112_R", "VOTO", "Trajectory"))
+    check("voto id helper rejects delayed trajectory", not is_voto_realtime_trajectory("SEA055_M112_D", "VOTO", "Trajectory"))
+    check("voto id helper rejects other institution", not is_voto_realtime_trajectory("SEA055_M112_R", "Other", "Trajectory"))
+    check("voto deployment key from title", voto_deployment_key("SEA044_M20_R", "sea044_20260812T1310_R M20 Selma", "2026-08-12T13:21:43Z") == ("SEA044", "20260812"))
+    vo_kept, vo_dupes = dedupe_voto_against_ioos(
+        vo,
+        [{"id": "SEA044-20260812T1310", "title": "SEA044-20260812T1310"}, {"id": "sp013-20261012T1606", "title": "sp013-20261012T1606"}],
+    )
+    check("voto duplicate of IOOS deployment dropped", vo_dupes == ["SEA044_M20_R"] and [x["id"] for x in vo_kept] == ["SEA055_M112_R", "SHW003_M16_R"])
+    vo_kept2, vo_dupes2 = dedupe_voto_against_ioos(vo, [{"id": "SEA044-20260901T1310", "title": "SEA044-20260901T1310"}])
+    check("voto kept when IOOS has the same serial on another day", vo_dupes2 == [] and len(vo_kept2) == 3)
+
     healthy = catalog_with(healthy_gliders, healthy_argo, healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     empty_gliders = catalog_with([], healthy_argo, None, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
     empty_argo = catalog_with(healthy_gliders, [], healthy_extra, healthy_drifters, healthy_saildrones, healthy_saildrone_extra)
