@@ -41,12 +41,33 @@ static.cloudflareinsights.com https://static.cloudflareinsights.com/beacon.min.j
 gliders.ioos.us https://gliders.ioos.us/erddap/index.html
 HOSTS
   html=$(mktemp /tmp/rv_preflight_XXXXXX.html)
-  ud=$(mktemp -d /tmp/rv_preflight_ud_XXXXXX)
+  ud=$(mktemp -d /tmp/cdp-preflight-XXXXXX)
   dump="$OUT/${TAG}_preflight_file.html"
   err="$OUT/${TAG}_preflight_file.err"
   printf '%s\n' '<!DOCTYPE html><html><body id="rv-preflight">ok</body></html>' > "$html"
-  timeout 15 google-chrome --headless=new --no-sandbox --allow-file-access-from-files --user-data-dir="$ud" --dump-dom "file://$html" >"$dump" 2>"$err"
-  st=$?
+  chrome_pgid=""
+  stop_preflight_chrome(){
+    if [ -n "$chrome_pgid" ]; then
+      kill -TERM -"$chrome_pgid" 2>/dev/null || true
+      sleep 0.3
+      kill -KILL -"$chrome_pgid" 2>/dev/null || true
+    fi
+    if [ -n "$ud" ]; then
+      pkill -TERM -f -- "--user-data-dir=$ud" 2>/dev/null || true
+      sleep 0.2
+      pkill -KILL -f -- "--user-data-dir=$ud" 2>/dev/null || true
+    fi
+  }
+  if command -v setsid >/dev/null 2>&1; then
+    setsid timeout 15 google-chrome --headless=new --no-sandbox --allow-file-access-from-files --user-data-dir="$ud" --dump-dom "file://$html" >"$dump" 2>"$err" &
+    chrome_pgid=$!
+    wait "$chrome_pgid"
+    st=$?
+  else
+    timeout 15 google-chrome --headless=new --no-sandbox --allow-file-access-from-files --user-data-dir="$ud" --dump-dom "file://$html" >"$dump" 2>"$err"
+    st=$?
+  fi
+  stop_preflight_chrome
   if grep -q 'id="rv-preflight"' "$dump" 2>/dev/null; then
     note "preflight file:// navigation ok (chrome exit $st)"
   elif grep -Eqi 'ERR_BLOCKED_BY_ADMINISTRATOR|ERR_ACCESS_DENIED|Not allowed to load local resource' "$dump" "$err" 2>/dev/null; then
@@ -208,6 +229,7 @@ run codex_region timeout 180 node tests/codex_region/check.mjs
 run codex_region_edges timeout 180 node --test tests/codex_region/edges.test.mjs
 run codex_region_matched timeout 180 node tests/codex_region/check-matched.mjs data/cruise_lines.json
 run codex_region_page timeout 180 node tests/codex_region/check.mjs tests/codex_region/page-search.mjs --known=tests/codex_region/known-gaps.json
+run chrome_cleanup_test timeout 60 node tests/chrome_cleanup_test.mjs
 run map_geometry_test timeout 60 node --test tests/map_geometry_test.mjs
 run map_prototype_test BASE=$B RV_RELAY_BASEMAP=${RV_RELAY_BASEMAP:-0} timeout 600 node tests/map_prototype_test.mjs
 run fleet_dataset_filters_test BASE=$B timeout 600 node tests/fleet_dataset_filters_test.mjs

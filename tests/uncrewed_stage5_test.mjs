@@ -50,6 +50,7 @@ ok('changed copy has no em or en dash',!/[\u2013\u2014]/.test(readme.split('## U
 
 if(process.env.BASE){
   const t=await start({base:process.env.BASE,shots:process.env.SHOTS||path.join(HERE,'out','shots','uncrewed_stage5')+'/'});
+  try{
   const {ev,nav,viewport,send}=t;
   const P='window.RV_MAP_PROTOTYPE';
   const waitFor=async(expr,ms=25000)=>{const t0=Date.now();while(Date.now()-t0<ms){const v=await ev(expr);if(v&&!v.__err)return v;await sleep(250)}return null};
@@ -162,7 +163,9 @@ if(process.env.BASE){
   await nav('map_classic.html',2500);
   const classic=await waitFor(`document.getElementById('map')&&document.getElementById('dep-on')`);
   ok('map_classic.html still loads cleanly',!!classic&&await ev(`!!document.getElementById('dep-gl')&&!!document.getElementById('dep-ar')&&!document.querySelector('script[src*="map_prototype"]')&&!document.getElementById('ly-bu')`));
-  t.close();
+  }finally{
+    t.close();
+  }
 }
 
 if(fails.length){

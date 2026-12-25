@@ -8,6 +8,8 @@ import path from 'node:path';import {fileURLToPath} from 'node:url';
 const HERE=path.dirname(fileURLToPath(import.meta.url));
 const SHOTS=process.env.SHOTS||path.join(HERE,'out','shots','map_prototype')+'/';
 const t=await start({base:process.env.BASE||'http://127.0.0.1:8000/',shots:SHOTS});
+let fails=1;
+try{
 const {ev,nav,shot,viewport,ok,T,send}=t;
 const P='window.RV_MAP_PROTOTYPE';
 const CSV_HEADER='cruise_id,vessel_id,source,dates,vessel_name,metadata_url,doi_url,vessel_page_url,also_in_url,chief_scientist,route,type,license,note,cchdo_url';
@@ -3108,7 +3110,10 @@ await sleep(180);
 ok('200% text: Escape closes Layers and keeps details aria-expanded',!!(await panelBodyShut('layers')&&await panelMinState()===keyBefore&&await ev(`document.activeElement.id==='mp-layers-toggle'`)));
 await setRootFont(100);
 
-const fails=t.done('map_prototype');
+fails=t.done('map_prototype');
 console.log('relay',JSON.stringify(relayStats));console.log(JSON.stringify(t.R.checks.map(c=>(c.pass?'PASS ':'FAIL ')+c.name+(c.info&&!c.pass?' '+JSON.stringify(c.info):''))
 ,null,0));
-t.close();process.exit(fails?1:0);
+}finally{
+t.close();
+}
+process.exit(fails?1:0);

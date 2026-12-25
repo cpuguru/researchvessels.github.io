@@ -1,6 +1,6 @@
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import net from 'node:net';
+import {spawnChrome, stopChrome, makeUserDataDir} from './chrome.mjs';
 /* Directory size follows data/vessels.json. platform_aliases are merged platform records
    that RV.vessels() leaves out of the ship list, so the list is shorter than the file. */
 export function vesselRecords(root){
@@ -39,10 +39,14 @@ export async function waitEv(ctx,expr,opts={}){
 }
 export async function start({port,base,shots,ud}={}){
  if(port==null||port==='')port=await free_port();
- const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-p2-'+port+'-'+Date.now(),'about:blank'],{stdio:'ignore'});
+ const userDataDir=ud||makeUserDataDir('cdp-p2-'+port);
+ const chrome=spawnChrome(['--headless=new','--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--enable-webgl','--remote-debugging-port='+port,'--user-data-dir='+userDataDir,'about:blank'],{stdio:'ignore',userDataDir});
+ let ws=null;
+ try{
  for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
  const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
- const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+ if(!page||!page.webSocketDebuggerUrl)throw new Error('headless Chrome did not publish a page target');
+ ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
  let id=0;const pend=new Map();const T={errors:[],net:[],dialogs:[],handlers:[],reqUrls:new Map()};
  /* Cloudflare Web Analytics sends a page view to cloudflareinsights.com. From 127.0.0.1:<port> that call is rejected by CORS (the beacon allows http://127.0.0.1 without a port). Ignore that transport noise so page tests still see real failures.
     MapLibre also console.errors AbortError when navigation cancels in-flight tiles; that is the previous page, not the page under test. */
@@ -78,8 +82,13 @@ export async function start({port,base,shots,ud}={}){
  const viewport=async(w,h,mobile)=>send('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:!!mobile});
  const R={checks:[]};const ok=(name,pass,info)=>{R.checks.push({name,pass:!!pass,info:info??null})};
  const done=(label)=>{const fails=R.checks.filter(c=>!c.pass);console.log(JSON.stringify(R.checks.filter(c=>!c.pass),null,1));console.log(label+' SUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));return fails.length};
- const close=()=>{try{ws.close()}catch{}chrome.kill()};
- return {send,ev,nav,shot,viewport,ok,R,T,done,close,sleep,waitEv:(e,o)=>waitEv({ev},e,o),port};
+ const close=()=>{try{if(ws)ws.close()}catch{}stopChrome(chrome)};
+ return {send,ev,nav,shot,viewport,ok,R,T,done,close,sleep,waitEv:(e,o)=>waitEv({ev},e,o),port,chromePid:chrome.pid,userDataDir};
+ }catch(err){
+  try{if(ws)ws.close()}catch{}
+  stopChrome(chrome);
+  throw err;
+ }
 }
 export const AUDIT=`(()=>{const DOM=['researchvessels.org','oceandata.org','macrofirm.org','oceanbytes.org'];const isInt=h=>h===location.hostname||DOM.some(d=>h===d||h.endsWith('.'+d));const o={ext:0,extOk:0,int:0,intBad:0,bad:[]};
 for(const a of document.querySelectorAll('a[href]')){let u;try{u=new URL(a.getAttribute('href'),location.href)}catch{continue}if(u.protocol!=='http:'&&u.protocol!=='https:')continue;const rel=(a.getAttribute('rel')||'').split(/\\s+/);

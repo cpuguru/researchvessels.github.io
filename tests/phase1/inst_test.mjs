@@ -1,18 +1,22 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('../out/',import.meta.url));
-import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import { free_port } from '../lib.mjs';
+import {spawnChrome, stopChrome, makeUserDataDir} from '../chrome.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8805/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/phase1/';
 const data=JSON.parse(fs.readFileSync(process.env.DATA||__ROOT+'data/platforms.json','utf8'));
 const IDS=data.platforms.map(p=>p.platform_id);
 const IDATA=JSON.parse(fs.readFileSync(__ROOT+'data/institutions.json','utf8'));const INST=IDATA.institutions;
 const port=await free_port();
-const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-phase1-'+Date.now(),'about:blank'],{stdio:'ignore'});
+const userDataDir=makeUserDataDir('cdp-phase1');
+const chrome=spawnChrome(['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir='+userDataDir,'about:blank'],{stdio:'ignore',userDataDir});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws=null;
+let fails=[];
+try{
 for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
 const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
-const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let id=0;const pend=new Map();let errors=[],net=[];const reqUrls=new Map();
 /* Same localhost Cloudflare Web Analytics and navigation-abort noise filter as tests/lib.mjs. The beacon allows http://127.0.0.1 without a port. */
 const analyticsNoise=text=>/cloudflareinsights\.com/.test(text)&&/CORS policy|ERR_FAILED|Failed to load resource/.test(text);
@@ -430,5 +434,10 @@ for(const pg of ['vessels.html','vessels.html?autonomy=uncrewed','platforms.html
 await send('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
 
 console.log(JSON.stringify(R,null,1));
-const fails=R.checks.filter(c=>!c.pass);console.log('\nSUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
-ws.close();chrome.kill();process.exit(fails.length?1:0);
+fails=R.checks.filter(c=>!c.pass);console.log('\nSUMMARY: '+(R.checks.length-fails.length)+'/'+R.checks.length+' passed'+(fails.length?'; FAILED: '+fails.map(f=>f.name).join(' | '):''));
+ws.close();
+}finally{
+ try{if(ws)ws.close()}catch{}
+ stopChrome(chrome);
+}
+process.exit(fails.length?1:0);
