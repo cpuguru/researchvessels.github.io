@@ -7,6 +7,7 @@ import { start, sleep, AUDIT, waitEv } from './lib.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8851/',XBASE=process.env.XBASE||'';
 const SHOTS=process.env.SHOTS||__OUT+'shots/moorings/';
 const t=await start({base:BASE,shots:SHOTS});
+try{
 const {ev,nav,shot,ok,T,viewport}=t;
 const clean=()=>T.errors.filter(e=>!/Failed to load resource|net::|ERR_|tile|maplibre/i.test(e));
 const J=f=>JSON.parse(fs.readFileSync(__ROOT+f,'utf8'));
@@ -157,6 +158,7 @@ ok('no script errors on the last pages visited',clean().length===0,clean());
 /* ---- XSS clone ---- */
 if(XBASE){
  t.close();const x=await start({base:XBASE});
+ try{
  const pages=[...IDS.map(i=>'platform.html?id='+i),'platforms.html?class=mooring&autonomy=all','platforms.html?autonomy=all&q=SOFS','platforms.html?autonomy=all&inst=bom','vessels.html?class=mooring&autonomy=all',
    'institution.html?id=bom','institution.html?id=csiro','institution.html?id=imos','institutions.html?q=Bureau','vessel.html?id=MV-0437','uncrewed.html','vehicle_condition_form.html?platform=imos-sots-sofs','index.html'];
  for(const p of pages){
@@ -177,6 +179,11 @@ if(XBASE){
  r=await x.ev(`(()=>{const m=document.querySelector('main');return {hrefs:[...m.querySelectorAll('a[href]')].map(a=>a.getAttribute('href')).filter(h=>/^(javascript|vbscript|data):/i.test(h)),n:m.querySelectorAll('section').length,txt:m.innerText.length}})()`);
  x.ok('xss: SOFS page still renders its sections with no unsafe hrefs',r.hrefs.length===0&&r.n>=8&&r.txt>500,r);
  for(const c of x.R.checks)ok(c.name,c.pass,c.info);
- x.close();
+ }finally{
+  x.close();
+ }
 }else t.close();
+}finally{
+ t.close();
+}
 process.exit(t.done('moorings_test')?1:0);

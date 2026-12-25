@@ -1,12 +1,17 @@
 import {fileURLToPath as __f2p} from 'node:url';const __ROOT=process.env.SITE||__f2p(new URL('../../',import.meta.url));const __OUT=process.env.RV_OUT||__f2p(new URL('../out/',import.meta.url));
-import { spawn } from 'node:child_process';
 import { free_port } from '../lib.mjs';
+import {spawnChrome, stopChrome, makeUserDataDir} from '../chrome.mjs';
 const BASE=process.env.BASE||'http://127.0.0.1:8806/';
-const port=await free_port();const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir=/tmp/cdp-phase1xss-'+Date.now(),'about:blank'],{stdio:'ignore'});
+const port=await free_port();
+const userDataDir=makeUserDataDir('cdp-phase1xss');
+const chrome=spawnChrome(['--headless=new','--no-sandbox','--disable-gpu','--remote-debugging-port='+port,'--user-data-dir='+userDataDir,'about:blank'],{stdio:'ignore',userDataDir});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let ws=null;
+let pass=true;
+try{
 for(let i=0;i<50;i++){try{await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();break}catch{await sleep(200)}}
 const page=(await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find(t=>t.type==='page');
-const ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+ws=new WebSocket(page.webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let id=0;const pend=new Map();let errors=[];
 ws.onmessage=ev=>{const m=JSON.parse(ev.data);if(m.id&&pend.has(m.id)){pend.get(m.id)(m);pend.delete(m.id);return}
  if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description?.split('\n')[0]||m.params.exceptionDetails.text);
@@ -14,7 +19,7 @@ ws.onmessage=ev=>{const m=JSON.parse(ev.data);if(m.id&&pend.has(m.id)){pend.get(
 const send=(method,params={})=>new Promise(r=>{const i=++id;pend.set(i,r);ws.send(JSON.stringify({id:i,method,params}))});
 const ev=async e=>(await send('Runtime.evaluate',{expression:e,returnByValue:true})).result.result.value;
 await send('Page.enable');await send('Runtime.enable');
-const out={};let pass=true;
+const out={};
 const pages=[
  'platform.html?id=evil-plat',
  'platform.html?id=whoi-alvin',
@@ -42,4 +47,8 @@ for(const pg of pages){
  if(!ok)pass=false;
 }
 console.log(JSON.stringify(out,null,1));console.log('XSS SUMMARY: '+(pass?'PASS':'FAIL'));
-ws.close();chrome.kill();process.exit(pass?0:1);
+}finally{
+ try{if(ws)ws.close()}catch{}
+ stopChrome(chrome);
+}
+process.exit(pass?0:1);

@@ -1,8 +1,8 @@
 import {fileURLToPath as __f2p} from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import {spawn} from 'node:child_process';
 import {start, sleep} from './lib.mjs';
+import {spawnChrome, stopChrome} from './chrome.mjs';
 
 const __ROOT=process.env.SITE||__f2p(new URL('../',import.meta.url));
 const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
@@ -210,23 +210,24 @@ ok('a vessel with no AIS rows keeps the section hidden and does not fetch a trac
 /* file:// : controls hidden, cruise-track switch still present. Capture dump-dom exit, timeout and stderr so a blocked local-file navigation is distinct from a loaded DOM with the wrong controls. */
 function dumpLocalDom(fileUrl,budgetMs){
   return new Promise(resolve=>{
-    const ud=path.join('/tmp','rv-ais-file-'+process.pid+'-'+Date.now());
+    const ud=path.join('/tmp','cdp-ais-file-'+process.pid+'-'+Date.now());
     fs.mkdirSync(ud,{recursive:true});
     let html='',stderr='',timedOut=false,settled=false,timer=null;
-    const chrome=spawn('google-chrome',['--headless=new','--no-sandbox','--allow-file-access-from-files','--user-data-dir='+ud,'--virtual-time-budget='+budgetMs,'--dump-dom',fileUrl],{stdio:['ignore','pipe','pipe']});
-    chrome.stdout.on('data',d=>{html+=d});
-    chrome.stderr.on('data',d=>{stderr+=d});
+    const chrome=spawnChrome(['--headless=new','--no-sandbox','--allow-file-access-from-files','--user-data-dir='+ud,'--virtual-time-budget='+budgetMs,'--dump-dom',fileUrl],{stdio:['ignore','pipe','pipe'],userDataDir:ud});
+    chrome.child.stdout.on('data',d=>{html+=d});
+    chrome.child.stderr.on('data',d=>{stderr+=d});
     const finish=(exitCode,signal)=>{
       if(settled)return;settled=true;clearTimeout(timer);
-      try{fs.rmSync(ud,{recursive:true,force:true})}catch(e){}
+      try{stopChrome(chrome)}finally{
       const text=html+'\n'+stderr;
       const blocked=/ERR_BLOCKED_BY_ADMINISTRATOR|ERR_ACCESS_DENIED|Not allowed to load local resource/i.test(text);
       const loaded=/<html[\s>]/i.test(html);
       resolve({html,stderr,exitCode,signal,timedOut,blocked,loaded});
+      }
     };
-    chrome.on('error',err=>{stderr+=String(err&&err.message||err);finish(null,'spawn-error')});
-    chrome.on('close',(code,signal)=>finish(code,signal));
-    timer=setTimeout(()=>{timedOut=true;try{chrome.kill('SIGKILL')}catch(e){}},20000);
+    chrome.child.on('error',err=>{stderr+=String(err&&err.message||err);finish(null,'spawn-error')});
+    chrome.child.on('close',(code,signal)=>finish(code,signal));
+    timer=setTimeout(()=>{timedOut=true;try{stopChrome(chrome)}catch(e){}},20000);
   });
 }
 const fileDump=await dumpLocalDom('file://'+path.join(__ROOT,'map_classic.html'),6000);
