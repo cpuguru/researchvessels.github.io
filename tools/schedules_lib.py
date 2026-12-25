@@ -917,6 +917,24 @@ def qualify_legacy_mfp_id(entry: dict) -> str:
     return eid + ":" + mfp_vessel_token(asset.get("id"), asset.get("name_as_published")) + ":" + kind
 
 
+def rewrite_qualified_mfp_id(entry: dict) -> str:
+    """Keep a nonnumeric MFP id aligned with the current vessel token.
+
+    A later alias match can change an unmatched name token to an MV id.
+    Numeric application ids stay unchanged.
+    """
+    eid = qualify_legacy_mfp_id(entry)
+    parts = eid.split(":")
+    if len(parts) != 5 or parts[0] != "mfp":
+        return eid
+    token = parts[2]
+    if MFP_APP_ID_RE.fullmatch(token):
+        return eid
+    asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+    kind = entry.get("entry_kind") or parts[4] or "cruise"
+    return parts[0] + ":" + parts[1] + ":" + token + ":" + mfp_vessel_token(asset.get("id"), asset.get("name_as_published")) + ":" + kind
+
+
 def retained_removed_from_source(entry: dict) -> bool:
     return entry.get("status") == "cancelled" and (entry.get("status_basis") or "") == REMOVED_FROM_SOURCE_BASIS
 
@@ -2267,6 +2285,17 @@ def self_test() -> int:
         == "mfp:unols:2026-12-12:MV-0690:maintenance"
         and mfp_row_id("unols", None, None, "2026-12-12", "MV-0923", "RV Savannah", "standby")
         == "mfp:unols:2026-12-12:MV-0923:standby",
+    )
+    ok(
+        "qualified unmatched token rewrites to the matched vessel id",
+        rewrite_qualified_mfp_id(
+            {
+                "id": "mfp:unols:2027-03-16:rachel-carson:standby",
+                "asset": {"id": "MV-0874", "name_as_published": "RV Rachel Carson"},
+                "entry_kind": "standby",
+            }
+        )
+        == "mfp:unols:2027-03-16:MV-0874:standby",
     )
     ok(
         "legacy date id is qualified from the stored asset",

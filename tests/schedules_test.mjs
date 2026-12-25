@@ -24,7 +24,8 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok diff added/.test(lib.out)&&/ok future not deleted/.test(lib.out)&&/ok cheap match/.test(lib.out)
   &&/ok mfp nested in-port dates/.test(lib.out)
   &&/ok assigned FlexLocation wins over requested ships/.test(lib.out)
-  &&/ok untitled in-port science day is skipped/.test(lib.out),lib.out.slice(-800));
+  &&/ok untitled in-port science day is skipped/.test(lib.out)
+  &&/ok qualified unmatched token rewrites to the matched vessel id/.test(lib.out),lib.out.slice(-800));
 
 for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
@@ -116,7 +117,7 @@ const usAliases=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_us_alia
 ok('US MFP aliases are confirmed Atlantis, Atlantic Explorer, and UW Rachel Carson mappings',
   usAliases.ships.some(s=>s.id==='MV-0112'&&/9105798/.test(s.note||'')&&/WHOI/.test(s.note||''))
   &&usAliases.ships.some(s=>s.id==='MV-0110'&&/8120014/.test(s.note||'')&&/Bermuda Biological/.test(s.note||''))
-  &&usAliases.ships.some(s=>s.id==='MV-0874'&&/9261463/.test(s.note||'')&&/University of Washington/.test(s.note||'')&&/MBARI/.test(s.note||'')&&/MV-0873/.test(s.note||''))
+  &&usAliases.ships.some(s=>s.id==='MV-0874'&&/9261463/.test(s.note||'')&&/University of Washington/.test(s.note||'')&&/MBARI/.test(s.note||'')&&/MV-0873/.test(s.note||'')&&/Checked 2026-12-25/.test(s.note||''))
   &&!usAliases.ships.some(s=>s.id==='MV-0873')
   &&!/pending/i.test(JSON.stringify(usAliases)));
 const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));

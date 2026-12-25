@@ -22,6 +22,7 @@ import argparse
 import json
 import sys
 from copy import deepcopy
+from datetime import date
 from pathlib import Path
 
 import schedules_lib as S
@@ -199,6 +200,31 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url, aliases=
     return entries, unique, skipped
 
 
+def rematch_stored_entry(entry: dict, idx: dict, aliases: dict) -> tuple[dict, str]:
+    """Rejoin a stored ship name and keep a nonnumeric id on the current vessel token."""
+    row = deepcopy(entry)
+    asset = row.get("asset")
+    reason = ""
+    if isinstance(asset, dict) and (asset.get("type") or "ship") == "ship":
+        name = asset.get("name_as_published") or ""
+        new_id, reason = resolve_ship(name, idx, aliases)
+        if new_id != asset.get("id"):
+            asset["id"] = new_id
+    row["id"] = S.rewrite_qualified_mfp_id(row)
+    return row, reason
+
+
+def prepare_stored_entries(old: list, idx: dict, aliases: dict) -> tuple[list, int]:
+    prepared = []
+    rewrites = 0
+    for entry in old:
+        row, _reason = rematch_stored_entry(entry, idx, aliases)
+        if row.get("id") != entry.get("id") or (row.get("asset") or {}).get("id") != (entry.get("asset") or {}).get("id"):
+            rewrites += 1
+        prepared.append(row)
+    return prepared, rewrites
+
+
 def remap_staging(root: Path, check: bool) -> int:
     idx = S.directory_indexes(root)
     aliases = load_aliases(root, set(idx["names"]))
@@ -207,21 +233,17 @@ def remap_staging(root: Path, check: bool) -> int:
     entries = list(doc.get("entries") or [])
     unmatched = []
     changed = 0
-    for entry in entries:
+    for i, entry in enumerate(entries):
         asset = entry.get("asset")
         if not isinstance(asset, dict):
             continue
         name = asset.get("name_as_published") or ""
-        new_id, reason = resolve_ship(name, idx, aliases)
-        if new_id != asset.get("id"):
+        row, reason = rematch_stored_entry(entry, idx, aliases)
+        new_id = (row.get("asset") or {}).get("id")
+        if new_id != asset.get("id") or row.get("id") != entry.get("id"):
             changed += 1
             if not check:
-                asset["id"] = new_id
-        qid = S.qualify_legacy_mfp_id(entry)
-        if qid != entry.get("id"):
-            changed += 1
-            if not check:
-                entry["id"] = qid
+                entries[i] = row
         if new_id is None and name:
             unmatched.append(
                 {
@@ -268,17 +290,7 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         state["sources"].get("mfp_noaa"), noaa
     )
     old = stored_entries(root)
-    old_qualified = []
-    id_rewrites = 0
-    for entry in old:
-        qid = S.qualify_legacy_mfp_id(entry)
-        if qid != entry.get("id"):
-            id_rewrites += 1
-            row = deepcopy(entry)
-            row["id"] = qid
-            old_qualified.append(row)
-        else:
-            old_qualified.append(entry)
+    old_qualified, id_rewrites = prepare_stored_entries(old, idx, aliases)
     if check and cheap and id_rewrites == 0:
         S.print_check_report(SOURCE_ID, unols, True, {"counts": {"added": 0, "changed": 0, "removed": 0, "removed_future": 0, "old": len(old), "new": len(old)}})
         return S.EXIT_NOCHANGE
@@ -455,6 +467,39 @@ def self_test() -> int:
         and carson_entry["asset"]["name_as_published"] == "RV Rachel Carson"
         and carson_note is None,
         carson_entry,
+    )
+    stored = {
+        "id": "mfp:unols:2027-03-16:rachel-carson:standby",
+        "entry_kind": "standby",
+        "asset": {"type": "ship", "id": None, "name_as_published": "RV Rachel Carson"},
+        "start": "2027-03-16",
+        "end": "2027-03-16",
+        "status": "planned",
+    }
+    rematched, _reason = rematch_stored_entry(stored, real, real_aliases)
+    replacement = dict(rematched, status="planned")
+    unreconciled = S.apply_removed_future([stored], [replacement], today=date(2026, 12, 25))
+    kept = S.apply_removed_future([rematched], [replacement], today=date(2026, 12, 25))
+    merged, _notes = S.dedupe_merge(kept)
+    ok(
+        "unreconciled Rachel Carson id would cancel the future row beside its replacement",
+        {e["id"] for e in unreconciled} == {
+            "mfp:unols:2027-03-16:rachel-carson:standby",
+            "mfp:unols:2027-03-16:MV-0874:standby",
+        }
+        and any(e["id"].endswith(":rachel-carson:standby") and e["status"] == "cancelled" for e in unreconciled),
+        unreconciled,
+    )
+    ok(
+        "Rachel Carson rematch rewrites the stored id and does not cancel the future row",
+        rematched["asset"]["id"] == "MV-0874"
+        and rematched["id"] == "mfp:unols:2027-03-16:MV-0874:standby"
+        and len(kept) == 1
+        and kept[0]["id"] == "mfp:unols:2027-03-16:MV-0874:standby"
+        and kept[0]["status"] == "planned"
+        and len(merged) == 1
+        and merged[0]["status"] == "planned",
+        {"rematched": rematched, "kept": kept, "merged": merged},
     )
     fails = [n for n, p, _ in checks if not p]
     if fails:

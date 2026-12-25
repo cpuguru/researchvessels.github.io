@@ -15,7 +15,7 @@
   {
    "name": "Rachel Carson",
    "id": "MV-0874",
-   "note": "data/vessels.json MV-0874 name Rachel Carson, IMO 9261463, operator University of Washington School of Oceanography. UNOLS MFP prints RV Rachel Carson for this hull. Not MV-0873, operator Monterey Bay Aquarium Research Institute (MBARI), IMO 8983210. RV Rachel Carson uses the same normalized key."
+   "note": "data/vessels.json MV-0874 name Rachel Carson, IMO 9261463, operator University of Washington School of Oceanography. UNOLS MFP prints RV Rachel Carson for this hull. Not MV-0873, operator Monterey Bay Aquarium Research Institute (MBARI), IMO 8983210. RV Rachel Carson uses the same normalized key. Checked 2026-12-25 against the UNOLS MFP programme page and data/vessels.json."
   }
  ]
 }
