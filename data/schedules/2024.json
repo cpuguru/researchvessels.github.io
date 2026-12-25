@@ -1106,13 +1106,7 @@
    "r2r_cruise_id": "RR2402",
    "title": "LTER: Ecosystem controls and multiple stressors in a coastal upwelling system - CCE IV",
    "project": "10.7284/910464",
-   "chief_scientist": "Stukel, Michael",
-   "area_text": "Central Pacific This is the P16S/P16C cruise.",
-   "pi": "Lynne D. Talley",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Stukel, Michael"
   },
   {
    "id": "r2r:TN430",
@@ -1156,7 +1150,14 @@
    "r2r_cruise_id": "TN430",
    "title": "US GO-SHIP 2021-2026 Repeat Hydrography, Carbon and Tracers",
    "project": "10.7284/910578",
-   "chief_scientist": "Talley, Lynne"
+   "chief_scientist": "Talley, Lynne",
+   "institution_id": "scripps",
+   "area_text": "Central Pacific This is the P16S/P16C cruise.",
+   "pi": "Lynne D. Talley",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:FKt240224",
@@ -4565,13 +4566,7 @@
    "r2r_cruise_id": "AT50-24",
    "title": "Collaborative Research: Redefining the footprint of deep ocean methane seepage for benthic ecosystems",
    "project": "10.7284/910554",
-   "chief_scientist": "Levin, Lisa",
-   "area_text": "Brazil Basin",
-   "pi": "Kurt Polzin",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Levin, Lisa"
   },
   {
    "id": "r2r:NA159",
@@ -12696,7 +12691,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -12718,7 +12713,8 @@
     "agency": "NSF/OCE",
     "status": "Funded"
    },
-   "pi": "Brandon Shuck"
+   "pi": "Brandon Shuck",
+   "institution_id": "whoi"
   },
   {
    "id": "r2r:RC0130",
@@ -13640,7 +13636,13 @@
    "r2r_cruise_id": "TN438",
    "title": "Magmatic and Mechanical Extension of the Challenger Deep Forearc Segment: In",
    "project": "10.7284/910718",
-   "chief_scientist": "Pujana, Ignacio"
+   "chief_scientist": "Pujana, Ignacio",
+   "area_text": "Kermadec Trench",
+   "pi": "Glenn Carter",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:AE2427",
@@ -13817,13 +13819,7 @@
    "r2r_cruise_id": "RR2415",
    "title": "Temporal Variability of Vertical Upwelling of a Natural Hydrocarbon Seep and its Connection to the Ocean Surface",
    "project": "10.7284/910721",
-   "chief_scientist": "Di Iorio, Daniela",
-   "area_text": "Kermadec Trench",
-   "pi": "Glenn Carter",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Di Iorio, Daniela"
   },
   {
    "id": "r2r:NA169",

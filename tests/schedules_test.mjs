@@ -26,6 +26,10 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok assigned FlexLocation wins over requested ships/.test(lib.out)
   &&/ok untitled in-port science day is skipped/.test(lib.out)
   &&/ok qualified unmatched token rewrites to the matched vessel id/.test(lib.out),lib.out.slice(-800));
+ok('MFP check reports stored id rewrites as changes',
+  /ok check reports stored Rachel Carson id rewrites even when the rematched diff is empty/.test(
+    runPy([root+'tools/import_schedule_mfp.py','--self-test']).out
+  ));
 
 for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
@@ -121,24 +125,44 @@ ok('US MFP aliases are confirmed Atlantis, Atlantic Explorer, and UW Rachel Cars
   &&!usAliases.ships.some(s=>s.id==='MV-0873')
   &&!/pending/i.test(JSON.stringify(usAliases)));
 const y2027=JSON.parse(readFileSync(root+'data/schedules/2027.json','utf8'));
-const outreach=y2027.entries.find(e=>e.id==='mfp:unols:7788');
-const cancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');
+const outreach=mfp.entries.find(e=>e.id==='mfp:unols:7788');
+const cancelledTransit=mfp.entries.find(e=>e.id==='mfp:unols:7500');
+const compiledCancelledTransit=y2027.entries.find(e=>e.id==='mfp:unols:7500');
 ok('cancelled Thompson transit stays separate from the Outreach replacement',
-  outreach&&outreach.status==='planned'&&!outreach.status_basis&&cancelledTransit&&cancelledTransit.status==='cancelled'&&cancelledTransit.status_basis);
+  outreach&&outreach.status==='planned'&&!outreach.status_basis
+  &&cancelledTransit&&cancelledTransit.status==='cancelled'&&cancelledTransit.status_basis
+  &&compiledCancelledTransit&&compiledCancelledTransit.status==='cancelled'&&compiledCancelledTransit.status_basis);
 ok('non-cruise MFP ids include the vessel so a date is not reused across ships',
   mfp.entries.filter(e=>e.entry_kind&&e.entry_kind!=='cruise'&&/^mfp:[^:]+:\d{4}-\d{2}-\d{2}$/.test(e.id)).length===0
   &&mfp.entries.some(e=>/^mfp:unols:\d{4}-\d{2}-\d{2}:MV-[0-9]+:/.test(e.id)));
 const y2026=JSON.parse(readFileSync(root+'data/schedules/2026.json','utf8'));
 ok('withdrawn Sally Ride Calibrations is not published as a cancelled MFP row',
   !y2026.entries.some(e=>e.id==='mfp:unols:6358'));
-const iconic=y2026.entries.find(e=>e.id==='mfp:unols:4261');
+const staging4720=mfp.entries.find(e=>e.id==='mfp:unols:4720');
+ok('MFP 4720 Endeavour EXTEND is staged on UW Rachel Carson',
+  staging4720&&staging4720.asset&&staging4720.asset.id==='MV-0874'
+  &&staging4720.asset.name_as_published==='RV Rachel Carson'
+  &&!y2026.entries.some(e=>e.id==='mfp:unols:4720'&&e.asset&&e.asset.id==='MV-1043'));
+ok('2027 UW Rachel Carson rows match MV-0874 and keep the rematched ids',
+  y2027.entries.filter(e=>e.asset&&/rachel carson/i.test(e.asset.name_as_published||'')).every(e=>e.asset.id==='MV-0874')
+  &&y2027.entries.filter(e=>e.asset&&e.asset.id==='MV-0874').length>=7
+  &&!y2027.entries.some(e=>/rachel-carson/.test(e.id||''))
+  &&!y2027.entries.some(e=>e.status==='cancelled'&&(/rachel-carson/.test(e.id||'')||(e.asset&&e.asset.id==='MV-0874'&&/rachel-carson/.test(e.id||''))))
+  &&!mfp.entries.some(e=>/rachel-carson/.test(e.id||'')));
+ok('untitled Savannah in-port science day on 2026-11-13 is excluded',
+  !mfp.entries.some(e=>e.asset&&e.asset.id==='MV-0923'&&String(e.start||'').startsWith('2026-11-13'))
+  &&!y2026.entries.some(e=>e.asset&&e.asset.id==='MV-0923'&&String(e.start||'').startsWith('2026-11-13')&&e.entry_kind==='cruise'&&!e.title));
+const iconic=mfp.entries.find(e=>e.id==='mfp:unols:4261');
 const aeShipyard=y2026.entries.find(e=>e.id==='mfp:unols:2026-07-20:MV-0110:shipyard');
 ok('Atlantic Explorer ICONIC cruise keeps St. George raw without a Charleston port id',
   iconic&&iconic.entry_kind==='cruise'
+  &&iconic.asset&&iconic.asset.id==='MV-0110'
   &&/St\.?\s*George/i.test(iconic.ports&&iconic.ports.depart&&iconic.ports.depart.raw||'')
   &&iconic.ports.depart.id==null
   &&/St\.?\s*George/i.test(iconic.ports.arrive&&iconic.ports.arrive.raw||'')
-  &&iconic.ports.arrive.id==null);
+  &&iconic.ports.arrive.id==null
+  &&!y2026.entries.some(e=>e.asset&&e.asset.id==='MV-0110'&&e.entry_kind==='cruise'
+    &&((e.ports&&e.ports.depart&&e.ports.depart.id==='8500')||(e.ports&&e.ports.arrive&&e.ports.arrive.id==='8500'))));
 ok('Atlantic Explorer Charleston shipyard stays its own row',
   aeShipyard&&aeShipyard.entry_kind==='shipyard'
   &&aeShipyard.ports&&aeShipyard.ports.depart&&aeShipyard.ports.depart.id==='8500');

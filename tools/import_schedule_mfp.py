@@ -310,8 +310,14 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         "skipped_aircraft": len(skipped),
     }
     if check:
-        S.print_check_report(SOURCE_ID, unols, False, diff, {"counts": counts, "noaa_sha256": noaa["sha256"]})
-        return S.EXIT_CHANGED if S.diff_changed(diff) else S.EXIT_NOCHANGE
+        S.print_check_report(
+            SOURCE_ID,
+            unols,
+            False,
+            diff,
+            {"counts": counts, "noaa_sha256": noaa["sha256"], "id_rewrites": id_rewrites},
+        )
+        return S.EXIT_CHANGED if S.diff_changed(diff) or id_rewrites > 0 else S.EXIT_NOCHANGE
     doc = {
         "schema": S.SCHEMA,
         "source": SOURCE_ID,
@@ -501,6 +507,83 @@ def self_test() -> int:
         and merged[0]["status"] == "planned",
         {"rematched": rematched, "kept": kept, "merged": merged},
     )
+
+    import contextlib
+    import io
+    import shutil
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for rel in (
+            "data/vessels.json",
+            "data/vessel_extra.json",
+            "data/vessel_status.json",
+            "data/platforms.json",
+            "data/vans.json",
+            "data/institutions.json",
+            "data/ports.json",
+            "data/sources/schedules/mfp_us_aliases.json",
+        ):
+            dest = root / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(S.ROOT / rel, dest)
+        offline = root / "offline"
+        offline.mkdir()
+        row = {
+            "M": "Standby Days",
+            "o": "2027-03-16T06:00:00Z",
+            "p": "2027-03-16T06:00:00Z",
+            "C": [{"b": {"Name": "RV Rachel Carson"}}],
+            "h": {"d": {"k": {"FlexLocation": {"Name": "RV Rachel Carson"}}}},
+        }
+        (offline / "unols_data.json").write_text(json.dumps([row]), encoding="utf-8")
+        (offline / "noaa_data.json").write_text("[]", encoding="utf-8")
+        unols = load_offline(offline, "unols", UNOLS_URL)
+        noaa = load_offline(offline, "noaa", NOAA_URL)
+        collected, _unmatched, _skipped = collect(
+            programme_rows(unols),
+            programme_rows(noaa),
+            real,
+            unols["retrieved"],
+            unols["url"],
+            noaa["url"],
+            aliases=real_aliases,
+        )
+        replacement = collected[0]
+        stored_old = deepcopy(replacement)
+        stored_old["id"] = "mfp:unols:2027-03-16:rachel-carson:standby"
+        stored_old["asset"] = dict(stored_old.get("asset") or {}, id=None)
+        S.write_json(
+            root / STAGING,
+            {"schema": S.SCHEMA, "source": SOURCE_ID, "entries": [stored_old]},
+        )
+        S.write_json(
+            root / STATE,
+            {
+                "schema": S.STATE_SCHEMA,
+                "sources": {
+                    "mfp_unols": S.source_signal(unols, {"entry_count": 1}),
+                    "mfp_noaa": S.source_signal(noaa, {"entry_count": 0}),
+                },
+            },
+        )
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            check_code = run(root, offline, True)
+        report, _end = json.JSONDecoder().raw_decode(buf.getvalue()[buf.getvalue().find("{") :])
+        rematched_only, rewrites = prepare_stored_entries([stored_old], real, real_aliases)
+        rematch_diff = S.diff_entries(rematched_only, collected)
+        ok(
+            "check reports stored Rachel Carson id rewrites even when the rematched diff is empty",
+            replacement["id"] == "mfp:unols:2027-03-16:MV-0874:standby"
+            and rewrites == 1
+            and not S.diff_changed(rematch_diff)
+            and check_code == S.EXIT_CHANGED
+            and report.get("id_rewrites") == 1
+            and (root / STAGING).read_text(encoding="utf-8").find("rachel-carson") >= 0,
+            {"check_code": check_code, "report": report, "diff": rematch_diff, "replacement": replacement},
+        )
     fails = [n for n, p, _ in checks if not p]
     if fails:
         print("SELF-TEST FAILED: " + ", ".join(fails))

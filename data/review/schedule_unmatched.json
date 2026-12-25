@@ -12,34 +12,6 @@
   {
    "source": "mfp",
    "asset_type": "ship",
-   "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Marcus G. Langseth",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Oceanographer",
-   "reason": "no unique directory name",
-   "programme": "noaa"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
    "name_as_published": "Pisces",
    "reason": "no unique directory name",
    "programme": "noaa"
@@ -67,10 +39,6 @@
   {
    "kept": "r2r:HX236",
    "merged": "r2r:HX235"
-  },
-  {
-   "kept": "r2r:AE2608",
-   "merged": "mfp:unols:3987"
   },
   {
    "kept": "r2r:AE2608",
@@ -130,10 +98,6 @@
   },
   {
    "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:1962"
-  },
-  {
-   "kept": "mfp:unols:5684",
    "merged": "mfp:unols:7563"
   },
   {
@@ -161,10 +125,6 @@
    "merged": "mfp:unols:Transit Cruise:MV-0110:transit"
   },
   {
-   "kept": "mfp:unols:5684",
-   "merged": "mfp:unols:2026-09-21:MV-0110:cruise"
-  },
-  {
    "kept": "mfp:unols:6221",
    "merged": "mfp:unols:7111"
   },
@@ -181,19 +141,19 @@
    "merged": "mfp:unols:6778"
   },
   {
-   "kept": "mfp:unols:4261",
-   "merged": "mfp:unols:7603"
+   "kept": "mfp:unols:5227",
+   "merged": "mfp:unols:4261"
   },
   {
-   "kept": "mfp:unols:4261",
+   "kept": "mfp:unols:5227",
    "merged": "mfp:unols:5451"
   },
   {
-   "kept": "mfp:unols:4261",
+   "kept": "mfp:unols:5227",
    "merged": "mfp:unols:5453"
   },
   {
-   "kept": "mfp:unols:4261",
+   "kept": "mfp:unols:5227",
    "merged": "mfp:unols:4762"
   },
   {
@@ -205,23 +165,15 @@
    "merged": "mfp:unols:7145"
   },
   {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7125"
-  },
-  {
-   "kept": "mfp:unols:7124",
+   "kept": "mfp:unols:7125",
    "merged": "mfp:unols:7146"
   },
   {
-   "kept": "mfp:unols:7124",
+   "kept": "mfp:unols:7125",
    "merged": "mfp:unols:7147"
   },
   {
-   "kept": "mfp:unols:7124",
-   "merged": "mfp:unols:7148"
-  },
-  {
-   "kept": "mfp:unols:7126",
+   "kept": "mfp:unols:7125",
    "merged": "mfp:unols:7149"
   },
   {
@@ -237,28 +189,12 @@
    "merged": "mfp:unols:5455"
   },
   {
-   "kept": "mfp:unols:5443",
-   "merged": "mfp:unols:2026-11-28:MV-0110:cruise"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:1717"
-  },
-  {
-   "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:5691"
-  },
-  {
    "kept": "r2r:AT53-02",
    "merged": "mfp:unols:6933"
   },
   {
    "kept": "r2r:AT53-02",
-   "merged": "mfp:unols:5979"
-  },
-  {
-   "kept": "r2r:AT53-01",
-   "merged": "mfp:unols:5227"
+   "merged": "mfp:unols:4265"
   },
   {
    "kept": "r2r:AT52",
@@ -269,20 +205,12 @@
    "merged": "mfp:unols:5302"
   },
   {
-   "kept": "r2r:AT50-47",
-   "merged": "mfp:unols:6099"
-  },
-  {
    "kept": "r2r:AT50-44",
-   "merged": "mfp:unols:4433"
+   "merged": "mfp:unols:3403"
   },
   {
-   "kept": "r2r:AT50-44",
-   "merged": "mfp:unols:1443"
-  },
-  {
-   "kept": "r2r:AT50-43",
-   "merged": "mfp:unols:4770"
+   "kept": "r2r:AT50-40",
+   "merged": "mfp:unols:2797"
   },
   {
    "kept": "r2r:AT50-38",
@@ -294,19 +222,11 @@
   },
   {
    "kept": "r2r:AT50-36",
-   "merged": "mfp:unols:2770"
-  },
-  {
-   "kept": "r2r:AT50-36",
    "merged": "mfp:unols:3569"
   },
   {
-   "kept": "r2r:AT50-33",
-   "merged": "mfp:unols:2052"
-  },
-  {
-   "kept": "r2r:AT50-24",
-   "merged": "mfp:unols:1396"
+   "kept": "r2r:AT50-11",
+   "merged": "mfp:unols:1077"
   },
   {
    "kept": "r2r:AT50-09BC",
@@ -342,11 +262,11 @@
   },
   {
    "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:750"
+   "merged": "mfp:unols:7665"
   },
   {
-   "kept": "mfp:unols:7505",
-   "merged": "mfp:unols:7665"
+   "kept": "mfp:unols:7504",
+   "merged": "mfp:unols:7666"
   },
   {
    "kept": "r2r:BH26-21",
@@ -578,11 +498,15 @@
   },
   {
    "kept": "r2r:HRS2610",
-   "merged": "mfp:unols:6263"
+   "merged": "mfp:unols:6531"
   },
   {
-   "kept": "r2r:HRS2610",
-   "merged": "mfp:unols:6531"
+   "kept": "r2r:HRS2609",
+   "merged": "mfp:unols:3059"
+  },
+  {
+   "kept": "r2r:HRS2607",
+   "merged": "mfp:unols:3987"
   },
   {
    "kept": "r2r:HRS2506",
@@ -611,14 +535,6 @@
   {
    "kept": "r2r:HRS060904GL",
    "merged": "r2r:HRS060902EN"
-  },
-  {
-   "kept": "mfp:unols:6636",
-   "merged": "mfp:unols:6242"
-  },
-  {
-   "kept": "mfp:unols:6636",
-   "merged": "mfp:unols:6243"
   },
   {
    "kept": "mfp:unols:6636",
@@ -651,6 +567,10 @@
   {
    "kept": "r2r:KM2605",
    "merged": "mfp:unols:5404"
+  },
+  {
+   "kept": "r2r:KM2605",
+   "merged": "mfp:unols:6099"
   },
   {
    "kept": "r2r:KM2604",
@@ -851,6 +771,58 @@
   {
    "kept": "r2r:MGL1608",
    "merged": "r2r:MGL1607"
+  },
+  {
+   "kept": "r2r:MGL1218",
+   "merged": "r2r:MGL1217"
+  },
+  {
+   "kept": "r2r:MGL1208",
+   "merged": "r2r:MGL1207"
+  },
+  {
+   "kept": "r2r:MGL0810",
+   "merged": "r2r:MGL0809"
+  },
+  {
+   "kept": "r2r:MGL0807",
+   "merged": "r2r:MGL0805"
+  },
+  {
+   "kept": "r2r:EW0305",
+   "merged": "r2r:EW0304"
+  },
+  {
+   "kept": "r2r:EW9914",
+   "merged": "r2r:EW9913"
+  },
+  {
+   "kept": "r2r:EW9806",
+   "merged": "r2r:EW9805"
+  },
+  {
+   "kept": "r2r:EW9403",
+   "merged": "r2r:EW9402"
+  },
+  {
+   "kept": "r2r:EW9005",
+   "merged": "r2r:EW9004"
+  },
+  {
+   "kept": "r2r:MV1005",
+   "merged": "r2r:MV1004"
+  },
+  {
+   "kept": "r2r:MGLN13MV",
+   "merged": "r2r:MGLN12MV"
+  },
+  {
+   "kept": "r2r:VANC28MV",
+   "merged": "r2r:VANC27MV"
+  },
+  {
+   "kept": "r2r:VANC25MV",
+   "merged": "r2r:VANC24MV"
   }
  ],
  "todos": [

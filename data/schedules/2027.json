@@ -22,7 +22,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -59,7 +59,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -96,7 +96,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -118,7 +118,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "noelle bowlin"
+   "pi": "Noelle Bowlin"
   },
   {
    "id": "mfp:unols:7126",
@@ -136,7 +136,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -176,7 +176,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -216,7 +216,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -239,11 +239,11 @@
    }
   },
   {
-   "id": "mfp:unols:2027-01-02:rachel-carson:standby",
+   "id": "mfp:unols:2027-01-02:MV-0874:standby",
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-01-02",
@@ -254,7 +254,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -291,7 +291,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -328,7 +328,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -350,84 +350,6 @@
    }
   },
   {
-   "id": "mfp:unols:6139",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0923",
-    "name_as_published": "RV Savannah"
-   },
-   "start": "2027-01-04T07:00:00Z",
-   "end": "2027-02-08T07:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "confirmed",
-   "ports": {
-    "depart": {
-     "id": "8530",
-     "raw": "Savannah"
-    },
-    "arrive": {
-     "id": "8530",
-     "raw": "Savannah"
-    },
-    "via": []
-   },
-   "area_text": "South Atlantic Bight",
-   "title": "Marine fungi - 2026 Winter - 2 of 6",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Xuefeng (Nick) Peng"
-  },
-  {
-   "id": "mfp:noaa:ORT:MV-0138:cruise",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0138",
-    "name_as_published": "Bell M. Shimada"
-   },
-   "start": "2027-01-05",
-   "end": "2027-01-08",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Newport"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "ORT",
-   "funding": {
-    "agency": null,
-    "status": null
-   }
-  },
-  {
    "id": "mfp:unols:7400",
    "entry_kind": "cruise",
    "asset": {
@@ -443,7 +365,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -484,7 +406,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -521,7 +443,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -558,7 +480,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -583,6 +505,47 @@
    "pi": "Hannah Delapp"
   },
   {
+   "id": "mfp:unols:750",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0690",
+    "name_as_published": "RV Neil Armstrong"
+   },
+   "start": "2027-01-10T07:00:00Z",
+   "end": "2027-04-10T06:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": "8630",
+     "raw": "Port Everglades"
+    },
+    "arrive": {
+     "id": "8630",
+     "raw": "Port Everglades"
+    },
+    "via": []
+   },
+   "area_text": "NA9, Bahamas",
+   "title": "RAPID-MOCHA 2027",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Shane Elipot",
+   "institution_id": "whoi"
+  },
+  {
    "id": "mfp:unols:2027-01-11:MV-0690:standby",
    "entry_kind": "standby",
    "asset": {
@@ -598,7 +561,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -620,42 +583,45 @@
    }
   },
   {
-   "id": "mfp:noaa:Gear Trials:MV-0138:cruise",
+   "id": "mfp:unols:7807",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0138",
-    "name_as_published": "Bell M. Shimada"
+    "id": "MV-0923",
+    "name_as_published": "RV Savannah"
    },
-   "start": "2027-01-12",
-   "end": "2027-01-16",
-   "precision": "date",
+   "start": "2027-01-11T05:00:00Z",
+   "end": "2027-01-15T05:00:00Z",
+   "precision": "datetime",
    "tz": "UTC",
    "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
+   "status": "confirmed",
+   "institution_id": "whoi",
    "ports": {
     "depart": {
-     "id": "17730",
-     "raw": "Seattle"
+     "id": "8530",
+     "raw": "Savannah"
     },
     "arrive": {
-     "id": null,
-     "raw": null
+     "id": "8530",
+     "raw": "Savannah"
     },
     "via": []
    },
-   "title": "Gear Trials",
+   "area_text": "Savannah, GA",
+   "title": "DMON",
    "funding": {
-    "agency": null,
-    "status": null
-   }
+    "agency": "OTHER",
+    "status": "Funded"
+   },
+   "pi": "Jeff Pietro"
   },
   {
    "id": "mfp:noaa:2027-01-16:MV-0673:shipyard",
@@ -673,7 +639,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -695,44 +661,6 @@
    }
   },
   {
-   "id": "mfp:noaa:Passage:MV-0138:transit",
-   "entry_kind": "transit",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0138",
-    "name_as_published": "Bell M. Shimada"
-   },
-   "start": "2027-01-19",
-   "end": "2027-01-29",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": "17730",
-     "raw": "Seattle"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "Passage",
-   "funding": {
-    "agency": null,
-    "status": null
-   }
-  },
-  {
    "id": "mfp:noaa:Project:MV-0369:cruise",
    "entry_kind": "cruise",
    "asset": {
@@ -748,7 +676,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -786,7 +714,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -823,7 +751,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -860,7 +788,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -882,47 +810,6 @@
    }
   },
   {
-   "id": "mfp:unols:5542",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0690",
-    "name_as_published": "RV Neil Armstrong"
-   },
-   "start": "2027-01-20T07:00:00Z",
-   "end": "2027-11-30T07:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "arrive": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "via": []
-   },
-   "area_text": "San Diego, U.S.",
-   "title": "MROV Sea Trials",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "pi": "Kevin Kavanagh",
-   "institution_id": "whoi"
-  },
-  {
    "id": "mfp:noaa:ORT:MV-0764:cruise",
    "entry_kind": "cruise",
    "asset": {
@@ -938,7 +825,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -976,7 +863,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1013,7 +900,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1050,7 +937,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1087,7 +974,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1100,6 +987,43 @@
     "arrive": {
      "id": null,
      "raw": "Pearl Harbor"
+    },
+    "via": []
+   },
+   "funding": {
+    "agency": null,
+    "status": null
+   }
+  },
+  {
+   "id": "mfp:unols:2027-02-01:MV-0874:shipyard",
+   "entry_kind": "shipyard",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0874",
+    "name_as_published": "RV Rachel Carson"
+   },
+   "start": "2027-02-01",
+   "end": "2027-02-01",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Seattle (Downtown Piers)"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Seattle (Downtown Piers)"
     },
     "via": []
    },
@@ -1124,7 +1048,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1144,83 +1068,6 @@
     "agency": null,
     "status": null
    }
-  },
-  {
-   "id": "mfp:unols:2027-02-01:rachel-carson:shipyard",
-   "entry_kind": "shipyard",
-   "asset": {
-    "type": "ship",
-    "id": null,
-    "name_as_published": "RV Rachel Carson"
-   },
-   "start": "2027-02-01",
-   "end": "2027-02-01",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Seattle (Downtown Piers)"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Seattle (Downtown Piers)"
-    },
-    "via": []
-   },
-   "funding": {
-    "agency": null,
-    "status": null
-   }
-  },
-  {
-   "id": "mfp:noaa:291",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0764",
-    "name_as_published": "Oscar Elton Sette"
-   },
-   "start": "2027-02-01T00:00:00Z",
-   "end": "2027-09-30T00:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "institution_id": "noaa",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Pearl Harbor"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Guam"
-    },
-    "via": []
-   },
-   "title": "PacMAPPS: Marianas Cetaceans",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "pi": "amanda bradford"
   },
   {
    "id": "mfp:unols:5653",
@@ -1238,7 +1085,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1263,6 +1110,46 @@
    "pi": "Mariana Bernardi Bif"
   },
   {
+   "id": "mfp:unols:7125",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0110",
+    "name_as_published": "RV Atlantic Explorer"
+   },
+   "start": "2027-02-01T07:00:00Z",
+   "end": "2027-03-01T07:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "St. George's"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "St. George's"
+    },
+    "via": []
+   },
+   "area_text": "Atlantic",
+   "title": "BATS 2027 - 2of12",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Nicholas R. Bates"
+  },
+  {
    "id": "mfp:unols:7720",
    "entry_kind": "cruise",
    "asset": {
@@ -1278,7 +1165,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1318,7 +1205,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1356,7 +1243,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1383,7 +1270,7 @@
    "asset": {
     "type": "ship",
     "id": "MV-0988",
-    "name_as_published": "Sikuliaq"
+    "name_as_published": "R/V Sikuliaq"
    },
    "start": "2027-02-09",
    "end": "2027-02-12",
@@ -1393,7 +1280,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1431,7 +1318,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1468,7 +1355,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1493,6 +1380,46 @@
    "pi": "Brian Popp"
   },
   {
+   "id": "mfp:noaa:336",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0764",
+    "name_as_published": "Oscar Elton Sette"
+   },
+   "start": "2027-02-15T00:00:00Z",
+   "end": "2027-04-15T00:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "institution_id": "noaa",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Pearl Harbor"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Pearl Harbor"
+    },
+    "via": []
+   },
+   "title": "SHWAD-PMNM",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "pi": "Marc Lammers"
+  },
+  {
    "id": "mfp:unols:2027-02-19:marcus-g.-langseth:maintenance",
    "entry_kind": "maintenance",
    "asset": {
@@ -1508,7 +1435,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1545,7 +1472,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1585,7 +1512,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1625,7 +1552,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1662,7 +1589,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1699,7 +1626,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1737,7 +1664,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1777,7 +1704,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1803,11 +1730,11 @@
    "pi": "Rick Chandler"
   },
   {
-   "id": "mfp:unols:2027-03-01:rachel-carson:maintenance",
+   "id": "mfp:unols:2027-03-01:MV-0874:maintenance",
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-03-01",
@@ -1818,7 +1745,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1844,8 +1771,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0894",
-    "name_as_published": "Ronald H. Brown"
+    "id": "MV-0369",
+    "name_as_published": "Gordon Gunter"
    },
    "start": "2027-03-01T00:00:00Z",
    "end": "2027-07-31T00:00:00Z",
@@ -1855,7 +1782,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1877,15 +1804,15 @@
     "agency": null,
     "status": null
    },
-   "pi": "brett taft"
+   "pi": "Brett Taft"
   },
   {
    "id": "mfp:noaa:1444",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-1064",
-    "name_as_published": "Thomas Jefferson"
+    "id": "MV-0316",
+    "name_as_published": "Ferdinand R. Hassler"
    },
    "start": "2027-03-01T00:00:00Z",
    "end": "2027-09-30T00:00:00Z",
@@ -1895,7 +1822,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1917,7 +1844,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "martha herzog"
+   "pi": "Martha Herzog"
   },
   {
    "id": "mfp:unols:7568",
@@ -1935,7 +1862,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -1960,46 +1887,6 @@
    "pi": "Guillaume Novelli"
   },
   {
-   "id": "mfp:unols:7124",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0110",
-    "name_as_published": "RV Atlantic Explorer"
-   },
-   "start": "2027-03-01T07:00:00Z",
-   "end": "2027-03-29T06:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "confirmed",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "St. George's"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "St. George's"
-    },
-    "via": []
-   },
-   "area_text": "Atlantic",
-   "title": "BATS 2027 - 3of12",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Nicholas R. Bates"
-  },
-  {
    "id": "mfp:noaa:Gear Trials:MV-0403:cruise",
    "entry_kind": "cruise",
    "asset": {
@@ -2015,7 +1902,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2038,6 +1925,44 @@
    }
   },
   {
+   "id": "mfp:noaa:ORT:MV-0876:cruise",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0876",
+    "name_as_published": "Rainier"
+   },
+   "start": "2027-03-02",
+   "end": "2027-03-20",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Newport"
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "ORT",
+   "funding": {
+    "agency": null,
+    "status": null
+   }
+  },
+  {
    "id": "mfp:noaa:Work Day In Port:MV-0894:port_period",
    "entry_kind": "port_period",
    "asset": {
@@ -2053,7 +1978,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2091,7 +2016,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2118,7 +2043,7 @@
    "asset": {
     "type": "ship",
     "id": "MV-0309",
-    "name_as_published": "F.G. Walton Smith"
+    "name_as_published": "RV F.G. Walton Smith"
    },
    "start": "2027-03-03",
    "end": "2027-03-04",
@@ -2128,7 +2053,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2170,6 +2095,44 @@
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "cancelled",
+   "ports": {
+    "depart": {
+     "id": "17730",
+     "raw": "Seattle"
+    },
+    "arrive": {
+     "id": "17730",
+     "raw": "Seattle"
+    },
+    "via": []
+   },
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
+  },
+  {
+   "id": "mfp:noaa:2027-03-06:MV-0310:shipyard",
+   "entry_kind": "shipyard",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0310",
+    "name_as_published": "Fairweather"
+   },
+   "start": "2027-03-06",
+   "end": "2027-03-06",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
    "status": "planned",
    "ports": {
     "depart": {
@@ -2203,7 +2166,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2240,7 +2203,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2280,7 +2243,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2356,7 +2319,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2395,7 +2358,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2433,7 +2396,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2473,7 +2436,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2498,22 +2461,60 @@
    "pi": "Bingqing Liu"
   },
   {
-   "id": "mfp:unols:2027-03-14:MV-0913:maintenance",
+   "id": "mfp:noaa:HSRR:MV-1064:cruise",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1064",
+    "name_as_published": "Thomas Jefferson"
+   },
+   "start": "2027-03-13",
+   "end": "2027-03-18",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "ports": {
+    "depart": {
+     "id": "8280",
+     "raw": "Norfolk"
+    },
+    "arrive": {
+     "id": null,
+     "raw": null
+    },
+    "via": []
+   },
+   "title": "HSRR",
+   "funding": {
+    "agency": null,
+    "status": null
+   }
+  },
+  {
+   "id": "mfp:unols:2027-03-13:MV-0913:maintenance",
    "entry_kind": "maintenance",
    "asset": {
     "type": "ship",
     "id": "MV-0913",
     "name_as_published": "R/V Sally Ride"
    },
-   "start": "2027-03-14",
-   "end": "2027-03-14",
+   "start": "2027-03-13",
+   "end": "2027-03-13",
    "precision": "date",
    "tz": "UTC",
    "source": {
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2535,6 +2536,44 @@
    }
   },
   {
+   "id": "mfp:unols:2027-03-14:MV-0913:maintenance",
+   "entry_kind": "maintenance",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0913",
+    "name_as_published": "R/V Sally Ride"
+   },
+   "start": "2027-03-14",
+   "end": "2027-03-14",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-21T15:55:34Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "cancelled",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "via": []
+   },
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
+  },
+  {
    "id": "mfp:noaa:ORT:MV-0673:cruise",
    "entry_kind": "cruise",
    "asset": {
@@ -2550,7 +2589,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2573,6 +2612,46 @@
    }
   },
   {
+   "id": "mfp:noaa:1582",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0894",
+    "name_as_published": "Ronald H. Brown"
+   },
+   "start": "2027-03-15T00:00:00Z",
+   "end": "2027-09-30T00:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "institution_id": "noaa",
+   "ports": {
+    "depart": {
+     "id": "19820",
+     "raw": "Kodiak"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Pearl Harbor"
+    },
+    "via": []
+   },
+   "title": "GO-SHIP P16N Repeat Hydro Survey",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "pi": "Co2 Budget"
+  },
+  {
    "id": "mfp:noaa:2027-03-16:MV-0760:shipyard",
    "entry_kind": "shipyard",
    "asset": {
@@ -2588,7 +2667,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2610,49 +2689,11 @@
    }
   },
   {
-   "id": "mfp:noaa:HSRR:MV-0316:cruise",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0316",
-    "name_as_published": "Ferdinand R. Hassler"
-   },
-   "start": "2027-03-16",
-   "end": "2027-03-25",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": "8030",
-     "raw": "New Castle"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "HSRR",
-   "funding": {
-    "agency": null,
-    "status": null
-   }
-  },
-  {
-   "id": "mfp:unols:2027-03-16:rachel-carson:standby",
+   "id": "mfp:unols:2027-03-16:MV-0874:standby",
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-03-16",
@@ -2663,7 +2704,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2700,7 +2741,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2737,7 +2778,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2764,8 +2805,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0913",
-    "name_as_published": "R/V Sally Ride"
+    "id": "MV-0988",
+    "name_as_published": "R/V Sikuliaq"
    },
    "start": "2027-03-19T07:00:00Z",
    "end": "2027-03-19T07:00:00Z",
@@ -2775,7 +2816,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2800,46 +2841,6 @@
    "pi": "Miguel Goni"
   },
   {
-   "id": "mfp:noaa:1420",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0876",
-    "name_as_published": "Rainier"
-   },
-   "start": "2027-03-20T00:00:00Z",
-   "end": "2027-09-30T00:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "institution_id": "noaa",
-   "ports": {
-    "depart": {
-     "id": "19130",
-     "raw": "Ketchikan"
-    },
-    "arrive": {
-     "id": "19130",
-     "raw": "Ketchikan"
-    },
-    "via": []
-   },
-   "title": "SE AK",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "pi": "martha herzog"
-  },
-  {
    "id": "mfp:noaa:1424",
    "entry_kind": "cruise",
    "asset": {
@@ -2855,7 +2856,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2877,7 +2878,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "martha herzog"
+   "pi": "Martha Herzog"
   },
   {
    "id": "mfp:noaa:1516",
@@ -2895,7 +2896,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2917,7 +2918,48 @@
     "agency": null,
     "status": null
    },
-   "pi": "noelle bowlin"
+   "pi": "Noelle Bowlin"
+  },
+  {
+   "id": "mfp:unols:7262",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0913",
+    "name_as_published": "R/V Sally Ride"
+   },
+   "start": "2027-03-21T07:00:00Z",
+   "end": "2027-05-23T07:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "confirmed",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Newport"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Newport"
+    },
+    "via": []
+   },
+   "area_text": "The shelf and slope 1-50 nautical miles south from Waldport, OR north to Copalis Head, WA",
+   "title": "OOI Endurance Array 26",
+   "funding": {
+    "agency": "NSF/OOI",
+    "status": "Funded"
+   },
+   "pi": "Edward Dever",
+   "institution_id": "scripps"
   },
   {
    "id": "mfp:noaa:Fleet Inspection:MV-1064:maintenance",
@@ -2935,7 +2977,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -2996,46 +3038,6 @@
    "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
   },
   {
-   "id": "mfp:unols:7496",
-   "entry_kind": "transit",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0913",
-    "name_as_published": "R/V Sally Ride"
-   },
-   "start": "2027-03-24",
-   "end": "2027-03-28",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "confirmed",
-   "institution_id": "scripps",
-   "ports": {
-    "depart": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Newport"
-    },
-    "via": []
-   },
-   "title": "Transit Cruise",
-   "funding": {
-    "agency": "NSF/OOI",
-    "status": "Funded"
-   },
-   "pi": "Hannah Delapp"
-  },
-  {
    "id": "mfp:noaa:ORT:MV-0760:cruise",
    "entry_kind": "cruise",
    "asset": {
@@ -3051,7 +3053,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3127,7 +3129,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3153,8 +3155,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0893",
-    "name_as_published": "R/V Roger Revelle"
+    "id": "MV-1063",
+    "name_as_published": "RV Thomas G. Thompson"
    },
    "start": "2027-04-01T06:00:00Z",
    "end": "2027-04-30T06:00:00Z",
@@ -3164,7 +3166,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3190,7 +3192,7 @@
    "pi": "Katherine Barbeau"
   },
   {
-   "id": "mfp:unols:6261",
+   "id": "mfp:unols:3062",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -3198,36 +3200,37 @@
     "name_as_published": "RV Hugh R. Sharp"
    },
    "start": "2027-04-01T06:00:00Z",
-   "end": "2027-06-30T06:00:00Z",
+   "end": "2027-05-24T06:00:00Z",
    "precision": "datetime",
    "tz": "UTC",
    "source": {
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
    "status": "confirmed",
+   "institution_id": "whoi",
    "ports": {
     "depart": {
-     "id": "8530",
-     "raw": "Savannah"
+     "id": "7360",
+     "raw": "Woods Hole"
     },
     "arrive": {
-     "id": "8530",
-     "raw": "Savannah"
+     "id": "7360",
+     "raw": "Woods Hole"
     },
     "via": []
    },
-   "area_text": "Western North Atlantic off the US east coast of NC",
-   "title": "SAB2MAB",
+   "area_text": "New England Shelf",
+   "title": "NES-LTER-2027-2of4",
    "funding": {
     "agency": "NSF/OCE",
     "status": "Funded"
    },
-   "pi": "Janet Nye"
+   "pi": "Heidi Sosik"
   },
   {
    "id": "mfp:unols:7123",
@@ -3245,7 +3248,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3274,7 +3277,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-04-02T07:00:00Z",
@@ -3285,7 +3288,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3363,7 +3366,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3390,8 +3393,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0913",
-    "name_as_published": "R/V Sally Ride"
+    "id": "MV-0112",
+    "name_as_published": "RV Atlantis"
    },
    "start": "2027-04-09T06:00:00Z",
    "end": "2027-07-30T06:00:00Z",
@@ -3401,7 +3404,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3423,8 +3426,7 @@
     "agency": "NAVY",
     "status": "Funded"
    },
-   "pi": "Kelly Dorgan",
-   "institution_id": "scripps"
+   "pi": "Kelly Dorgan"
   },
   {
    "id": "mfp:noaa:1462",
@@ -3442,7 +3444,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3523,7 +3525,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3561,7 +3563,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3623,50 +3625,51 @@
    "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
   },
   {
-   "id": "mfp:unols:7788",
+   "id": "mfp:noaa:1418",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-1063",
-    "name_as_published": "RV Thomas G. Thompson"
+    "id": "MV-0876",
+    "name_as_published": "Rainier"
    },
-   "start": "2027-04-19",
-   "end": "2027-04-27",
-   "precision": "date",
+   "start": "2027-04-20T00:00:00Z",
+   "end": "2027-09-30T00:00:00Z",
+   "precision": "datetime",
    "tz": "UTC",
    "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
    "status": "planned",
+   "institution_id": "noaa",
    "ports": {
     "depart": {
-     "id": "56280",
-     "raw": "Honolulu"
+     "id": "19820",
+     "raw": "Kodiak"
     },
     "arrive": {
-     "id": "16010",
-     "raw": "San Diego"
+     "id": "20400",
+     "raw": "Nome"
     },
     "via": []
    },
-   "title": "Outreach",
+   "title": "NW Kodiak",
    "funding": {
     "agency": null,
     "status": null
    },
-   "pi": "Gregory Higgins"
+   "pi": "Martha Herzog"
   },
   {
-   "id": "mfp:unols:2027-04-21:rachel-carson:standby",
+   "id": "mfp:unols:2027-04-21:MV-0874:standby",
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-04-21",
@@ -3677,7 +3680,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3703,8 +3706,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0369",
-    "name_as_published": "Gordon Gunter"
+    "id": "MV-0760",
+    "name_as_published": "Oregon II"
    },
    "start": "2027-04-22T00:00:00Z",
    "end": "2027-06-01T00:00:00Z",
@@ -3714,7 +3717,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3736,7 +3739,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "glenn zapfe"
+   "pi": "Glenn Zapfe"
   },
   {
    "id": "mfp:unols:2027-04-24:MV-0913:maintenance",
@@ -3792,7 +3795,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3829,7 +3832,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3849,46 +3852,6 @@
     "agency": null,
     "status": null
    }
-  },
-  {
-   "id": "mfp:noaa:257",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0673",
-    "name_as_published": "Nancy Foster"
-   },
-   "start": "2027-04-30T00:00:00Z",
-   "end": "2027-08-31T00:00:00Z",
-   "precision": "datetime",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "institution_id": "noaa",
-   "ports": {
-    "depart": {
-     "id": "8660",
-     "raw": "Key West"
-    },
-    "arrive": {
-     "id": "8500",
-     "raw": "Charleston"
-    },
-    "via": []
-   },
-   "title": "GRNMS SE Regional Ecosystem",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "pi": "alison soss"
   },
   {
    "id": "mfp:unols:2027-05-01:MV-0893:maintenance",
@@ -3906,7 +3869,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3928,12 +3891,52 @@
    }
   },
   {
+   "id": "mfp:noaa:1857",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-1064",
+    "name_as_published": "Thomas Jefferson"
+   },
+   "start": "2027-05-01T00:00:00Z",
+   "end": "2027-09-15T00:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "institution_id": "noaa",
+   "ports": {
+    "depart": {
+     "id": "8280",
+     "raw": "Norfolk"
+    },
+    "arrive": {
+     "id": "9150",
+     "raw": "Galveston"
+    },
+    "via": []
+   },
+   "title": "Atlantic Habitat Mapping & Charting",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "pi": "Martha Herzog"
+  },
+  {
    "id": "mfp:noaa:298",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
-    "name_as_published": "Oceanographer"
+    "id": "MV-0764",
+    "name_as_published": "Oscar Elton Sette"
    },
    "start": "2027-05-01T00:00:00Z",
    "end": "2027-09-30T00:00:00Z",
@@ -3943,7 +3946,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -3965,7 +3968,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "jennifer samson"
+   "pi": "Jennifer Samson"
   },
   {
    "id": "mfp:noaa:303",
@@ -3983,7 +3986,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4005,7 +4008,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "peter chase"
+   "pi": "Peter Chase"
   },
   {
    "id": "mfp:unols:4562",
@@ -4023,7 +4026,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4064,7 +4067,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4089,44 +4092,6 @@
    "pi": "Nicholas R. Bates"
   },
   {
-   "id": "mfp:noaa:Passage:MV-0316:transit",
-   "entry_kind": "transit",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0316",
-    "name_as_published": "Ferdinand R. Hassler"
-   },
-   "start": "2027-05-03",
-   "end": "2027-05-05",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "planned",
-   "ports": {
-    "depart": {
-     "id": "8280",
-     "raw": "Norfolk"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "Passage",
-   "funding": {
-    "agency": null,
-    "status": null
-   }
-  },
-  {
    "id": "mfp:unols:2027-05-03:marcus-g.-langseth:maintenance",
    "entry_kind": "maintenance",
    "asset": {
@@ -4142,7 +4107,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4168,7 +4133,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-05-04T06:00:00Z",
@@ -4179,7 +4144,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4208,8 +4173,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0763",
-    "name_as_published": "Oscar Dyson"
+    "id": "MV-0138",
+    "name_as_published": "Bell M. Shimada"
    },
    "start": "2027-05-05T00:00:00Z",
    "end": "2027-06-06T00:00:00Z",
@@ -4219,7 +4184,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4241,7 +4206,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "steve porter"
+   "pi": "Steve Porter"
   },
   {
    "id": "mfp:unols:2027-05-06:MV-0913:maintenance",
@@ -4259,7 +4224,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4319,11 +4284,11 @@
    "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
   },
   {
-   "id": "mfp:unols:2027-05-08:rachel-carson:standby",
+   "id": "mfp:unols:2027-05-08:MV-0874:standby",
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-05-08",
@@ -4334,7 +4299,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4371,7 +4336,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4408,7 +4373,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4445,7 +4410,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4485,7 +4450,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4522,7 +4487,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4563,7 +4528,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4589,6 +4554,46 @@
    "institution_id": "noaa"
   },
   {
+   "id": "mfp:noaa:1893",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "Pisces"
+   },
+   "start": "2027-05-22T00:00:00Z",
+   "end": "2027-06-15T00:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "institution_id": "noaa",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Newport"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Newport"
+    },
+    "via": []
+   },
+   "title": "Northeast Ecosystem Monitoring (EcoMon)_Spring",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "pi": "Harvey Walsh"
+  },
+  {
    "id": "mfp:unols:2027-05-25:MV-0110:maintenance",
    "entry_kind": "maintenance",
    "asset": {
@@ -4604,7 +4609,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4630,7 +4635,7 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-05-25T06:00:00Z",
@@ -4641,7 +4646,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4705,22 +4710,22 @@
    "status_basis": "Removed from the source schedule; kept as cancelled rather than deleted."
   },
   {
-   "id": "mfp:noaa:326",
+   "id": "mfp:noaa:1874",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0760",
-    "name_as_published": "Oregon II"
+    "id": "MV-0673",
+    "name_as_published": "Nancy Foster"
    },
    "start": "2027-06-01T00:00:00Z",
-   "end": "2027-07-31T00:00:00Z",
+   "end": "2027-09-30T00:00:00Z",
    "precision": "datetime",
    "tz": "UTC",
    "source": {
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4728,21 +4733,61 @@
    "institution_id": "noaa",
    "ports": {
     "depart": {
-     "id": "8780",
-     "raw": "Pascagoula"
+     "id": "8660",
+     "raw": "Key West"
     },
     "arrive": {
-     "id": "9150",
-     "raw": "Galveston"
+     "id": "8660",
+     "raw": "Key West"
     },
     "via": []
    },
-   "title": "SEAMAP Summer Groundfish",
+   "title": "FKNMS Research and Characterization in Support of NOAA's Restoration Blueprint",
    "funding": {
     "agency": null,
     "status": null
    },
-   "pi": "adam pollack"
+   "pi": "Andy Bruckner"
+  },
+  {
+   "id": "mfp:noaa:1885",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0882",
+    "name_as_published": "Reuben Lasker"
+   },
+   "start": "2027-06-01T00:00:00Z",
+   "end": "2027-09-30T00:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "planned",
+   "institution_id": "noaa",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "via": []
+   },
+   "title": "Integrated West Coast Pelagics Survey",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "pi": "Julia Clemons"
   },
   {
    "id": "mfp:unols:5654",
@@ -4760,7 +4805,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4800,7 +4845,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4840,7 +4885,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4862,7 +4907,8 @@
     "agency": "NSF/OCE",
     "status": "Funded"
    },
-   "pi": "Kevin Kavanagh"
+   "pi": "Kevin Kavanagh",
+   "institution_id": "whoi"
   },
   {
    "id": "mfp:unols:2027-06-04:MV-1063:maintenance",
@@ -4880,7 +4926,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4902,11 +4948,11 @@
    }
   },
   {
-   "id": "mfp:unols:2027-06-07:rachel-carson:standby",
+   "id": "mfp:unols:2027-06-07:MV-0874:standby",
    "entry_kind": "standby",
    "asset": {
     "type": "ship",
-    "id": null,
+    "id": "MV-0874",
     "name_as_published": "RV Rachel Carson"
    },
    "start": "2027-06-07",
@@ -4917,7 +4963,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4954,7 +5000,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -4992,7 +5038,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5029,7 +5075,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5066,7 +5112,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5106,7 +5152,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5128,6 +5174,46 @@
    }
   },
   {
+   "id": "mfp:unols:7497",
+   "entry_kind": "transit",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0913",
+    "name_as_published": "R/V Sally Ride"
+   },
+   "start": "2027-06-19",
+   "end": "2027-06-29",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "confirmed",
+   "institution_id": "scripps",
+   "ports": {
+    "depart": {
+     "id": "56280",
+     "raw": "Honolulu"
+    },
+    "arrive": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "via": []
+   },
+   "title": "Transit Cruise",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Hannah Delapp"
+  },
+  {
    "id": "mfp:unols:7362",
    "entry_kind": "cruise",
    "asset": {
@@ -5143,7 +5229,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5184,7 +5270,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5207,45 +5293,6 @@
    }
   },
   {
-   "id": "mfp:unols:7666",
-   "entry_kind": "transit",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0112",
-    "name_as_published": "RV Atlantis"
-   },
-   "start": "2027-06-26",
-   "end": "2027-07-01",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://www.mfp.us/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
-    "ingest_method": "html"
-   },
-   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "status": "confirmed",
-   "ports": {
-    "depart": {
-     "id": "16010",
-     "raw": "San Diego"
-    },
-    "arrive": {
-     "id": "16850",
-     "raw": "Astoria"
-    },
-    "via": []
-   },
-   "title": "Transit Cruise",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   },
-   "pi": "Kerry Strom"
-  },
-  {
    "id": "mfp:noaa:Fleet Inspection:MV-0403:maintenance",
    "entry_kind": "maintenance",
    "asset": {
@@ -5261,7 +5308,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5299,7 +5346,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5328,8 +5375,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0524",
-    "name_as_published": "RV Kilo Moana"
+    "id": "MV-0913",
+    "name_as_published": "R/V Sally Ride"
    },
    "start": "2027-08-01T10:00:00Z",
    "end": "2027-08-31T10:00:00Z",
@@ -5339,7 +5386,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5368,8 +5415,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0310",
-    "name_as_published": "Fairweather"
+    "id": "MV-0876",
+    "name_as_published": "Rainier"
    },
    "start": "2027-10-01T00:00:00Z",
    "end": "2027-10-31T00:00:00Z",
@@ -5379,7 +5426,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -5401,7 +5448,7 @@
     "agency": null,
     "status": null
    },
-   "pi": "martha herzog"
+   "pi": "Martha Herzog"
   }
  ]
 }

@@ -7819,7 +7819,13 @@
    "r2r_cruise_id": "AT50-11",
    "title": "Collaborative Research: Do benthic feedbacks couple sulfur, nitrogen and carbon biogeochemistry during transient deoxygenation?",
    "project": "10.7284/910111",
-   "chief_scientist": "Treude, Tina"
+   "chief_scientist": "Treude, Tina",
+   "area_text": "Eastern Tropical North Pacific",
+   "pi": "Frank James Stewart",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:SR2313",
@@ -7863,13 +7869,7 @@
    ],
    "r2r_cruise_id": "SR2313",
    "title": "SR23 Newport to San Diego Transit",
-   "project": "10.7284/910050",
-   "area_text": "Eastern Tropical North Pacific",
-   "pi": "Frank James Stewart",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "project": "10.7284/910050"
   },
   {
    "id": "r2r:KM2308",
@@ -13156,6 +13156,47 @@
    "title": "Multi-Vehicle Exploration",
    "project": "10.7284/910222",
    "chief_scientist": "OET Data Manager"
+  },
+  {
+   "id": "mfp:unols:1396",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Marcus G. Langseth"
+   },
+   "start": "2023-10-01T06:00:00Z",
+   "end": "2024-05-31T06:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "institution_id": "whoi",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Southampton"
+    },
+    "arrive": {
+     "id": "3310",
+     "raw": "Port Stanley"
+    },
+    "via": []
+   },
+   "area_text": "Brazil Basin",
+   "title": "PB&Jb-4",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Kurt Polzin"
   },
   {
    "id": "r2r:BH23-18",

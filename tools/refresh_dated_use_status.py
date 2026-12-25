@@ -890,7 +890,16 @@ def self_test() -> int:
         check("live apply does not downgrade", all(copy["vessels"][vid].get("status") == "Active" or fresh["vessels"][vid].get("status") != "Active" for vid in fresh["vessels"]))
         check("excluded doi set contains PE26-00", "10.7284/910992" in excludes)
         check("every live cruise is inside the window", all(in_window(ev.start) for ev in live_best.values()))
-        check("rachel carson collision recorded", any(row["kind"] == "name collision" and row["name_as_published"] == "Rachel Carson" for row in notes))
+        mfp_live = load_json(MFP)
+        check(
+            "rachel carson alias matches the UW hull",
+            not any(row["name_as_published"] in ("Rachel Carson", "RV Rachel Carson") for row in notes)
+            and any(
+                (row.get("asset") or {}).get("id") == "MV-0874"
+                and "Rachel Carson" in str((row.get("asset") or {}).get("name_as_published") or "")
+                for row in mfp_live.get("entries") or []
+            ),
+        )
         check("live upgraded bases have no en dash", all("\u2013" not in row["basis"] and "\u2014" not in row["basis"] for row in live["upgraded"] + live["refreshed"]))
         taani = copy["vessels"]["MV-1043"]
         check(
@@ -954,7 +963,8 @@ def self_test() -> int:
             and copy["vessels"]["MV-0110"].get("status_source") == R2R_LABEL
             and live_best["MV-0112"].source == "r2r"
             and live_best["MV-0110"].source == "r2r"
-            and live_best["MV-1043"].kind == "schedule",
+            and "MV-1043" not in live_best
+            and "MV-0874" in live_best,
         )
         active_before = {vid for vid, rec in fresh["vessels"].items() if isinstance(rec, dict) and rec.get("status") == "Active"}
         active_after = {vid for vid, rec in copy["vessels"].items() if isinstance(rec, dict) and rec.get("status") == "Active"}
