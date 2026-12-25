@@ -215,6 +215,7 @@ run uncrewed_stage1_test BASE=$B timeout 300 node tests/uncrewed_stage1_test.mjs
 run uncrewed_stage3_test BASE=$B timeout 300 node tests/uncrewed_stage3_test.mjs
 run uncrewed_stage4_test BASE=$B timeout 300 node tests/uncrewed_stage4_test.mjs
 run uncrewed_stage5_test BASE=$B timeout 300 node tests/uncrewed_stage5_test.mjs
+run uncrewed_stage6_test BASE=$B timeout 300 node tests/uncrewed_stage6_test.mjs
 echo done >> "$OUT/${TAG}_status.txt"; cat "$OUT/${TAG}_status.txt"
 if [ "$ANY_FAIL" -ne 0 ]; then exit 1; fi
 exit 0

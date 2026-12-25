@@ -2621,6 +2621,9 @@
   const BUOY_PAGE='https://www.ndbc.noaa.gov/station_page.php?station=';
   const BUOY_CREDIT='Station positions and latest observations: NOAA National Data Buoy Center (NDBC).';
   const BUOY_TYPES={buoy:true,tao:true,dart:true};
+  /* Map Stage 6: VOTO Sweden gliders share the Gliders checkbox and icon, but link to the VOTO ERDDAP. */
+  const VOTO_ID=/^(?:SEA|SHW)\d+_M\d+_R$/;
+  const VOTO_PAGE='https://erddap.observations.voiceoftheocean.org/erddap/tabledap/';
   const PLAT_STALE_MS=14*24*60*60*1000;
   function snapshotStale(generated,nowMs){
     const t=Date.parse(String(generated||''));
@@ -2636,6 +2639,7 @@
   }
   function platHref(rec){
     if(!rec)return '';
+    if(rec.k==='g'&&rec.src==='voto')return VOTO_ID.test(rec.id||'')?VOTO_PAGE+encodeURIComponent(rec.id)+'.html':'';
     if(rec.k==='g'&&GLIDER_ID.test(rec.id||''))return 'https://gliders.ioos.us/erddap/tabledap/'+encodeURIComponent(rec.id)+'.html';
     if(rec.k==='a'&&ARGO_WMO.test(rec.id||''))return 'https://fleetmonitoring.euro-argo.eu/float/'+encodeURIComponent(rec.id);
     if(rec.k==='d'&&DRIFTER_ID.test(rec.id||''))return DRIFTER_PAGE;
@@ -2671,6 +2675,15 @@
     if(gl)src.append(gl);else src.append(document.createTextNode('IOOS Glider DAC'));
     src.append(document.createTextNode(' and Argo (Ifremer / Coriolis GDAC).'));
     host.append(src);
+    if(S.gl&&S.platRecs.some(x=>x.k==='g'&&x.src==='voto')){
+      const voto=document.createElement('p');
+      voto.className='mb-1';
+      voto.append(document.createTextNode('Glider positions from the '));
+      const vl=platLink('https://voiceoftheocean.org/','Voice of the Ocean Foundation');
+      if(vl)voto.append(vl);else voto.append(document.createTextNode('Voice of the Ocean Foundation'));
+      voto.append(document.createTextNode(' (VOTO, Sweden), CC BY 4.0: this study used data collected and made freely available by Voice of the Ocean Foundation (https://voiceoftheocean.org).'));
+      host.append(voto);
+    }
     if(S.dr){
       const aoml=document.createElement('p');
       aoml.className='mb-1';
@@ -2742,7 +2755,7 @@
     const when=fmtPlatUtc(rec.time||rec.day);
     if(when)body.push(platField(rec.k==='b'?'Latest observation time':'Last report time',when));
     const href=platHref(rec);
-    const linkLabel=rec.k==='g'?'Open in the Glider DAC':rec.k==='a'?'Open in Euro-Argo fleet monitoring':rec.k==='sd'?'Open the PMEL ERDDAP dataset':rec.k==='b'?'Open the NDBC station page':'Open the AOML drifter table';
+    const linkLabel=rec.k==='g'&&rec.src==='voto'?'Open the VOTO ERDDAP dataset':rec.k==='g'?'Open in the Glider DAC':rec.k==='a'?'Open in Euro-Argo fleet monitoring':rec.k==='sd'?'Open the PMEL ERDDAP dataset':rec.k==='b'?'Open the NDBC station page':'Open the AOML drifter table';
     const link=href?platLink(href,linkLabel):null;
     if(link)body.push(platField('Source',link));
     const nav=document.createElement('p');
@@ -2762,6 +2775,13 @@
       if(!(g&&okLL(g.lon,g.lat)))continue;
       const id=plain(g.id,80);
       S.platRecs.push({k:'g',id:id,name:plain(g.title||g.id,80),inst:plain(g.institution,160),day:plain(g.time,10)||'',time:plain(g.time,30)||'',lon:g.lon,lat:g.lat});
+    }
+    const vg=raw&&raw.voto_gliders&&Array.isArray(raw.voto_gliders.items)?raw.voto_gliders.items.slice(0,200):[];
+    for(const g of vg){
+      if(!(g&&okLL(g.lon,g.lat)))continue;
+      const id=plain(g.id,80);
+      if(!VOTO_ID.test(id))continue;
+      S.platRecs.push({k:'g',src:'voto',id:id,name:plain(g.title||g.id,80),inst:plain(g.institution,160),day:plain(g.time,10)||'',time:plain(g.time,30)||'',lon:g.lon,lat:g.lat});
     }
     const ar=raw&&raw.argo&&Array.isArray(raw.argo.items)?raw.argo.items.slice(0,10000):[];
     for(const a of ar){
@@ -2882,7 +2902,7 @@
       applyOptional('tracks');
     });
     $('ly-plat').addEventListener('change',ev=>{S.plat=ev.target.checked;if(S.plat){oneAtATime('plat');ensurePlat().catch(()=>{$('mp-layer-status').textContent='Uncrewed platforms could not load.';hidePlatCredit()})}else hidePlatCredit();applyOptional('plat')});
-    $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();updateActive()});
+    $('ly-gl').addEventListener('change',ev=>{S.gl=ev.target.checked;platData();paintPlatCredit();updateActive()});
     $('ly-ar').addEventListener('change',ev=>{S.ar=ev.target.checked;platData();updateActive()});
     $('ly-dr').addEventListener('change',ev=>{S.dr=ev.target.checked;platData();paintPlatCredit();updateActive()});
     $('ly-sd').addEventListener('change',ev=>{S.sd=ev.target.checked;platData();paintPlatCredit();updateActive()});
