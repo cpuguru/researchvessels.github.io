@@ -1,6 +1,6 @@
 {
  "schema": "rv-schedules/0.1-draft",
- "preview_as_of": "2026-12-21",
+ "preview_as_of": "2026-12-25",
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "compilation_license": "CC BY 4.0",
@@ -49,10 +49,10 @@
   {
    "id": "mfp",
    "file": "data/sources/schedules/mfp_entries.json",
-   "retrieved": "2026-12-21T15:55:34Z",
+   "retrieved": "2026-12-25T22:49:32Z",
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
-   "entries": 629,
-   "unmatched": 6,
+   "entries": 639,
+   "unmatched": 2,
    "todo": null
   },
   {
@@ -379,32 +379,32 @@
   }
  ],
  "counts": {
-  "entries": 10592,
+  "entries": 10597,
   "years": 74,
-  "ships": 63,
+  "ships": 61,
   "vans": 7,
-  "unmatched": 7,
-  "merged": 494,
+  "unmatched": 3,
+  "merged": 499,
   "by_asset_type": {
-   "ship": 10519,
+   "ship": 10524,
    "van": 73
   },
   "by_entry_kind": {
-   "cruise": 9264,
+   "cruise": 9267,
    "transit": 978,
    "deployment": 59,
    "van_transport": 13,
    "van_storage": 1,
-   "maintenance": 122,
+   "maintenance": 123,
    "standby": 120,
-   "shipyard": 32,
+   "shipyard": 33,
    "port_period": 3
   },
   "by_status": {
-   "completed": 10432,
-   "confirmed": 42,
-   "planned": 109,
-   "cancelled": 9
+   "completed": 10444,
+   "confirmed": 41,
+   "planned": 101,
+   "cancelled": 11
   }
  },
  "years": [
@@ -962,18 +962,18 @@
   },
   {
    "year": "2022",
-   "n": 358,
+   "n": 359,
    "file": "data/schedules/2022.json",
    "by_asset_type": {
-    "ship": 358
+    "ship": 359
    }
   },
   {
    "year": "2023",
-   "n": 383,
+   "n": 384,
    "file": "data/schedules/2023.json",
    "by_asset_type": {
-    "ship": 383
+    "ship": 384
    }
   },
   {
@@ -986,28 +986,28 @@
   },
   {
    "year": "2025",
-   "n": 367,
+   "n": 368,
    "file": "data/schedules/2025.json",
    "by_asset_type": {
     "van": 19,
-    "ship": 348
+    "ship": 349
    }
   },
   {
    "year": "2026",
-   "n": 457,
+   "n": 458,
    "file": "data/schedules/2026.json",
    "by_asset_type": {
-    "ship": 451,
+    "ship": 452,
     "van": 6
    }
   },
   {
    "year": "2027",
-   "n": 140,
+   "n": 141,
    "file": "data/schedules/2027.json",
    "by_asset_type": {
-    "ship": 140
+    "ship": 141
    }
   }
  ],
@@ -1146,7 +1146,7 @@
    ]
   },
   "MV-0110": {
-   "n": 564,
+   "n": 565,
    "years": [
     "2008",
     "2009",
@@ -1170,14 +1170,6 @@
     "2027"
    ],
    "next": [
-    {
-     "id": "mfp:unols:2026-12-24:MV-0110:standby",
-     "start": "2026-12-24",
-     "end": "2026-12-24",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
     {
      "id": "mfp:unols:2027-01-01:MV-0110:standby",
      "start": "2027-01-01",
@@ -1203,12 +1195,12 @@
      "title": null
     },
     {
-     "id": "mfp:unols:7124",
-     "start": "2027-03-01T07:00:00Z",
-     "end": "2027-03-29T06:00:00Z",
+     "id": "mfp:unols:7125",
+     "start": "2027-02-01T07:00:00Z",
+     "end": "2027-03-01T07:00:00Z",
      "status": "confirmed",
      "entry_kind": "cruise",
-     "title": "BATS 2027 - 3of12"
+     "title": "BATS 2027 - 2of12"
     },
     {
      "id": "mfp:unols:7123",
@@ -1217,9 +1209,25 @@
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "BATS 2027 - 4of12"
+    },
+    {
+     "id": "mfp:unols:7122",
+     "start": "2027-05-01T06:00:00Z",
+     "end": "2027-05-29T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "BATS 2027 - 5of12"
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-24:MV-0110:standby",
+     "start": "2026-12-24",
+     "end": "2026-12-24",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-06:MV-0110:standby",
      "start": "2026-12-06",
@@ -1259,14 +1267,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "BATS 2026"
-    },
-    {
-     "id": "mfp:unols:2026-11-11:MV-0110:standby",
-     "start": "2026-11-11",
-     "end": "2026-11-11",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
     }
    ]
   },
@@ -1330,20 +1330,20 @@
      "title": null
     },
     {
+     "id": "mfp:unols:7504",
+     "start": "2027-04-09T06:00:00Z",
+     "end": "2027-07-30T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "CA seabed"
+    },
+    {
      "id": "mfp:unols:2027-05-15:MV-0112:maintenance",
      "start": "2027-05-15",
      "end": "2027-05-15",
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
-    },
-    {
-     "id": "mfp:unols:7666",
-     "start": "2027-06-26",
-     "end": "2027-07-01",
-     "status": "confirmed",
-     "entry_kind": "transit",
-     "title": "Transit Cruise"
     }
    ],
    "recent": [
@@ -1460,36 +1460,12 @@
    ]
   },
   "MV-0138": {
-   "n": 6,
+   "n": 5,
    "years": [
     "2026",
     "2027"
    ],
    "next": [
-    {
-     "id": "mfp:noaa:ORT:MV-0138:cruise",
-     "start": "2027-01-05",
-     "end": "2027-01-08",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "ORT"
-    },
-    {
-     "id": "mfp:noaa:Gear Trials:MV-0138:cruise",
-     "start": "2027-01-12",
-     "end": "2027-01-16",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Gear Trials"
-    },
-    {
-     "id": "mfp:noaa:Passage:MV-0138:transit",
-     "start": "2027-01-19",
-     "end": "2027-01-29",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
     {
      "id": "mfp:noaa:Fleet Inspection:MV-0138:maintenance",
      "start": "2027-04-06",
@@ -1497,6 +1473,14 @@
      "status": "planned",
      "entry_kind": "maintenance",
      "title": "Fleet Inspection"
+    },
+    {
+     "id": "mfp:noaa:1546",
+     "start": "2027-05-05T00:00:00Z",
+     "end": "2027-06-06T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "EcoFOCI GOA Ichthyoplankton Survey Spring"
     }
    ],
    "recent": [
@@ -1507,6 +1491,14 @@
      "status": "completed",
      "entry_kind": "shipyard",
      "title": null
+    },
+    {
+     "id": "mfp:noaa:1436",
+     "start": "2026-11-01T00:00:00Z",
+     "end": "2027-03-15T00:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Alaska HAB cyst cruise"
     },
     {
      "id": "mfp:noaa:2026-10-06:MV-0138:shipyard",
@@ -1978,8 +1970,9 @@
    ]
   },
   "MV-0310": {
-   "n": 6,
+   "n": 7,
    "years": [
+    "2026",
     "2027"
    ],
    "next": [
@@ -2003,6 +1996,14 @@
      "id": "mfp:noaa:2027-03-05:MV-0310:shipyard",
      "start": "2027-03-05",
      "end": "2027-03-05",
+     "status": "cancelled",
+     "entry_kind": "shipyard",
+     "title": null
+    },
+    {
+     "id": "mfp:noaa:2027-03-06:MV-0310:shipyard",
+     "start": "2027-03-06",
+     "end": "2027-03-06",
      "status": "planned",
      "entry_kind": "shipyard",
      "title": null
@@ -2022,17 +2023,18 @@
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Work Day In Port"
-    },
-    {
-     "id": "mfp:noaa:374",
-     "start": "2027-10-01T00:00:00Z",
-     "end": "2027-10-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "SE AK"
     }
    ],
-   "recent": []
+   "recent": [
+    {
+     "id": "mfp:noaa:1855",
+     "start": "2026-10-01T00:00:00Z",
+     "end": "2026-11-05T00:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Alaska Emerging Commerce Charting & Mapping"
+    }
+   ]
   },
   "MV-0311": {
    "n": 101,
@@ -2161,28 +2163,19 @@
    ]
   },
   "MV-0316": {
-   "n": 4,
+   "n": 2,
    "years": [
-    "2022",
     "2026",
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:noaa:HSRR:MV-0316:cruise",
-     "start": "2027-03-16",
-     "end": "2027-03-25",
+     "id": "mfp:noaa:1444",
+     "start": "2027-03-01T00:00:00Z",
+     "end": "2027-09-30T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "HSRR"
-    },
-    {
-     "id": "mfp:noaa:Passage:MV-0316:transit",
-     "start": "2027-05-03",
-     "end": "2027-05-05",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
+     "title": "SE Coast - Cape Hatteras"
     }
    ],
    "recent": [
@@ -2193,14 +2186,6 @@
      "status": "completed",
      "entry_kind": "shipyard",
      "title": null
-    },
-    {
-     "id": "mfp:noaa:1198",
-     "start": "2022-02-22T00:00:00Z",
-     "end": "2022-02-25T00:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "HSRR"
     }
    ]
   },
@@ -2293,12 +2278,12 @@
      "title": "ORT"
     },
     {
-     "id": "mfp:noaa:324",
-     "start": "2027-04-22T00:00:00Z",
-     "end": "2027-06-01T00:00:00Z",
+     "id": "mfp:noaa:1442",
+     "start": "2027-03-01T00:00:00Z",
+     "end": "2027-07-31T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "Spring Plankton"
+     "title": "Atlantic Basin Ship Support (DART/WX)"
     }
    ],
    "recent": []
@@ -2488,12 +2473,12 @@
      "title": "Standby Days"
     },
     {
-     "id": "mfp:unols:6261",
+     "id": "mfp:unols:3062",
      "start": "2027-04-01T06:00:00Z",
-     "end": "2027-06-30T06:00:00Z",
+     "end": "2027-05-24T06:00:00Z",
      "status": "confirmed",
      "entry_kind": "cruise",
-     "title": "SAB2MAB"
+     "title": "NES-LTER-2027-2of4"
     }
    ],
    "recent": [
@@ -2648,7 +2633,7 @@
    ]
   },
   "MV-0524": {
-   "n": 521,
+   "n": 520,
    "years": [
     "2002",
     "2003",
@@ -2679,14 +2664,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-24:MV-0524:standby",
-     "start": "2026-12-24",
-     "end": "2026-12-24",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:7468",
      "start": "2027-01-01T10:00:00Z",
      "end": "2027-01-31T10:00:00Z",
@@ -2701,17 +2678,17 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "SUPER El Ni\u00f1o 2"
-    },
-    {
-     "id": "mfp:unols:7476",
-     "start": "2027-08-01T10:00:00Z",
-     "end": "2027-08-31T10:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "HOT8/27 (HOT378)"
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-24:MV-0524:standby",
+     "start": "2026-12-24",
+     "end": "2026-12-24",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-06:MV-0524:standby",
      "start": "2026-12-06",
@@ -2727,14 +2704,6 @@
      "status": "completed",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "mfp:unols:6402",
-     "start": "2026-11-01T06:00:00Z",
-     "end": "2026-11-01T06:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "2026 Jason Engineering KM"
     },
     {
      "id": "mfp:unols:2026-10-31:MV-0524:standby",
@@ -3192,12 +3161,12 @@
      "title": "ORT"
     },
     {
-     "id": "mfp:noaa:257",
-     "start": "2027-04-30T00:00:00Z",
-     "end": "2027-08-31T00:00:00Z",
+     "id": "mfp:noaa:1874",
+     "start": "2027-06-01T00:00:00Z",
+     "end": "2027-09-30T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "GRNMS SE Regional Ecosystem"
+     "title": "FKNMS Research and Characterization in Support of NOAA's Restoration Blueprint"
     },
     {
      "id": "mfp:noaa:Work Day In Port:MV-0673:port_period",
@@ -3406,20 +3375,20 @@
      "title": null
     },
     {
+     "id": "mfp:unols:750",
+     "start": "2027-01-10T07:00:00Z",
+     "end": "2027-04-10T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "RAPID-MOCHA 2027"
+    },
+    {
      "id": "mfp:unols:2027-01-11:MV-0690:standby",
      "start": "2027-01-11",
      "end": "2027-01-11",
      "status": "planned",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "mfp:unols:5542",
-     "start": "2027-01-20T07:00:00Z",
-     "end": "2027-11-30T07:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "MROV Sea Trials"
     },
     {
      "id": "mfp:unols:Out of Service:MV-0690:maintenance",
@@ -3788,12 +3757,12 @@
      "title": "Fleet Inspection"
     },
     {
-     "id": "mfp:noaa:326",
-     "start": "2027-06-01T00:00:00Z",
-     "end": "2027-07-31T00:00:00Z",
+     "id": "mfp:noaa:324",
+     "start": "2027-04-22T00:00:00Z",
+     "end": "2027-06-01T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "SEAMAP Summer Groundfish"
+     "title": "Spring Plankton"
     }
    ],
    "recent": [
@@ -3823,35 +3792,8 @@
     }
    ]
   },
-  "MV-0763": {
-   "n": 2,
-   "years": [
-    "2026",
-    "2027"
-   ],
-   "next": [
-    {
-     "id": "mfp:noaa:1546",
-     "start": "2027-05-05T00:00:00Z",
-     "end": "2027-06-06T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "EcoFOCI GOA Ichthyoplankton Survey Spring"
-    }
-   ],
-   "recent": [
-    {
-     "id": "mfp:noaa:1436",
-     "start": "2026-11-01T00:00:00Z",
-     "end": "2027-03-15T00:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "Alaska HAB cyst cruise"
-    }
-   ]
-  },
   "MV-0764": {
-   "n": 3,
+   "n": 4,
    "years": [
     "2026",
     "2027"
@@ -3866,12 +3808,20 @@
      "title": "ORT"
     },
     {
-     "id": "mfp:noaa:291",
-     "start": "2027-02-01T00:00:00Z",
+     "id": "mfp:noaa:336",
+     "start": "2027-02-15T00:00:00Z",
+     "end": "2027-04-15T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "SHWAD-PMNM"
+    },
+    {
+     "id": "mfp:noaa:298",
+     "start": "2027-05-01T00:00:00Z",
      "end": "2027-09-30T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "PacMAPPS: Marianas Cetaceans"
+     "title": "NCRMP-HA"
     }
    ],
    "recent": [
@@ -3911,14 +3861,6 @@
     "2027"
    ],
    "next": [
-    {
-     "id": "mfp:unols:2026-12-22:MV-0789:maintenance",
-     "start": "2026-12-22",
-     "end": "2026-12-22",
-     "status": "planned",
-     "entry_kind": "maintenance",
-     "title": null
-    },
     {
      "id": "mfp:unols:7400",
      "start": "2027-01-06T07:00:00Z",
@@ -3962,6 +3904,14 @@
    ],
    "recent": [
     {
+     "id": "mfp:unols:2026-12-22:MV-0789:maintenance",
+     "start": "2026-12-22",
+     "end": "2026-12-22",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
      "id": "mfp:unols:7190",
      "start": "2026-12-01T07:00:00Z",
      "end": "2026-12-04T07:00:00Z",
@@ -4000,14 +3950,6 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Buoy Turnaround"
-    },
-    {
-     "id": "mfp:unols:2026-10-20:MV-0789:maintenance",
-     "start": "2026-10-20",
-     "end": "2026-10-20",
-     "status": "completed",
-     "entry_kind": "maintenance",
-     "title": null
     }
    ]
   },
@@ -4128,7 +4070,7 @@
    ]
   },
   "MV-0874": {
-   "n": 155,
+   "n": 173,
    "years": [
     "2018",
     "2019",
@@ -4138,88 +4080,164 @@
     "2023",
     "2024",
     "2025",
-    "2026"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "r2r:RC0153",
-     "start": "2026-07-21",
-     "end": "2026-07-28",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "IRISS-USV: Ocean Skin Temperature Sensor for Uncrewed Surface Vehicles and Buoys"
-    },
-    {
-     "id": "r2r:RC0152",
-     "start": "2026-07-13",
-     "end": "2026-07-18",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "WA Ocean Acidification"
-    },
-    {
-     "id": "r2r:RC0151",
-     "start": "2026-07-09",
-     "end": "2026-07-11",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Methane venting from Forearc Faults in the Puget Sound Estuary (Case Inlet)"
-    },
-    {
-     "id": "r2r:RC0150",
-     "start": "2026-05-16",
-     "end": "2026-05-25",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Salish Sea GasEx"
-    },
-    {
-     "id": "r2r:RC0149",
-     "start": "2026-05-05",
-     "end": "2026-05-08",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Ocean 201 Student Cruise UW Oceanography"
-    },
-    {
-     "id": "r2r:RC0148",
-     "start": "2026-04-13",
-     "end": "2026-04-18",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "WA Ocean Acidification"
-    }
-   ]
-  },
-  "MV-0876": {
-   "n": 2,
-   "years": [
     "2026",
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:noaa:2026-12-22:MV-0876:shipyard",
-     "start": "2026-12-22",
-     "end": "2026-12-22",
+     "id": "mfp:unols:2027-01-02:MV-0874:standby",
+     "start": "2027-01-02",
+     "end": "2027-01-02",
+     "status": "planned",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2027-02-01:MV-0874:shipyard",
+     "start": "2027-02-01",
+     "end": "2027-02-01",
      "status": "planned",
      "entry_kind": "shipyard",
      "title": null
     },
     {
-     "id": "mfp:noaa:1420",
-     "start": "2027-03-20T00:00:00Z",
+     "id": "mfp:unols:2027-03-01:MV-0874:maintenance",
+     "start": "2027-03-01",
+     "end": "2027-03-01",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2027-03-16:MV-0874:standby",
+     "start": "2027-03-16",
+     "end": "2027-03-16",
+     "status": "planned",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:7068",
+     "start": "2027-04-02T07:00:00Z",
+     "end": "2027-04-12T07:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Ocean 220 Course - 2027"
+    },
+    {
+     "id": "mfp:unols:2027-04-21:MV-0874:standby",
+     "start": "2027-04-21",
+     "end": "2027-04-21",
+     "status": "planned",
+     "entry_kind": "standby",
+     "title": null
+    }
+   ],
+   "recent": [
+    {
+     "id": "mfp:unols:7540",
+     "start": "2026-10-05T06:00:00Z",
+     "end": "2026-10-05T06:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Puget Methane - Case Inlet"
+    },
+    {
+     "id": "mfp:unols:2026-09-20:MV-0874:standby",
+     "start": "2026-09-20",
+     "end": "2026-09-20",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:5922",
+     "start": "2026-09-08T07:00:00Z",
+     "end": "2026-09-25T07:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "WOAC-2026-Fall"
+    },
+    {
+     "id": "mfp:unols:2026-08-21:MV-0874:standby",
+     "start": "2026-08-21",
+     "end": "2026-08-21",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:6638",
+     "start": "2026-08-19T07:00:00Z",
+     "end": "2026-08-20T07:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "MATE Floats 2026"
+    },
+    {
+     "id": "mfp:unols:2026-08-18:MV-0874:standby",
+     "start": "2026-08-18",
+     "end": "2026-08-18",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    }
+   ]
+  },
+  "MV-0876": {
+   "n": 5,
+   "years": [
+    "2022",
+    "2026",
+    "2027"
+   ],
+   "next": [
+    {
+     "id": "mfp:noaa:ORT:MV-0876:cruise",
+     "start": "2027-03-02",
+     "end": "2027-03-20",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "ORT"
+    },
+    {
+     "id": "mfp:noaa:1418",
+     "start": "2027-04-20T00:00:00Z",
      "end": "2027-09-30T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "NW Kodiak"
+    },
+    {
+     "id": "mfp:noaa:374",
+     "start": "2027-10-01T00:00:00Z",
+     "end": "2027-10-31T00:00:00Z",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "SE AK"
     }
    ],
-   "recent": []
+   "recent": [
+    {
+     "id": "mfp:noaa:2026-12-22:MV-0876:shipyard",
+     "start": "2026-12-22",
+     "end": "2026-12-22",
+     "status": "completed",
+     "entry_kind": "shipyard",
+     "title": null
+    },
+    {
+     "id": "mfp:noaa:1198",
+     "start": "2022-02-22T00:00:00Z",
+     "end": "2022-02-25T00:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "HSRR"
+    }
+   ]
   },
   "MV-0882": {
-   "n": 2,
+   "n": 3,
    "years": [
     "2027"
    ],
@@ -4239,6 +4257,14 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "CalCOFI Spring"
+    },
+    {
+     "id": "mfp:noaa:1885",
+     "start": "2027-06-01T00:00:00Z",
+     "end": "2027-09-30T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Integrated West Coast Pelagics Survey"
     }
    ],
    "recent": []
@@ -4447,17 +4473,17 @@
      "title": null
     },
     {
-     "id": "mfp:unols:1683",
-     "start": "2027-04-01T06:00:00Z",
-     "end": "2027-04-30T06:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "CCE-LTER IV - process 3"
-    },
-    {
      "id": "mfp:unols:2027-05-01:MV-0893:maintenance",
      "start": "2027-05-01",
      "end": "2027-05-01",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2027-06-14:MV-0893:maintenance",
+     "start": "2027-06-14",
+     "end": "2027-06-14",
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
@@ -4473,20 +4499,20 @@
      "title": null
     },
     {
-     "id": "mfp:unols:ACO:MV-0893:cruise",
-     "start": "2026-12-10T03:24:00Z",
-     "end": "2026-12-15T19:48:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "ACO"
-    },
-    {
      "id": "mfp:unols:2026-12-06:MV-0893:maintenance",
      "start": "2026-12-06",
      "end": "2026-12-06",
      "status": "completed",
      "entry_kind": "maintenance",
      "title": null
+    },
+    {
+     "id": "mfp:unols:7326",
+     "start": "2026-11-12T22:54:00Z",
+     "end": "2026-11-22T22:54:00Z",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Transit Cruise"
     },
     {
      "id": "mfp:unols:2026-11-07:MV-0893:maintenance",
@@ -4497,20 +4523,20 @@
      "title": null
     },
     {
+     "id": "mfp:unols:6402",
+     "start": "2026-11-01T06:00:00Z",
+     "end": "2026-11-01T06:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "2026 Jason Engineering KM"
+    },
+    {
      "id": "mfp:unols:2026-09-24:MV-0893:shipyard",
      "start": "2026-09-24",
      "end": "2026-09-24",
      "status": "completed",
      "entry_kind": "shipyard",
      "title": null
-    },
-    {
-     "id": "mfp:unols:5800",
-     "start": "2026-09-14T06:00:00Z",
-     "end": "2026-11-23T07:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "CA Seabed 3"
     }
    ]
   },
@@ -4538,20 +4564,20 @@
      "title": "ORT"
     },
     {
-     "id": "mfp:noaa:1442",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-07-31T00:00:00Z",
-     "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Atlantic Basin Ship Support (DART/WX)"
-    },
-    {
      "id": "mfp:noaa:Work Day In Port:MV-0894:port_period",
      "start": "2027-03-02",
      "end": "2027-03-02",
      "status": "planned",
      "entry_kind": "port_period",
      "title": "Work Day In Port"
+    },
+    {
+     "id": "mfp:noaa:1582",
+     "start": "2027-03-15T00:00:00Z",
+     "end": "2027-09-30T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GO-SHIP P16N Repeat Hydro Survey"
     }
    ],
    "recent": [
@@ -4606,7 +4632,7 @@
    ]
   },
   "MV-0913": {
-   "n": 203,
+   "n": 204,
    "years": [
     "2016",
     "2017",
@@ -4639,28 +4665,28 @@
      "title": null
     },
     {
-     "id": "mfp:unols:2027-03-14:MV-0913:maintenance",
-     "start": "2027-03-14",
-     "end": "2027-03-14",
+     "id": "mfp:unols:2027-03-13:MV-0913:maintenance",
+     "start": "2027-03-13",
+     "end": "2027-03-13",
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
     },
     {
-     "id": "mfp:unols:6977",
-     "start": "2027-03-19T07:00:00Z",
-     "end": "2027-03-19T07:00:00Z",
-     "status": "confirmed",
-     "entry_kind": "cruise",
-     "title": "2027 OSU Student Cruise"
+     "id": "mfp:unols:2027-03-14:MV-0913:maintenance",
+     "start": "2027-03-14",
+     "end": "2027-03-14",
+     "status": "cancelled",
+     "entry_kind": "maintenance",
+     "title": null
     },
     {
-     "id": "mfp:unols:7496",
-     "start": "2027-03-24",
-     "end": "2027-03-28",
+     "id": "mfp:unols:7262",
+     "start": "2027-03-21T07:00:00Z",
+     "end": "2027-05-23T07:00:00Z",
      "status": "confirmed",
-     "entry_kind": "transit",
-     "title": "Transit Cruise"
+     "entry_kind": "cruise",
+     "title": "OOI Endurance Array 26"
     },
     {
      "id": "mfp:unols:2027-04-04:MV-0913:maintenance",
@@ -4673,9 +4699,9 @@
    ],
    "recent": [
     {
-     "id": "mfp:unols:GTJ_OBS 2 of 2 cruises:MV-0913:cruise",
-     "start": "2026-12-18T22:00:00Z",
-     "end": "2027-01-17",
+     "id": "mfp:unols:686",
+     "start": "2026-12-16T08:00:00Z",
+     "end": "2027-01-01T08:00:00Z",
      "status": "confirmed",
      "entry_kind": "cruise",
      "title": "GTJ_OBS 2 of 2 cruises"
@@ -4747,28 +4773,12 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-21:MV-0923:maintenance",
-     "start": "2026-12-21",
-     "end": "2026-12-21",
-     "status": "confirmed",
-     "entry_kind": "maintenance",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-12-24:MV-0923:standby",
-     "start": "2026-12-24",
-     "end": "2026-12-24",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:6139",
-     "start": "2027-01-04T07:00:00Z",
-     "end": "2027-02-08T07:00:00Z",
+     "id": "mfp:unols:7807",
+     "start": "2027-01-11T05:00:00Z",
+     "end": "2027-01-15T05:00:00Z",
      "status": "confirmed",
      "entry_kind": "cruise",
-     "title": "Marine fungi - 2026 Winter - 2 of 6"
+     "title": "DMON"
     },
     {
      "id": "mfp:unols:2027-02-01:MV-0923:shipyard",
@@ -4796,6 +4806,22 @@
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-24:MV-0923:standby",
+     "start": "2026-12-24",
+     "end": "2026-12-24",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
+    {
+     "id": "mfp:unols:2026-12-21:MV-0923:maintenance",
+     "start": "2026-12-21",
+     "end": "2026-12-21",
+     "status": "completed",
+     "entry_kind": "maintenance",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-19:MV-0923:standby",
      "start": "2026-12-19",
@@ -4827,27 +4853,11 @@
      "status": "completed",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "mfp:unols:2026-11-30:MV-0923:standby",
-     "start": "2026-11-30",
-     "end": "2026-11-30",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
-     "id": "mfp:unols:2026-11-21:MV-0923:standby",
-     "start": "2026-11-21",
-     "end": "2026-11-21",
-     "status": "completed",
-     "entry_kind": "standby",
-     "title": null
     }
    ]
   },
   "MV-0988": {
-   "n": 190,
+   "n": 191,
    "years": [
     "2014",
     "2015",
@@ -4965,23 +4975,6 @@
     }
    ]
   },
-  "MV-1043": {
-   "n": 1,
-   "years": [
-    "2026"
-   ],
-   "next": [],
-   "recent": [
-    {
-     "id": "mfp:unols:4720",
-     "start": "2026-06-15T07:00:00Z",
-     "end": "2026-09-15T07:00:00Z",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Endeavour EXTEND"
-    }
-   ]
-  },
   "MV-1063": {
    "n": 280,
    "years": [
@@ -5013,14 +5006,6 @@
    ],
    "next": [
     {
-     "id": "mfp:unols:2026-12-23:MV-1063:standby",
-     "start": "2026-12-23",
-     "end": "2026-12-23",
-     "status": "planned",
-     "entry_kind": "standby",
-     "title": null
-    },
-    {
      "id": "mfp:unols:6936",
      "start": "2026-12-27T08:00:00Z",
      "end": "2026-12-31T08:00:00Z",
@@ -5035,6 +5020,14 @@
      "status": "planned",
      "entry_kind": "standby",
      "title": null
+    },
+    {
+     "id": "mfp:unols:1683",
+     "start": "2027-04-01T06:00:00Z",
+     "end": "2027-04-30T06:00:00Z",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "CCE-LTER IV - process 3"
     },
     {
      "id": "mfp:unols:2027-04-17:MV-1063:standby",
@@ -5053,15 +5046,23 @@
      "title": "Transit Cruise"
     },
     {
-     "id": "mfp:unols:7788",
-     "start": "2027-04-19",
-     "end": "2027-04-27",
+     "id": "mfp:unols:2027-04-28:MV-1063:standby",
+     "start": "2027-04-28",
+     "end": "2027-04-28",
      "status": "planned",
-     "entry_kind": "cruise",
-     "title": "Outreach"
+     "entry_kind": "standby",
+     "title": null
     }
    ],
    "recent": [
+    {
+     "id": "mfp:unols:2026-12-23:MV-1063:standby",
+     "start": "2026-12-23",
+     "end": "2026-12-23",
+     "status": "completed",
+     "entry_kind": "standby",
+     "title": null
+    },
     {
      "id": "mfp:unols:2026-12-17:MV-1063:maintenance",
      "start": "2026-12-17",
@@ -5101,19 +5102,11 @@
      "status": "completed",
      "entry_kind": "standby",
      "title": null
-    },
-    {
-     "id": "r2r:TN456",
-     "start": "2026-08-08",
-     "end": "2026-08-27",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Transit Cruise"
     }
    ]
   },
   "MV-1064": {
-   "n": 4,
+   "n": 5,
    "years": [
     "2026",
     "2027"
@@ -5128,12 +5121,12 @@
      "title": null
     },
     {
-     "id": "mfp:noaa:1444",
-     "start": "2027-03-01T00:00:00Z",
-     "end": "2027-09-30T00:00:00Z",
+     "id": "mfp:noaa:HSRR:MV-1064:cruise",
+     "start": "2027-03-13",
+     "end": "2027-03-18",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "SE Coast - Cape Hatteras"
+     "title": "HSRR"
     },
     {
      "id": "mfp:noaa:Fleet Inspection:MV-1064:maintenance",
@@ -5142,6 +5135,14 @@
      "status": "planned",
      "entry_kind": "maintenance",
      "title": "Fleet Inspection"
+    },
+    {
+     "id": "mfp:noaa:1857",
+     "start": "2027-05-01T00:00:00Z",
+     "end": "2027-09-15T00:00:00Z",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Atlantic Habitat Mapping & Charting"
     }
    ],
    "recent": [
@@ -6006,34 +6007,6 @@
    "name_as_published": "RV Marcus G. Langseth",
    "reason": "no unique directory name",
    "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "RV Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Marcus G. Langseth",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Rachel Carson",
-   "reason": "no unique directory name",
-   "programme": "unols"
-  },
-  {
-   "source": "mfp",
-   "asset_type": "ship",
-   "name_as_published": "Oceanographer",
-   "reason": "no unique directory name",
-   "programme": "noaa"
   },
   {
    "source": "mfp",

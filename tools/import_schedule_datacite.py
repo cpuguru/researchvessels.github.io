@@ -751,7 +751,11 @@ def self_test() -> int:
     ok("directory RV Na'Ina is MV-1193", resolve_ship("RV Na'Ina", real, real_aliases)[0] == "MV-1193")
     ok("directory RV Kila is MV-0523", resolve_ship("RV Kila", real, real_aliases)[0] == "MV-0523")
     ok("US MFP table leaves NOAAS Townsend Cromwell unmatched", resolve_ship("NOAAS Townsend Cromwell", real, real_aliases)[0] is None)
-    ok("US MFP table leaves RV Rachel Carson unmatched", resolve_ship("RV Rachel Carson", real, real_aliases)[0] is None and resolve_ship("Rachel Carson", real, real_aliases)[0] is None)
+    ok(
+        "US MFP table maps RV Rachel Carson to the UW ship",
+        resolve_ship("RV Rachel Carson", real, real_aliases)[0] == "MV-0874"
+        and resolve_ship("Rachel Carson", real, real_aliases)[0] == "MV-0874",
+    )
     ok("directory RV Atlantis is MV-0112", resolve_ship("RV Atlantis", real, real_aliases)[0] == "MV-0112")
     dc_aliases = load_datacite_aliases(S.ROOT, set(real["names"]))
     ok(
@@ -765,7 +769,8 @@ def self_test() -> int:
     )
     ok(
         "DataCite alias does not select the MBARI Rachel Carson",
-        resolve_ship("RV Rachel Carson", real, dc_aliases)[0] != "MV-0873" and "rachel carson" not in real_aliases,
+        resolve_ship("RV Rachel Carson", real, dc_aliases)[0] != "MV-0873"
+        and real_aliases.get("rachel carson", {}).get("id") == "MV-0874",
     )
     rc_row = {"doi": "10.7284/909463", "cid": "RC0057A", "vessel": "RV Rachel Carson", "start": "2021-06-19", "end": "2021-06-20", "abstract": "PSO for Langseth"}
     hot_row = {"doi": "10.7284/907013", "cid": "HOT-044", "vessel": "NOAAS Townsend Cromwell", "start": "1993-01-18", "end": "1993-01-22", "abstract": "Hawaii Ocean Timeseries (HOT), Cruise 44"}
@@ -780,8 +785,8 @@ def self_test() -> int:
         and linked_by["HOT-044"]["asset"]["name_as_published"] == "NOAAS Townsend Cromwell",
     )
     ok(
-        "the same Rachel Carson name stays off MV-0873 without the DataCite table",
-        kept_mbari[0]["asset"]["id"] is None,
+        "the same Rachel Carson name maps to the UW ship from the MFP table and stays off MV-0873",
+        kept_mbari[0]["asset"]["id"] == "MV-0874",
     )
 
     items = [

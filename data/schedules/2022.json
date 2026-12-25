@@ -7,6 +7,47 @@
  "note": "Year shard of compiled schedule entries. Upstream licences still apply.",
  "entries": [
   {
+   "id": "mfp:unols:87",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": null,
+    "name_as_published": "RV Marcus G. Langseth"
+   },
+   "start": "2022-01-01T13:00:00Z",
+   "end": "2022-03-01T13:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "institution_id": "scripps",
+   "ports": {
+    "depart": {
+     "id": "15510",
+     "raw": "Puntarenas"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Taroa"
+    },
+    "via": []
+   },
+   "area_text": "North Pacific --see below for details.",
+   "title": "US GO-SHIP P04E",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Lynne D. Talley"
+  },
+  {
    "id": "r2r:PE22-17",
    "entry_kind": "cruise",
    "asset": {
@@ -485,13 +526,7 @@
    "r2r_cruise_id": "RR2201",
    "title": "Eastern IO Habitat.",
    "project": "10.7284/909543",
-   "chief_scientist": "Landry, Michael",
-   "area_text": "North Pacific --see below for details.",
-   "pi": "Lynne D. Talley",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Landry, Michael"
   },
   {
    "id": "r2r:WS22022",
@@ -1156,8 +1191,8 @@
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
-    "id": "MV-0316",
-    "name_as_published": "Ferdinand R. Hassler"
+    "id": "MV-0876",
+    "name_as_published": "Rainier"
    },
    "start": "2022-02-22T00:00:00Z",
    "end": "2022-02-25T00:00:00Z",
@@ -1167,7 +1202,7 @@
     "url": "https://moms.omao.noaa.gov/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",

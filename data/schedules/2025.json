@@ -382,7 +382,13 @@
    "r2r_cruise_id": "TN441",
    "title": "ARCTERX",
    "project": "10.7284/910840",
-   "chief_scientist": "Merrifield, Sophia"
+   "chief_scientist": "Merrifield, Sophia",
+   "area_text": "Northwest New Zealand offshore",
+   "pi": "Geoffrey Abers",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:AR86-02",
@@ -472,13 +478,7 @@
    "r2r_cruise_id": "AT50-33",
    "title": "Life After Death: Do Inactive Sulfides Fuel a Unique Ecosystem at the Deep Seafloor?",
    "project": "10.7284/910852",
-   "chief_scientist": "McDermott, Jill",
-   "area_text": "Northwest New Zealand offshore",
-   "pi": "Geoffrey Abers",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "McDermott, Jill"
   },
   {
    "id": "r2r:EN727",
@@ -3106,7 +3106,13 @@
    "r2r_cruise_id": "SR2508",
    "title": "CAREER: Microbial activity and chemoautotrophy in the deep sea: who, how, and how much?",
    "project": "10.7284/911124",
-   "chief_scientist": "Dekas, Anne"
+   "chief_scientist": "Dekas, Anne",
+   "area_text": "Guatemala Basin",
+   "pi": "Samer Naif",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:AR87b",
@@ -3814,7 +3820,13 @@
    "r2r_cruise_id": "AR88",
    "title": "Northeast U.S. Shelf Long-Term Ecological Research (NES-LTER) 2024-2028",
    "project": "10.7284/911091",
-   "chief_scientist": "Sosik, Heidi"
+   "chief_scientist": "Sosik, Heidi",
+   "area_text": "Norther U.S. Atlantic Margin",
+   "pi": "Davide Oppo",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:PE25-22",
@@ -4377,6 +4389,46 @@
    "r2r_cruise_id": "HLY25TA",
    "title": "Healy transit",
    "project": "10.7284/911154"
+  },
+  {
+   "id": "mfp:unols:3606",
+   "entry_kind": "cruise",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0524",
+    "name_as_published": "RV Kilo Moana"
+   },
+   "start": "2025-05-01T06:00:00Z",
+   "end": "2025-07-01T06:00:00Z",
+   "precision": "datetime",
+   "tz": "UTC",
+   "source": {
+    "url": "https://www.mfp.us/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-25T22:49:32Z",
+    "ingest_method": "html"
+   },
+   "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
+   "status": "completed",
+   "ports": {
+    "depart": {
+     "id": "16010",
+     "raw": "San Diego"
+    },
+    "arrive": {
+     "id": "56280",
+     "raw": "Honolulu"
+    },
+    "via": []
+   },
+   "area_text": "eastern subtropical North Pacific",
+   "title": "DONUT",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   },
+   "pi": "Rob Letscher"
   },
   {
    "id": "r2r:RC0135",
@@ -6392,13 +6444,7 @@
    "r2r_cruise_id": "RR2504",
    "title": "A porewater perspective on benthic sources of neodymium to the North Atl...",
    "project": "10.7284/911051",
-   "chief_scientist": "Hines, Sophie",
-   "area_text": "eastern subtropical North Pacific",
-   "pi": "Rob Letscher",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Hines, Sophie"
   },
   {
    "id": "r2r:SP2522",
@@ -8024,7 +8070,7 @@
     "url": "https://www.mfp.us/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-21T15:55:34Z",
+    "retrieved": "2026-12-25T22:49:32Z",
     "ingest_method": "html"
    },
    "license_note": "No reuse terms are stated by Marine Facilities Planning; source credited with link.",
@@ -8769,7 +8815,14 @@
     56.71673325
    ],
    "r2r_cruise_id": "AT50-40",
-   "project": "10.7284/911293"
+   "project": "10.7284/911293",
+   "area_text": "Mid Atlantic Ridge",
+   "title": "Hydrothermal vent shrimp vision",
+   "pi": "Tamara Frank",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:HRS2506",
@@ -12392,13 +12445,7 @@
    "r2r_cruise_id": "AT50-43",
    "title": "Transit Cruise",
    "project": "10.7284/911499",
-   "chief_scientist": "Barnes, James",
-   "area_text": "NW Pacific, Axial Volcano",
-   "pi": "Spahr Webb",
-   "funding": {
-    "agency": "NSF/OCE",
-    "status": "Funded"
-   }
+   "chief_scientist": "Barnes, James"
   },
   {
    "id": "r2r:BH25-16",
@@ -13405,7 +13452,13 @@
    "r2r_cruise_id": "SAV-25-13",
    "title": "Skidaway Institutional Days",
    "project": "10.7284/911377",
-   "chief_scientist": "Brandes, Jay"
+   "chief_scientist": "Brandes, Jay",
+   "area_text": "Western North Atlantic off the US east coast of NC",
+   "pi": "Janet Nye",
+   "funding": {
+    "agency": "NSF/OCE",
+    "status": "Funded"
+   }
   },
   {
    "id": "r2r:AE2524",
@@ -13804,8 +13857,8 @@
    "title": "LTER: Ecosystem controls and multiple stressors in a coastal upwelling system - CCE IV",
    "project": "10.7284/911295",
    "chief_scientist": "Stukel, Michael",
-   "area_text": "South of Hawaii",
-   "pi": "Mark Zumberge",
+   "area_text": "West Galapagos Ridge",
+   "pi": "Steven Constable",
    "funding": {
     "agency": "NSF/OCE",
     "status": "Funded"
@@ -15780,8 +15833,8 @@
    "r2r_cruise_id": "RR2511",
    "title": "Transit Cruise",
    "project": "10.7284/911437",
-   "area_text": "Lesser Antilles",
-   "pi": "Rob Evans",
+   "area_text": "South of Hawaii",
+   "pi": "Mark Zumberge",
    "funding": {
     "agency": "NSF/OCE",
     "status": "Funded"
