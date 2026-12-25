@@ -30,6 +30,9 @@ const votoBlock=snap.voto_gliders;
 const voto=votoBlock&&Array.isArray(votoBlock.items)?votoBlock.items:[];
 const ioos=snap.gliders&&Array.isArray(snap.gliders.items)?snap.gliders.items:[];
 const VOTO_ID=/^(?:SEA|SHW)\d+_M\d+_R$/;
+const NEW_TAB=' (opens in a new tab)';
+const linkText=(text,label)=>text===label||text===label+NEW_TAB;
+const votoCredit=/Voice of the Ocean Foundation(?: \(opens in a new tab\))? \(VOTO, Sweden\), CC BY 4\.0/;
 ok('snapshot has a voto_gliders block with an items list (0 is valid)',!!votoBlock&&Array.isArray(votoBlock.items),votoBlock&&Object.keys(votoBlock));
 ok('snapshot JS twin matches JSON VOTO counts',jsObj.voto_gliders&&Array.isArray(jsObj.voto_gliders.items)&&jsObj.voto_gliders.items.length===voto.length);
 ok('snapshot VOTO block carries CC BY 4.0 license and the Voice of the Ocean acknowledgement',!!votoBlock&&votoBlock.license==='Creative Commons Attribution 4.0 (CC BY 4.0)'&&/Voice of the Ocean Foundation/.test(votoBlock.source||'')&&/made freely available by Voice of the Ocean Foundation \(https:\/\/voiceoftheocean\.org\)/.test(votoBlock.acknowledgement||'')&&/erddap\.observations\.voiceoftheocean\.org/.test(votoBlock.url||'')&&votoBlock.window_days===3,votoBlock&&{license:votoBlock.license,source:votoBlock.source});
@@ -119,17 +122,17 @@ if(process.env.BASE){
   ok('desktop: Gliders starts checked and draws IOOS plus VOTO gliders with the glider kind',state&&state.glChecked===true&&state.onlyG===true&&state.ioos===ioos.length&&state.voto===voto.length&&state.features===ioos.length+voto.length&&state.votoFeatures===voto.length,state);
   const wantCount=(ioos.length+voto.length).toLocaleString('en-US')+' gliders';
   ok('desktop: status line glider count includes VOTO gliders',state&&state.status.indexOf(wantCount)>=0,{wantCount,status:state&&state.status});
-  ok('desktop: Gliders credit names IOOS, Argo, and the Voice of the Ocean Foundation CC BY 4.0 acknowledgement',state&&/IOOS Glider DAC/.test(state.credit)&&/Argo \(Ifremer \/ Coriolis GDAC\)/.test(state.credit)&&(voto.length===0||(/Voice of the Ocean Foundation \(VOTO, Sweden\), CC BY 4\.0/.test(state.credit)&&/made freely available by Voice of the Ocean Foundation/.test(state.credit)&&state.creditLinks.includes('https://voiceoftheocean.org/'))),state&&{credit:state.credit,links:state.creditLinks});
+  ok('desktop: Gliders credit names IOOS, Argo, and the Voice of the Ocean Foundation CC BY 4.0 acknowledgement',state&&/IOOS Glider DAC/.test(state.credit)&&/Argo \(Ifremer \/ Coriolis GDAC\)/.test(state.credit)&&(voto.length===0||(votoCredit.test(state.credit)&&/made freely available by Voice of the Ocean Foundation/.test(state.credit)&&state.creditLinks.includes('https://voiceoftheocean.org/'))),state&&{credit:state.credit,links:state.creditLinks});
 
   if(voto.length){
     const vrec=await openRec(`x=>x.k==='g'&&x.src==='voto'`);
     const vpanel=await panelState();
-    ok('desktop: VOTO glider details panel links to its VOTO ERDDAP dataset',vrec&&vpanel&&!vpanel.hidden&&vpanel.kind==='plat'&&/Glider/.test(vpanel.text)&&vpanel.links.some(a=>a.href==='https://erddap.observations.voiceoftheocean.org/erddap/tabledap/'+encodeURIComponent(vrec.id)+'.html'&&a.text==='Open the VOTO ERDDAP dataset'&&a.target==='_blank'&&/noopener/.test(a.rel||''))&&!vpanel.links.some(a=>/gliders\.ioos\.us/.test(a.href||''))&&/Not a navigation aid\./.test(vpanel.text)&&vpanel.scripts===0,{vrec,vpanel});
+    ok('desktop: VOTO glider details panel links to its VOTO ERDDAP dataset',vrec&&vpanel&&!vpanel.hidden&&vpanel.kind==='plat'&&/Glider/.test(vpanel.text)&&vpanel.links.some(a=>a.href==='https://erddap.observations.voiceoftheocean.org/erddap/tabledap/'+encodeURIComponent(vrec.id)+'.html'&&linkText(a.text,'Open the VOTO ERDDAP dataset')&&a.target==='_blank'&&/noopener/.test(a.rel||''))&&!vpanel.links.some(a=>/gliders\.ioos\.us/.test(a.href||''))&&/Not a navigation aid\./.test(vpanel.text)&&vpanel.scripts===0,{vrec,vpanel});
     await closePanel();
   }
   const irec=await openRec(`x=>x.k==='g'&&x.src!=='voto'`);
   const ipanel=await panelState();
-  ok('desktop: IOOS glider details panel still links to the Glider DAC',irec&&ipanel&&!ipanel.hidden&&ipanel.links.some(a=>a.href==='https://gliders.ioos.us/erddap/tabledap/'+encodeURIComponent(irec.id)+'.html'&&a.text==='Open in the Glider DAC')&&!ipanel.links.some(a=>/voiceoftheocean/.test(a.href||'')),{irec,ipanel});
+  ok('desktop: IOOS glider details panel still links to the Glider DAC',irec&&ipanel&&!ipanel.hidden&&ipanel.links.some(a=>a.href==='https://gliders.ioos.us/erddap/tabledap/'+encodeURIComponent(irec.id)+'.html'&&linkText(a.text,'Open in the Glider DAC'))&&!ipanel.links.some(a=>/voiceoftheocean/.test(a.href||'')),{irec,ipanel});
   await closePanel();
 
   if(voto.length){
@@ -158,7 +161,7 @@ if(process.env.BASE){
   await ev(`document.getElementById('ly-gl').click()`);
   await sleep(500);
   const on=await creditState();
-  ok('desktop: rechecking Gliders restores IOOS and VOTO gliders and the VOTO credit',on&&on.gfeatures===ioos.length+voto.length&&(voto.length===0||/Voice of the Ocean Foundation \(VOTO, Sweden\), CC BY 4\.0/.test(on.credit)),on);
+  ok('desktop: rechecking Gliders restores IOOS and VOTO gliders and the VOTO credit',on&&on.gfeatures===ioos.length+voto.length&&(voto.length===0||votoCredit.test(on.credit)),on);
 
   await viewport(390,844,true);
   await nav('map.html',2500);
@@ -170,7 +173,7 @@ if(process.env.BASE){
   await waitFor(`${P}.S.platFC&&!document.getElementById('mp-plat-credit').hidden`);
   await sleep(600);
   const mState=await ev(`({voto:${P}.S.platRecs.filter(x=>x.k==='g'&&x.src==='voto').length,credit:document.getElementById('mp-plat-credit').textContent})`);
-  ok('mobile: VOTO gliders load and the credit names the Voice of the Ocean Foundation',mState&&mState.voto===voto.length&&(voto.length===0||/Voice of the Ocean Foundation \(VOTO, Sweden\), CC BY 4\.0/.test(mState.credit)),mState);
+  ok('mobile: VOTO gliders load and the credit names the Voice of the Ocean Foundation',mState&&mState.voto===voto.length&&(voto.length===0||votoCredit.test(mState.credit)),mState);
   if(voto.length){
     const vrec=await openRec(`x=>x.k==='g'&&x.src==='voto'`);
     const vpanel=await panelState();
