@@ -27,7 +27,11 @@ ok('schedules_lib self-test passes',lib.code===0&&/self-test ok/.test(lib.out)&&
   &&/ok untitled in-port science day is skipped/.test(lib.out)
   &&/ok qualified unmatched token rewrites to the matched vessel id/.test(lib.out),lib.out.slice(-800));
 ok('MFP check reports stored id rewrites as changes',
-  /ok check reports stored Rachel Carson id rewrites even when the rematched diff is empty/.test(
+    /ok check reports stored Rachel Carson id rewrites even when the rematched diff is empty/.test(
+    runPy([root+'tools/import_schedule_mfp.py','--self-test']).out
+  ));
+ok('MFP stored untitled in-port science day is removed without cancellation',
+    /ok stored future untitled in-port science day is removed and not revived as cancelled/.test(
     runPy([root+'tools/import_schedule_mfp.py','--self-test']).out
   ));
 

@@ -81,11 +81,41 @@ def resolve_ship(name: str, idx: dict, aliases: dict) -> tuple[str | None, str]:
     return S.match_ship_name(name or "", idx)
 
 
+def mfp_row_asset(row: dict, idx: dict, aliases: dict | None = None) -> tuple[str | None, str | None, str | None, str]:
+    names = S.mfp_ship_names(row)
+    name = names[0] if names else None
+    ship_id, reason = resolve_ship(name or "", idx, aliases or {})
+    asset_type = "ship"
+    asset_id = ship_id
+    if ship_id is None:
+        plat_id, plat_reason = S.match_platform_name(name or "", idx)
+        if plat_id:
+            asset_type = "platform"
+            asset_id = plat_id
+            reason = plat_reason
+    return name, asset_id, asset_type, reason
+
+
+def skipped_untitled_in_port_id(
+    row: dict, programme: str, idx: dict, locale: str | None = None, aliases: dict | None = None
+) -> str | None:
+    """Qualified id a stored untitled in-port science day would have used."""
+    if not S.mfp_skip_untitled_in_port(row):
+        return None
+    name, asset_id, _asset_type, _reason = mfp_row_asset(row, idx, aliases)
+    app_id = row.get("c") or row.get("d") or (row.get("z") or {}).get("Workflow_id") or row.get("N")
+    start, _end, _prec = S.mfp_start_end(row, locale=locale)
+    if not start:
+        return None
+    kind = S.mfp_kind(row.get("M"))
+    title = S.mfp_row_title(row)
+    return S.mfp_row_id(programme, app_id, title, start, asset_id, name, kind)
+
+
 def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: str, locale: str | None = None, aliases: dict | None = None) -> tuple[dict | None, dict | None]:
     if S.mfp_skip_untitled_in_port(row):
         return None, None
-    names = S.mfp_ship_names(row)
-    name = names[0] if names else None
+    name, asset_id, asset_type, reason = mfp_row_asset(row, idx, aliases)
     if name and S.looks_like_aircraft(name):
         return None, {
             "source": SOURCE_ID,
@@ -101,23 +131,13 @@ def row_entry(row: dict, programme: str, idx: dict, retrieved: str, source_url: 
     status, funding = S.mfp_status(fund_disp, start, end)
     if agency:
         funding["agency"] = agency
-    ship_id, reason = resolve_ship(name or "", idx, aliases or {})
-    plat_id, plat_reason = (None, "")
-    asset_type = "ship"
-    asset_id = ship_id
-    if ship_id is None:
-        plat_id, plat_reason = S.match_platform_name(name or "", idx)
-        if plat_id:
-            asset_type = "platform"
-            asset_id = plat_id
-            reason = plat_reason
     unmatched = None
     if asset_id is None and name:
         unmatched = {
             "source": SOURCE_ID,
             "asset_type": asset_type,
             "name_as_published": name,
-            "reason": reason or plat_reason or "no unique directory name",
+            "reason": reason or "no unique directory name",
             "programme": programme,
         }
     kind = S.mfp_kind(row.get("M"))
@@ -171,11 +191,16 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url, aliases=
     entries = []
     unmatched = []
     skipped = []
+    skipped_in_port_ids = set()
     seen = set()
     for programme, rows, url in (("unols", unols_rows, unols_url), ("noaa", noaa_rows, noaa_url)):
         locale = S.detect_mfp_locale(rows)
         for row in rows:
             if not isinstance(row, dict):
+                continue
+            skipped_id = skipped_untitled_in_port_id(row, programme, idx, locale=locale, aliases=aliases)
+            if skipped_id:
+                skipped_in_port_ids.add(skipped_id)
                 continue
             entry, note = row_entry(row, programme, idx, retrieved, url, locale=locale, aliases=aliases)
             if note and note.get("asset_type") == "aircraft":
@@ -197,7 +222,7 @@ def collect(unols_rows, noaa_rows, idx, retrieved, unols_url, noaa_url, aliases=
             continue
         seen_u.add(key)
         unique.append(row)
-    return entries, unique, skipped
+    return entries, unique, skipped, skipped_in_port_ids
 
 
 def rematch_stored_entry(entry: dict, idx: dict, aliases: dict) -> tuple[dict, str]:
@@ -296,11 +321,12 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         return S.EXIT_NOCHANGE
     unols_rows = programme_rows(unols)
     noaa_rows = programme_rows(noaa)
-    entries, unmatched, skipped = collect(
+    entries, unmatched, skipped, skipped_in_port_ids = collect(
         unols_rows, noaa_rows, idx, retrieved, unols["url"], noaa["url"], aliases=aliases
     )
+    old_for_removal = [row for row in old_qualified if row.get("id") not in skipped_in_port_ids]
     if not check:
-        entries = S.apply_removed_future(old_qualified, entries)
+        entries = S.apply_removed_future(old_for_removal, entries)
     diff = S.diff_entries(old_qualified, entries)
     counts = {
         "unols": len(unols_rows),
@@ -541,7 +567,7 @@ def self_test() -> int:
         (offline / "noaa_data.json").write_text("[]", encoding="utf-8")
         unols = load_offline(offline, "unols", UNOLS_URL)
         noaa = load_offline(offline, "noaa", NOAA_URL)
-        collected, _unmatched, _skipped = collect(
+        collected, _unmatched, _skipped, _skipped_in_port = collect(
             programme_rows(unols),
             programme_rows(noaa),
             real,
@@ -583,6 +609,86 @@ def self_test() -> int:
             and report.get("id_rewrites") == 1
             and (root / STAGING).read_text(encoding="utf-8").find("rachel-carson") >= 0,
             {"check_code": check_code, "report": report, "diff": rematch_diff, "replacement": replacement},
+        )
+
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        for rel in (
+            "data/vessels.json",
+            "data/vessel_extra.json",
+            "data/vessel_status.json",
+            "data/platforms.json",
+            "data/vans.json",
+            "data/institutions.json",
+            "data/ports.json",
+            "data/sources/schedules/mfp_us_aliases.json",
+        ):
+            dest = root / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(S.ROOT / rel, dest)
+        offline = root / "offline"
+        offline.mkdir()
+        future_untitled = {
+            "M": "In-port Science Day",
+            "N": None,
+            "C": [{"b": {"Name": "RV Savannah"}}],
+            "i": {
+                "d": {
+                    "b": "3/20/2027",
+                    "c": "3/20/2027",
+                    "k": {"FlexLocation": {"Name": "RV Savannah"}},
+                }
+            },
+        }
+        (offline / "unols_data.json").write_text(json.dumps([future_untitled]), encoding="utf-8")
+        (offline / "noaa_data.json").write_text("[]", encoding="utf-8")
+        skipped_id = skipped_untitled_in_port_id(
+            future_untitled, "unols", real, locale="mdy", aliases=real_aliases
+        )
+        stored_untitled = {
+            "id": skipped_id,
+            "entry_kind": "cruise",
+            "asset": {"type": "ship", "id": "MV-0923", "name_as_published": "RV Savannah"},
+            "start": "2027-03-20",
+            "end": "2027-03-20",
+            "status": "planned",
+            "title": None,
+        }
+        S.write_json(
+            root / STAGING,
+            {"schema": S.SCHEMA, "source": SOURCE_ID, "entries": [stored_untitled]},
+        )
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            check_code = run(root, offline, True)
+        report, _end = json.JSONDecoder().raw_decode(buf.getvalue()[buf.getvalue().find("{") :])
+        removed = ((report.get("diff") or {}).get("removed") or [])
+        ok(
+            "check reports a stored future untitled in-port science day as removed",
+            skipped_id == "mfp:unols:2027-03-20:MV-0923:cruise"
+            and check_code == S.EXIT_CHANGED
+            and skipped_id in removed
+            and (root / STAGING).read_text(encoding="utf-8").find(skipped_id) >= 0,
+            {"check_code": check_code, "report": report, "skipped_id": skipped_id},
+        )
+        write_code = run(root, offline, False)
+        written = S.load_json(root / STAGING)
+        written_ids = [e.get("id") for e in written.get("entries") or []]
+        revived = [
+            e
+            for e in written.get("entries") or []
+            if e.get("id") == skipped_id and e.get("status") == "cancelled"
+        ]
+        ok(
+            "stored future untitled in-port science day is removed and not revived as cancelled",
+            write_code == 0
+            and skipped_id not in written_ids
+            and not revived
+            and not any(
+                e.get("status_basis") == "Removed from the source schedule; kept as cancelled rather than deleted."
+                for e in written.get("entries") or []
+            ),
+            {"write_code": write_code, "entries": written.get("entries")},
         )
     fails = [n for n, p, _ in checks if not p]
     if fails:
