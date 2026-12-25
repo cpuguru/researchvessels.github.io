@@ -3139,15 +3139,6 @@
    "published": "2026",
    "accessed": "2026-12-24"
   },
-  "marum-expeditions-2026": {
-   "source_id": "marum-expeditions-2026",
-   "title": "MARUM expeditions 2026",
-   "url": "https://www.marum.de/2026.html",
-   "publisher": "MARUM, University of Bremen",
-   "source_type": "operator_page",
-   "published": null,
-   "accessed": "2026-12-24"
-  },
   "imos-gliders-chari-2026": {
    "source_id": "imos-gliders-chari-2026",
    "title": "IMOS Ocean Gliders (presentation by Charitha Pattiaratchi and the UWA glider team)",
@@ -3220,6 +3211,15 @@
    "published": null,
    "accessed": "2026-12-24",
    "note": "Schedule page last updated 13 October 2026."
+  },
+  "marum-msm146-ships-log": {
+   "source_id": "marum-msm146-ships-log",
+   "title": "MARUM Ship's log MSM146",
+   "url": "https://www.marum.de/en/Ship-s-log-MSM146.html",
+   "publisher": "MARUM, University of Bremen",
+   "source_type": "news",
+   "published": "2026-09-23",
+   "accessed": "2026-12-24"
   }
  },
  "platforms": [
@@ -12542,7 +12542,7 @@
    "home_site": null,
    "status": "Active",
    "status_date": "2026-09-23",
-   "status_basis": "MARUM expeditions 2026 list: MSM146 (FS Maria S. Merian, 19.08. to 23.09.26, Baffin Bay) lists ROV SQUID.",
+   "status_basis": "MARUM Ship's log MSM146, Wednesday, September 23, 2026: the expedition summary reports 12 successful ROV dives with the MARUM SQUID. The Monday, September 14 entry shows The MARUM SQUID going in the water.",
    "specs": [
     {
      "label": "Depth rating",
@@ -12658,7 +12658,7 @@
    "notes": [],
    "source_ids": [
     "marum-squid",
-    "marum-expeditions-2026"
+    "marum-msm146-ships-log"
    ],
    "affiliations": [
     {

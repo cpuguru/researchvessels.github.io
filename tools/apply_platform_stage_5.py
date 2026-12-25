@@ -174,11 +174,12 @@ SOURCES = [
         "2026",
     ),
     src(
-        "marum-expeditions-2026",
-        "MARUM expeditions 2026",
-        "https://www.marum.de/2026.html",
+        "marum-msm146-ships-log",
+        "MARUM Ship's log MSM146",
+        "https://www.marum.de/en/Ship-s-log-MSM146.html",
         "MARUM, University of Bremen",
-        "operator_page",
+        "news",
+        "2026-09-23",
     ),
     src(
         "imos-gliders-chari-2026",
@@ -336,9 +337,11 @@ CHANGES = {
         "status": "Active",
         "status_date": "2026-09-23",
         "status_basis": (
-            "MARUM expeditions 2026 list: MSM146 (FS Maria S. Merian, 19.08. to 23.09.26, Baffin Bay) lists ROV SQUID."
+            "MARUM Ship's log MSM146, Wednesday, September 23, 2026: the expedition summary reports "
+            "12 successful ROV dives with the MARUM SQUID. The Monday, September 14 entry shows "
+            "The MARUM SQUID going in the water."
         ),
-        "sources": ["marum-expeditions-2026"],
+        "sources": ["marum-msm146-ships-log"],
     },
     "anfog-slocum": {
         "status": "Active",
@@ -466,6 +469,8 @@ def apply(plat: dict) -> dict:
         p["status_date"] = ch["status_date"]
         p["status_basis"] = ch["status_basis"]
         ids = list(p.get("source_ids") or [])
+        if pid == "marum-squid":
+            ids = [sid for sid in ids if sid != "marum-expeditions-2026"]
         for sid in ch["sources"]:
             if sid not in ids:
                 ids.append(sid)
@@ -475,6 +480,11 @@ def apply(plat: dict) -> dict:
         if isinstance(prov.get("gaps"), list) and "dated use" in prov["gaps"]:
             prov["gaps"] = [g for g in prov["gaps"] if g != "dated use"]
         changed.append({"platform_id": pid, "from": before, "to": ch["status"]})
+    used_sources = set()
+    for p in plat["platforms"]:
+        used_sources.update(p.get("source_ids") or [])
+    if "marum-expeditions-2026" in plat.get("sources", {}) and "marum-expeditions-2026" not in used_sources:
+        del plat["sources"]["marum-expeditions-2026"]
     note = plat.get("note") or ""
     if NOTE_MARK not in note:
         plat["note"] = note.rstrip() + NOTE_TEXT
