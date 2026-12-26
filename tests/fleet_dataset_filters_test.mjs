@@ -28,8 +28,10 @@ const HATTERAS = ['CH0109','CH0110','CH0111','CH0112','CH0209','CH0210','CH0211'
 const HATSET = new Set(HATTERAS);
 const ARCH = [
   ['r2r', 0, 'R2R'], ['bco-dmo', 1, 'BCO-DMO'], ['cchdo', 2, 'CCHDO'], ['mgds', 3, 'MGDS'],
-  ['usap-dc', 4, 'USAP-DC'], ['ncei', 5, 'NOAA NCEI'], ['other', 6, 'Other verified archive']
+  ['usap-dc', 4, 'USAP-DC'], ['ncei', 5, 'NOAA NCEI'], ['jasadcp', null, 'JASADCP'], ['other', 6, 'Other verified archive']
 ];
+const JAS_NOTE = 'JASADCP tracks match ADCP and the JASADCP archive. Other archive or data type choices keep a JASADCP track only when an explicit ties.js link names an R2R cruise that matches. A tied cruise is counted once.';
+const JAS_BASIS = new Set(['adcp_cruises.json:r2r_url', 'jasadcp_inventory:CRUISE', 'crosslink_review:2026-12-10']);
 const DEV = [
   ['multibeam', 7, 'Multibeam sonar'], ['ctd', 8, 'CTD'], ['adcp', 9, 'ADCP'],
   ['thermosalinograph', 10, 'Thermosalinograph'], ['fluorometer', 11, 'Fluorometer'],
@@ -95,8 +97,9 @@ function readTracks() {
       for (const slice of slices) {
         const src = (slice && slice.source) || 'r2r';
         for (const feat of (slice && slice.features) || []) {
-          const cid = String((feat && feat.properties && feat.properties.cruise_id) || '');
-          const rec = {year, v: vid, id: cid, src};
+          const props = (feat && feat.properties) || {};
+          const cid = String(props.cruise_id || '');
+          const rec = {year, v: vid, id: cid, src, sac: String(props.sac_id || ''), also: (Array.isArray(props.also_sac_ids) ? props.also_sac_ids : []).map(String)};
           recs.push(rec);
           all.push(rec);
         }
@@ -107,16 +110,84 @@ function readTracks() {
   return {years, all, byYear};
 }
 
-function countMatch(recs, masks, archives, devices, pairing = true) {
-  const A = Object.fromEntries(ARCH.map(x => [x[0], x[1]]));
+function loadTies() {
+  const doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/jasadcp_tracks/ties.json'), 'utf8'));
+  const bySac = new Map();
+  for (const tie of doc.ties || []) {
+    const basis = Array.isArray(tie.basis) ? tie.basis.filter(b => JAS_BASIS.has(b)) : [];
+    if (!basis.length) continue;
+    const sacs = (Array.isArray(tie.sac_ids) ? tie.sac_ids : []).map(String).filter(s => /^\d{4,8}$/.test(s));
+    const vid = String(tie.r2r_vessel_id || tie.vessel_id || '');
+    const cid = String(tie.r2r_cruise_id || '');
+    if (!sacs.length || !/^MV-\d{4}$/.test(vid) || !cid) continue;
+    for (const sac of sacs) {
+      if (!bySac.has(sac)) bySac.set(sac, []);
+      bySac.get(sac).push({vid, cid});
+    }
+  }
+  return bySac;
+}
+
+function tiesFor(rec, bySac) {
+  const sacs = [rec.sac].concat(rec.also || []).filter(s => /^\d{4,8}$/.test(String(s || '')));
+  const out = [];
+  const seen = new Set();
+  for (const sac of sacs) {
+    for (const tie of bySac.get(String(sac)) || []) {
+      const key = tie.vid + '\t' + tie.cid;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(tie);
+    }
+  }
+  return out;
+}
+
+function cruiseKey(rec, bySac) {
+  if (rec.src === 'jasadcp') {
+    const ties = tiesFor(rec, bySac);
+    if (ties.length) return ties[0].vid + '\t' + ties[0].cid;
+    return 'jasadcp\t' + rec.v + '\t' + (rec.sac || rec.id);
+  }
+  return rec.v + '\t' + rec.id;
+}
+
+function jasMatch(rec, masks, archives, devices, bySac) {
+  const A = Object.fromEntries(ARCH.filter(x => x[1] != null).map(x => [x[0], x[1]]));
+  const D = Object.fromEntries(DEV.map(x => [x[0], x[1]]));
+  const tied = tiesFor(rec, bySac).map(tie => maskOf(masks, tie.vid, tie.cid)).filter(mask => mask != null && mask !== 0);
+  const archOk = !archives.length || archives.includes('jasadcp') || tied.some(mask => groupHits(mask, archives.filter(code => code !== 'jasadcp'), A));
+  const devOk = !devices.length || devices.includes('adcp') || tied.some(mask => groupHits(mask, devices.filter(code => code !== 'adcp'), D));
+  return archOk && devOk;
+}
+
+function countMatch(recs, masks, archives, devices, pairing = true, bySac = TIES) {
+  const A = Object.fromEntries(ARCH.filter(x => x[1] != null).map(x => [x[0], x[1]]));
   const D = Object.fromEntries(DEV.map(x => [x[0], x[1]]));
   let tracks = 0;
   const cruises = new Set();
   for (const rec of recs) {
-    if (rec.src === 'jasadcp') continue;
+    if (rec.src === 'jasadcp') {
+      if (!archives.length && !devices.length) {
+        tracks++;
+        cruises.add(cruiseKey(rec, bySac));
+        continue;
+      }
+      if (!jasMatch(rec, masks, archives, devices, bySac)) continue;
+      tracks++;
+      cruises.add(cruiseKey(rec, bySac));
+      continue;
+    }
+    const facetArchives = archives.filter(code => code !== 'jasadcp');
+    if (archives.length && !facetArchives.length) continue;
     const mask = pairing ? maskOf(masks, rec.v, rec.id) : (masks.has(rec.v + '\t' + rec.id) ? masks.get(rec.v + '\t' + rec.id) : null);
+    if (!archives.length && !devices.length) {
+      tracks++;
+      cruises.add(rec.v + '\t' + rec.id);
+      continue;
+    }
     if (mask == null || mask === 0) continue;
-    if (!groupHits(mask, archives, A) || !groupHits(mask, devices, D)) continue;
+    if (!groupHits(mask, facetArchives, A) || !groupHits(mask, devices, D)) continue;
     tracks++;
     cruises.add(rec.v + '\t' + rec.id);
   }
@@ -150,6 +221,7 @@ function capeHatterasWarning(trackRoot, listPresent) {
 
 const indexes = readIndexes();
 const tracks = readTracks();
+const TIES = loadTies();
 const fleetPath = path.join(ROOT, 'data/cruise_summaries/e62b51c0ea58dbb8/fleet_dataset_facets.v1.json');
 const fleetRaw = fs.readFileSync(fleetPath);
 const fleet = JSON.parse(fleetRaw.toString('utf8'));
@@ -236,7 +308,8 @@ ok('D05 more damaged copies rejected', (() => {
   ok('L07 deferred dataset module stays under 6 KiB gzip', deferred.length <= 6 * 1024, deferred.length);
   note('L07', 'Initial map script gzip increment is above the 2 KiB target because the link guard, route resolver and recovery controls stay in the first file.');
 }
-ok('D06 taxonomy labels and codes, XBT not offered', ARCH.length === 7 && DEV.length === 24 && api.ARCHIVES.length === 7 && api.DEVICES.length === 24 && api.offeredDevices().every(d => d.id !== 'xbt') && ARCH.every((row, i) => api.ARCHIVES[i].id === row[0] && api.ARCHIVES[i].label === row[2]) && DEV.every((row, i) => api.DEVICES[i].id === row[0] && api.DEVICES[i].label === row[2]));
+ok('D06 taxonomy labels and codes, XBT not offered', ARCH.length === 8 && DEV.length === 24 && api.ARCHIVES.length === 8 && api.DEVICES.length === 24 && api.offeredDevices().every(d => d.id !== 'xbt') && ARCH.every((row, i) => api.ARCHIVES[i].id === row[0] && api.ARCHIVES[i].label === row[2]) && DEV.every((row, i) => api.DEVICES[i].id === row[0] && api.DEVICES[i].label === row[2]) && api.ARCHIVES.find(item => item.id === 'jasadcp') && api.ARCHIVES.find(item => item.id === 'jasadcp').bit == null);
+ok('JASADCP archive is not a facet bit on the 8480 cruise index', api.cruiseMatchesMask(1, ['jasadcp'], []) === false && api.cruiseMatchesMask(1, ['r2r'], []) === true && api.JASADCP_NOTE === JAS_NOTE);
 ok('D07 Activity appears only as the key guard and refusal', /dsActivity/.test(mapJs) && /Activity filters are not available on the fleet map/.test(mapJs) && !/dsActivity/.test(dsJs) && !/activity_groups/.test(mapJs) && !/activity_groups/.test(dsJs) && !/dsActivity/.test(mapHtml));
 ok('D08 fleet release matches summary directory and cruise records', fleet.release === 'e62b51c0ea58dbb8' && fs.readFileSync(path.join(ROOT, 'assets/cruise_records.js'), 'utf8').includes("DATASET_RELEASE = 'e62b51c0ea58dbb8'"));
 ok('H05 fleet file has no MV-0178 group', !fleet.v.some(row => row[0] === 'MV-0178') && fleet.n === 8480);
@@ -253,17 +326,18 @@ ok('no innerHTML in new dataset module', !dsJs.includes('innerHTML') && !mapJs.i
 ok('map_classic.html unchanged marker still present', classic.includes('map_classic') || classic.length > 100);
 
 const expect2018 = {
-  R2R: [340, 340], 'BCO-DMO': [14, 14], CCHDO: [3, 3], Multibeam: [116, 116], CTD: [219, 219], ADCP: [292, 292],
-  'BCO+CTD': [12, 12], combo: [274, 274], XBT: [0, 0]
+  R2R: [340, 340], 'BCO-DMO': [14, 14], CCHDO: [6, 6], JASADCP: [7, 7], Multibeam: [116, 116], CTD: [219, 219], ADCP: [299, 299],
+  'BCO+CTD': [12, 12], combo: [274, 274], XBT: [0, 0], 'JAS+ADCP': [7, 7], 'JAS+CTD': [0, 0], 'R2R+ADCP': [292, 292], 'CCHDO+ADCP': [6, 6]
 };
 const expectAll = {
-  R2R: [6209, 6126], 'BCO-DMO': [156, 153], CCHDO: [284, 282], Multibeam: [2140, 2085], CTD: [3471, 3425], ADCP: [4525, 4462],
-  'BCO+CTD': [115, 113], combo: [4618, 4544], XBT: [0, 0]
+  R2R: [6227, 6142], 'BCO-DMO': [159, 155], CCHDO: [397, 390], JASADCP: [987, 960], Multibeam: [2152, 2095], CTD: [3476, 3429], ADCP: [5512, 5422],
+  'BCO+CTD': [118, 115], combo: [4631, 4555], XBT: [0, 0], 'JAS+ADCP': [987, 960], 'JAS+CTD': [5, 4], 'R2R+ADCP': [4543, 4478], 'CCHDO+ADCP': [254, 249]
 };
 const filters = [
-  ['R2R', ['r2r'], []], ['BCO-DMO', ['bco-dmo'], []], ['CCHDO', ['cchdo'], []],
+  ['R2R', ['r2r'], []], ['BCO-DMO', ['bco-dmo'], []], ['CCHDO', ['cchdo'], []], ['JASADCP', ['jasadcp'], []],
   ['Multibeam', [], ['multibeam']], ['CTD', [], ['ctd']], ['ADCP', [], ['adcp']],
-  ['BCO+CTD', ['bco-dmo'], ['ctd']], ['combo', ['r2r', 'bco-dmo'], ['multibeam', 'ctd']], ['XBT', [], ['xbt']]
+  ['BCO+CTD', ['bco-dmo'], ['ctd']], ['combo', ['r2r', 'bco-dmo'], ['multibeam', 'ctd']], ['XBT', [], ['xbt']],
+  ['JAS+ADCP', ['jasadcp'], ['adcp']], ['JAS+CTD', ['jasadcp'], ['ctd']], ['R2R+ADCP', ['r2r'], ['adcp']], ['CCHDO+ADCP', ['cchdo'], ['adcp']]
 ];
 ok('unfiltered track totals', tracks.byYear['2018'].length === 372 && tracks.all.length === 8619);
 for (const [name, a, d] of filters) {
@@ -272,9 +346,40 @@ for (const [name, a, d] of filters) {
   ok('R01 2018 ' + name, y[0] === expect2018[name][0] && y[1] === expect2018[name][1], y);
   ok('R01 all years ' + name, all[0] === expectAll[name][0] && all[1] === expectAll[name][1], all);
 }
-ok('R01 pairing required for all-years R2R', countMatch(tracks.all, indexes.masks, ['r2r'], [], false)[0] === 6168);
+ok('R01 pairing required for all-years R2R', countMatch(tracks.all, indexes.masks, ['r2r'], [], false)[0] === 6186);
 ok('J01 JASADCP totals', tracks.all.filter(r => r.src === 'jasadcp').length === 987 && tracks.byYear['2018'].filter(r => r.src === 'jasadcp').length === 7);
 ok('J03 other uncovered records', tracks.all.filter(r => r.src !== 'jasadcp' && maskOf(indexes.masks, r.v, r.id) == null).length === 318);
+{
+  const jas2018 = tracks.byYear['2018'].filter(r => r.src === 'jasadcp');
+  const tied2018 = jas2018.filter(r => tiesFor(r, TIES).length);
+  const untied2018 = jas2018.filter(r => !tiesFor(r, TIES).length);
+  ok('J05 2018 JASADCP archive and ADCP keep every JASADCP track', jas2018.length === 7 && jas2018.every(r => jasMatch(r, indexes.masks, ['jasadcp'], [], TIES) && jasMatch(r, indexes.masks, [], ['adcp'], TIES) && jasMatch(r, indexes.masks, ['jasadcp'], ['adcp'], TIES)));
+  ok('J06 2018 CTD hides untied JASADCP tracks and tied tracks whose R2R cruise has no CTD', untied2018.length === 4 && tied2018.length === 3 && jas2018.every(r => !jasMatch(r, indexes.masks, [], ['ctd'], TIES)));
+  ok('J06 2018 CCHDO keeps the three tied JASADCP tracks and hides the untied ones', tied2018.every(r => jasMatch(r, indexes.masks, ['cchdo'], [], TIES)) && untied2018.every(r => !jasMatch(r, indexes.masks, ['cchdo'], [], TIES)));
+  ok('J06 2018 R2R hides JASADCP tracks whose tied cruise has no R2R archive bit', jas2018.every(r => !jasMatch(r, indexes.masks, ['r2r'], [], TIES)));
+  ok('J06 2018 JASADCP plus CTD stays empty', countMatch(jas2018, indexes.masks, ['jasadcp'], ['ctd'])[0] === 0);
+  const jasAll = tracks.all.filter(r => r.src === 'jasadcp');
+  const tiedAll = jasAll.filter(r => tiesFor(r, TIES).length);
+  const untiedAll = jasAll.filter(r => !tiesFor(r, TIES).length);
+  ok('J06 all years CTD keeps only tied JASADCP tracks whose R2R cruise has CTD', untiedAll.every(r => !jasMatch(r, indexes.masks, [], ['ctd'], TIES)) && tiedAll.filter(r => jasMatch(r, indexes.masks, [], ['ctd'], TIES)).length === 5);
+  ok('J06 all years Multibeam hides untied JASADCP tracks', untiedAll.every(r => !jasMatch(r, indexes.masks, [], ['multibeam'], TIES)));
+  const ctdKeys = new Set();
+  let ctdTracks = 0;
+  for (const rec of tracks.all) {
+    const hit = rec.src === 'jasadcp' ? jasMatch(rec, indexes.masks, [], ['ctd'], TIES) : (() => {
+      const mask = maskOf(indexes.masks, rec.v, rec.id);
+      return mask != null && mask !== 0 && groupHits(mask, ['ctd'], Object.fromEntries(DEV.map(x => [x[0], x[1]])));
+    })();
+    if (!hit) continue;
+    ctdTracks++;
+    ctdKeys.add(cruiseKey(rec, TIES));
+  }
+  ok('J07 all years CTD counts a tied cruise once', ctdTracks === 3476 && ctdKeys.size === 3429, {ctdTracks, cruises: ctdKeys.size});
+  const overlap = jasAll.find(r => r.v === 'MV-0894' && r.id === 'RB1503_LEG2-SAC02041');
+  const overlapTies = overlap ? tiesFor(overlap, TIES) : [];
+  const r2rOverlap = tracks.all.find(r => r.src !== 'jasadcp' && r.v === 'MV-0894' && r.id === 'RB1503');
+  ok('J07 tied JASADCP and R2R tracks share one cruise key', !!(overlap && r2rOverlap && overlapTies.length === 1 && cruiseKey(overlap, TIES) === cruiseKey(r2rOverlap, TIES) && jasMatch(overlap, indexes.masks, ['cchdo'], [], TIES)), {overlap: overlap && overlap.id, ties: overlapTies, r2r: !!(r2rOverlap)});
+}
 {
   const hat = tracks.all.filter(r => r.v === 'MV-0178');
   ok('H02 Cape Hatteras filtered counts', countMatch(hat, indexes.masks, ['r2r'], [])[0] === 41 && countMatch(hat, indexes.masks, [], ['ctd'])[0] === 28 && countMatch(hat, indexes.masks, ['bco-dmo'], [])[0] === 3 && countMatch(hat, indexes.masks, [], ['multibeam'])[0] === 0 && countMatch(hat, indexes.masks, [], ['adcp'])[0] === 0);
@@ -330,7 +435,7 @@ ok('approved visitor wording is present', [
   'Checking tracks in this area',
   'No cruise tracks match these filters.',
   'Some tracks have no verified dataset index entry.',
-  'JASADCP tracks are not covered by these filters.',
+  JAS_NOTE,
   'Dataset filters unavailable.',
   'Check the dataset filters in this link',
   'Open datasets to apply this link',
@@ -398,7 +503,8 @@ function copySite(dest, switchOn) {
 
 async function browserSuite(base, switchOn) {
   const t = await start({base, shots: ''});
-  const {ev, nav, ok: tok, viewport} = t;
+  const {ev, ok: tok, viewport} = t;
+  const navPage = t.nav;
   const waitFor = async (expr, ms = 20000) => {
     const t0 = Date.now();
     while (Date.now() - t0 < ms) {
@@ -407,6 +513,22 @@ async function browserSuite(base, switchOn) {
       await sleep(250);
     }
     return null;
+  };
+  const waitUntil = async (expr, ms = 20000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < ms) {
+      const v = await ev(expr);
+      if (v === true) return true;
+      await sleep(250);
+    }
+    return false;
+  };
+  const nav = async (p, wait = 1500) => {
+    await navPage(p, wait);
+    const path = String(p || '');
+    const classic = /map_classic\.html/.test(path) || (/[?&]year=any(?:&|$)/.test(path) && !/[?&](?:dsV|dsArchive|dsDevice|dsActivity|trackShip)=/.test(path));
+    if (classic) await waitUntil('/map_classic\\.html/.test(location.pathname) && document.readyState!=="loading"', 40000);
+    else await waitUntil('!!window.RV_MAP_PROTOTYPE && !!document.getElementById("mp-dataset-status")', 40000);
   };
   const pageText = () => ev('document.body.innerText');
   const href = () => ev('location.href');
@@ -475,7 +597,7 @@ async function browserSuite(base, switchOn) {
   const clearedOld = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',stay:!!(history.state&&history.state.rvMap&&history.state.rvMap.stay)})`);
   ok('N03 N07 Clear datasets stays on the Ship map and keeps year=any', clearedOld && /map\.html/.test(clearedOld.href) && /year=any/.test(clearedOld.href) && !/dsDevice=/.test(clearedOld.href) && clearedOld.stay && /The year in this link is not available on the Ship map. Choose a year to see cruise tracks./.test(clearedOld.text), clearedOld);
   await ev('location.reload()');
-  await sleep(2000);
+  await waitUntil('!!window.RV_MAP_PROTOTYPE && !!document.getElementById("mp-dataset-status") && ((document.getElementById("mp-dataset-status")||{}).innerText||"").length>0', 20000);
   const reloaded = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
   ok('N09 reload after Clear datasets stays on the Ship map', reloaded && /map\.html/.test(reloaded.href) && /year=any/.test(reloaded.href) && /Choose a year to see cruise tracks/.test(reloaded.text), reloaded);
 
@@ -486,13 +608,13 @@ async function browserSuite(base, switchOn) {
   await nav('map.html?year=2018&dsV=1&dsDevice=ctd', 3500);
   await waitFor('window.RV_MAP_PROTOTYPE&&RV_MAP_PROTOTYPE.S&&RV_MAP_PROTOTYPE.S.trkRecs&&RV_MAP_PROTOTYPE.S.trkRecs.length');
   await ev('document.getElementById("mp-ds-clear") && document.getElementById("mp-ds-clear").click()');
-  await sleep(600);
+  await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["trk"]}).length>0', 20000);
   const histClear = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
   await ev('history.back()');
-  await sleep(800);
+  await waitUntil('RV_MAP_PROTOTYPE.DS.blocked===true && RV_MAP_PROTOTYPE.candidateRecs().length===0 && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["trk"]}).length===0', 20000);
   const histBack = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
   await ev('history.forward()');
-  await sleep(800);
+  await waitFor('RV_MAP_PROTOTYPE.candidateRecs().length===372 && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["trk"]}).length>0', 20000);
   const histFwd = await ev(`({href:location.search,recs:RV_MAP_PROTOTYPE.candidateRecs().length,blocked:RV_MAP_PROTOTYPE.DS.blocked,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),caseFilter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk-case')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
   ok('U06 switch off Clear datasets Back then Forward restores tracks and layer filters', histClear && histClear.recs === 372 && histClear.rendered > 0 && histBack && /dsDevice=ctd/.test(histBack.href) && histBack.recs === 0 && histBack.blocked === true && histBack.rendered === 0 && histFwd && !/dsDevice=/.test(histFwd.href) && histFwd.recs === 372 && histFwd.blocked === false && histFwd.rendered > 0 && histFwd.filter !== '["==",["get","k"],-1]' && histFwd.caseFilter !== '["==",["get","k"],-1]', {histClear, histBack, histFwd});
 
@@ -516,7 +638,7 @@ async function browserSuite(base, switchOn) {
     })`);
     const loadState = await ev('({failed:RV_MAP_PROTOTYPE.DS.failed,loading:RV_MAP_PROTOTYPE.DS.loading,api:!!RV_MAP_PROTOTYPE.DS.api,index:!!RV_MAP_PROTOTYPE.DS.index,status:(document.getElementById("mp-dataset-status")||{}).innerText||""})');
     ok('L03 first Datasets open fetches the fleet file once', opened && opened.chooser && loadState && loadState.index && !loadState.failed, {opened, loadState});
-    ok('J02 chooser shows the JASADCP note', opened && /JASADCP tracks are not covered by these filters./.test(opened.jas), opened);
+    ok('J02 chooser shows the JASADCP matching note', opened && opened.jas.includes(JAS_NOTE) && /JASADCP/.test(opened.jas) && !/JASADCP tracks are not covered by these filters./.test(opened.jas), opened);
     ok('applying is not required for open, and layers stay as they were', opened && opened.tracks === true && opened.plat === false, opened);
     await ev(`document.getElementById('mp-ds-d-ctd').click()`);
     await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.DS.chooser===true');
@@ -531,7 +653,7 @@ async function browserSuite(base, switchOn) {
     ok('U01 CTD checkbox writes dsV and dsDevice immediately', applied && /dsV=1/.test(applied.href) && /dsDevice=ctd/.test(applied.href), applied);
     ok('R01 2018 CTD match count', applied && applied.n === 219, applied);
     ok('dataset apply does not toggle Cruise tracks or Uncrewed platforms', applied && applied.tracks === true && applied.plat === false, applied);
-    ok('J02 results show the JASADCP note while a filter is active', applied && /JASADCP tracks are not covered by these filters./.test(applied.status), applied);
+    ok('J02 results show the JASADCP matching note while a filter is active', applied && applied.status.includes(JAS_NOTE), applied);
     await ev('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
     await ev('document.getElementById("mp-ds-clear-chip") && document.getElementById("mp-ds-clear-chip").click()');
     await sleep(400);
@@ -539,6 +661,7 @@ async function browserSuite(base, switchOn) {
     ok('U05 Clear datasets removes dataset keys', cleared && !/dsV=/.test(cleared) && !/dsDevice=/.test(cleared), cleared);
 
     await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
+    await waitFor('document.getElementById("mp-ds-open-link")');
     await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
     await sleep(400);
@@ -664,13 +787,14 @@ async function browserSuite(base, switchOn) {
     await ev('document.getElementById("mp-ds-a-r2r").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("r2r")>=0');
     await sleep(1200);
-    const allR2r = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,cruises:new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>r.v+"|"+r.id)).size})`);
-    ok('R01 browser all years R2R matches 6209 tracks and 6126 cruises', allR2r && allR2r.n === 6209 && allR2r.cruises === 6126, allR2r);
+    const allR2r = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,cruises:new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>RV_MAP_PROTOTYPE.datasetCruiseKey(r))).size,status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('R01 browser all years R2R matches 6227 tracks and 6142 cruises', allR2r && allR2r.n === 6227 && allR2r.cruises === 6142 && /6,142 cruises match/.test(allR2r.status), allR2r);
     const j03 = await ev(`({status:(document.getElementById('mp-dataset-status')||{}).innerText||''})`);
-    ok('J03 all years uncovered note gives 318 and does not count JASADCP again', j03 && /Some tracks have no verified dataset index entry. 318/.test(j03.status) && /JASADCP tracks are not covered by these filters./.test(j03.status) && !/Some tracks have no verified dataset index entry. 1,?305/.test(j03.status), j03);
+    ok('J03 all years uncovered note gives 318 and does not count JASADCP again', j03 && /Some tracks have no verified dataset index entry. 318/.test(j03.status) && j03.status.includes(JAS_NOTE) && !/Some tracks have no verified dataset index entry. 1,?305/.test(j03.status), j03);
   }
 
   await nav('map.html?year=2018&dsV=1&dsDevice=not-a-type', 3000);
+  await waitFor('window.RV_MAP_PROTOTYPE && RV_MAP_PROTOTYPE.candidateRecs && document.getElementById("mp-dataset-status") && ((document.getElementById("mp-dataset-status")||{}).innerText||"").length>0', 40000);
   const u03 = await ev(`({href:location.href,text:(document.getElementById('mp-dataset-status')||{}).innerText||'',recs:RV_MAP_PROTOTYPE.candidateRecs().length})`);
   ok('U03 unknown data type is blocked', u03 && (switchOn ? /Check the dataset filters in this link/.test(u03.text) : /Dataset filters unavailable/.test(u03.text)) && /Clear datasets/.test(u03.text) && u03.recs === 0 && /dsDevice=not-a-type/.test(u03.href), u03);
 
@@ -781,7 +905,7 @@ async function browserSuite(base, switchOn) {
     ok('X02 Clear datasets removes the dataset fields and keeps type', /year=all/.test(x02b) && /type=all/.test(x02b) && !/dsDevice=/.test(x02b), x02b);
 
     await nav('map.html?year=2018', 3500);
-    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length');
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.year==="2018" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").length===7', 40000);
     const jasBefore = await ev('RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").map(r=>r.v+"|"+r.id).sort().join(",")');
     await ev('document.getElementById("mp-datasets").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index');
@@ -798,14 +922,48 @@ async function browserSuite(base, switchOn) {
     await ev('RV_MAP_PROTOTYPE.resetDiscovery()');
     await sleep(600);
     const reset = await ev(`({href:location.search,plat:document.getElementById('ly-plat').checked,tracks:document.getElementById('ly-tracks').checked,n:RV_MAP_PROTOTYPE.candidateRecs().length})`);
-    ok('J01 filtered 2018 results leave out JASADCP tracks', jasDuring === 0, jasDuring);
+    ok('J01 2018 CTD leaves out untied and non-CTD JASADCP tracks', jasDuring === 0, jasDuring);
     ok('Reset layers keeps the dataset scope and turns uncrewed platforms off', reset && /dsDevice=ctd/.test(reset.href) && reset.plat === false && reset.tracks === true && reset.n === 219, reset);
     await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
     await sleep(500);
     const jasAfter = await ev('RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").map(r=>r.v+"|"+r.id).sort().join(",")');
     const jasNote = await ev('(document.getElementById("mp-dataset-status")||{}).innerText||""');
     ok('J04 Clear datasets restores the same 2018 JASADCP records', jasBefore && jasBefore === jasAfter && jasBefore.split(',').filter(Boolean).length === 7, {before: jasBefore, after: jasAfter});
-    ok('J04 results note disappears after Clear datasets', !/JASADCP tracks are not covered by these filters./.test(jasNote), jasNote);
+    ok('J04 results note disappears after Clear datasets', !jasNote.includes(JAS_NOTE), jasNote);
+
+    await nav('map.html?year=2018', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.year==="2018" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.filter(r=>r.src==="jasadcp").length===7');
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-a-jasadcp")');
+    await ev('document.getElementById("mp-ds-a-jasadcp").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("jasadcp")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===7');
+    const jasArch = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length,href:location.search,status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('J05 2018 JASADCP archive keeps the seven JASADCP tracks', jasArch && jasArch.n === 7 && jasArch.jas === 7 && /dsArchive=jasadcp/.test(jasArch.href) && jasArch.status.includes(JAS_NOTE), jasArch);
+    await ev('document.getElementById("mp-ds-d-adcp").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("adcp")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===7');
+    const jasAdcp = await ev('RV_MAP_PROTOTYPE.candidateRecs().length');
+    ok('J05 2018 JASADCP plus ADCP still keeps the seven JASADCP tracks', jasAdcp === 7, jasAdcp);
+    await ev('document.getElementById("mp-ds-d-adcp").click()');
+    await ev('document.getElementById("mp-ds-d-ctd").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===0');
+    const jasCtd = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('J06 2018 JASADCP plus CTD hides every 2018 JASADCP track', jasCtd && jasCtd.n === 0 && /No cruise tracks match these filters\./.test(jasCtd.status), jasCtd);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(400);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-a-cchdo")');
+    await ev('document.getElementById("mp-ds-a-cchdo").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("cchdo")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===6');
+    const cchdo = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").map(r=>r.id).sort().join(","),cruises:new Set(RV_MAP_PROTOTYPE.candidateRecs().map(r=>RV_MAP_PROTOTYPE.datasetCruiseKey(r))).size})`);
+    ok('J06 2018 CCHDO keeps the three tied JASADCP tracks and counts six cruises', cchdo && cchdo.n === 6 && cchdo.jas === 'KK1804,KK1807,KM1815-SAC02283' && cchdo.cruises === 6, cchdo);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(300);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-d-adcp")');
+    await ev('document.getElementById("mp-ds-d-adcp").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("adcp")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===299');
+    const adcp2018 = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length})`);
+    ok('J05 2018 ADCP keeps R2R ADCP tracks and all seven JASADCP tracks', adcp2018 && adcp2018.n === 299 && adcp2018.jas === 7, adcp2018);
 
     await nav('map.html?year=2018&trackShip=MV-0112', 3500);
     await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length');
@@ -874,6 +1032,7 @@ async function browserSuite(base, switchOn) {
     await waitFor('document.getElementById("mp-ds-open-link") || (RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0)');
     await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===219', 20000);
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["trk"]}).length>0', 20000);
     const histCtdReload = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,filter:JSON.stringify(RV_MAP_PROTOTYPE.S.map.getFilter('trk')),rendered:RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:['trk']}).length})`);
     await ev('RV_MAP_PROTOTYPE.goYear("2019",{history:"push"})');
     await waitFor('RV_MAP_PROTOTYPE.S.year==="2019" && /year=2019/.test(location.search) && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
@@ -901,16 +1060,16 @@ async function browserSuite(base, switchOn) {
     await ev('document.getElementById("mp-datasets").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index', 20000);
     await ev('document.getElementById("mp-ds-d-ctd").click()');
-    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===3471');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===3476');
     await sleep(800);
     const allCtd = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,href:location.search,all:RV_MAP_PROTOTYPE.S.allYears,chooser:RV_MAP_PROTOTYPE.DS.chooser})`);
     const allCtdPath = await ev('location.pathname.replace(/^\\//,"") + location.search');
     await nav(allCtdPath, 3000);
     await waitFor('document.getElementById("mp-ds-open-link")');
     await ev('document.getElementById("mp-ds-open-link").click()');
-    await waitFor('RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===3471', 40000);
+    await waitFor('RV_MAP_PROTOTYPE.S.allYears && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.candidateRecs().length===3476', 40000);
     const allReload = await ev(`({href:location.search,n:RV_MAP_PROTOTYPE.candidateRecs().length,all:RV_MAP_PROTOTYPE.S.allYears,filter:JSON.stringify((RV_MAP_PROTOTYPE.S.map.getStyle().layers||[]).filter(l=>String(l.id).indexOf("trk-all-")===0).map(l=>RV_MAP_PROTOTYPE.S.map.getFilter(l.id))[0]||null)})`);
-    ok('U06 all years CTD checkbox replace updates the URL and reload restores the filter', allCtd && allCtd.n === 3471 && allCtd.all === true && /dsDevice=ctd/.test(allCtd.href) && allCtd.chooser === true && allReload && allReload.all === true && /dsDevice=ctd/.test(allReload.href) && allReload.n === 3471 && allReload.filter !== '["==",["get","k"],-1]', {allCtd, allReload});
+    ok('U06 all years CTD checkbox replace updates the URL and reload restores the filter', allCtd && allCtd.n === 3476 && allCtd.all === true && /dsDevice=ctd/.test(allCtd.href) && allCtd.chooser === true && allReload && allReload.all === true && /dsDevice=ctd/.test(allReload.href) && allReload.n === 3476 && allReload.filter !== '["==",["get","k"],-1]', {allCtd, allReload});
 
     const readScope = () => ev(`({
       status: (document.getElementById('mp-dataset-status')||{}).innerText||'',
@@ -1034,6 +1193,7 @@ async function browserSuite(base, switchOn) {
     ok('checking CTD immediately filters the map, URL, preview, and status', beforeDraft && beforeDraft.recs === 372 && draftCtd && draftCtd.draft === 'ctd' && draftCtd.committed === 'ctd' && draftCtd.recs === 219 && /dsDevice=ctd/.test(draftCtd.href) && /219/.test(draftCtd.preview) && /219/.test(draftCtd.previewFn) && /219/.test(draftCtd.status), {beforeDraft, draftCtd});
 
     await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
+    await waitFor('document.getElementById("mp-ds-open-link")');
     await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.chooser && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("xbt")>=0 && document.getElementById("mp-ds-d-ctd")', 20000);
     await sleep(300);
@@ -1134,6 +1294,7 @@ async function browserSuite(base, switchOn) {
     ok('Clear on a rejected dsFoo link with an empty selection unblocks the map', emptyClear && emptyClear.blocked === false && emptyClear.kind === '' && emptyClear.archive === '' && emptyClear.device === '' && emptyClear.recs === 372 && !/dsFoo=/.test(emptyClear.href) && !/dsV=/.test(emptyClear.href), emptyClear);
 
     await nav('map.html?year=2018&dsV=1&dsDevice=xbt', 3000);
+    await waitFor('document.getElementById("mp-ds-open-link")');
     await ev('document.getElementById("mp-ds-open-link") && document.getElementById("mp-ds-open-link").click()');
     await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("xbt")>=0', 20000);
     await ev('document.dispatchEvent(new KeyboardEvent("keydown",{key:"Escape",bubbles:true}))');
@@ -1248,10 +1409,11 @@ async function browserSuite(base, switchOn) {
 
     await nav('map.html?year=2024&trackShip=MV-0110', 4000);
     await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.cruiseAll && RV_MAP_PROTOTYPE.S.cruiseP && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.trackShip==="MV-0110"');
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 20000);
     const ship2024 = await readLines();
     await ev('RV_MAP_PROTOTYPE.goYear("2023",{history:"push"})');
     await waitFor('RV_MAP_PROTOTYPE.S.year==="2023" && RV_MAP_PROTOTYPE.S.sources.year.state==="ready" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.length && RV_MAP_PROTOTYPE.S.cruiseAll');
-    await sleep(400);
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 40000);
     const shipYearChange = await readLines();
     ok('changing years with cached cruise lines keeps Only this ship matched lines', ship2024 && ship2024.cached && ship2024.trackShip === 'MV-0110' && ship2024.lines > 0 && ship2024.ships.length === 1 && ship2024.ships[0] === 'MV-0110' && ship2024.rendered > 0 && shipYearChange && shipYearChange.year === '2023' && shipYearChange.cached && shipYearChange.trackShip === 'MV-0110' && shipYearChange.lines > 0 && shipYearChange.source === shipYearChange.lines && shipYearChange.ships.length === 1 && shipYearChange.ships[0] === 'MV-0110' && shipYearChange.rendered > 0, {ship2024, shipYearChange});
 
@@ -1303,7 +1465,7 @@ async function browserSuite(base, switchOn) {
     const boxedHist = await readLines();
     await ev('history.back()');
     await waitFor('RV_MAP_PROTOTYPE.S.box==null && !new URLSearchParams(location.search).has("box") && RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0 && RV_MAP_PROTOTYPE.S.year==="2024" && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0');
-    await sleep(400);
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 20000);
     const histBackLines = await readLines();
     const histBackPath = await pagePath();
     await nav(histBackPath, 4000);
@@ -1335,7 +1497,7 @@ async function browserSuite(base, switchOn) {
     const entered = await readLines();
     await ev('history.back()');
     await waitFor('RV_MAP_PROTOTYPE.S.year==="2024" && RV_MAP_PROTOTYPE.S.box==null && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length>0 && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
-    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 15000);
+    await waitFor('RV_MAP_PROTOTYPE.S.map && RV_MAP_PROTOTYPE.S.map.queryRenderedFeatures({layers:["tracks"]}).length>0', 40000);
     const leftBox = await readLines();
     await ev('history.forward()');
     await waitFor('RV_MAP_PROTOTYPE.S.year==="2024" && RV_MAP_PROTOTYPE.S.box && RV_MAP_PROTOTYPE.S.tracksFC && RV_MAP_PROTOTYPE.S.tracksFC.features.length===0 && true');

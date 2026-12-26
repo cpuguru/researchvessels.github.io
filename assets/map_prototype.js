@@ -1920,7 +1920,8 @@
           const rawUrl=window.RV&&RV.safeUrl?RV.safeUrl(String(pr.url||'')):'';
           const sac=/^\d{4,8}$/.test(String(pr.sac_id||''))?String(pr.sac_id):'';
           const note=pr.license!=null&&String(pr.license)!==''?pr.license:pr.license_note;
-          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-'),sac:sac,chief:chiefName(pr.chief_scientist),route:plain(pr.route,120).replace(/[\u2013\u2014]/g,'-'),ctype:plain(pr.type,40).replace(/[\u2013\u2014]/g,'-'),license:cruiseLicense(src,label,note)};
+          const alsoSac=(Array.isArray(pr.also_sac_ids)?pr.also_sac_ids:[]).map(String).filter(s=>/^\d{4,8}$/.test(s));
+          const rec={k:recs.length,id:cid,v:id,src,dates:plain(pr.dates,80).replace(/[\u2013\u2014]/g,'-'),url:/^https:\/\//i.test(rawUrl)?rawUrl:'',doi:plain(pr.doi,120).replace(/[\u2013\u2014]/g,'-'),sac:sac,alsoSac:alsoSac,chief:chiefName(pr.chief_scientist),route:plain(pr.route,120).replace(/[\u2013\u2014]/g,'-'),ctype:plain(pr.type,40).replace(/[\u2013\u2014]/g,'-'),license:cruiseLicense(src,label,note)};
           recs.push(rec);any=true;
           feats.push({type:'Feature',id:rec.k,properties:{k:rec.k,src,v:id},geometry:{type:'MultiLineString',coordinates:parts}});
         }
@@ -2233,7 +2234,7 @@
     const feats=pack.fc.features;
     for(let j=0;j<feats.length;j++){
       const srcR=pack.recs[j]||{};
-      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||'',sac:srcR.sac||'',chief:srcR.chief||'',route:srcR.route||'',ctype:srcR.ctype||'',license:srcR.license||''};
+      const rec={k:recs.length,id:srcR.id||'',v:srcR.v||'',src:srcR.src||'r2r',dates:srcR.dates||'',url:srcR.url||'',doi:srcR.doi||'',sac:srcR.sac||'',alsoSac:Array.isArray(srcR.alsoSac)?srcR.alsoSac.slice():[],chief:srcR.chief||'',route:srcR.route||'',ctype:srcR.ctype||'',license:srcR.license||''};
       recs.push(rec);
       const dated=/\d{4}-\d{2}-\d{2}/.test(rec.dates);
       if(!S.coverSet)S.coverSet=new Set();
@@ -4219,11 +4220,16 @@
   const DS_VERSION=1;
   const DS_N=8480;
   const DS_FILE='data/cruise_summaries/'+DS_RELEASE+'/fleet_dataset_facets.v1.json';
-  const DS_ARCH_ORDER=['r2r','bco-dmo','cchdo','mgds','usap-dc','ncei','other'];
+  const DS_ARCH_ORDER=['r2r','bco-dmo','cchdo','mgds','usap-dc','ncei','jasadcp','other'];
   const DS_DEV_ORDER=['multibeam','ctd','adcp','thermosalinograph','fluorometer','gravity','magnetics','met-nav','subbottom','xbt','expendable-probe','singlebeam','splitbeam','oxygen','carbonate','optics','water-temperature','sound-speed','nitrate','hdss','flow','wave-radar','support-device','unmapped'];
-  const DS_ARCH_OK={r2r:1,'bco-dmo':1,cchdo:1,mgds:1,'usap-dc':1,ncei:1,other:1};
+  const DS_ARCH_OK={r2r:1,'bco-dmo':1,cchdo:1,mgds:1,'usap-dc':1,ncei:1,jasadcp:1,other:1};
   const DS_DEV_OK={multibeam:1,ctd:1,adcp:1,thermosalinograph:1,fluorometer:1,gravity:1,magnetics:1,'met-nav':1,subbottom:1,xbt:1,'expendable-probe':1,singlebeam:1,splitbeam:1,oxygen:1,carbonate:1,optics:1,'water-temperature':1,'sound-speed':1,nitrate:1,hdss:1,flow:1,'wave-radar':1,'support-device':1,unmapped:1};
-  const DS_ARCH_LABEL={r2r:'R2R','bco-dmo':'BCO-DMO',cchdo:'CCHDO',mgds:'MGDS','usap-dc':'USAP-DC',ncei:'NOAA NCEI',other:'Other verified archive'};
+  const DS_ARCH_LABEL={r2r:'R2R','bco-dmo':'BCO-DMO',cchdo:'CCHDO',mgds:'MGDS','usap-dc':'USAP-DC',ncei:'NOAA NCEI',jasadcp:'JASADCP',other:'Other verified archive'};
+  const JASADCP_NOTE='JASADCP tracks match ADCP and the JASADCP archive. Other archive or data type choices keep a JASADCP track only when an explicit ties.js link names an R2R cruise that matches. A tied cruise is counted once.';
+  const JAS_TIE_BASIS={'adcp_cruises.json:r2r_url':1,'jasadcp_inventory:CRUISE':1,'crosslink_review:2026-12-10':1};
+  const JAS_PAGE_RE=/^https:\/\/uhslc\.soest\.hawaii\.edu\/sadcp\/DATABASE\/(\d{4,8})\.html$/;
+  const JAS_R2R_RE=/^https:\/\/www\.rvdata\.us\/search\/cruise\/[A-Za-z0-9%_.+-]{1,160}$/;
+  let jasTieDoc=null,jasTieBySac=null;
   const DS_DEV_LABEL={multibeam:'Multibeam sonar',ctd:'CTD',adcp:'ADCP',thermosalinograph:'Thermosalinograph',fluorometer:'Fluorometer',gravity:'Gravity',magnetics:'Magnetics','met-nav':'Weather and navigation',subbottom:'Subbottom profiler',xbt:'XBT','expendable-probe':'Expendable probes',singlebeam:'Singlebeam sonar',splitbeam:'Splitbeam sonar',oxygen:'Oxygen sensor',carbonate:'pH or pCO2 sensors',optics:'Radiometer or transmissometer','water-temperature':'Water temperature probe','sound-speed':'Sound speed (SSV)',nitrate:'Nitrate sensor',hdss:'HDSS',flow:'Flowmeter','wave-radar':'Wave radar','support-device':'Winch or time server',unmapped:'Unclassified R2R device'};
   const HATTERAS_IDS=['CH0109','CH0110','CH0111','CH0112','CH0209','CH0210','CH0211','CH0212','CH0309','CH0310','CH0311','CH0312','CH0409','CH0410','CH0411','CH0412','CH0509','CH0510','CH0511','CH0512','CH0610','CH0611','CH0612','CH0709','CH0710','CH0711','CH0712','CH0809','CH0811','CH0812','CH0909','CH0910','CH0911','CH0912','CH1009','CH1010','CH1011','CH1110','CH1111','CH1210','CH1211'];
   const HATTERAS=new Set(HATTERAS_IDS);
@@ -4393,6 +4399,82 @@
   function draftLinkBlocked(){
     return !!(DS.blocked&&!(DS.chooser&&DS.kind==='bad-ds'));
   }
+  function jasTieIndex(){
+    const doc=window.RV_JASADCP_TIES;
+    if(jasTieBySac&&jasTieDoc===doc)return jasTieBySac;
+    jasTieDoc=doc;
+    jasTieBySac=Object.create(null);
+    const ties=doc&&Array.isArray(doc.ties)?doc.ties:[];
+    ties.forEach(tie=>{
+      if(!tie||typeof tie!=='object')return;
+      const basis=Array.isArray(tie.basis)?tie.basis.filter(b=>JAS_TIE_BASIS[b]):[];
+      if(!basis.length)return;
+      const sacs=(Array.isArray(tie.sac_ids)?tie.sac_ids:[]).map(String).filter(s=>/^\d{4,8}$/.test(s));
+      if(!sacs.length)return;
+      const page=String(tie.jasadcp_url||'');
+      const pageHit=JAS_PAGE_RE.exec(page);
+      if(!pageHit||sacs.indexOf(pageHit[1])<0)return;
+      const r2rUrl=String(tie.r2r_url||'');
+      const cid=String(tie.r2r_cruise_id||'');
+      if(!JAS_R2R_RE.test(r2rUrl)&&!/^[A-Za-z0-9][A-Za-z0-9_.+-]{0,80}$/.test(cid))return;
+      if(!cid)return;
+      const vid=String(tie.r2r_vessel_id||tie.vessel_id||'');
+      if(!/^MV-\d{4}$/.test(vid))return;
+      const clean={vid:vid,cid:cid};
+      sacs.forEach(sac=>{
+        if(!jasTieBySac[sac])jasTieBySac[sac]=[];
+        jasTieBySac[sac].push(clean);
+      });
+    });
+    return jasTieBySac;
+  }
+  function jasTiesForRec(rec){
+    const index=jasTieIndex();
+    const sacs=[];
+    if(rec&&/^\d{4,8}$/.test(String(rec.sac||'')))sacs.push(String(rec.sac));
+    (Array.isArray(rec&&rec.alsoSac)?rec.alsoSac:[]).forEach(s=>{
+      const sac=String(s||'');
+      if(/^\d{4,8}$/.test(sac)&&sacs.indexOf(sac)<0)sacs.push(sac);
+    });
+    const out=[],seen=Object.create(null);
+    sacs.forEach(sac=>{
+      (index[sac]||[]).forEach(tie=>{
+        const key=tie.vid+'|'+tie.cid;
+        if(seen[key])return;
+        seen[key]=1;
+        out.push(tie);
+      });
+    });
+    return out;
+  }
+  function datasetCruiseKey(rec){
+    if(!rec)return '';
+    if(String(rec.src||'')==='jasadcp'){
+      const ties=jasTiesForRec(rec);
+      if(ties.length)return String(ties[0].vid)+'|'+String(ties[0].cid);
+      return 'jasadcp|'+String(rec.v||'')+'|'+String(rec.sac||rec.id||'');
+    }
+    return String(rec.v||'')+'|'+String(rec.id||'');
+  }
+  function jasadcpGroupMatch(rec,codes,kind){
+    if(!codes||!codes.length)return true;
+    if(kind==='archive'&&codes.indexOf('jasadcp')>=0)return true;
+    if(kind==='device'&&codes.indexOf('adcp')>=0)return true;
+    const facet=kind==='archive'?codes.filter(c=>c!=='jasadcp'):codes.filter(c=>c!=='adcp');
+    if(!facet.length)return true;
+    if(!DS.api||!DS.index)return false;
+    const ties=jasTiesForRec(rec);
+    for(let i=0;i<ties.length;i++){
+      const mask=DS.api.lookupMask(DS.index,ties[i].vid,ties[i].cid,HATTERAS);
+      if(mask==null||mask===0)continue;
+      if(kind==='archive'&&DS.api.cruiseMatchesMask(mask,facet,[]))return true;
+      if(kind==='device'&&DS.api.cruiseMatchesMask(mask,[],facet))return true;
+    }
+    return false;
+  }
+  function jasadcpMatches(rec,archive,device){
+    return jasadcpGroupMatch(rec,archive,'archive')&&jasadcpGroupMatch(rec,device,'device');
+  }
   function recMatch(rec,sel){
     if(!rec)return false;
     if(sel){
@@ -4403,7 +4485,7 @@
     const archive=sel?(sel.archive||[]):DS.archive;
     const device=sel?(sel.device||[]):DS.device;
     if(!archive.length&&!device.length)return true;
-    if(String(rec.src||'')==='jasadcp')return false;
+    if(String(rec.src||'')==='jasadcp')return jasadcpMatches(rec,archive,device);
     if(!DS.api||!DS.index)return false;
     const mask=DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
     if(mask==null)return false;
@@ -4625,7 +4707,7 @@
           if(pending)addText(pending.text);
         }
         if(stats.uncovered)addText('Some tracks have no verified dataset index entry. '+stats.uncovered.toLocaleString('en-US'));
-        addText('JASADCP tracks are not covered by these filters.');
+        addText(JASADCP_NOTE);
         addText('A match means the cruise has public data of this kind. It does not show where along the track an instrument was used.');
         if(S.ais||S.showShips)addText('AIS lines and ship positions are not filtered.');
         if(!S.tracks){
@@ -4705,12 +4787,12 @@
     recs.forEach(rec=>{
       if(!inFleet(rec.v))return;
       if(DS.trackShip&&rec.v!==DS.trackShip)return;
-      if(String(rec.src||'')==='jasadcp'){jas++;return}
-      if(selectionActive(sel)&&DS.api&&DS.index){
+      if(String(rec.src||'')==='jasadcp')jas++;
+      else if(selectionActive(sel)&&DS.api&&DS.index){
         const mask=DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
         if(mask==null)uncovered++;
       }
-      if(recMatch(rec,sel)){tracks++;cruises.add(String(rec.v)+'|'+String(rec.id))}
+      if(recMatch(rec,sel)){tracks++;cruises.add(datasetCruiseKey(rec))}
     });
     return {tracks:tracks,cruises:cruises.size,uncovered:uncovered,jas:jas};
   }
@@ -4756,19 +4838,21 @@
     const seenA=Object.create(null),seenD=Object.create(null);
     recs.forEach(rec=>{
       if(!recScope(rec))return;
-      if(String(rec.src||'')==='jasadcp')return;
-      const mask=DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
-      if(mask==null||mask===0)return;
-      const key=String(rec.v)+'|'+String(rec.id);
+      const jas=String(rec.src||'')==='jasadcp';
+      const mask=jas?null:DS.api.lookupMask(DS.index,rec.v,rec.id,HATTERAS);
+      if(!jas&&(mask==null||mask===0))return;
+      const key=datasetCruiseKey(rec);
       DS_ARCH_ORDER.forEach(id=>{
-        if(!DS.api.cruiseMatchesMask(mask,[id],draft.device))return;
+        const hit=jas?jasadcpMatches(rec,[id],draft.device):DS.api.cruiseMatchesMask(mask,[id],draft.device);
+        if(!hit)return;
         if(!seenA[id])seenA[id]=new Set();
         if(seenA[id].has(key))return;
         seenA[id].add(key);archive[id]++;
       });
       DS_DEV_ORDER.forEach(id=>{
         if(id==='xbt')return;
-        if(!DS.api.cruiseMatchesMask(mask,draft.archive,[id]))return;
+        const hit=jas?jasadcpMatches(rec,draft.archive,[id]):DS.api.cruiseMatchesMask(mask,draft.archive,[id]);
+        if(!hit)return;
         if(!seenD[id])seenD[id]=new Set();
         if(seenD[id].has(key))return;
         seenD[id].add(key);device[id]++;
@@ -5298,7 +5382,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS,failYear,paintDatasetUi,previewText};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS,failYear,paintDatasetUi,previewText,jasTiesForRec,jasadcpMatches,datasetCruiseKey};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
