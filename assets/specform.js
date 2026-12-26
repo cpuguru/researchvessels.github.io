@@ -305,6 +305,7 @@ function altSource(item){
  if(s==null)return '';
  const t=String(s).trim();
  if(!t||/^\s*(javascript|data|vbscript):/i.test(t))return '';
+ if(/^https?:\/\//i.test(t))return pdfText(t);
  return pdfText(t,80);
 }
 function normalizeAlternates(raw){

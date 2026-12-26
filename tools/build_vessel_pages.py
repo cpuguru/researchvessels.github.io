@@ -461,6 +461,9 @@ def specform_alt_source(item: dict) -> str:
     text = fold_dashes(str(raw)).strip()
     if not text or re.match(r"(?i)^\s*(javascript|data|vbscript):", text):
         return ""
+    # Keep full http(s) URLs. Cap only non-URL source labels.
+    if re.match(r"(?i)^https?://", text):
+        return text
     return text[:80]
 
 
@@ -2453,6 +2456,22 @@ def self_test() -> int:
         and atl_confirm.get("gross_tonnage_itc", {}).get("needs") is True
         and atl_confirm.get("speed_kn", {}).get("needs") is True
         and (atl_confirm.get("lab_space_m2", {}).get("alternates") or [{}])[0].get("source"),
+    )
+    long_alt_url = "https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/"
+    check_case(
+        "specform alternate source keeps a full URL",
+        specform_alt_source({"source": long_alt_url}) == long_alt_url
+        and specform_alt_source({"source_url": long_alt_url}) == long_alt_url
+        and len(long_alt_url) > 80,
+    )
+    check_case(
+        "specform alternate source still caps a long non-URL label",
+        specform_alt_source({"source_name": "A" * 90}) == "A" * 80,
+    )
+    atl_speed_src = ((atl_confirm.get("speed_kn") or {}).get("alternates") or [{}])[0].get("source") or ""
+    check_case(
+        "atlantis speed alternate keeps the full WHOI specifications URL",
+        atl_speed_src == long_alt_url,
     )
     boot_js = (ROOT / "assets" / "specform-boot.js").read_text(encoding="utf-8")
     check_case(
