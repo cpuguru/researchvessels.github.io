@@ -4399,6 +4399,38 @@
   function draftLinkBlocked(){
     return !!(DS.blocked&&!(DS.chooser&&DS.kind==='bad-ds'));
   }
+  function hasJasTieData(){
+    const doc=window.RV_JASADCP_TIES;
+    return !!(doc&&typeof doc==='object'&&Array.isArray(doc.ties));
+  }
+  function jasTiesReady(){return hasJasTieData()}
+  function scopeHasJasadcp(){
+    const recs=boxScopeRecs();
+    for(let i=0;i<recs.length;i++){
+      if(String(recs[i]&&recs[i].src||'')==='jasadcp')return true;
+    }
+    return false;
+  }
+  function filterNeedsTies(sel){
+    const archive=sel?(sel.archive||[]):DS.archive;
+    const device=sel?(sel.device||[]):DS.device;
+    for(let i=0;i<archive.length;i++)if(archive[i]!=='jasadcp')return true;
+    for(let j=0;j<device.length;j++)if(device[j]!=='adcp')return true;
+    return false;
+  }
+  function jasTiesIncomplete(){
+    if(hasJasTieData()||!scopeHasJasadcp())return false;
+    if(DS.chooser&&DS.draft&&filterNeedsTies(DS.draft))return true;
+    return datasetActive()&&filterNeedsTies();
+  }
+  function retryJasTies(){
+    if(hasJasTieData()){applyDatasetViews();return}
+    const s=document.createElement('script');
+    s.src='data/jasadcp_tracks/ties.js';
+    s.onload=()=>{jasTieDoc=null;jasTieBySac=null;applyDatasetViews()};
+    s.onerror=()=>{paintDatasetUi()};
+    document.body.append(s);
+  }
   function jasTieIndex(){
     const doc=window.RV_JASADCP_TIES;
     if(jasTieBySac&&jasTieDoc===doc)return jasTieBySac;
@@ -4694,6 +4726,7 @@
         const pending=datasetScopePending();
         if(pending&&pending.kind!=='partial'){
           if(pending.kind!=='hold')addText(pending.text);
+          if(pending.kind==='ties')addBtn('mp-jas-ties-retry','Retry',()=>retryJasTies());
         }else if(!stats.tracks){
           if(pending)addText(pending.text);
           else{
@@ -4811,6 +4844,7 @@
       return {kind:'failed',text:S.allYears?'Cruise tracks unavailable. Retry.':((S.year||'This year')+' tracks unavailable. Retry.')};
     }
     if(boxScanPending())return {kind:'scan',text:'Checking tracks in this area'};
+    if(jasTiesIncomplete())return {kind:'ties',text:'JASADCP tie data unavailable.'};
     if(st==='partial'){
       const miss=(ysrc.missingYears||[]).filter(Boolean).join(', ');
       return {kind:'partial',text:(miss||'Some years')+' unavailable.'};
@@ -4834,6 +4868,7 @@
     DS_ARCH_ORDER.forEach(id=>archive[id]=0);
     DS_DEV_ORDER.forEach(id=>device[id]=0);
     if(!DS.api||!DS.index)return {archive:archive,device:device};
+    if(!hasJasTieData()&&scopeHasJasadcp())return null;
     const recs=boxScopeRecs();
     const seenA=Object.create(null),seenD=Object.create(null);
     recs.forEach(rec=>{
@@ -5119,7 +5154,7 @@
   }
   function datasetCsvBlocked(){
     if(!(datasetActive()||DS.trackShip||DS.shipInvalid||DS.blocked))return false;
-    if(tracksWithheld()||DS.failed||DS.loading)return true;
+    if(tracksWithheld()||DS.failed||DS.loading||jasTiesIncomplete())return true;
     const rows=candidateRecs();
     if(!rows.length)return true;
     const ysrc=S.sources.year;
@@ -5382,7 +5417,7 @@
         }).catch(()=>{});
       });
     }
-    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS,failYear,paintDatasetUi,previewText,jasTiesForRec,jasadcpMatches,datasetCruiseKey};/* test hook */
+    window.RV_MAP_PROTOTYPE={S,DS,search,openShip,openCruise,openTrackClick,matchedCopy,linkItems,setDay,exitPlayback,setGlobe,setSpin,closePanel,stepYear,goYear,goAllYears,fitFrame,syncMapChrome,basemapStyle,applyCruiseBox,setCruiseBox,clearCruiseBox,cleanParts,segCrossesBox,trackLead,trackCrossesBox,drawSplit,cut180,cruiseLinks,yearIsAll,parseBoxParam,parseCoord,retrySource,formatDiscovery,forgetYear,widenBox,resetDiscovery,exportCandidates,bearingDeg,courseAt,playWindow,dayIso,dayIndex,normalizeBounds,csvCell,csvLine,chiefName,showBoxPanel,cruiseKey,boxStatusText,fitCruiseBox,polarClipNote,boxEdge,inFleet,readFleet,candidateRecs,fleetCruiseCount,snapshotStale,fmtPlatUtc,openPlat,paintPlatCredit,hidePlatCredit,readDatasetLink,applyLinkState,recMatch,clearDatasets,showAllShips,openDatasets,fleetSwitchOn,classicAddress,HATTERAS_IDS,failYear,paintDatasetUi,previewText,jasTiesForRec,jasadcpMatches,datasetCruiseKey,jasTiesReady,hasJasTieData};/* test hook */
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

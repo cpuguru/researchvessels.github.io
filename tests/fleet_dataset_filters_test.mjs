@@ -965,6 +965,75 @@ async function browserSuite(base, switchOn) {
     const adcp2018 = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length,jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length})`);
     ok('J05 2018 ADCP keeps R2R ADCP tracks and all seven JASADCP tracks', adcp2018 && adcp2018.n === 299 && adcp2018.jas === 7, adcp2018);
 
+    await nav('map.html?year=2015', 3500);
+    await waitFor('RV_MAP_PROTOTYPE.S && RV_MAP_PROTOTYPE.S.year==="2015" && RV_MAP_PROTOTYPE.S.trkRecs && RV_MAP_PROTOTYPE.S.trkRecs.some(r=>r.id==="RB1503_LEG2-SAC02041") && RV_MAP_PROTOTYPE.hasJasTieData && RV_MAP_PROTOTYPE.hasJasTieData()', 40000);
+    await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-a-cchdo")');
+    await ev('document.getElementById("mp-ds-a-cchdo").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("cchdo")>=0 && RV_MAP_PROTOTYPE.candidateRecs().some(r=>r.id==="RB1503_LEG2-SAC02041")');
+    const tiedCchdo = await ev(`({n:RV_MAP_PROTOTYPE.candidateRecs().length, jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.id==="RB1503_LEG2-SAC02041").length, status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('J08 loaded ties keep RB1503_LEG2-SAC02041 under CCHDO', tiedCchdo && tiedCchdo.jas === 1 && !/JASADCP tie data unavailable\./.test(tiedCchdo.status), tiedCchdo);
+
+    const tieCases = [
+      ['missing', 'undefined'],
+      ['null', 'null'],
+      ['malformed', '{ties:{}}']
+    ];
+    for (const [label, value] of tieCases) {
+      await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+      await sleep(300);
+      if (!(await ev('RV_MAP_PROTOTYPE.DS.chooser'))) await ev('document.getElementById("mp-datasets").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS && RV_MAP_PROTOTYPE.DS.index && document.getElementById("mp-ds-a-cchdo")');
+      await ev('(()=>{window.RV_JASADCP_TIES=' + value + '; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+      await ev('document.getElementById("mp-ds-a-cchdo").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("cchdo")>=0');
+      await sleep(300);
+      const missingTies = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; const status=(document.getElementById('mp-dataset-status')||{}).innerText||''; const preview=RV_MAP_PROTOTYPE.previewText(); return {ready:RV_MAP_PROTOTYPE.hasJasTieData(), status:status, preview:preview, csv:clicks.length, retry:!!document.getElementById('mp-jas-ties-retry')}; })()`);
+      ok('J08 ' + label + ' ties are unavailable and are not a definitive CCHDO result', missingTies && missingTies.ready === false && /JASADCP tie data unavailable\./.test(missingTies.status) && /JASADCP tie data unavailable\./.test(missingTies.preview) && !/No cruise tracks match these filters\./.test(missingTies.status) && !/No cruise tracks match these filters\./.test(missingTies.preview) && missingTies.csv === 0 && missingTies.retry === true, missingTies);
+      await ev('document.getElementById("mp-ds-a-cchdo").click()');
+      await ev('(()=>{window.RV_JASADCP_TIES=undefined; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+      if (!(await ev('RV_MAP_PROTOTYPE.DS.chooser'))) await ev('document.getElementById("mp-datasets").click()');
+      await waitFor('document.getElementById("mp-ds-d-ctd")');
+      await ev('document.getElementById("mp-ds-d-ctd").click()');
+      await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("ctd")>=0');
+      await sleep(300);
+      const missingCtd = await ev(`({status:(document.getElementById("mp-dataset-status")||{}).innerText||"", preview:RV_MAP_PROTOTYPE.previewText()})`);
+      ok('J08 ' + label + ' ties are unavailable for a non-ADCP device filter', missingCtd && /JASADCP tie data unavailable\./.test(missingCtd.status) && !/No cruise tracks match these filters\./.test(missingCtd.status) && !/No cruise tracks match these filters\./.test(missingCtd.preview), missingCtd);
+    }
+
+    await ev('document.getElementById("mp-jas-ties-retry") && document.getElementById("mp-jas-ties-retry").click()');
+    await waitFor('RV_MAP_PROTOTYPE.hasJasTieData && RV_MAP_PROTOTYPE.hasJasTieData()', 20000);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(300);
+    if (!(await ev('RV_MAP_PROTOTYPE.DS.chooser'))) await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('document.getElementById("mp-ds-d-adcp")');
+    await ev('(()=>{window.RV_JASADCP_TIES=undefined; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+    await ev('document.getElementById("mp-ds-d-adcp").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.device && RV_MAP_PROTOTYPE.DS.device.indexOf("adcp")>=0');
+    await sleep(300);
+    const adcpNoTies = await ev(`({ready:RV_MAP_PROTOTYPE.hasJasTieData(), jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length, status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('J08 missing ties still allow a pure ADCP filter', adcpNoTies && adcpNoTies.ready === false && adcpNoTies.jas > 0 && !/JASADCP tie data unavailable\./.test(adcpNoTies.status) && /cruises match/.test(adcpNoTies.status), adcpNoTies);
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(300);
+    if (!(await ev('RV_MAP_PROTOTYPE.DS.chooser'))) await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('document.getElementById("mp-ds-a-jasadcp")');
+    await ev('document.getElementById("mp-ds-a-jasadcp").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("jasadcp")>=0');
+    await sleep(300);
+    const jasNoTies = await ev(`({jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.src==="jasadcp").length, n:RV_MAP_PROTOTYPE.candidateRecs().length, status:(document.getElementById("mp-dataset-status")||{}).innerText||""})`);
+    ok('J08 missing ties still allow a pure JASADCP archive filter', jasNoTies && jasNoTies.n === jasNoTies.jas && jasNoTies.jas > 0 && !/JASADCP tie data unavailable\./.test(jasNoTies.status), jasNoTies);
+
+    await ev('(()=>{window.RV_JASADCP_TIES={ties:[]}; RV_MAP_PROTOTYPE.paintDatasetUi(); return true})()');
+    await ev('RV_MAP_PROTOTYPE.clearDatasets({history:"push"})');
+    await sleep(300);
+    if (!(await ev('RV_MAP_PROTOTYPE.DS.chooser'))) await ev('document.getElementById("mp-datasets").click()');
+    await waitFor('document.getElementById("mp-ds-a-cchdo")');
+    await ev('document.getElementById("mp-ds-a-cchdo").click()');
+    await waitFor('RV_MAP_PROTOTYPE.DS.archive && RV_MAP_PROTOTYPE.DS.archive.indexOf("cchdo")>=0');
+    await sleep(300);
+    const emptyTies = await ev(`({ready:RV_MAP_PROTOTYPE.hasJasTieData(), jas:RV_MAP_PROTOTYPE.candidateRecs().filter(r=>r.id==="RB1503_LEG2-SAC02041").length, status:(document.getElementById("mp-dataset-status")||{}).innerText||"", preview:RV_MAP_PROTOTYPE.previewText()})`);
+    ok('J08 empty ties array is available and does not warn', emptyTies && emptyTies.ready === true && emptyTies.jas === 0 && !/JASADCP tie data unavailable\./.test(emptyTies.status) && !/JASADCP tie data unavailable\./.test(emptyTies.preview), emptyTies);
+
     await nav('map.html?year=2018&trackShip=MV-0112', 3500);
     await waitFor('RV_MAP_PROTOTYPE.candidateRecs && RV_MAP_PROTOTYPE.candidateRecs().length');
     const t07 = await ev(`(() => { const clicks=[]; const orig=HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click=function(){clicks.push(this.download)}; RV_MAP_PROTOTYPE.exportCandidates(); HTMLAnchorElement.prototype.click=orig; const rows=RV_MAP_PROTOTYPE.candidateRecs(); return {name:clicks[0]||'', ships:[...new Set(rows.map(r=>r.v))], n:rows.length}; })()`);
