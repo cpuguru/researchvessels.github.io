@@ -13,8 +13,10 @@ const ARCHIVES=[
   {id:'mgds',bit:3,label:'MGDS'},
   {id:'usap-dc',bit:4,label:'USAP-DC'},
   {id:'ncei',bit:5,label:'NOAA NCEI'},
+  {id:'jasadcp',label:'JASADCP'},
   {id:'other',bit:6,label:'Other verified archive'}
 ];
+const JASADCP_NOTE='JASADCP tracks match ADCP and the JASADCP archive. Other archive or data type choices keep a JASADCP track only when an explicit ties.js link names an R2R cruise that matches. A tied cruise is counted once.';
 const DEVICES=[
   {id:'multibeam',bit:7,label:'Multibeam sonar'},
   {id:'ctd',bit:8,label:'CTD'},
@@ -55,7 +57,7 @@ function groupHits(mask,codes,table){
   if(!codes||!codes.length)return true;
   for(let i=0;i<codes.length;i++){
     const item=own(table,codes[i])?table[codes[i]]:null;
-    if(item&&maskHas(mask,item.bit))return true;
+    if(item&&Number.isInteger(item.bit)&&maskHas(mask,item.bit))return true;
   }
   return false;
 }
@@ -136,7 +138,7 @@ function cruiseMatchesMask(mask,archive,device){
 function labelsForMask(mask){
   const out=[];
   if(!Number.isInteger(mask)||mask===0)return out;
-  ARCHIVES.forEach(item=>{if(maskHas(mask,item.bit))out.push(item.label)});
+  ARCHIVES.forEach(item=>{if(Number.isInteger(item.bit)&&maskHas(mask,item.bit))out.push(item.label)});
   offeredDevices().forEach(item=>{if(maskHas(mask,item.bit))out.push(item.label)});
   return out;
 }
@@ -192,7 +194,7 @@ function renderChooser(host,state,api){
   body.append(arch);
   const dev=el('fieldset',{class:'mp-ds-group mb-2'});
   dev.append(el('legend',{class:'form-label fw-semibold small mb-1'},'Data type'));
-  dev.append(el('p',{class:'small text-body-secondary mb-1'},'Based on R2R fileset records.'));
+  dev.append(el('p',{class:'small text-body-secondary mb-1'},'Based on R2R fileset records. JASADCP tracks count as ADCP.'));
   const addDev=(item,parent)=>{
     const id='mp-ds-d-'+item.id;
     const box=el('input',{class:'form-check-input',type:'checkbox',id:id,'data-ds-device':item.id});
@@ -208,7 +210,7 @@ function renderChooser(host,state,api){
   offeredDevices().forEach(item=>{if(PRIMARY.indexOf(item.id)<0)addDev(item,more)});
   dev.append(more);
   body.append(dev);
-  body.append(el('p',{class:'small mb-2','data-jasadcp-note':'chooser'},'JASADCP tracks are not covered by these filters.'));
+  body.append(el('p',{class:'small mb-2','data-jasadcp-note':'chooser'},JASADCP_NOTE));
   const preview=state.previewText||'';
   body.append(el('p',{class:'small mb-0','data-ds-preview':'1'},preview));
   host.append(body);
@@ -234,7 +236,7 @@ function readDraft(host){
 
 export {
   RELEASE,AS_OF,FACET_VERSION,EXPECTED_N,MAX_DECODED,MAX_GZIP,
-  ARCHIVES,DEVICES,PRIMARY,ARCHIVE_BY_ID,DEVICE_BY_ID,
+  ARCHIVES,DEVICES,PRIMARY,ARCHIVE_BY_ID,DEVICE_BY_ID,JASADCP_NOTE,
   maskHas,groupHits,validateFleet,lookupMask,cruiseMatchesMask,labelsForMask,
   readFleetResponse,renderChooser,readDraft,offeredDevices
 };
