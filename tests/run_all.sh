@@ -176,6 +176,7 @@ run specs_quality_test timeout 60 node tests/specs_quality_test.mjs
 run sourced_specs_layout_test BASE=$B timeout 180 node tests/sourced_specs_layout_test.mjs
 run underway_sensors_test BASE=$B timeout 180 node tests/underway_sensors_test.mjs
 run specform_test BASE=$B timeout 180 node tests/specform_test.mjs
+run broken_external_links_test timeout 60 node tests/broken_external_links_test.mjs
 run submit_test BASE=$B timeout 180 node tests/submit_test.mjs
 run timeline_fleet_test timeout 60 node tests/timeline_fleet_test.mjs
 run vans_test BASE=$B timeout 180 node tests/vans_test.mjs

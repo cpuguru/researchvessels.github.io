@@ -9,7 +9,7 @@ const __OUT=process.env.RV_OUT||__f2p(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8844/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/';
 const t=await start({base:BASE,shots:SHOTS});
-const {ev,nav,shot,ok,viewport,send}=t;
+const {ev,nav,shot,ok,viewport,send,waitEv}=t;
 
 const DASH=/\u2013|\u2014/;
 const specJs=fs.readFileSync(path.join(__ROOT,'assets/specform.js'),'utf8');
@@ -143,7 +143,8 @@ fs.mkdirSync(SHOTS,{recursive:true});
 fs.mkdirSync(__OUT,{recursive:true});
 
 await ev(`localStorage.setItem('rv-theme','light')`);
-await nav('vessel.html?id=MV-0112',3500);
+await nav('vessel.html?id=MV-0112',1500);
+await waitEv(`document.getElementById('rv-specform-download')?true:null`,{timeout:15000});
 const lightBtn=await ev(`(()=>{
   const b=document.getElementById('rv-specform-download');
   return {ok:!!b,text:b&&b.textContent,cls:b&&b.className,type:b&&b.getAttribute('type')};
@@ -278,7 +279,8 @@ if(b64){
 }
 
 await ev(`localStorage.setItem('rv-theme','light')`);
-await nav('vessel.html?id=MV-0071',3000);
+await nav('vessel.html?id=MV-0071',1500);
+await waitEv(`document.getElementById('rv-specform-download')?true:null`,{timeout:15000});
 await ev(intercept());
 const sparseBtn=await ev(`!!document.getElementById('rv-specform-download')`);
 ok('sparse vessel page has the download button',sparseBtn);
@@ -505,7 +507,9 @@ ok('generated Atlantis prefill JSON exports needs_operator_confirmation as confi
   &&genBtn.json.confirm.lab_space_m2.alternates[0]
   &&String(genBtn.json.confirm.lab_space_m2.alternates[0].value)==='361.39'
   &&/unols\.org/.test(String(genBtn.json.confirm.lab_space_m2.alternates[0].source||''))
-  &&genBtn.json.confirm.gross_tonnage_itc&&genBtn.json.confirm.speed_kn,
+  &&genBtn.json.confirm.gross_tonnage_itc&&genBtn.json.confirm.speed_kn
+  &&String(genBtn.json.confirm.speed_kn.alternates[0].source||'')==='https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/'
+  &&String(genBtn.json.confirm.gross_tonnage_itc.alternates[0].source||'')==='https://www.whoi.edu/what-we-do/explore/ships/ships-atlantis/ships-atlantis-specifications/',
   genBtn&&genBtn.json&&genBtn.json.confirm);
 
 const fixture=await ev(`(async()=>{
