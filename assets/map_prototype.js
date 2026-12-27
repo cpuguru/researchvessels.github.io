@@ -2822,7 +2822,7 @@
     }
     platData();
     const n=k=>S.platRecs.filter(x=>x.k===k).length.toLocaleString('en-US');
-    $('mp-layer-status').textContent=n('g')+' gliders, '+n('a')+' Argo floats, '+n('d')+' surface drifters, '+n('sd')+' Saildrones, and '+n('b')+' offshore buoys (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 145 registry platforms have no coordinates yet.';
+    $('mp-layer-status').textContent=n('g')+' gliders, '+n('a')+' Argo floats, '+n('d')+' surface drifters, '+n('sd')+' Saildrones, and '+n('b')+' offshore buoys (snapshot of '+fmtDay(plain(raw.generated,10))+'). The 152 registry platforms have no coordinates yet.';
     paintPlatCredit();
   }
   function platOn(rec){
