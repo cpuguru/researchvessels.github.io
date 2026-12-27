@@ -43,6 +43,7 @@
   /* Shared footer: constant labels only, built with createElement (no innerHTML, no data).
      Cite this points at about.html#license, where the existing suggested citation already lives. */
   const FT_MAIL='ships@oceandata.org';
+  const FT_PAYPAL='https://paypal.me/theCPUGuru';
   const FT_SITE=Object.freeze([
     ['about.html','About'],
     ['about.html#license','License'],
@@ -87,6 +88,7 @@
     FT_MORE.forEach(([href,label])=>more.append(ftNode('li',{class:'list-inline-item'},ftLink(href,label))));
     row.append(ftNode('div',{class:'col-12 small'},ftNode('nav',{'aria-label':'Manuals, data standards, ship time, and schedules'},more)));
     row.append(ftNode('div',{class:'col-12 small'},'An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. ',ftLink('about.html#license','Data license: CC BY 4.0'),' (upstream sources have their own licenses). Originally hosted by OCEANIC at the University of Delaware.'));
+    row.append(ftNode('div',{class:'col-12 small'},'If you find this site useful, you can ',ftLink(FT_PAYPAL,'support it on PayPal'),'.'));
     document.body.append(ftNode('footer',{class:'bg-dark text-white-50 py-4 mt-auto'},ftNode('div',{class:'container'},row)));
   };
   const syncThemeNav=()=>{

@@ -66,10 +66,13 @@ ok('map.html noscript says the interactive map needs JavaScript',
   &&!DASH.test((mapNew.match(/<noscript>[\s\S]*?<\/noscript>/)||[''])[0]));
 ok('JS-built pages have a small noscript footer',
   [index,vessels,map,vessel,globe].every(h=>/<noscript>\s*<footer class="bg-dark text-white-50 py-4 mt-auto">/.test(h)
-    &&h.includes('mailto:ships@oceandata.org')&&h.includes('Contact:')));
+    &&h.includes('mailto:ships@oceandata.org')&&h.includes('Contact:')
+    &&h.includes('https://paypal.me/theCPUGuru')&&h.includes('support it on PayPal')
+    &&/href="https:\/\/paypal\.me\/theCPUGuru" target="_blank" rel="noopener"/.test(h)));
 ok('app.js still builds the footer in JS',
   /rv-beta-note/.test(app)&&app.includes('ships@oceandata.org')
-  &&(/const footer=`<footer/.test(app)||/mountFooter/.test(app)));
+  &&(/const footer=`<footer/.test(app)||/mountFooter/.test(app))
+  &&app.includes('https://paypal.me/theCPUGuru')&&app.includes('support it on PayPal'));
 ok('Home stays first in the nav',/const TOP=\[\s*\['index\.html','Home'\]/.test(app));
 ok('new fallback text has no em dash, en dash, or blocked source names',(()=>{
   const chunks=[gen,

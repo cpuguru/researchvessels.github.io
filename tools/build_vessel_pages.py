@@ -2054,6 +2054,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <div class="col-12 small"><a class="link-light" href="/ship-time.html">How to get ship time</a></div>
  <div class="col-12 small"><a class="link-light" href="/schedule.html">Schedules</a></div>
  <div class="col-12 small">An independently curated public ledger of research platforms, cruises, and where to find their data. Data compiled by Doug White / researchvessels.org. <a class="link-light" href="/about.html#license">Data license: CC BY 4.0</a> (upstream sources have their own licenses).</div>
+ <div class="col-12 small">If you find this site useful, you can <a class="link-light" href="https://paypal.me/theCPUGuru" target="_blank" rel="noopener">support it on PayPal</a>.</div>
 </div></footer>
 {BEACON}</body>
 </html>
@@ -2264,6 +2265,12 @@ def self_test() -> int:
         and f'src="{BOOT_JS}" integrity="{BOOT_JS_SRI}" crossorigin="anonymous"' in armstrong,
     )
     check_case("armstrong beacon", armstrong.count(BEACON) == 1 and armstrong.rstrip().endswith("</html>"))
+    check_case(
+        "armstrong footer paypal",
+        'href="https://paypal.me/theCPUGuru" target="_blank" rel="noopener">support it on PayPal</a>' in armstrong
+        and "If you find this site useful, you can" in armstrong
+        and "buy me a beer" not in armstrong.lower(),
+    )
     check_case(
         "beta banner",
         "Beta:" in armstrong
