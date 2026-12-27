@@ -45,6 +45,11 @@ ok('footer site links include About, License, Cite this, and ships@oceandata.org
   &&/mailto:ships@oceandata\.org/.test(app));
 ok('footer is built with createElement, not innerHTML',
   /const mountFooter=/.test(app)&&/document\.createTextNode/.test(app)&&!/insertAdjacentHTML\('beforeend'/.test(app));
+ok('footer has a quiet PayPal support link',
+  /FT_PAYPAL='https:\/\/paypal\.me\/theCPUGuru'/.test(app)
+  &&/If you find this site useful, you can /.test(app)
+  &&/ftLink\(FT_PAYPAL,'support it on PayPal'\)/.test(app)
+  &&!/buy me a beer/i.test(app));
 ok('resources page links data-standards.html',/href="data-standards\.html">Data standards and tools/.test(resources));
 
 function checkLink(where,i){

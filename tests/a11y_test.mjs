@@ -120,9 +120,11 @@ const ft=await ev(`(()=>{
   const nav=f.querySelector('nav');
   const extBad=as.filter(a=>/^https?:/.test(a.h||'')&&(a.tg!=='_blank'||!/\\bnoopener\\b/.test(a.rel)));
   const want=[['About','about.html'],['License','about.html#license'],['Cite this','about.html#license'],['Contact','mailto:ships@oceandata.org']];
-  return {as,label:nav&&nav.getAttribute('aria-label'),mail:[...f.querySelectorAll('a[href="mailto:ships@oceandata.org"]')].length,extBad:extBad.length,want:want.every(([t,h])=>as.some(a=>a.t===t&&a.h===h)),more:['manuals.html','data-standards.html','ship-time.html','schedule.html'].every(h=>as.some(a=>a.h===h))};
+  const paypal=as.filter(a=>a.h==='https://paypal.me/theCPUGuru');
+  return {as,label:nav&&nav.getAttribute('aria-label'),mail:[...f.querySelectorAll('a[href="mailto:ships@oceandata.org"]')].length,extBad:extBad.length,want:want.every(([t,h])=>as.some(a=>a.t===t&&a.h===h)),more:['manuals.html','data-standards.html','ship-time.html','schedule.html'].every(h=>as.some(a=>a.h===h)),paypal,beer:/buy me a beer/i.test(f.textContent||'')};
 })()`);
 ok('shared footer has About, License, Cite this, contact, and the existing resource links',ft&&!ft.none&&ft.want&&ft.more&&ft.mail>=1&&ft.extBad===0&&ft.label,ft);
+ok('shared footer has a quiet PayPal support link that opens in a new tab',ft&&ft.paypal&&ft.paypal.length===1&&/^support it on PayPal/.test(ft.paypal[0].t)&&ft.paypal[0].tg==='_blank'&&/\bnoopener\b/.test(ft.paypal[0].rel)&&!ft.beer,ft&&ft.paypal);
 
 await nav('vehicle_condition_form.html',1500);
 const ac=await ev(`({insp:document.getElementById('f-inspector')&&document.getElementById('f-inspector').getAttribute('autocomplete'),so:document.getElementById('f-so_name')&&document.getElementById('f-so_name').getAttribute('autocomplete')})`);

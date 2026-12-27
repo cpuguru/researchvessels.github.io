@@ -191,8 +191,8 @@ try{
   ok('about.html uses the app.js sister-site list and keeps those links in the same tab',
     page&&Array.isArray(page.domains)&&['oceandata.org','oceanbytes.org','macrofirm.org','researchvessels.org'].every(d=>page.domains.includes(d))
     &&page.sisters.length>0&&page.badSisters.length===0&&page.api,page&&{domains:page.domains,bad:page.badSisters,n:page&&page.sisters&&page.sisters.length,api:page.api});
-  ok('about.html screen-reader hints, including the PayPal link, read (opens in a new tab)',
-    page&&page.hints.length>0&&page.badHints.length===0&&page.paypal.length===1&&page.paypal[0].target==='_blank'&&/noopener/.test(page.paypal[0].rel||'')&&page.paypal[0].hint===HINT,page&&{hints:page.hints,paypal:page.paypal,bad:page.badHints});
+  ok('about.html screen-reader hints, including the PayPal links, read (opens in a new tab)',
+    page&&page.hints.length>0&&page.badHints.length===0&&page.paypal.length===2&&page.paypal.every(a=>a.target==='_blank'&&/noopener/.test(a.rel||'')&&a.hint===HINT),page&&{hints:page.hints,paypal:page.paypal,bad:page.badHints});
 }catch(err){
   ok('browser external-links checks ran',false,String(err&&err.stack||err));
 }finally{
