@@ -87,11 +87,37 @@ ok('platforms section mentions column-header sort within groups, URL sort, and h
   html.includes('Click a column heading to sort')
   &&html.includes('rows sort inside each institution group')
   &&html.includes('Sort is kept in the URL')
-  &&html.includes('about 145 records')
+  &&html.includes('The registry has 152 records')
   &&html.includes('retired, lost, and dormant')
   &&html.includes('Statuses include Active, Unknown, Probable, Dormant, Unconfirmed, Under Construction, Retired, and Lost')
   &&html.includes('institution affiliations with roles')
-  &&html.includes('seafloor drills'));
+  &&html.includes('seafloor drills')
+  &&!html.includes('about 145 records'));
+ok('vessels section documents cruise summaries and the Chief scientist column',
+  html.includes('records for 8,480 cruises (8,279 cruise summaries and 201 limited archive records)')
+  &&html.includes('Chief scientist column on Cruise history (R2R)')
+  &&html.includes('When R2R has no chief, the cell says not listed')
+  &&html.includes('View record opens the cruise record')
+  &&html.includes('View cruise summary')
+  &&html.includes('Limited archive record'));
+ok('guide documents uncrewed map sub-layers, globe view, and the other live site features',
+  html.includes('href="#more">More features</a>')
+  &&html.includes('Gliders starts checked')
+  &&html.includes('Argo floats, Surface drifters, Saildrone (NOAA missions), and Offshore buoys (NDBC)')
+  &&html.includes('map.html?layer=uncrewed')
+  &&html.includes('Globe view')
+  &&html.includes('Spin globe')
+  &&html.includes('Drawing an area is off in Globe view')
+  &&html.includes('href="data-freshness.html">Data freshness</a>')
+  &&html.includes('href="data.html">Data downloads</a>')
+  &&html.includes('href="globe-anim.html">Research vessel movements</a>')
+  &&html.includes('Take a virtual tour of R/V Hugh R. Sharp')
+  &&html.includes('Embed a Core profile on your website')
+  &&html.includes('Theme menu with Light, Dark, and Auto'));
+ok('UN/LOCODE glossary link uses the current UNECE page',
+  html.includes('id="term-un-locode"')
+  &&html.includes('https://unlocode.unece.org/')
+  &&!html.includes('https://unstats.un.org/unsd/classifications/Family/Detail/1042'));
 ok('lab vans section mentions named laboratory containers from other programs',
   html.includes('named laboratory containers from other programs'));
 ok('resources section mentions uncrewed vehicle programmes and catalogs with AUVSI',
