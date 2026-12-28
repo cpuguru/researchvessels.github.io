@@ -63,16 +63,16 @@
   },
   {
    "year": "2026",
-   "entries": 733,
+   "entries": 711,
    "by_asset_type": {
-    "ship": 733
+    "ship": 711
    }
   },
   {
    "year": "2027",
-   "entries": 691,
+   "entries": 612,
    "by_asset_type": {
-    "ship": 691
+    "ship": 612
    }
   }
  ],
@@ -898,7 +898,7 @@
    ]
   },
   "MV-0919": {
-   "n": 38,
+   "n": 32,
    "years": [
     "2020",
     "2021",
@@ -908,18 +908,10 @@
    ],
    "next": [
     {
-     "id": "mfp:eu:sarmiento-de-gamboa:43eeg6db6gc57egd693",
-     "start": "2026-12-14",
-     "end": "2026-12-21",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
      "id": "mfp:eu:sarmiento-de-gamboa:aa06g568cg6bc6g0f3e",
      "start": "2026-12-14",
      "end": "2026-12-21",
-     "status": "tentative",
+     "status": "completed",
      "entry_kind": "transit",
      "title": "Passage"
     },
@@ -932,18 +924,10 @@
      "title": "ReCert"
     },
     {
-     "id": "mfp:eu:sarmiento-de-gamboa:4e9cgee23g80ecgef04",
-     "start": "2027-02-03",
-     "end": "2027-02-05",
-     "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
      "id": "mfp:eu:sarmiento-de-gamboa:515fga97dga9bdg2def",
      "start": "2027-02-03",
      "end": "2027-02-05",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "transit",
      "title": "Passage"
     },
@@ -954,6 +938,22 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "GYROVAGO (PID2024-162612NB-I00)"
+    },
+    {
+     "id": "mfp:eu:sarmiento-de-gamboa:3402g4a42g782dg431a",
+     "start": "2027-02-19",
+     "end": "2027-03-04",
+     "status": "tentative",
+     "entry_kind": "cruise",
+     "title": "SHELIDA-5 (PID2023-148046NB-100) - RADCAN"
+    },
+    {
+     "id": "mfp:eu:sarmiento-de-gamboa:799egd682ge1edgd108",
+     "start": "2027-02-28",
+     "end": "2027-03-04",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ],
    "recent": [
@@ -961,20 +961,12 @@
      "id": "mfp:eu:sarmiento-de-gamboa:6ee0ga5a4g6319gee2a",
      "start": "2026-11-13",
      "end": "2026-12-12",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "REDRESS+SUN-BIO"
-    },
-    {
-     "id": "mfp:eu:sarmiento-de-gamboa:61dage74bg3321g2195",
-     "start": "2026-11-13",
-     "end": "2026-12-12",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "REDRESS+SUN-BIO"
     },
     {
-     "id": "mfp:eu:sarmiento-de-gamboa:d107g4b41g9417g3269",
+     "id": "mfp:eu:sarmiento-de-gamboa:be8cg21c3g64b2g5f4e",
      "start": "2026-11-04",
      "end": "2026-11-09",
      "status": "completed",
@@ -998,12 +990,20 @@
      "title": "Alongside"
     },
     {
-     "id": "mfp:eu:sarmiento-de-gamboa:bd12g066fga951g770a",
+     "id": "mfp:eu:sarmiento-de-gamboa:0a7fgbfefge2f8gbd40",
      "start": "2026-09-20",
      "end": "2026-10-17",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "ATLANTIS2_2"
+    },
+    {
+     "id": "mfp:eu:sarmiento-de-gamboa:0ce6gfc64g068ag5c4a",
+     "start": "2026-08-22",
+     "end": "2026-09-18",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "ATLANTIS2_1"
     }
    ]
   },
@@ -1115,20 +1115,20 @@
      "title": null
     },
     {
+     "id": "mfp:eu:kronprins-haakon:8a65g1db1ge70eg9e1a",
+     "start": "2026-12-02",
+     "end": "2026-12-02",
+     "status": "completed",
+     "entry_kind": "port_period",
+     "title": null
+    },
+    {
      "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
      "start": "2026-12-02",
      "end": "2027-01-04",
      "status": "tentative",
      "entry_kind": "cruise",
      "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town"
-    },
-    {
-     "id": "mfp:eu:kronprins-haakon:4968ge7c6gd570gdaba",
-     "start": "2026-12-02",
-     "end": "2026-12-02",
-     "status": "completed",
-     "entry_kind": "port_period",
-     "title": null
     },
     {
      "id": "mfp:eu:kronprins-haakon:c97dgc0dcg9a76ge8e5",
@@ -2370,7 +2370,7 @@
    ]
   },
   "MV-0428": {
-   "n": 22,
+   "n": 21,
    "years": [
     "2026",
     "2027"
@@ -2495,7 +2495,7 @@
    ]
   },
   "MV-0278": {
-   "n": 38,
+   "n": 37,
    "years": [
     "2026",
     "2027"
@@ -2548,7 +2548,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:dr-fridtjof-nansen:7215g025fg5128g5746",
+     "id": "mfp:eu:dr-fridtjof-nansen:d307g888cgeb05g25a0",
      "start": "2027-01-22",
      "end": "2027-02-24",
      "status": "planned",
@@ -2612,7 +2612,7 @@
    ]
   },
   "MV-0745": {
-   "n": 23,
+   "n": 19,
    "years": [
     "2026",
     "2027"
@@ -2646,14 +2646,6 @@
      "id": "mfp:eu:odon-de-buen:9c2fg785bg1e35g3a93",
      "start": "2027-04-04",
      "end": "2027-04-30",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "FICARAM_2"
-    },
-    {
-     "id": "mfp:eu:odon-de-buen:f090g3ba2g8618g6e55",
-     "start": "2027-04-04",
-     "end": "2027-04-30",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "FICARAM_2"
@@ -2665,21 +2657,19 @@
      "status": "planned",
      "entry_kind": "maintenance",
      "title": null
+    },
+    {
+     "id": "mfp:eu:odon-de-buen:4541geecega9acg9eba",
+     "start": "2027-06-14",
+     "end": "2027-06-27",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "RADPROF"
     }
    ],
    "recent": [
     {
      "id": "mfp:eu:odon-de-buen:af2dg6bd0g1c72gd153",
-     "start": "2026-12-02",
-     "end": "2026-12-24",
-     "status": "tentative",
-     "entry_kind": "transit",
-     "title": "Apertura BAEs + Proyectos",
-     "title_en": "Opening of BAEs and projects",
-     "title_en_unreviewed": true
-    },
-    {
-     "id": "mfp:eu:odon-de-buen:0f07gaea5g1f34gc605",
      "start": "2026-12-02",
      "end": "2026-12-24",
      "status": "completed",
@@ -2689,7 +2679,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:odon-de-buen:9184gd1f7g77eag5d44",
+     "id": "mfp:eu:odon-de-buen:421ag6541g7437ge266",
      "start": "2026-11-04",
      "end": "2026-11-30",
      "status": "completed",
@@ -2705,7 +2695,7 @@
      "title": "Alongside"
     },
     {
-     "id": "mfp:eu:odon-de-buen:20b0gb9fbg9f7dgae91",
+     "id": "mfp:eu:odon-de-buen:0c19g99aag497fgc452",
      "start": "2026-10-08",
      "end": "2026-10-09",
      "status": "completed",
@@ -2719,11 +2709,19 @@
      "status": "completed",
      "entry_kind": "port_period",
      "title": "Alongside"
+    },
+    {
+     "id": "mfp:eu:odon-de-buen:918bga0bfg2d73g536c",
+     "start": "2026-09-23",
+     "end": "2026-10-07",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "SHELIDA-2"
     }
    ]
   },
   "MV-0470": {
-   "n": 39,
+   "n": 34,
    "years": [
     "2026",
     "2027"
@@ -2779,7 +2777,7 @@
      "id": "mfp:eu:johan-hjort:4062g1140ge9ccg3880",
      "start": "2027-02-10",
      "end": "2027-03-19",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "cruise",
      "title": "JH- EK80 Kalibrering",
      "title_en": "JH - EK80 calibration",
@@ -2789,14 +2787,6 @@
    "recent": [
     {
      "id": "mfp:eu:johan-hjort:be78g81bbg38a4gaf66",
-     "start": "2026-10-11",
-     "end": "2026-12-12",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "Varanger Stad NOR coastal cruise in autumn 2026"
-    },
-    {
-     "id": "mfp:eu:johan-hjort:3c05g7426gf04bg77d2",
      "start": "2026-10-11",
      "end": "2026-12-12",
      "status": "completed",
@@ -2840,11 +2830,21 @@
      "title": "\u00d8kosystemtoktet i Barentshavet",
      "title_en": "The ecosystem survey in the Barents Sea",
      "title_en_unreviewed": true
+    },
+    {
+     "id": "mfp:eu:johan-hjort:711dg4a7fgfd4cg6d18",
+     "start": "2026-08-15",
+     "end": "2026-08-22",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet i august",
+     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea in August",
+     "title_en_unreviewed": true
     }
    ]
   },
   "MV-0835": {
-   "n": 67,
+   "n": 66,
    "years": [
     "2026",
     "2027"
@@ -2969,20 +2969,12 @@
    ]
   },
   "MV-0877": {
-   "n": 57,
+   "n": 45,
    "years": [
     "2026",
     "2027"
    ],
    "next": [
-    {
-     "id": "mfp:eu:ramon-margalef:0a9dg2b1eg4bd2g9502",
-     "start": "2026-12-13",
-     "end": "2026-12-15",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
     {
      "id": "mfp:eu:ramon-margalef:571fg2265g52fbg9da3",
      "start": "2026-12-13",
@@ -2995,7 +2987,7 @@
      "id": "mfp:eu:ramon-margalef:945cg7ddag7a65gd7f3",
      "start": "2026-12-13",
      "end": "2026-12-15",
-     "status": "tentative",
+     "status": "completed",
      "entry_kind": "transit",
      "title": "Passage"
     },
@@ -3022,6 +3014,14 @@
      "status": "planned",
      "entry_kind": "transit",
      "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:ramon-margalef:912egcf64ga5dcgdb76",
+     "start": "2027-01-13",
+     "end": "2027-01-25",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "VULCANA"
     }
    ],
    "recent": [
@@ -3029,20 +3029,12 @@
      "id": "mfp:eu:ramon-margalef:ad2dgabf7g847cgd656",
      "start": "2026-12-02",
      "end": "2026-12-13",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "RADCAN"
-    },
-    {
-     "id": "mfp:eu:ramon-margalef:47cbg3465g94f3g4e47",
-     "start": "2026-12-02",
-     "end": "2026-12-13",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "RADCAN"
     },
     {
-     "id": "mfp:eu:ramon-margalef:c64cg0bebg9b18ge10f",
+     "id": "mfp:eu:ramon-margalef:bf90g7e72g9d54g242d",
      "start": "2026-11-30",
      "end": "2026-12-02",
      "status": "completed",
@@ -3053,30 +3045,38 @@
      "id": "mfp:eu:ramon-margalef:dd78g7ff8gc3d7ga2d7",
      "start": "2026-11-03",
      "end": "2026-11-19",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "CONTMED 26"
-    },
-    {
-     "id": "mfp:eu:ramon-margalef:9c6dg9e24g6361gf7a1",
-     "start": "2026-11-03",
-     "end": "2026-11-19",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "CONTMED 26"
     },
     {
-     "id": "mfp:eu:ramon-margalef:71a3g59d8g9c7fg5ba1",
+     "id": "mfp:eu:ramon-margalef:b35fgc158gadcfgba34",
      "start": "2026-10-16",
      "end": "2026-11-01",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "ECOCADIZ_RECLUTAS"
+    },
+    {
+     "id": "mfp:eu:ramon-margalef:940dg66f9gab2bg5ad1",
+     "start": "2026-10-04",
+     "end": "2026-10-15",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "STOCA 0826"
+    },
+    {
+     "id": "mfp:eu:ramon-margalef:7454g9162g6884g442e",
+     "start": "2026-10-01",
+     "end": "2026-10-04",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ]
   },
   "MV-1148": {
-   "n": 16,
+   "n": 14,
    "years": [
     "2026"
    ],
@@ -3091,7 +3091,7 @@
      "title": "Maintenance"
     },
     {
-     "id": "mfp:eu:wim-wolff:eaefg39e2g1760g7ce5",
+     "id": "mfp:eu:wim-wolff:22bbg8fd5gb378g2162",
      "start": "2026-09-24T06:00:00Z",
      "end": "2026-09-24T12:30:00Z",
      "status": "completed",
@@ -3110,14 +3110,6 @@
      "id": "mfp:eu:wim-wolff:d7a2g8c86gd2dega146",
      "start": "2026-09-08",
      "end": "2026-09-09",
-     "status": "tentative",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:wim-wolff:8e78g34ebg1857g3f67",
-     "start": "2026-09-08",
-     "end": "2026-09-09",
      "status": "planned",
      "entry_kind": "transit",
      "title": "Passage"
@@ -3129,6 +3121,14 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "METHANE/EMBRACER"
+    },
+    {
+     "id": "mfp:eu:wim-wolff:82a9g8816g60a8g7b69",
+     "start": "2026-09-05",
+     "end": "2026-09-05",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ]
   },
@@ -3418,7 +3418,7 @@
    ]
   },
   "MV-0437": {
-   "n": 47,
+   "n": 42,
    "years": [
     "2026",
     "2027"
@@ -3436,28 +3436,12 @@
      "id": "mfp:au.csiro:investigator:7efbg4180g4892g8ad4",
      "start": "2027-01-08",
      "end": "2027-01-09",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "Trials"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:f42eg81e0gc5fag3572",
-     "start": "2027-01-08",
-     "end": "2027-01-09",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Trials"
     },
     {
      "id": "mfp:au.csiro:investigator:c351g433fg4b2bgc420",
-     "start": "2027-01-10",
-     "end": "2027-01-16",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "Trials"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:d236g5bd6g69b9g00a2",
      "start": "2027-01-10",
      "end": "2027-01-16",
      "status": "planned",
@@ -3471,6 +3455,22 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Multidisciplinary Investigations of the Southern Ocean (MISO-2): Linking physics, biogeochemistry, p"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:ffe3gf54bgbda4g89d2",
+     "start": "2027-03-21",
+     "end": "2027-03-21",
+     "status": "planned",
+     "entry_kind": "port_period",
+     "title": "Alongside"
+    },
+    {
+     "id": "mfp:au.csiro:investigator:2992gb2d1g116egc061",
+     "start": "2027-03-26",
+     "end": "2027-05-02",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "eDNA-based biodiversity survey of Macquarie Island Marine Park"
     }
    ],
    "recent": [
@@ -3507,25 +3507,25 @@
      "title": "Alongside"
     },
     {
+     "id": "mfp:au.csiro:investigator:f109g42bagd3cfge5f0",
+     "start": "2026-09-13",
+     "end": "2026-09-23",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
      "id": "mfp:au.csiro:investigator:e2e1g6c10g594agc93d",
      "start": "2026-09-13",
      "end": "2026-09-23",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "Deployment of Drifting Buoys"
-    },
-    {
-     "id": "mfp:au.csiro:investigator:46c9gc37dge83dg9e0c",
-     "start": "2026-09-13",
-     "end": "2026-09-23",
-     "status": "completed",
-     "entry_kind": "transit",
-     "title": "Passage"
     }
    ]
   },
   "MV-1077": {
-   "n": 61,
+   "n": 57,
    "years": [
     "2026",
     "2027"
@@ -3567,17 +3567,17 @@
      "id": "mfp:eu:tom-crean:8897g8a85g5e73g7c96",
      "start": "2027-01-02",
      "end": "2027-01-03",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "transit",
      "title": "Passage"
     },
     {
-     "id": "mfp:eu:tom-crean:fb82g29e4ge3d6gb98b",
-     "start": "2027-01-02",
-     "end": "2027-01-03",
+     "id": "mfp:eu:tom-crean:f248gfa21g5cdege8c3",
+     "start": "2027-01-04",
+     "end": "2027-01-04",
      "status": "planned",
-     "entry_kind": "transit",
-     "title": "Passage"
+     "entry_kind": "shipyard",
+     "title": null
     }
    ],
    "recent": [
@@ -3632,14 +3632,14 @@
    ]
   },
   "MV-0060": {
-   "n": 61,
+   "n": 44,
    "years": [
     "2026",
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:eu:angeles-alvarino:2523g2141ga856g6e64",
+     "id": "mfp:eu:angeles-alvarino:3613g9addg73d8gdd14",
      "start": "2027-01-23",
      "end": "2027-01-31",
      "status": "planned",
@@ -3649,27 +3649,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:angeles-alvarino:3613g9addg73d8gdd14",
-     "start": "2027-01-23",
-     "end": "2027-01-31",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Albor\u00e1n (ESZZ16005)",
-     "title_en": "[BIODIV2_A3.3] Improving knowledge of the Alboran marine area (ESZZ16005)",
-     "title_en_unreviewed": true
-    },
-    {
      "id": "mfp:eu:angeles-alvarino:c507gdd8bg6590ge298",
-     "start": "2027-01-31",
-     "end": "2027-02-10",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "BIODIV2_A3.2: LICs Sur de Almer\u00eda - Seco de los Olivos (ESZZ16003)",
-     "title_en": "BIODIV2_A3.2: SCIs south of Almeria, Seco de los Olivos (ESZZ16003)",
-     "title_en_unreviewed": true
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:ea93g8751g4a06g0cfa",
      "start": "2027-01-31",
      "end": "2027-02-10",
      "status": "planned",
@@ -3693,11 +3673,27 @@
      "status": "tentative",
      "entry_kind": "cruise",
      "title": "VULCANA"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:870dg8f7ag98afg4e3b",
+     "start": "2027-02-10",
+     "end": "2027-02-13",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:bdd3g6706gfca6g31c6",
+     "start": "2027-02-15",
+     "end": "2027-02-19",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "RADCAN 2702"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:angeles-alvarino:a449gfd79gb71dg4600",
+     "id": "mfp:eu:angeles-alvarino:227bg5754g6c31gd828",
      "start": "2026-12-03",
      "end": "2026-12-15",
      "status": "completed",
@@ -3705,15 +3701,7 @@
      "title": "STOCA 1226 - GUALDAB"
     },
     {
-     "id": "mfp:eu:angeles-alvarino:227bg5754g6c31gd828",
-     "start": "2026-12-03",
-     "end": "2026-12-15",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "STOCA 1226 - GUALDAB"
-    },
-    {
-     "id": "mfp:eu:angeles-alvarino:daf2g7abdg476fgece2",
+     "id": "mfp:eu:angeles-alvarino:8811g6dc0g687cgadaf",
      "start": "2026-11-12",
      "end": "2026-11-17",
      "status": "completed",
@@ -3729,7 +3717,7 @@
      "title": null
     },
     {
-     "id": "mfp:eu:angeles-alvarino:a9c3g953bga85cg220e",
+     "id": "mfp:eu:angeles-alvarino:9e77g534eg1b0ag71a5",
      "start": "2026-11-08",
      "end": "2026-11-11",
      "status": "completed",
@@ -3737,17 +3725,25 @@
      "title": "ESTOC II"
     },
     {
-     "id": "mfp:eu:angeles-alvarino:c1cdg4ab3g4be2gaf43",
+     "id": "mfp:eu:angeles-alvarino:6e72g6f4bgdd41g3d5c",
      "start": "2026-10-14",
      "end": "2026-10-26",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "RAPROCAN 26010"
+    },
+    {
+     "id": "mfp:eu:angeles-alvarino:82f6g9848g1ae3g132d",
+     "start": "2026-10-10",
+     "end": "2026-10-14",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ]
   },
   "MV-0344": {
-   "n": 48,
+   "n": 47,
    "years": [
     "2026",
     "2027"
@@ -3810,20 +3806,10 @@
    ],
    "recent": [
     {
-     "id": "mfp:eu:g-o-sars:dc82g5146g17d2g7190",
+     "id": "mfp:eu:g-o-sars:2269gd401gb924g1bdf",
      "start": "2026-12-02T07:00:00Z",
      "end": "2026-12-10T15:00:00Z",
      "status": "completed",
-     "entry_kind": "cruise",
-     "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
-     "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November",
-     "title_en_unreviewed": true
-    },
-    {
-     "id": "mfp:eu:g-o-sars:2269gd401gb924g1bdf",
-     "start": "2026-12-02",
-     "end": "2026-12-10",
-     "status": "tentative",
      "entry_kind": "cruise",
      "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
      "title_en": "Monitoring of environment and plankton on sections in the Norwegian Sea and the Barents Sea in November",
@@ -3866,36 +3852,28 @@
      "status": "completed",
      "entry_kind": "cruise",
      "title": "DRIFT - Benthopelagic interactions between mesopelagic scattering layers and slope communities across shelf-breaks and ocean ridges."
+    },
+    {
+     "id": "mfp:eu:g-o-sars:ffb4g74ddga988gf458",
+     "start": "2026-10-01T09:30:00Z",
+     "end": "2026-10-11T16:00:00Z",
+     "status": "completed",
+     "entry_kind": "cruise",
+     "title": "BIO325 Ocean Science"
     }
    ]
   },
   "MV-0666": {
-   "n": 64,
+   "n": 43,
    "years": [
     "2026",
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:eu:mytilus:47b7g5365g910bg767d",
-     "start": "2026-12-09",
-     "end": "2026-12-09",
-     "status": "completed",
-     "entry_kind": "cruise",
-     "title": "RADIAL VIGO"
-    },
-    {
      "id": "mfp:eu:mytilus:525ege615g7d49g1106",
      "start": "2026-12-09",
      "end": "2026-12-09",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "RADIAL VIGO"
-    },
-    {
-     "id": "mfp:eu:mytilus:a976g5b3cge5b1ga605",
-     "start": "2026-12-14",
-     "end": "2026-12-14",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "RADIAL VIGO"
@@ -3904,14 +3882,6 @@
      "id": "mfp:eu:mytilus:ccf5g5c8fgc51agbbbc",
      "start": "2026-12-14",
      "end": "2026-12-14",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "RADIAL VIGO"
-    },
-    {
-     "id": "mfp:eu:mytilus:1835g8ef6g7306g9306",
-     "start": "2026-12-21",
-     "end": "2026-12-21",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "RADIAL VIGO"
@@ -3920,14 +3890,38 @@
      "id": "mfp:eu:mytilus:a13bg709ag2047g568f",
      "start": "2026-12-21",
      "end": "2026-12-21",
-     "status": "tentative",
+     "status": "completed",
      "entry_kind": "cruise",
      "title": "RADIAL VIGO"
+    },
+    {
+     "id": "mfp:eu:mytilus:3b38g1b9ag08b5g7271",
+     "start": "2026-12-28",
+     "end": "2026-12-28",
+     "status": "confirmed",
+     "entry_kind": "cruise",
+     "title": "Radial Vigo"
+    },
+    {
+     "id": "mfp:eu:mytilus:ea3eg0210geadeg3ae3",
+     "start": "2027-01-11",
+     "end": "2027-01-11",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Radial Vigo"
+    },
+    {
+     "id": "mfp:eu:mytilus:91d2gea86g7364gd671",
+     "start": "2027-01-18",
+     "end": "2027-01-18",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "Radial Vigo"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:mytilus:4f98g4fcbg1d7fga454",
+     "id": "mfp:eu:mytilus:6982g75f5gbf7dgee7e",
      "start": "2026-11-30",
      "end": "2026-11-30",
      "status": "completed",
@@ -3935,7 +3929,7 @@
      "title": "Radial Vigo"
     },
     {
-     "id": "mfp:eu:mytilus:f82fgf4deg3295g3e27",
+     "id": "mfp:eu:mytilus:0ce2g7cb6gd90bg0e15",
      "start": "2026-11-23",
      "end": "2026-11-23",
      "status": "completed",
@@ -3943,7 +3937,7 @@
      "title": "Radial Vigo"
     },
     {
-     "id": "mfp:eu:mytilus:b539gd284gf95egab22",
+     "id": "mfp:eu:mytilus:fd03gb8a1gf0fdg2c99",
      "start": "2026-11-16",
      "end": "2026-11-16",
      "status": "completed",
@@ -3951,7 +3945,7 @@
      "title": "Radial Vigo"
     },
     {
-     "id": "mfp:eu:mytilus:c802g27f6gab4eg2e7a",
+     "id": "mfp:eu:mytilus:512cg7af2g3dfeg5dc5",
      "start": "2026-11-09",
      "end": "2026-11-09",
      "status": "completed",
@@ -3959,7 +3953,7 @@
      "title": "BIOTOX"
     },
     {
-     "id": "mfp:eu:mytilus:fe12gfe63g19c5gda66",
+     "id": "mfp:eu:mytilus:e07dg0497gc8fdgf0b4",
      "start": "2026-11-02",
      "end": "2026-11-02",
      "status": "completed",
@@ -3967,7 +3961,7 @@
      "title": "Radial Vigo"
     },
     {
-     "id": "mfp:eu:mytilus:e9efg85e9g4b92g10e1",
+     "id": "mfp:eu:mytilus:e88cg4d25gdb87g44d1",
      "start": "2026-10-26",
      "end": "2026-10-26",
      "status": "completed",
@@ -3977,7 +3971,7 @@
    ]
   },
   "MV-0333": {
-   "n": 19,
+   "n": 14,
    "years": [
     "2026",
     "2027"
@@ -3985,14 +3979,6 @@
    "next": [
     {
      "id": "mfp:eu:francisco-de-paula-navarro:121bgc10dgf263g3cb4",
-     "start": "2026-12-12",
-     "end": "2026-12-18",
-     "status": "tentative",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:francisco-de-paula-navarro:ac39ged81g2abcg1e42",
      "start": "2026-12-12",
      "end": "2026-12-18",
      "status": "completed",
@@ -4019,22 +4005,30 @@
      "id": "mfp:eu:francisco-de-paula-navarro:2171g8e1cg6380g1cae",
      "start": "2027-02-24",
      "end": "2027-03-08",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "cruise",
      "title": "EUT-HPMED 0227"
     },
     {
-     "id": "mfp:eu:francisco-de-paula-navarro:ffadg7d0fg383agafad",
-     "start": "2027-02-24",
-     "end": "2027-03-08",
+     "id": "mfp:eu:francisco-de-paula-navarro:57f7g3b59g6730g1fb2",
+     "start": "2027-03-08",
+     "end": "2027-03-10",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:francisco-de-paula-navarro:b1cdg6ca0g8cccgf22e",
+     "start": "2027-04-30",
+     "end": "2027-05-31",
      "status": "planned",
      "entry_kind": "cruise",
-     "title": "EUT-HPMED 0227"
+     "title": "PLASTICFLOW 27"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:francisco-de-paula-navarro:ecebg192fg19dbg30f8",
+     "id": "mfp:eu:francisco-de-paula-navarro:3793gf160g2cd6g686c",
      "start": "2026-12-02",
      "end": "2026-12-05",
      "status": "completed",
@@ -4050,7 +4044,7 @@
      "title": "ReCert"
     },
     {
-     "id": "mfp:eu:francisco-de-paula-navarro:0fd2g4374g51b1g7a00",
+     "id": "mfp:eu:francisco-de-paula-navarro:0facg3f71gbeccg80a9",
      "start": "2026-08-29",
      "end": "2026-09-02",
      "status": "completed",
@@ -4074,7 +4068,7 @@
      "title": "ReCert"
     },
     {
-     "id": "mfp:eu:francisco-de-paula-navarro:3e12ga9ebgcdbfgdfee",
+     "id": "mfp:eu:francisco-de-paula-navarro:7fe7g2209g6dbbg4658",
      "start": "2026-07-07",
      "end": "2026-07-09",
      "status": "completed",
@@ -4084,21 +4078,13 @@
    ]
   },
   "MV-0588": {
-   "n": 35,
+   "n": 31,
    "years": [
     "2026"
    ],
    "next": [
     {
      "id": "mfp:eu:lura:1facgf0b9g4603g144f",
-     "start": "2026-12-09",
-     "end": "2026-12-09",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "RADCOR"
-    },
-    {
-     "id": "mfp:eu:lura:7ce5g7241g6b0ag3bbf",
      "start": "2026-12-09",
      "end": "2026-12-09",
      "status": "completed",
@@ -4109,14 +4095,6 @@
      "id": "mfp:eu:lura:701fg115dg8a63gc5a1",
      "start": "2026-12-15",
      "end": "2026-12-15",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "RADCOR"
-    },
-    {
-     "id": "mfp:eu:lura:a6ccg72ccgd5b5g2eb2",
-     "start": "2026-12-15",
-     "end": "2026-12-15",
      "status": "completed",
      "entry_kind": "cruise",
      "title": "RADCOR"
@@ -4125,22 +4103,22 @@
      "id": "mfp:eu:lura:075dg6f3fg1621gac73",
      "start": "2026-12-22",
      "end": "2026-12-22",
-     "status": "tentative",
+     "status": "completed",
      "entry_kind": "cruise",
      "title": "RADCOR"
     },
     {
-     "id": "mfp:eu:lura:0894gae81ga1d8g8f58",
-     "start": "2026-12-22",
-     "end": "2026-12-22",
-     "status": "completed",
+     "id": "mfp:eu:lura:46feg072fgf8d9g9f72",
+     "start": "2026-12-29",
+     "end": "2026-12-29",
+     "status": "planned",
      "entry_kind": "cruise",
      "title": "RADCOR"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:lura:54fdg7b54g9407g6857",
+     "id": "mfp:eu:lura:3300g5de1gd86dg1f1f",
      "start": "2026-12-02",
      "end": "2026-12-03",
      "status": "completed",
@@ -4148,7 +4126,7 @@
      "title": "BENTCOR"
     },
     {
-     "id": "mfp:eu:lura:2accgb549gb747g95fa",
+     "id": "mfp:eu:lura:a54fg8b54gbf7egf268",
      "start": "2026-12-01",
      "end": "2026-12-01",
      "status": "completed",
@@ -4156,7 +4134,7 @@
      "title": "RADCOR"
     },
     {
-     "id": "mfp:eu:lura:23a9g34b6g647cg2767",
+     "id": "mfp:eu:lura:875bg9d97g6765g2014",
      "start": "2026-11-24",
      "end": "2026-11-27",
      "status": "completed",
@@ -4164,7 +4142,7 @@
      "title": "BIGA"
     },
     {
-     "id": "mfp:eu:lura:dd96ga3fcg4314gda05",
+     "id": "mfp:eu:lura:a0a6g6b7cg5743ge601",
      "start": "2026-11-23",
      "end": "2026-11-23",
      "status": "completed",
@@ -4172,7 +4150,7 @@
      "title": "RADCOR"
     },
     {
-     "id": "mfp:eu:lura:280ag793cga723g7a82",
+     "id": "mfp:eu:lura:c3e5gddc9g31f1gaafd",
      "start": "2026-11-17",
      "end": "2026-11-20",
      "status": "completed",
@@ -4180,7 +4158,7 @@
      "title": "BIGA"
     },
     {
-     "id": "mfp:eu:lura:aa71g97b1g972ag0369",
+     "id": "mfp:eu:lura:f40cg2908g3ad9g73a6",
      "start": "2026-11-16",
      "end": "2026-11-16",
      "status": "completed",
@@ -4394,7 +4372,7 @@
    ]
   },
   "MV-0082": {
-   "n": 12,
+   "n": 9,
    "years": [
     "2026",
     "2027"
@@ -4409,7 +4387,7 @@
      "title": "Combine 1 leg 1 2027"
     },
     {
-     "id": "mfp:eu:aranda:3aa8g8062g559bg726f",
+     "id": "mfp:eu:aranda:d4b5g6135g6cc9g2107",
      "start": "2027-01-22",
      "end": "2027-02-03",
      "status": "planned",
@@ -4417,23 +4395,7 @@
      "title": "COMBINE 1 2027 leg 2"
     },
     {
-     "id": "mfp:eu:aranda:d4b5g6135g6cc9g2107",
-     "start": "2027-01-22",
-     "end": "2027-02-03",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "COMBINE 1 2027 leg 2"
-    },
-    {
      "id": "mfp:eu:aranda:d1f5gb944gc26fg6e36",
-     "start": "2027-04-12",
-     "end": "2027-04-23",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "Combine Spring 2027"
-    },
-    {
-     "id": "mfp:eu:aranda:f878gbc75gae5egb9c1",
      "start": "2027-04-12",
      "end": "2027-04-23",
      "status": "planned",
@@ -4444,7 +4406,7 @@
      "id": "mfp:eu:aranda:2e05g3b81gcd52gc214",
      "start": "2027-05-25",
      "end": "2027-06-08",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "cruise",
      "title": "COMBINE 2 2027"
     }
@@ -4461,7 +4423,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:aranda:08eeg1b8cg82deg580c",
+     "id": "mfp:eu:aranda:139cg438bg269bg4d62",
      "start": "2026-09-23T05:00:00Z",
      "end": "2026-10-07T13:00:00Z",
      "status": "completed",
@@ -4469,7 +4431,7 @@
      "title": "ICES-BIAS-2026"
     },
     {
-     "id": "mfp:eu:aranda:4d2fga448gb94dg0a54",
+     "id": "mfp:eu:aranda:aee0g535dgc6eeg301b",
      "start": "2026-09-01T07:15:00Z",
      "end": "2026-09-10T04:45:00Z",
      "status": "completed",
@@ -4479,7 +4441,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:aranda:b365g841ag68a0g18cc",
+     "id": "mfp:eu:aranda:5bf3g0530g605dgfb4c",
      "start": "2026-08-14",
      "end": "2026-08-24",
      "status": "completed",
@@ -4596,7 +4558,7 @@
    ]
   },
   "MV-0408": {
-   "n": 16,
+   "n": 10,
    "years": [
     "2026",
     "2027"
@@ -4622,14 +4584,6 @@
      "id": "mfp:eu:hesperides:36cbgfeacg83d4gd9f9",
      "start": "2027-02-26",
      "end": "2027-03-12",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "AMETSHET_2"
-    },
-    {
-     "id": "mfp:eu:hesperides:9af2gb2b2g48b4g1f7f",
-     "start": "2027-02-26",
-     "end": "2027-03-12",
      "status": "planned",
      "entry_kind": "cruise",
      "title": "AMETSHET_2"
@@ -4638,26 +4592,32 @@
      "id": "mfp:eu:hesperides:75ceg266egcf1ag39fd",
      "start": "2027-03-12",
      "end": "2027-03-20",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "transit",
      "title": "Cierre BAEs",
      "title_en": "Closing of BAEs",
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:hesperides:f63bg195bg1006g08fb",
-     "start": "2027-03-12",
-     "end": "2027-03-20",
+     "id": "mfp:eu:hesperides:4f49ge815gbab5g82de",
+     "start": "2027-03-24",
+     "end": "2027-04-13",
      "status": "planned",
      "entry_kind": "transit",
-     "title": "Cierre BAEs",
-     "title_en": "Closing of BAEs",
-     "title_en_unreviewed": true
+     "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:hesperides:ea19ga40ag20aag8400",
+     "start": "2027-04-17",
+     "end": "2027-04-24",
+     "status": "planned",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ],
    "recent": [
     {
-     "id": "mfp:eu:hesperides:9a21gd035g0352g446e",
+     "id": "mfp:eu:hesperides:3278g674fgf713g41f1",
      "start": "2026-12-05",
      "end": "2026-12-14",
      "status": "completed",
@@ -4665,15 +4625,7 @@
      "title": "Passage"
     },
     {
-     "id": "mfp:eu:hesperides:3278g674fgf713g41f1",
-     "start": "2026-12-05",
-     "end": "2026-12-14",
-     "status": "tentative",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:hesperides:baa4gcfd5g8838g1916",
+     "id": "mfp:eu:hesperides:5601gd1c6gfb15g4502",
      "start": "2026-10-16",
      "end": "2026-11-12",
      "status": "completed",
@@ -4733,24 +4685,16 @@
    ]
   },
   "MV-0999": {
-   "n": 34,
+   "n": 31,
    "years": [
     "2027"
    ],
    "next": [
     {
-     "id": "mfp:au.aims:solander:9fc7gd1c1g6dc5g8a38",
-     "start": "2027-01-03",
-     "end": "2027-01-17",
-     "status": "planned",
-     "entry_kind": "port_period",
-     "title": null
-    },
-    {
      "id": "mfp:au.aims:solander:dbc2gfb0cg1952gfca5",
      "start": "2027-01-03",
      "end": "2027-01-17",
-     "status": "tentative",
+     "status": "planned",
      "entry_kind": "port_period",
      "title": null
     },
@@ -4785,6 +4729,14 @@
      "status": "planned",
      "entry_kind": "cruise",
      "title": "Pre-Slip Inspection + ISM Audit"
+    },
+    {
+     "id": "mfp:au.aims:solander:70fcgcf81ge16cg0e54",
+     "start": "2027-02-09",
+     "end": "2027-03-03",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "LTMP Queensland"
     }
    ],
    "recent": []
@@ -4828,23 +4780,23 @@
   {
    "id": "eu",
    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-   "entries": 868,
+   "entries": 775,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
-   "sha256": "0c8f1fb3cb5e9ac55f2d127924f6eb5bd3985c2cc99cb294f0b4b6d66fd4f865"
+   "sha256": "b177b169d96ad16a77b3734d96b4c979623cf56036f95320b4794871bfe264e4"
   },
   {
    "id": "csiro",
    "url": "https://mfp.csiro.au/programme/gridtimeline",
-   "entries": 47,
+   "entries": 42,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
-   "sha256": "2a9d9af9f4f23b520a46dc604319e777395eb94ce60e3f534e3e60958424901e"
+   "sha256": "b697bfef16fae7211c48023bb287e67cebacc428f14f59df959d71ce404c74e9"
   },
   {
    "id": "aims",
    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-   "entries": 71,
+   "entries": 68,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
-   "sha256": "9145fd10d8aae228bd1fb15bbb6b009e76ae4c3ccca6180953f79a5d581802a7"
+   "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d"
   },
   {
    "id": "bsh",
@@ -4872,7 +4824,7 @@
   }
  ],
  "counts": {
-  "entries": 3668,
+  "entries": 3567,
   "years": 10,
   "ships": 59
  }

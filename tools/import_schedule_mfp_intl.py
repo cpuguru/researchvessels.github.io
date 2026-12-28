@@ -901,6 +901,91 @@ def summarize(entries, excluded, unmatched, used) -> dict:
     }
 
 
+def voyage_day(value) -> str:
+    return str(value or "")[:10]
+
+
+def voyage_source_prefix(entry: dict) -> str:
+    parts = str(entry.get("id") or "").split(":")
+    if len(parts) >= 2:
+        return parts[0] + ":" + parts[1]
+    return ""
+
+
+def voyage_match_key(entry: dict) -> tuple:
+    """Conservative voyage key. Title, dates, kind, and vessel must agree."""
+    asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+    vessel = asset.get("id") or S.norm_ship_name(asset.get("name_as_published") or "")
+    return (
+        voyage_source_prefix(entry),
+        vessel or "",
+        voyage_day(entry.get("start")),
+        voyage_day(entry.get("end")),
+        entry.get("title") or "",
+        entry.get("entry_kind") or "",
+    )
+
+
+def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[list, list, list]:
+    """Keep the stored id when a refreshed voyage is a unique one-to-one match.
+
+    entry_identity() hashes source text that can change between snapshots, so a
+    refreshed voyage can arrive under a new id. Match only when exactly one
+    stored row and one refreshed row share vessel, voyage dates, title, and
+    kind. Ambiguous keys stay unreconciled. The refreshed fields are kept.
+    """
+    old_by = {e["id"]: e for e in old_entries if isinstance(e, dict) and e.get("id")}
+    new_ids = {e["id"] for e in new_entries if isinstance(e, dict) and e.get("id")}
+    unmatched_old = [e for eid, e in old_by.items() if eid not in new_ids]
+    unmatched_new = [e for e in new_entries if isinstance(e, dict) and e.get("id") and e["id"] not in old_by]
+    old_groups = defaultdict(list)
+    new_groups = defaultdict(list)
+    for row in unmatched_old:
+        old_groups[voyage_match_key(row)].append(row)
+    for row in unmatched_new:
+        new_groups[voyage_match_key(row)].append(row)
+    rewrite = {}
+    reconciled = []
+    ambiguous = []
+    for key in sorted(set(old_groups) | set(new_groups)):
+        olds = old_groups.get(key) or []
+        news = new_groups.get(key) or []
+        if len(olds) == 1 and len(news) == 1:
+            old, new = olds[0], news[0]
+            rewrite[new["id"]] = old["id"]
+            reconciled.append({
+                "kept_id": old["id"],
+                "refreshed_id": new["id"],
+                "name_as_published": (new.get("asset") or {}).get("name_as_published"),
+                "title": new.get("title"),
+                "start": new.get("start"),
+                "end": new.get("end"),
+                "previous_status": old.get("status"),
+                "status": new.get("status"),
+            })
+        elif olds and news:
+            ambiguous.append({
+                "key": {
+                    "source": key[0],
+                    "vessel": key[1],
+                    "start": key[2],
+                    "end": key[3],
+                    "title": key[4],
+                    "entry_kind": key[5],
+                },
+                "stored_ids": [row.get("id") for row in olds],
+                "refreshed_ids": [row.get("id") for row in news],
+            })
+    out = []
+    for entry in new_entries:
+        row = dict(entry)
+        kept = rewrite.get(row.get("id"))
+        if kept:
+            row["id"] = kept
+        out.append(row)
+    return out, reconciled, ambiguous
+
+
 def collect(payloads, aliases, phrase_doc, idx, old_entries):
     entries = []
     excluded = []
@@ -934,12 +1019,11 @@ def collect(payloads, aliases, phrase_doc, idx, old_entries):
             if entry:
                 entries.append(entry)
             used.extend(phrases_used)
-    entries, report = S.retain_missing_planned(
-        [e for e in old_entries if isinstance(e, dict)],
-        entries,
-    )
+    old_rows = [e for e in old_entries if isinstance(e, dict)]
+    entries, reconciled, ambiguous = reconcile_refreshed_voyages(old_rows, entries)
+    entries, report = S.retain_missing_planned(old_rows, entries)
     # retain_missing_planned sorts and may drop private keys on copies of old rows.
-    return entries, excluded, unmatched, used, report
+    return entries, excluded, unmatched, used, report, reconciled, ambiguous
 
 
 def public_entries(entries: list) -> list:
@@ -973,7 +1057,9 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
     if check and all(S.cheap_unchanged(state["sources"].get(spec["state"]), fetched_by_key[spec["key"]]) or fetched_by_key[spec["key"]].get("not_modified") for spec in SOURCES):
         S.print_check_report(SOURCE_ID, fetched_by_key["eu"], True, {"counts": {"added": 0, "changed": 0, "removed": 0}})
         return S.EXIT_NOCHANGE
-    entries, excluded, unmatched, used, report = collect(payloads, aliases, phrase_doc, idx, old_entries)
+    entries, excluded, unmatched, used, report, reconciled, ambiguous = collect(
+        payloads, aliases, phrase_doc, idx, old_entries
+    )
     gaps = [row for row in excluded if row.get("reason") == "untranslated"]
     if gaps:
         print(json.dumps({"untranslated": gaps[:20], "n": len(gaps)}, indent=2))
@@ -1025,11 +1111,16 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
     S.write_json(root / REFRESH, {
         "schema": "rv-mfp-intl-refresh/1",
         "note": (
+            "A refreshed voyage keeps its stored id when vessel, voyage dates, "
+            "title, and kind match exactly one stored row and one new row. "
+            "Ambiguous matches stay unreconciled. "
             "Planned, tentative, or confirmed rows missing from a later snapshot. "
             "They stay, with status tentative, and are not cancelled. "
             "last_seen stays at the previous snapshot. "
             "The first import has no previous snapshot."
         ),
+        "reconciled": reconciled,
+        "ambiguous": ambiguous,
         "missing": report,
     })
     (root / TRANSLATIONS).write_text(review, encoding="utf-8")
@@ -1174,6 +1265,34 @@ def self_test() -> int:
     ok("crew change kind", ent_c and ent_c["entry_kind"] == "port_period" and ent_c["kind_label_en"] == "Crew change")
     kept, report = S.retain_missing_planned([dict(entry, id="mfp:eu:gone", status="planned")], [])
     ok("vanished stays tentative", kept and kept[0]["status"] == "tentative" and report)
+    stored = dict(entry, id="mfp:eu:g-o-sars:storedid00000001", status="planned", area_text="Old area")
+    refreshed = dict(entry, id="mfp:eu:g-o-sars:newid0000000002", status="confirmed", area_text="New area")
+    recon_rows, recon_hit, recon_amb = reconcile_refreshed_voyages([stored], [refreshed])
+    kept_recon, missing_recon = S.retain_missing_planned([stored], recon_rows)
+    ok(
+        "status or text change keeps the stored voyage id",
+        recon_hit and recon_hit[0]["kept_id"] == stored["id"] and not recon_amb
+        and len(kept_recon) == 1 and kept_recon[0]["id"] == stored["id"]
+        and kept_recon[0]["status"] == "confirmed" and kept_recon[0]["area_text"] == "New area"
+        and not missing_recon,
+        {"kept": kept_recon, "recon": recon_hit, "missing": missing_recon},
+    )
+    gone = dict(entry, id="mfp:eu:g-o-sars:missingplanned01", status="planned", title="Truly missing voyage")
+    kept_gone, missing_gone = S.retain_missing_planned([gone], [])
+    ok(
+        "truly missing planned row is still retained",
+        kept_gone and kept_gone[0]["id"] == gone["id"] and kept_gone[0]["status"] == "tentative" and missing_gone,
+        {"kept": kept_gone, "missing": missing_gone},
+    )
+    twin_a = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0001", title="Shared title")
+    twin_b = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0002", title="Shared title")
+    twin_new = dict(entry, id="mfp:eu:g-o-sars:ambiguousnew0003", title="Shared title")
+    amb_rows, amb_hit, amb_list = reconcile_refreshed_voyages([twin_a, twin_b], [twin_new])
+    ok(
+        "ambiguous voyage match stays unreconciled",
+        not amb_hit and amb_list and amb_rows[0]["id"] == twin_new["id"],
+        {"rows": amb_rows, "hit": amb_hit, "amb": amb_list},
+    )
     us = S.make_entry(
         eid="mfp:unols:1", kind="cruise", asset_type="ship", asset_id="MV-0001",
         name_as_published="Atlantis", start="2027-03-17", end="2027-03-18", precision="date",
