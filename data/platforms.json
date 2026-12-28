@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.5-draft",
  "generated": "2026-12-24",
- "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 1): added 7 fleet records for US gaps (Scripps Spray, APL-UW Seagliders, OOI gliders and OOI moored arrays) and Canada (C-PROOF gliders, OTN Slocum gliders and OTN Wave Gliders), collection International. See data/schema/Platform_Uncrewed_Stage_1_2026-12-24.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 2): triaged the 61 uncrewed platform records with status Unknown; 17 changed to Active and 1 to Dormant where a dated primary source was checked, and 43 stay Unknown. See data/schema/Platform_Uncrewed_Stage_2_2026-12-24.md.",
+ "note": "DRAFT prototype of non-ship research platforms: University of Delaware Robotic Discovery Laboratories, WHOI, Rutgers RU COOL, NOAA, U.S. Navy (public information only) and selected international operators. Compiled from public sources only, with no operator confirmation. Every record is a draft: unknown values are null and every spec carries a basis. Corrections welcome at ships@oceandata.org. platform_id and institution_id values are researchvessels.org slugs, not sourced identifiers. Schema 0.5-draft (2026-11-27) adds depth_kinds (rated vs observed_max) and endurance_kinds (dive_duration, system, mission, class_level, qualitative). Values may carry evidence (a short source snippet) and as_of. See data/schema/Registry_Field_Updates_2026-11-27.md. Schema 0.5-draft (2026-11-28) adds platform_class \"mooring\" (a fixed, moored observatory or array) and part_of (platform_id of a parent collection record; the parent page lists its children). Mooring records describe an observatory or array, not an individual instrument; no mooring data are imported. Schema 0.5-draft (2026-12-07, Stage A): platform status Unknown replaces Listed (ships keep Listed); owner_org, operator_org, operating_unit and provenance.confidence were dropped after a coverage check against affiliations. See data/schema/Platform_Stage_A_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 1): platform_class drill; status Lost (platforms only) and Dormant (already present); manufacturer_id, optional manufacturer_note and manufacturer_basis; free-text manufacturer kept for display. See data/schema/Platform_Stage_1_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 2): added 30 batch 1 platform records (adds[]). Status Listed on those adds is stored as Unknown. See data/schema/Platform_Stage_2_2026-12-07.md. Schema 0.5-draft (2026-12-07, Stage 3): added retired, lost and dormant batch 1 vehicles plus Rutgers student platforms. Lost is used for Nereus, ABE and the original KAIKO. See data/schema/Platform_Stage_3_2026-12-07.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 1): added 7 fleet records for US gaps (Scripps Spray, APL-UW Seagliders, OOI gliders and OOI moored arrays) and Canada (C-PROOF gliders, OTN Slocum gliders and OTN Wave Gliders), collection International. See data/schema/Platform_Uncrewed_Stage_1_2026-12-24.md. Schema 0.5-draft (2026-12-24, uncrewed Stage 2): triaged the 61 uncrewed platform records with status Unknown; 17 changed to Active and 1 to Dormant where a dated primary source was checked, and 43 stay Unknown. See data/schema/Platform_Uncrewed_Stage_2_2026-12-24.md. Schema 0.5-draft (2026-12-28, uncrewed Stage 4): added 9 fleet records for European and UK gaps (VOTO gliders and sailbuoys, SOCIB gliders, PLOCAN gliders, OGS gliders, GEOMAR gliders, CNRS PING gliders, IMR Sounder USVs and AWI PAUL), collection International. See data/schema/Platform_Uncrewed_Stage_4_2026-12-27.md.",
  "spec_basis_labels": {
   "unit_metadata": "Unit metadata (data service)",
   "operator_published": "Operator-published",
@@ -3211,6 +3211,280 @@
    "source_type": "news",
    "published": "2026-09-23",
    "accessed": "2026-12-24"
+  },
+  "voto-fleet-tech": {
+   "source_id": "voto-fleet-tech",
+   "title": "Fleet and Tech (Voice of the Ocean)",
+   "url": "https://voiceoftheocean.org/ocean-support/what-we-can-do/fleet-and-tech/",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-obs-fleet": {
+   "source_id": "voto-obs-fleet",
+   "title": "Fleet (VOTO Observations)",
+   "url": "https://observations.voiceoftheocean.org/fleet",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-obs-stats": {
+   "source_id": "voto-obs-stats",
+   "title": "Vital Statistics (VOTO Observations)",
+   "url": "https://observations.voiceoftheocean.org/stats",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-obs-missions": {
+   "source_id": "voto-obs-missions",
+   "title": "Missions (VOTO Observations)",
+   "url": "https://observations.voiceoftheocean.org/missions",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-seaexplorer-200": {
+   "source_id": "voto-seaexplorer-200",
+   "title": "Voice of the Ocean's first SEAEXPLORER 200 shallow gliders delivered",
+   "url": "https://voiceoftheocean.org/voice-of-the-oceans-first-seaexplorer-200-shallow-gliders-delivered-built-for-shallow-seas-like-the-baltic-sea-by-alseamar/",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "news",
+   "published": "2026-10-13",
+   "accessed": "2026-12-28"
+  },
+  "voto-erddap": {
+   "source_id": "voto-erddap",
+   "title": "VOTO Observations ERDDAP",
+   "url": "https://erddap.observations.voiceoftheocean.org/erddap/index.html",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-sb2121": {
+   "source_id": "voto-sb2121",
+   "title": "SB2121 (VOTO Observations)",
+   "url": "https://observations.voiceoftheocean.org/fleet/SB2121",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "voto-sb2017": {
+   "source_id": "voto-sb2017",
+   "title": "SB2017 (VOTO Observations)",
+   "url": "https://observations.voiceoftheocean.org/fleet/SB2017",
+   "publisher": "Voice of the Ocean Foundation",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "socib-glider-access": {
+   "source_id": "socib-glider-access",
+   "title": "Access to the Glider Fleet (SOCIB)",
+   "url": "https://www.socib.es/en/what-we-do/access/access-to-the-glider-fleet",
+   "publisher": "SOCIB",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "socib-memoria-2024": {
+   "source_id": "socib-memoria-2024",
+   "title": "Memoria Anual 2024 (SOCIB)",
+   "url": "https://www.socib.es/media/filer_public/8f/46/8f46a13b-fc6e-4415-a77a-421e1cbf9f52/memoria_anual_socib_2024_20_de_noviembre_2025_okdocx.pdf",
+   "publisher": "SOCIB",
+   "source_type": "official",
+   "published": "2025-11-20",
+   "accessed": "2026-12-28",
+   "note": "Approved by the SOCIB Board on 20 November 2025. Reports 7 active gliders in 2024."
+  },
+  "socib-new-capabilities-2026": {
+   "source_id": "socib-new-capabilities-2026",
+   "title": "Nuevas capacidades para la observacion del oceano (SOCIB brochure)",
+   "url": "https://apps.socib.es/repositorio-institucional/en/publications/nuevas-capacidades-para-la-observacion-del-oceano",
+   "publisher": "SOCIB",
+   "source_type": "official",
+   "published": "2026-05-21",
+   "accessed": "2026-12-28"
+  },
+  "socib-thredds-sdeep01-2026": {
+   "source_id": "socib-thredds-sdeep01-2026",
+   "title": "SOCIB THREDDS catalog: sdeep01 L2 2026",
+   "url": "https://thredds.socib.es/thredds/catalog/auv/glider/sdeep01-scb_sldeep001/L2/2026/catalog.html",
+   "publisher": "SOCIB",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "plocan-vehicles": {
+   "source_id": "plocan-vehicles",
+   "title": "PLOCAN Data Portal: all vehicles",
+   "url": "http://obsplatforms.plocan.eu/vehicle/all/",
+   "publisher": "PLOCAN",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "plocan-missions": {
+   "source_id": "plocan-missions",
+   "title": "PLOCAN Data Portal: all missions",
+   "url": "http://obsplatforms.plocan.eu/vehicle/all/mission/all/",
+   "publisher": "PLOCAN",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "plocan-p402": {
+   "source_id": "plocan-p402",
+   "title": "PLOCAN Data Portal: glider P402",
+   "url": "http://obsplatforms.plocan.eu/vehicle/465/",
+   "publisher": "PLOCAN",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "ogs-gliders": {
+   "source_id": "ogs-gliders",
+   "title": "Gliders (OGS, Argo Italy)",
+   "url": "https://argo.ogs.it/glider/?lang=en",
+   "publisher": "OGS",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "ogs-glider-history": {
+   "source_id": "ogs-glider-history",
+   "title": "Glider Mission History (OGS)",
+   "url": "https://argo.ogs.it/glider/history.php",
+   "publisher": "OGS",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "geomar-gliders": {
+   "source_id": "geomar-gliders",
+   "title": "Autonomous Gliders (GEOMAR Physical Oceanography)",
+   "url": "https://www.geomar.de/en/research/fb1/fb1-po/observing-systems/glider",
+   "publisher": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "msm142-weekly-06": {
+   "source_id": "msm142-weekly-06",
+   "title": "MSM142 6th Weekly Report (27 April 2026 to 3 May 2026)",
+   "url": "https://www.ldf.uni-hamburg.de/en/merian/wochenberichte/wochenberichte-merian/msm141-2-bis-msm150/merian-142-weeklyreport-06.pdf",
+   "publisher": "Leitstelle Deutsche Forschungsschiffe",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "msm142-weekly-04": {
+   "source_id": "msm142-weekly-04",
+   "title": "MSM142 4th Weekly Report (13 April 2026 to 19 April 2026)",
+   "url": "https://www.ldf.uni-hamburg.de/en/merian/wochenberichte/wochenberichte-merian/msm141-2-bis-msm150/merian-142-weeklyreport-04.pdf",
+   "publisher": "Leitstelle Deutsche Forschungsschiffe",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "msm142-cruise-report": {
+   "source_id": "msm142-cruise-report",
+   "title": "Submesoscale Experiment Analysing the North Atlantic Spring Bloom in the Labrador Sea, Cruise No. MSM142",
+   "url": "https://oceanrep.geomar.de/id/eprint/64751/",
+   "publisher": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-28",
+   "note": "DOI 10.48433/cr_msm142. Cruise 27 March 2026 to 11 May 2026."
+  },
+  "ir-ilico-ping": {
+   "source_id": "ir-ilico-ping",
+   "title": "GLIDERS: PING, Parc instrumental national GLIDERS (IR ILICO)",
+   "url": "https://www.ir-ilico.fr/?GLIDERS_Presentation=&lang=en",
+   "publisher": "IR ILICO",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "cnrs-png": {
+   "source_id": "cnrs-png",
+   "title": "PNG, Parc National Glider (CNRS Terre et Univers)",
+   "url": "https://www.insu.cnrs.fr/fr/png-parc-national-glider",
+   "publisher": "CNRS",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "cnrs-biolumops-2025": {
+   "source_id": "cnrs-biolumops-2025",
+   "title": "BIOLUMOPS: underwater gliders mapping bioluminescence in the Mediterranean",
+   "url": "https://www.bretagne-pays-de-la-loire.cnrs.fr/fr/cnrsinfo/biolumops-des-planeurs-sous-marins-pour-cartographier-la-bioluminescence-en-mediterranee",
+   "publisher": "CNRS",
+   "source_type": "news",
+   "published": "2025-05-07",
+   "accessed": "2026-12-28"
+  },
+  "cnrs-mission6-2026": {
+   "source_id": "cnrs-mission6-2026",
+   "title": "A first fleet of 10 gliders deployed for Mediterranean marine ecosystem exploration by CNRS",
+   "url": "https://www.insu.cnrs.fr/fr/cnrsinfo/une-premiere-flotte-de-10-gliders-deployes-pour-lexploration-des-ecosystemes-marins",
+   "publisher": "CNRS Terre et Univers",
+   "source_type": "news",
+   "published": "2026-06-30",
+   "accessed": "2026-12-28",
+   "note": "Mission 6 deployment on 17 June 2026. ALSEAMAR is named as the industrial contractor. Not used as PING fleet activity."
+  },
+  "imr-cruises-2025": {
+   "source_id": "imr-cruises-2025",
+   "title": "Report on cruises and data stations 2025",
+   "url": "https://www.hi.no/en/hi/nettrapporter/rapport-fra-havforskningen-en-2026-66",
+   "publisher": "Institute of Marine Research",
+   "source_type": "official",
+   "published": "2026-11-18",
+   "accessed": "2026-12-28"
+  },
+  "imr-herring-usv-2025": {
+   "source_id": "imr-herring-usv-2025",
+   "title": "Norwegian spring-spawning herring wintering area survey 2025 with F/F Johan Hjort and USV Frida",
+   "url": "https://www.hi.no/en/hi/nettrapporter/toktrapport-2026-4",
+   "publisher": "Institute of Marine Research",
+   "source_type": "official",
+   "published": "2026-01-28",
+   "accessed": "2026-12-28"
+  },
+  "awi-paul": {
+   "source_id": "awi-paul",
+   "title": "Mobile pelagic systems (AWI)",
+   "url": "https://www.awi.de/en/science/biosciences/deep-sea-ecology-and-technology/technology/mobile-pelagic-systems.html",
+   "publisher": "Alfred Wegener Institute",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-28"
+  },
+  "awi-ps155-report": {
+   "source_id": "awi-ps155-report",
+   "title": "The Expedition PS155 of the Research Vessel POLARSTERN to the Greenland Sea and the Fram Strait in 2026",
+   "url": "https://epic.awi.de/id/eprint/61062/",
+   "publisher": "Alfred Wegener Institute",
+   "source_type": "official",
+   "published": null,
+   "accessed": "2026-12-28",
+   "note": "Berichte zur Polar- und Meeresforschung 815. DOI 10.57738/BzPM_0815_2026."
+  },
+  "pangaea-ps155": {
+   "source_id": "pangaea-ps155",
+   "title": "PANGAEA expedition events: PS155",
+   "url": "https://www.pangaea.de/expeditions/events/PS155",
+   "publisher": "PANGAEA",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-28"
   }
  },
  "platforms": [
@@ -25390,6 +25664,1013 @@
    "autonomy_basis": "Uncrewed surface vehicle: typically supervised from shore or a support ship.",
    "other_specs": [],
    "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "voto-gliders",
+   "name": "VOTO SeaExplorer gliders",
+   "display_name": "VOTO SeaExplorer gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": "SeaExplorer",
+   "model_note": null,
+   "manufacturer": "ALSEAMAR (ALSEAMAR-ALCEN)",
+   "manufacturer_id": "alseamar",
+   "serial_number": null,
+   "quantity": 19,
+   "quantity_note": "VOTO Observations fleet list and stats page, checked 2026-12-28: 19 gliders (SEA044, SEA045, SEA055, SEA056, SEA061, SEA063, SEA066, SEA067, SEA068, SEA069, SEA070, SEA076, SEA077, SEA078, SEA079, SHW001, SHW002, SHW003, SHW004). The Fleet and Tech page says a fleet of 18 ALSEAMAR SeaExplorer gliders. The listed fleet count is stored.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-12-22",
+   "status_basis": "VOTO Observations missions page, checked 2026-12-28: SEA069 mission M73 started 2026-12-22 in the Eastern Gotland Basin; SEA079 M52 started 2026-12-15; SEA055 M112 started 2026-12-07; SHW003 M16 started 2026-12-06. Stats page: in 2026 a glider was deployed 99.7 percent of the time.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "Temperature, salinity and pressure",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "voto-fleet-tech"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Dissolved oxygen",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "voto-fleet-tech"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Chlorophyll fluorescence",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "voto-fleet-tech"
+    },
+    {
+     "kind": "ADCP",
+     "name": "Currents",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Fleet and Tech page lists currents among the measurements.",
+     "source_id": "voto-fleet-tech"
+    }
+   ],
+   "applications": [
+    "Sustained observing of the Baltic Sea and nearby seas",
+    "SAMBA basin missions"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "erddap",
+     "label": "VOTO Observations ERDDAP",
+     "url": "https://erddap.observations.voiceoftheocean.org/erddap/index.html",
+     "source_id": "voto-erddap"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Fleet and Tech page: SeaExplorer 1000 has a depth range of 1000 m. SeaExplorer 200, rated to 200 m, is being phased in. The 13 October 2026 VOTO news says the first order of five SEAEXPLORER 200 gliders was completed, with the first delivered in November 2025.",
+    "The fleet includes both SEA units and SHW shallow units."
+   ],
+   "source_ids": [
+    "voto-fleet-tech",
+    "voto-obs-fleet",
+    "voto-obs-stats",
+    "voto-obs-missions",
+    "voto-seaexplorer-200",
+    "voto-erddap"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "voto",
+     "role": "operator",
+     "source_id": "voto-obs-fleet",
+     "note": "VOTO Observations publishes the fleet and missions as its own."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "ownership",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "SE"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "voto-sailbuoys",
+   "name": "VOTO Sailbuoys",
+   "display_name": "VOTO Sailbuoys",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "USV",
+   "model": "Sailbuoy",
+   "model_note": null,
+   "manufacturer": "Offshore Sensing",
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 4,
+   "quantity_note": "VOTO Observations stats page: 4 sailbuoys. Fleet list: SB2016, SB2017, SB2120 and SB2121.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-28",
+   "status_basis": "No dated Sailbuoy use within about 12 months of 2026-12-28. SB2121 mission 2 started 2025-09-05 and lasted 20 days. SB2017 mission 7 started 2025-07-04 and lasted 24 days. The Fleet and Tech page describes Sailbuoys in the present tense.",
+   "specs": [],
+   "sensors": [],
+   "applications": [
+    "Surface observations in the Baltic Sea"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "Fleet and Tech page: VOTO uses wind and solar powered Sailbuoys developed by Offshore Sensing, and also names C-star from OSHEN. The Observations fleet list names the four units as Sailbuoys."
+   ],
+   "source_ids": [
+    "voto-fleet-tech",
+    "voto-obs-fleet",
+    "voto-obs-stats",
+    "voto-sb2121",
+    "voto-sb2017"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "voto",
+     "role": "operator",
+     "source_id": "voto-obs-fleet",
+     "note": null
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "dated use",
+     "ownership"
+    ]
+   },
+   "countries": [
+    "SE"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Uncrewed surface vehicle: typically supervised from shore or a support ship.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "socib-gliders",
+   "name": "SOCIB gliders",
+   "display_name": "SOCIB gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": "SOCIB Memoria Anual 2024 reports 7 active gliders in 2024. A SOCIB brochure dated 21 May 2026 says four gliders were added. No later page states a current fleet total, so quantity is null.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-10-06",
+   "status_basis": "SOCIB THREDDS catalog for sdeep01, checked 2026-12-28: L2 deployments dep0050 dated 2026-02-18, dep0051 dated 2026-06-03 and dep0052 dated 2026-10-06.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "Temperature and conductivity",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "socib-memoria-2024"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Fluorescence and chlorophyll",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "socib-memoria-2024"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Oxygen",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "socib-memoria-2024"
+    },
+    {
+     "kind": "turbidity",
+     "name": "Turbidity",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "socib-memoria-2024"
+    }
+   ],
+   "applications": [
+    "Western Mediterranean and Balearic Sea observing",
+    "Competitive access missions"
+   ],
+   "deployments": [],
+   "data_endpoints": [
+    {
+     "type": "thredds",
+     "label": "SOCIB THREDDS glider catalog, sdeep01 L2 2026",
+     "url": "https://thredds.socib.es/thredds/catalog/auv/glider/sdeep01-scb_sldeep001/L2/2026/catalog.html",
+     "source_id": "socib-thredds-sdeep01-2026"
+    }
+   ],
+   "photos": [],
+   "notes": [
+    "Memoria Anual 2024: gliders measure essential ocean variables from the surface to depths of up to 1000 m. That figure is an operating depth, not stored as a depth rating.",
+    "The 21 May 2026 brochure says the new equipment was acquired with support from the Ministry of Science, Innovation and Universities, MCIN/AEI, and the European Union NextGenerationEU recovery plan, with partial SOCIB cofunding on one action."
+   ],
+   "source_ids": [
+    "socib-glider-access",
+    "socib-memoria-2024",
+    "socib-new-capabilities-2026",
+    "socib-thredds-sdeep01-2026"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "socib",
+     "role": "operator",
+     "source_id": "socib-memoria-2024",
+     "note": "The 2024 annual report describes the glider facility as a SOCIB observing installation."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "fleet size",
+     "depth rating",
+     "manufacturer"
+    ]
+   },
+   "countries": [
+    "ES"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "plocan-gliders",
+   "name": "PLOCAN gliders",
+   "display_name": "PLOCAN gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": null,
+   "model_note": "PLOCAN Data Portal lists Slocum Deep G2 and G3, SeaGlider M1, and Sea Explorer units.",
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 8,
+   "quantity_note": "PLOCAN Data Portal vehicle list, checked 2026-12-28: P201, P202, P203, P301, P302, P401, P402 and P403. States on that date: P201, P301 and P401 out of service; P402 on mission; the others in lab.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-10-27",
+   "status_basis": "PLOCAN mission list, checked 2026-12-28: ATLAS2026_1 with P402 ran from 2026-10-06 to 2026-10-27; P403_SAT started 2026-06-17; EMA-AZORES2026_1 started 2026-06-11; ESTOC2026_1 ran from 2026-02-24 to 2026-03-17. The vehicle list on the same date shows P402 as On mission.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "CTD",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "P402 page lists CTD, dissolved oxygen and fluorometer sensors.",
+     "source_id": "plocan-p402"
+    }
+   ],
+   "applications": [
+    "ESTOC time series",
+    "Canary Islands and regional glider missions"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "PLOCAN USVs are not included in this record. The mission list shows the last Wave Glider mission ending in 2022, and the vehicle list marks WG PLOCAN out of service.",
+    "P402 owner is listed as PLOCAN. Manufacturer on the P402 page is ALSEAMAR-ALCEN. Other units have different manufacturers, so the fleet manufacturer is left blank."
+   ],
+   "source_ids": [
+    "plocan-vehicles",
+    "plocan-missions",
+    "plocan-p402"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "plocan",
+     "role": "operator",
+     "source_id": "plocan-vehicles",
+     "note": "The PLOCAN Data Portal lists the gliders as PLOCAN vehicles."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "depth rating",
+     "manufacturer"
+    ]
+   },
+   "countries": [
+    "ES"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "ogs-gliders",
+   "name": "OGS gliders",
+   "display_name": "OGS gliders",
+   "aliases": [],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 7,
+   "quantity_note": "OGS real-time glider list, checked 2026-12-28: SeaGlider Amerigo SG554, SeaGlider Marco SG661, Slocum Galileo 402, Slocum Leonardo 403, SeaGlider Atena SGX 268, SeaGlider Diana SGX 269 and SeaGlider Venere SGX 270.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-09-11",
+   "status_basis": "OGS glider mission history: Seaglider Diana SG269 deployed for DEEP-IMPACT from 7 to 11 September 2026 in the Ionian Sea. Diana and Venere also flew Convex 26 missions from 1 to 23 March 2026 in the Southern Adriatic.",
+   "specs": [],
+   "sensors": [],
+   "applications": [
+    "Southern Adriatic convection monitoring",
+    "Mediterranean and Antarctic glider missions"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "OGS glider page: OGS gliders are part of the European glider infrastructure designed by GROOM. Slocum and SeaGlider types are both listed.",
+    "History page: the first OGS glider, TRIESTE-1, was lost south of Cyprus in December 2009 and is not counted in the current list of 7."
+   ],
+   "source_ids": [
+    "ogs-gliders",
+    "ogs-glider-history"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "ogs",
+     "role": "operator",
+     "source_id": "ogs-gliders",
+     "note": "The OGS glider page describes the units as OGS gliders."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "depth rating",
+     "manufacturer"
+    ]
+   },
+   "countries": [
+    "IT"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "geomar-gliders",
+   "name": "GEOMAR gliders",
+   "display_name": "GEOMAR gliders",
+   "aliases": [],
+   "distinct_from": [
+    "geomar-abyss",
+    "geomar-anton-luise"
+   ],
+   "platform_class": "glider",
+   "model": "Slocum",
+   "model_note": null,
+   "manufacturer": "Teledyne Webb Research",
+   "manufacturer_id": "teledyne",
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": "The MSM142 cruise report names four GEOMAR Slocum gliders used on that cruise: ifm13, ifm14, ifm15 and ifm16. That is a cruise subset, not a stated current fleet size, so quantity is null.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-04-16",
+   "status_basis": "MSM142 cruise report: four GEOMAR Slocum gliders were deployed on 3 April 2026 and recovered on 15 and 16 April 2026. The MSM142 6th weekly report says four GEOMAR operated gliders surveyed an anticyclonic eddy and collected 1,313 profiles over 13 days. The 4th weekly report records recovery of two GEOMAR gliders.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "other",
+     "name": "SUNA nitrate sensor on ifm13",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "msm142-cruise-report"
+    },
+    {
+     "kind": "other",
+     "name": "UVP on ifm14",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "Cruise report names a UVP on ifm14.",
+     "source_id": "msm142-cruise-report"
+    },
+    {
+     "kind": "irradiance",
+     "name": "OCR504I multispectral radiometer on ifm15",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "msm142-cruise-report"
+    },
+    {
+     "kind": "turbulence",
+     "name": "MicroRider microstructure probe on ifm16",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "msm142-cruise-report"
+    }
+   ],
+   "applications": [
+    "Labrador Sea spring bloom and eddy process studies",
+    "Physical and biogeochemical profiling"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "GEOMAR glider page: deployments can last several months and cover up to 3000 km. The page points to GEOMAR Gliderweb for currently active gliders.",
+    "This fleet record is distinct from the GEOMAR AUV and ROV records already in the registry."
+   ],
+   "source_ids": [
+    "geomar-gliders",
+    "msm142-weekly-06",
+    "msm142-weekly-04",
+    "msm142-cruise-report"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "geomar",
+     "role": "operator",
+     "source_id": "msm142-weekly-06",
+     "note": "The MSM142 weekly report says the four gliders were operated by GEOMAR."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "fleet size",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "cnrs-ping-gliders",
+   "name": "CNRS PING gliders",
+   "display_name": "CNRS PING gliders",
+   "aliases": [
+    "Parc instrumental national GLIDERS",
+    "Parc National Glider"
+   ],
+   "distinct_from": [],
+   "platform_class": "glider",
+   "model": null,
+   "model_note": null,
+   "manufacturer": null,
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": null,
+   "quantity_note": "IR ILICO describes PING as an evolving park of about ten gliders. That is not a firm unit count, so quantity is null.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Unknown",
+   "status_date": "2026-12-28",
+   "status_basis": "No dated PING use within about 12 months of 2026-12-28 was found. CNRS news of 7 May 2025 says the MIO glider cell, part of PING, piloted three gliders on BIOLUMOPS from 13 to 27 March 2025. CNRS INSU news of 30 June 2026 reports a 17 June 2026 deployment of 10 SeaExplorer gliders with ALSEAMAR as industrial contractor; that news does not name PING, so it is not used as PING fleet activity.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "CTD",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cnrs-png"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Dissolved oxygen",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cnrs-png"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Fluorometer",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cnrs-png"
+    },
+    {
+     "kind": "ADCP",
+     "name": "Acoustic Doppler current profiler",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "cnrs-png"
+    }
+   ],
+   "applications": [
+    "French national observing services, including SNO MOOSE",
+    "Research missions of the member laboratories"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "IR ILICO: PING gliders and sensors are held across CEFREM/OMP, LOV, MIO/PYTHEAS and LOCEAN. The park was created in 2024 and labelled on 1 September 2024.",
+    "CNRS INSU page: the Parc National Glider makes a glider park available to the scientific community. Gliders can dive to 1000 m. That figure is an operating depth, not stored as a depth rating."
+   ],
+   "source_ids": [
+    "ir-ilico-ping",
+    "cnrs-png",
+    "cnrs-biolumops-2025",
+    "cnrs-mission6-2026"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "ping",
+     "role": "operator",
+     "source_id": "ir-ilico-ping",
+     "note": "IR ILICO describes PING as the national glider instrument park."
+    },
+    {
+     "institution_id": "cnrs",
+     "role": "owner",
+     "source_id": "cnrs-png",
+     "note": "The CNRS INSU page lists CNRS as the supervising body of the Parc National Glider."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "dated use",
+     "fleet size",
+     "depth rating"
+    ]
+   },
+   "countries": [
+    "FR"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Underwater glider: follows a programmed path and is supervised from shore.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null
+  },
+  {
+   "platform_id": "imr-sounder-usvs",
+   "name": "IMR Sounder USVs",
+   "display_name": "IMR Sounder USVs",
+   "aliases": [
+    "Sounder",
+    "USV Frida",
+    "USV Frigg"
+   ],
+   "distinct_from": [
+    "imr-frigg",
+    "imr-kayak-drone"
+   ],
+   "platform_class": "USV",
+   "model": "Sounder",
+   "model_note": null,
+   "manufacturer": "Kongsberg Discovery",
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 2,
+   "quantity_note": "IMR drones page: IMR bought two USVs from Kongsberg Discovery, named Sounder. The page was published 20 October 2023 and said the USVs were due for delivery that autumn.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2025-12-22",
+   "status_basis": "IMR cruise report Toktrapport 2026-4, published 28 January 2026: USV Frida surveyed Norwegian spring-spawning herring with Johan Hjort from 15 to 22 December 2025. IMR Report on cruises and data stations 2025, published 18 November 2026, lists USV cruises 2025302003 from 2 to 8 December 2025 and 2025302004 from 15 to 19 December 2025.",
+   "specs": [],
+   "sensors": [
+    {
+     "kind": "echosounder",
+     "name": "Scientific echo sounders",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": "IMR: the Sounder is equipped with scientific echo sounders. The herring cruise report names Simrad EK80 frequencies on USV Frida.",
+     "source_id": "imr-drones"
+    }
+   ],
+   "applications": [
+    "Acoustic surveys of sprat and herring",
+    "Comparison with research vessel acoustics"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "This record is the Kongsberg Sounder USV fleet. It is distinct from the IMR Slocum glider named Frigg and from the IMR kayak drone.",
+    "The herring cruise report says USV Frigg is the same USV type as USV Frida. The 2023 IMR page names the purchased USVs Sounder and does not use the names Frida or Frigg.",
+    "IMR says the Sounder can be piloted from a remote control room. The herring report says USV Frida was remotely steered from the IMR operations centre in Bergen."
+   ],
+   "source_ids": [
+    "imr-drones",
+    "imr-cruises-2025",
+    "imr-herring-usv-2025"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "imr",
+     "role": "operator",
+     "source_id": "imr-drones",
+     "note": "IMR says it bought the two Sounder USVs."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "ownership",
+     "endurance"
+    ]
+   },
+   "countries": [
+    "NO"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Uncrewed surface vehicle: typically supervised from shore or a support ship.",
+   "other_specs": [],
+   "depth_rating_m": null,
+   "endurance": null,
+   "survey_speed_kn": null,
+   "manufacturer_basis": "operator_page"
+  },
+  {
+   "platform_id": "awi-paul-3000",
+   "name": "AWI PAUL",
+   "display_name": "AWI PAUL",
+   "aliases": [
+    "PAUL",
+    "PAUL 3000",
+    "Polar Autonomous Underwater Laboratory"
+   ],
+   "distinct_from": [],
+   "platform_class": "AUV",
+   "model": "BF-21",
+   "model_note": null,
+   "manufacturer": "Bluefin Robotics",
+   "manufacturer_id": null,
+   "serial_number": null,
+   "quantity": 1,
+   "quantity_note": "AWI mobile pelagic systems page describes one vehicle, PAUL. The page also mentions a smaller AUV named SARI, which is not included in this record.",
+   "external_ids": {},
+   "ownership_type": "unknown",
+   "ownership_note": null,
+   "contacts": [],
+   "home_site": null,
+   "status": "Active",
+   "status_date": "2026-07-30",
+   "status_basis": "PANGAEA PS155 event list: Polar Autonomous Underwater Laboratory deployments include PS155_15-4 on 2026-07-20, PS155_20-22 on 2026-07-23, PS155_31-1 on 2026-07-29 and PS155_37-2 on 2026-07-30. The PS155 expedition report is catalogued by AWI as EPIC record 61062.",
+   "specs": [
+    {
+     "label": "Length",
+     "value": 4.5,
+     "unit": "m",
+     "basis": "operator_published_class_level",
+     "source_id": "awi-paul",
+     "comment": null,
+     "canon": "length"
+    },
+    {
+     "label": "Diameter",
+     "value": 0.53,
+     "unit": "m",
+     "basis": "operator_published_class_level",
+     "source_id": "awi-paul",
+     "comment": "AWI page: diameter 53 cm.",
+     "canon": "diameter"
+    },
+    {
+     "label": "Weight in air",
+     "value": 500,
+     "unit": "kg",
+     "basis": "operator_published_class_level",
+     "source_id": "awi-paul",
+     "comment": "AWI: ca. 500 kg, depending on payload.",
+     "canon": null
+    }
+   ],
+   "sensors": [
+    {
+     "kind": "CTD",
+     "name": "CTD",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "ADCP",
+     "name": "ADCP",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "turbulence",
+     "name": "Microstructure probe",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "nitrate",
+     "name": "Nitrate sensor",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "fluorometer",
+     "name": "Chlorophyll a and CDOM fluorometer",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "PAR",
+     "name": "PAR light sensor",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    },
+    {
+     "kind": "oxygen",
+     "name": "Oxygen sensor",
+     "maker": null,
+     "model": null,
+     "serial_number": null,
+     "calibration_date": null,
+     "notes": null,
+     "source_id": "awi-paul"
+    }
+   ],
+   "applications": [
+    "Under ice and near seabed surveys",
+    "Polarstern expeditions"
+   ],
+   "deployments": [],
+   "data_endpoints": [],
+   "photos": [],
+   "notes": [
+    "AWI: average speed 3 to 4 kn, mission duration 4 to 8 h depending on payload. Manufacturer Bluefin Robotics, vehicle type BF-21.",
+    "Bluefin Robotics is not in the manufacturer list, so manufacturer_id is null and the operator page name is stored as free text."
+   ],
+   "source_ids": [
+    "awi-paul",
+    "awi-ps155-report",
+    "pangaea-ps155"
+   ],
+   "affiliations": [
+    {
+     "institution_id": "awi",
+     "role": "operator",
+     "source_id": "awi-paul",
+     "note": "The AWI technology page describes PAUL as the AWI vehicle."
+    }
+   ],
+   "commissioned": null,
+   "lineage": null,
+   "access": null,
+   "support_vessels": [],
+   "vessel_id": null,
+   "data_completeness": "limited",
+   "collection": "International",
+   "provenance": {
+    "record_status": "draft",
+    "last_verified": "2026-12-28",
+    "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
+    "gaps": [
+     "ownership"
+    ]
+   },
+   "countries": [
+    "DE"
+   ],
+   "autonomy": "supervised autonomous",
+   "autonomy_basis": "Autonomous underwater vehicle: typically pre-programmed and supervised during the mission.",
+   "other_specs": [],
+   "depth_rating_m": {
+    "value": 3000,
+    "unit": "m",
+    "basis": "operator_published_class_level",
+    "source_id": "awi-paul",
+    "comment": null,
+    "kind": "rated"
+   },
    "endurance": null,
    "survey_speed_kn": null,
    "manufacturer_basis": "operator_page"
