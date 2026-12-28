@@ -111,10 +111,10 @@ ok('static vessel cards show DataCite titles and leave untitled rows as cruise',
   &&readFileSync(root+'vessels/MV-0113.html','utf8').includes('Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities')
   &&!readFileSync(root+'vessels/MV-0215.html','utf8').includes('CB1083'));
 const fkt=r2r.entries.filter(e=>e.asset&&e.asset.name_as_published==='Falkor (too)');
-ok('Falkor (too) R2R rows are on MV-0312',fkt.length===37&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
+ok('Falkor (too) R2R rows are on MV-0312',fkt.length===38&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
 const fk=r2r.entries.filter(e=>e.asset&&e.asset.id==='MV-0311');
 ok('original Falkor R2R rows stay on MV-0311',fk.length===103&&fk.every(e=>e.asset.name_as_published==='Falkor'));
-ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===37);
+ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===38);
 ok('compiled original Falkor schedule is 101 rows',index.ships['MV-0311']&&index.ships['MV-0311'].n===101);
 ok('MFP unmatched names keep asset.id null', (mfp.unmatched||[]).length>=1&&mfp.entries.filter(e=>!(e.asset&&e.asset.id)).every(e=>e.asset&&e.asset.name_as_published));
 const atlMfp=mfp.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Atlantis');
@@ -298,10 +298,10 @@ ok('machine English on BSH and Ifremer rows is marked unreviewed',
   unmarked.length===0&&bshRows.some(e=>e.notes_en)&&bshRows.some(e=>e.title_en)
   &&/unreviewed/.test(js)&&/englishLine/.test(js)&&/machineUnreviewed/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
 ok('MFP machine English is tagged and original English is not',
-  mfpTranslated.length===229
-  &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===164
-  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===196
-  &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===17
+  mfpTranslated.length===265
+  &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===190
+  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===222
+  &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===19
   &&mfpRows.filter(e=>e.title_en&&e.title_en===e.title).length===0
   &&mfpEnglishOnly.length===0
   &&!/startsWith\('bsh:'\)/.test(js),
@@ -977,7 +977,7 @@ const foreignCard=await ev(`(()=>{
   const sec=document.getElementById('schedule');
   const text=sec?sec.textContent:'';
   const href=sec?sec.querySelector('a')?.getAttribute('href')||'':'';
-  return {empty:text.includes('No compiled schedule entries'), count:/42 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
+  return {empty:text.includes('No compiled schedule entries'), count:/48 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
 })()`);
 ok('a static foreign ship card lists its international entries',
   foreignCard&&!foreignCard.empty&&foreignCard.count&&foreignCard.voyage&&foreignCard.href.includes('intl=1'),foreignCard);
