@@ -3,7 +3,7 @@
  "year": "2026",
  "source": "intl",
  "counts": {
-  "entries": 711
+  "entries": 709
  },
  "entries": [
   {
@@ -29266,65 +29266,6 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0539",
-    "name_as_published": "Kronprins Haakon"
-   },
-   "start": "2026-12-02",
-   "end": "2027-01-04",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Norwegian Polar Institute; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "no.npi",
-   "ports": {
-    "depart": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "arrive": {
-     "id": "46770",
-     "raw": "Cape Town"
-    },
-    "via": []
-   },
-   "area_text": "Atlanterhavet S, Atlanterhavet N\u00d8",
-   "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town",
-   "purpose_en": "South Atlantic, Northeast Atlantic",
-   "kind_label": "Science",
-   "funding": {
-    "agency": "-",
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Harald Steen",
-    "institution": "NPI"
-   },
-   "confidence": "machine",
-   "translation": {
-    "method": "machine",
-    "lang": "no",
-    "reviewed": false
-   },
-   "request_window": {
-    "start": "2026-11-23T00:00:00Z",
-    "end": "2026-12-02T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:kronprins-haakon:8a65g1db1ge70eg9e1a",
    "entry_kind": "port_period",
    "asset": {
@@ -30160,7 +30101,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:kronprins-haakon:3271g52f8g019bg5ef2",
+   "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -30541,65 +30482,6 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0344",
-    "name_as_published": "G.O. Sars"
-   },
-   "start": "2026-12-12",
-   "end": "2026-12-21",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Institute of Marine Research; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "no.imr",
-   "ports": {
-    "depart": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "arrive": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "via": []
-   },
-   "area_text": "Norskehavet",
-   "title": "CRIMAC survey",
-   "purpose_en": "Norwegian Sea",
-   "kind_label": "Science",
-   "funding": {
-    "agency": "-",
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Nils Olav Handegard",
-    "institution": "IMR"
-   },
-   "confidence": "machine",
-   "translation": {
-    "method": "machine",
-    "lang": "no",
-    "reviewed": false
-   },
-   "request_window": {
-    "start": "2026-11-02T00:00:00Z",
-    "end": "2026-12-06T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:johan-hjort:c89dg0ccfg9dd4ge6ae",
    "entry_kind": "cruise",
    "asset": {
@@ -30838,7 +30720,7 @@
    }
   },
   {
-   "id": "mfp:eu:g-o-sars:95fcg5947g2c68gcb81",
+   "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",

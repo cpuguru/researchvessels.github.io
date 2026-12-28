@@ -912,6 +912,71 @@ def voyage_source_prefix(entry: dict) -> str:
     return ""
 
 
+def voyage_title(entry: dict) -> str:
+    title = entry.get("title")
+    if title is None:
+        return ""
+    return str(title).strip()
+
+
+def voyage_scheduler(entry: dict) -> str:
+    return str(entry.get("scheduler_id") or voyage_source_prefix(entry) or "")
+
+
+def voyage_asset_id(entry: dict) -> str:
+    asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+    return str(asset.get("id") or "")
+
+
+def voyage_published_name(entry: dict) -> str:
+    asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+    return S.norm_ship_name(asset.get("name_as_published") or "") or ""
+
+
+def voyage_second_vessel_key(entry: dict) -> tuple | None:
+    """Second pass vessel key. asset.id wins. Null ids stay on their own name."""
+    vid = voyage_asset_id(entry)
+    if vid:
+        return ("id", vid)
+    name = voyage_published_name(entry)
+    if name:
+        return ("unmatched", name)
+    return None
+
+
+def voyage_range(entry: dict) -> tuple[str, str]:
+    start = voyage_day(entry.get("start"))
+    end = voyage_day(entry.get("end")) or start
+    return start, end
+
+
+def voyage_ranges_overlap(left: dict, right: dict) -> bool:
+    a0, a1 = voyage_range(left)
+    b0, b1 = voyage_range(right)
+    if not (a0 and a1 and b0 and b1):
+        return False
+    return a0 <= b1 and b0 <= a1
+
+
+def voyage_range_gap_days(left: dict, right: dict) -> int | None:
+    a0, a1 = voyage_range(left)
+    b0, b1 = voyage_range(right)
+    try:
+        start_a, end_a = date.fromisoformat(a0), date.fromisoformat(a1)
+        start_b, end_b = date.fromisoformat(b0), date.fromisoformat(b1)
+    except ValueError:
+        return None
+    if end_a < start_b:
+        return (start_b - end_a).days
+    if end_b < start_a:
+        return (start_a - end_b).days
+    return 0
+
+
+def voyage_dates_equal(left: dict, right: dict) -> bool:
+    return voyage_range(left) == voyage_range(right)
+
+
 def voyage_match_key(entry: dict) -> tuple:
     """Conservative voyage key. Title, dates, kind, and vessel must agree."""
     asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
@@ -926,13 +991,62 @@ def voyage_match_key(entry: dict) -> tuple:
     )
 
 
-def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[list, list, list]:
+def voyage_case_row(entry: dict) -> dict:
+    asset = entry.get("asset") if isinstance(entry.get("asset"), dict) else {}
+    return {
+        "id": entry.get("id"),
+        "vessel_id": asset.get("id"),
+        "name_as_published": asset.get("name_as_published"),
+        "title": entry.get("title"),
+        "entry_kind": entry.get("entry_kind"),
+        "start": entry.get("start"),
+        "end": entry.get("end"),
+        "scheduler_id": entry.get("scheduler_id"),
+        "status": entry.get("status"),
+    }
+
+
+def reconcile_record(old: dict, new: dict, pass_name: str) -> dict:
+    return {
+        "pass": pass_name,
+        "kept_id": old["id"],
+        "refreshed_id": new["id"],
+        "vessel_id": (new.get("asset") or {}).get("id"),
+        "name_as_published": (new.get("asset") or {}).get("name_as_published"),
+        "title": new.get("title"),
+        "entry_kind": new.get("entry_kind"),
+        "previous_start": old.get("start"),
+        "previous_end": old.get("end"),
+        "start": new.get("start"),
+        "end": new.get("end"),
+        "previous_status": old.get("status"),
+        "status": new.get("status"),
+    }
+
+
+def unclear_case(reason: str, old: dict | None, candidates: list) -> dict:
+    row = old or (candidates[0] if candidates else {})
+    asset = row.get("asset") if isinstance(row.get("asset"), dict) else {}
+    return {
+        "reason": reason,
+        "vessel_id": asset.get("id"),
+        "name_as_published": asset.get("name_as_published"),
+        "title": row.get("title"),
+        "entry_kind": row.get("entry_kind"),
+        "old": voyage_case_row(old) if old else None,
+        "candidates": [voyage_case_row(item) for item in candidates],
+    }
+
+
+def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[list, list, list, list]:
     """Keep the stored id when a refreshed voyage is a unique one-to-one match.
 
-    entry_identity() hashes source text that can change between snapshots, so a
-    refreshed voyage can arrive under a new id. Match only when exactly one
-    stored row and one refreshed row share vessel, voyage dates, title, and
-    kind. Ambiguous keys stay unreconciled. The refreshed fields are kept.
+    Pass 1 matches exact voyage dates, title, kind, and vessel. Pass 2 looks
+    only at rows still unmatched: same scheduler, vessel, title, and kind,
+    with overlapping dates, and only when the pairing is mutually unique.
+    Untitled rows are not identified by an empty title. They move only as a
+    companion of a titled voyage that was itself reconciled. Ambiguous and
+    near-miss cases stay unreconciled.
     """
     old_by = {e["id"]: e for e in old_entries if isinstance(e, dict) and e.get("id")}
     new_ids = {e["id"] for e in new_entries if isinstance(e, dict) and e.get("id")}
@@ -947,22 +1061,21 @@ def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[l
     rewrite = {}
     reconciled = []
     ambiguous = []
+    unclear = []
+    matched_old = set()
+    matched_new = set()
+    titled_pairs = []
     for key in sorted(set(old_groups) | set(new_groups)):
         olds = old_groups.get(key) or []
         news = new_groups.get(key) or []
         if len(olds) == 1 and len(news) == 1:
             old, new = olds[0], news[0]
             rewrite[new["id"]] = old["id"]
-            reconciled.append({
-                "kept_id": old["id"],
-                "refreshed_id": new["id"],
-                "name_as_published": (new.get("asset") or {}).get("name_as_published"),
-                "title": new.get("title"),
-                "start": new.get("start"),
-                "end": new.get("end"),
-                "previous_status": old.get("status"),
-                "status": new.get("status"),
-            })
+            matched_old.add(old["id"])
+            matched_new.add(new["id"])
+            reconciled.append(reconcile_record(old, new, "exact"))
+            if voyage_title(old) and voyage_title(new):
+                titled_pairs.append((old, new))
         elif olds and news:
             ambiguous.append({
                 "key": {
@@ -976,6 +1089,98 @@ def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[l
                 "stored_ids": [row.get("id") for row in olds],
                 "refreshed_ids": [row.get("id") for row in news],
             })
+    remain_old = [row for row in unmatched_old if row["id"] not in matched_old and voyage_title(row)]
+    remain_new = [row for row in unmatched_new if row["id"] not in matched_new and voyage_title(row)]
+    old_hits = {}
+    new_hits = defaultdict(list)
+    for old in remain_old:
+        vessel = voyage_second_vessel_key(old)
+        hits = []
+        if vessel:
+            for new in remain_new:
+                if (
+                    voyage_scheduler(old) == voyage_scheduler(new)
+                    and voyage_second_vessel_key(new) == vessel
+                    and voyage_title(old) == voyage_title(new)
+                    and (old.get("entry_kind") or "") == (new.get("entry_kind") or "")
+                    and voyage_ranges_overlap(old, new)
+                ):
+                    hits.append(new)
+        old_hits[old["id"]] = hits
+        for new in hits:
+            new_hits[new["id"]].append(old)
+    for old in remain_old:
+        hits = old_hits.get(old["id"]) or []
+        if len(hits) == 1 and len(new_hits.get(hits[0]["id"]) or []) == 1:
+            new = hits[0]
+            rewrite[new["id"]] = old["id"]
+            matched_old.add(old["id"])
+            matched_new.add(new["id"])
+            reconciled.append(reconcile_record(old, new, "overlap"))
+            titled_pairs.append((old, new))
+        elif hits:
+            unclear.append(unclear_case("ambiguous overlapping candidates", old, hits))
+        else:
+            near = []
+            vessel = voyage_second_vessel_key(old)
+            if vessel:
+                for new in remain_new:
+                    gap = voyage_range_gap_days(old, new)
+                    if (
+                        voyage_scheduler(old) == voyage_scheduler(new)
+                        and voyage_second_vessel_key(new) == vessel
+                        and voyage_title(old) == voyage_title(new)
+                        and (old.get("entry_kind") or "") == (new.get("entry_kind") or "")
+                        and gap is not None
+                        and 0 < gap <= 14
+                    ):
+                        near.append(new)
+            if near:
+                unclear.append(unclear_case("near miss dates do not overlap", old, near))
+    remain_old_untitled = [
+        row for row in unmatched_old if row["id"] not in matched_old and not voyage_title(row)
+    ]
+    remain_new_untitled = [
+        row for row in unmatched_new if row["id"] not in matched_new and not voyage_title(row)
+    ]
+    for old in remain_old_untitled:
+        vessel = voyage_second_vessel_key(old)
+        parents = [
+            (parent_old, parent_new)
+            for parent_old, parent_new in titled_pairs
+            if vessel
+            and voyage_second_vessel_key(parent_old) == vessel
+            and voyage_scheduler(parent_old) == voyage_scheduler(old)
+            and voyage_dates_equal(parent_old, old)
+        ]
+        if len(parents) != 1:
+            unclear.append(unclear_case(
+                "untitled row is not a unique companion of a reconciled voyage",
+                old,
+                [parent_new for _parent_old, parent_new in parents],
+            ))
+            continue
+        _parent_old, parent_new = parents[0]
+        companions = [
+            new for new in remain_new_untitled
+            if new["id"] not in matched_new
+            and voyage_second_vessel_key(new) == vessel
+            and voyage_scheduler(new) == voyage_scheduler(old)
+            and (new.get("entry_kind") or "") == (old.get("entry_kind") or "")
+            and voyage_dates_equal(new, parent_new)
+        ]
+        if len(companions) == 1:
+            new = companions[0]
+            rewrite[new["id"]] = old["id"]
+            matched_old.add(old["id"])
+            matched_new.add(new["id"])
+            reconciled.append(reconcile_record(old, new, "companion"))
+        else:
+            unclear.append(unclear_case(
+                "untitled companion candidate is missing or not unique",
+                old,
+                companions,
+            ))
     out = []
     for entry in new_entries:
         row = dict(entry)
@@ -983,7 +1188,7 @@ def reconcile_refreshed_voyages(old_entries: list, new_entries: list) -> tuple[l
         if kept:
             row["id"] = kept
         out.append(row)
-    return out, reconciled, ambiguous
+    return out, reconciled, ambiguous, unclear
 
 
 def collect(payloads, aliases, phrase_doc, idx, old_entries):
@@ -1020,10 +1225,10 @@ def collect(payloads, aliases, phrase_doc, idx, old_entries):
                 entries.append(entry)
             used.extend(phrases_used)
     old_rows = [e for e in old_entries if isinstance(e, dict)]
-    entries, reconciled, ambiguous = reconcile_refreshed_voyages(old_rows, entries)
+    entries, reconciled, ambiguous, unclear = reconcile_refreshed_voyages(old_rows, entries)
     entries, report = S.retain_missing_planned(old_rows, entries)
     # retain_missing_planned sorts and may drop private keys on copies of old rows.
-    return entries, excluded, unmatched, used, report, reconciled, ambiguous
+    return entries, excluded, unmatched, used, report, reconciled, ambiguous, unclear
 
 
 def public_entries(entries: list) -> list:
@@ -1057,7 +1262,7 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
     if check and all(S.cheap_unchanged(state["sources"].get(spec["state"]), fetched_by_key[spec["key"]]) or fetched_by_key[spec["key"]].get("not_modified") for spec in SOURCES):
         S.print_check_report(SOURCE_ID, fetched_by_key["eu"], True, {"counts": {"added": 0, "changed": 0, "removed": 0}})
         return S.EXIT_NOCHANGE
-    entries, excluded, unmatched, used, report, reconciled, ambiguous = collect(
+    entries, excluded, unmatched, used, report, reconciled, ambiguous, unclear = collect(
         payloads, aliases, phrase_doc, idx, old_entries
     )
     gaps = [row for row in excluded if row.get("reason") == "untranslated"]
@@ -1113,7 +1318,9 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         "note": (
             "A refreshed voyage keeps its stored id when vessel, voyage dates, "
             "title, and kind match exactly one stored row and one new row. "
-            "Ambiguous matches stay unreconciled. "
+            "A later pass keeps that id when the same titled voyage has overlapping dates "
+            "and the pairing is mutually unique. Untitled rows move only as a companion "
+            "of a reconciled titled voyage. Ambiguous and near miss matches stay unreconciled. "
             "Planned, tentative, or confirmed rows missing from a later snapshot. "
             "They stay, with status tentative, and are not cancelled. "
             "last_seen stays at the previous snapshot. "
@@ -1121,6 +1328,7 @@ def run(root: Path, offline: Path | None, check: bool) -> int:
         ),
         "reconciled": reconciled,
         "ambiguous": ambiguous,
+        "unclear": unclear,
         "missing": report,
     })
     (root / TRANSLATIONS).write_text(review, encoding="utf-8")
@@ -1267,15 +1475,105 @@ def self_test() -> int:
     ok("vanished stays tentative", kept and kept[0]["status"] == "tentative" and report)
     stored = dict(entry, id="mfp:eu:g-o-sars:storedid00000001", status="planned", area_text="Old area")
     refreshed = dict(entry, id="mfp:eu:g-o-sars:newid0000000002", status="confirmed", area_text="New area")
-    recon_rows, recon_hit, recon_amb = reconcile_refreshed_voyages([stored], [refreshed])
+    recon_rows, recon_hit, recon_amb, recon_unclear = reconcile_refreshed_voyages([stored], [refreshed])
     kept_recon, missing_recon = S.retain_missing_planned([stored], recon_rows)
     ok(
         "status or text change keeps the stored voyage id",
-        recon_hit and recon_hit[0]["kept_id"] == stored["id"] and not recon_amb
+        recon_hit and recon_hit[0]["kept_id"] == stored["id"] and not recon_amb and not recon_unclear
         and len(kept_recon) == 1 and kept_recon[0]["id"] == stored["id"]
         and kept_recon[0]["status"] == "confirmed" and kept_recon[0]["area_text"] == "New area"
         and not missing_recon,
         {"kept": kept_recon, "recon": recon_hit, "missing": missing_recon},
+    )
+    twin_a = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0001", title="Shared title")
+    twin_b = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0002", title="Shared title")
+    twin_new = dict(entry, id="mfp:eu:g-o-sars:ambiguousnew0003", title="Shared title")
+    amb_rows, amb_hit, amb_list, amb_unclear = reconcile_refreshed_voyages([twin_a, twin_b], [twin_new])
+    ok(
+        "ambiguous voyage match stays unreconciled",
+        not amb_hit and amb_list and amb_rows[0]["id"] == twin_new["id"],
+        {"rows": amb_rows, "hit": amb_hit, "amb": amb_list, "unclear": amb_unclear},
+    )
+    end_old = dict(entry, id="mfp:eu:g-o-sars:endshiftold00001", start="2026-12-12", end="2026-12-21", title="CRIMAC survey")
+    end_new = dict(entry, id="mfp:eu:g-o-sars:endshiftnew00002", start="2026-12-12T14:00:00Z", end="2026-12-20T22:00:00Z", title="CRIMAC survey", status="completed")
+    end_rows, end_hit, _end_amb, end_unclear = reconcile_refreshed_voyages([end_old], [end_new])
+    ok(
+        "end date shift with overlap keeps the stored voyage id",
+        end_hit and end_hit[0]["kept_id"] == end_old["id"] and end_hit[0]["pass"] == "overlap"
+        and end_rows[0]["id"] == end_old["id"] and not end_unclear,
+        {"hit": end_hit, "rows": end_rows, "unclear": end_unclear},
+    )
+    start_old = dict(entry, id="mfp:eu:kronprins-haakon:startold000001", start="2026-12-02", end="2027-01-04", title="Weddell Sea MPA phase 2")
+    start_new = dict(entry, id="mfp:eu:kronprins-haakon:startnew000002", start="2026-12-08", end="2027-01-04", title="Weddell Sea MPA phase 2", status="confirmed")
+    start_rows, start_hit, _start_amb, start_unclear = reconcile_refreshed_voyages([start_old], [start_new])
+    ok(
+        "start date shift with overlap keeps the stored voyage id",
+        start_hit and start_hit[0]["kept_id"] == start_old["id"] and start_rows[0]["id"] == start_old["id"] and not start_unclear,
+        {"hit": start_hit, "rows": start_rows, "unclear": start_unclear},
+    )
+    both_old = dict(entry, id="mfp:eu:celtic-explorer:bothold0000001", start="2027-04-15", end="2027-05-12", title="TRIDENT")
+    both_new = dict(entry, id="mfp:eu:celtic-explorer:bothnew0000002", start="2027-04-28", end="2027-06-01", title="TRIDENT", status="confirmed")
+    both_rows, both_hit, _both_amb, both_unclear = reconcile_refreshed_voyages([both_old], [both_new])
+    ok(
+        "both dates shifted with overlap keeps the stored voyage id",
+        both_hit and both_hit[0]["kept_id"] == both_old["id"] and both_rows[0]["id"] == both_old["id"] and not both_unclear,
+        {"hit": both_hit, "rows": both_rows, "unclear": both_unclear},
+    )
+    multi_old = dict(entry, id="mfp:eu:g-o-sars:multigold000001", start="2027-03-01", end="2027-03-10", title="Shared overlap")
+    multi_new_a = dict(entry, id="mfp:eu:g-o-sars:multinewa000002", start="2027-03-02", end="2027-03-11", title="Shared overlap")
+    multi_new_b = dict(entry, id="mfp:eu:g-o-sars:multinewb000003", start="2027-03-03", end="2027-03-12", title="Shared overlap")
+    multi_rows, multi_hit, _multi_amb, multi_unclear = reconcile_refreshed_voyages([multi_old], [multi_new_a, multi_new_b])
+    ok(
+        "ambiguous overlapping candidates stay unreconciled",
+        not multi_hit and multi_unclear and {row["id"] for row in multi_rows} == {multi_new_a["id"], multi_new_b["id"]},
+        {"hit": multi_hit, "rows": multi_rows, "unclear": multi_unclear},
+    )
+    other_asset = dict(entry.get("asset") or {}, id="MV-0470", name_as_published="Johan Hjort")
+    other_new = dict(entry, id="mfp:eu:johan-hjort:othervessel0001", asset=other_asset, start="2027-01-23", end="2027-02-04", title=entry.get("title"))
+    other_rows, other_hit, _other_amb, _other_unclear = reconcile_refreshed_voyages(
+        [dict(entry, id="mfp:eu:g-o-sars:samevessel00001")],
+        [other_new],
+    )
+    ok(
+        "same title on a different vessel is not matched",
+        not other_hit and other_rows[0]["id"] == other_new["id"],
+        {"hit": other_hit, "rows": other_rows},
+    )
+    frida_old = dict(entry, id="mfp:eu:usv-frida:nullold00000001", asset={"type": "ship", "id": None, "name_as_published": "USV Frida"}, start="2026-12-12", end="2026-12-18", title="Shared USV title")
+    frigg_new = dict(entry, id="mfp:eu:usv-frigg:nullnew00000002", asset={"type": "ship", "id": None, "name_as_published": "USV Frigg"}, start="2026-12-13", end="2026-12-19", title="Shared USV title")
+    null_rows, null_hit, _null_amb, _null_unclear = reconcile_refreshed_voyages([frida_old], [frigg_new])
+    ok(
+        "null asset.id rows are not crossed across unmatched names",
+        not null_hit and null_rows[0]["id"] == frigg_new["id"],
+        {"hit": null_hit, "rows": null_rows},
+    )
+    cruise_old = dict(entry, id="mfp:au.aims:cape-ferguson:cruiseold0001", start="2027-06-19", end="2027-07-10", title="Legacy cruise", scheduler_id="au.aims")
+    cruise_new = dict(entry, id="mfp:au.aims:cape-ferguson:cruisenew0002", start="2027-06-21", end="2027-07-03", title="Legacy cruise", scheduler_id="au.aims")
+    port_old = dict(entry, id="mfp:au.aims:cape-ferguson:portold000001", start="2027-06-19", end="2027-07-10", title=None, entry_kind="port_period", scheduler_id="au.aims")
+    port_new = dict(entry, id="mfp:au.aims:cape-ferguson:portnew000002", start="2027-06-21", end="2027-07-03", title=None, entry_kind="port_period", scheduler_id="au.aims")
+    comp_rows, comp_hit, _comp_amb, comp_unclear = reconcile_refreshed_voyages([cruise_old, port_old], [cruise_new, port_new])
+    ok(
+        "untitled companion follows a reconciled titled voyage",
+        {row["kept_id"] for row in comp_hit} == {cruise_old["id"], port_old["id"]}
+        and {row["id"] for row in comp_rows} == {cruise_old["id"], port_old["id"]}
+        and not comp_unclear,
+        {"hit": comp_hit, "rows": comp_rows, "unclear": comp_unclear},
+    )
+    replaced_old = dict(entry, id="mfp:au.aims:cape-ferguson:replacedold001", start="2027-06-19", end="2027-07-10", title="Old bleaching cruise", scheduler_id="au.aims")
+    replaced_new = dict(entry, id="mfp:au.aims:cape-ferguson:replacednew002", start="2027-06-21", end="2027-07-03", title="Different replacement cruise", scheduler_id="au.aims")
+    orphan_port = dict(entry, id="mfp:au.aims:cape-ferguson:orphanport0001", start="2027-06-19", end="2027-07-10", title=None, entry_kind="port_period", scheduler_id="au.aims")
+    new_port = dict(entry, id="mfp:au.aims:cape-ferguson:newport0000002", start="2027-06-21", end="2027-07-03", title=None, entry_kind="port_period", scheduler_id="au.aims")
+    orphan_rows, orphan_hit, _orphan_amb, orphan_unclear = reconcile_refreshed_voyages(
+        [replaced_old, orphan_port],
+        [replaced_new, new_port],
+    )
+    kept_orphan, missing_orphan = S.retain_missing_planned([replaced_old, orphan_port], orphan_rows)
+    ok(
+        "untitled row of a replaced cruise stays unreconciled",
+        not orphan_hit and orphan_unclear
+        and any(row.get("id") == orphan_port["id"] and row.get("status") == "tentative" for row in kept_orphan)
+        and missing_orphan,
+        {"hit": orphan_hit, "kept": kept_orphan, "unclear": orphan_unclear, "missing": missing_orphan},
     )
     gone = dict(entry, id="mfp:eu:g-o-sars:missingplanned01", status="planned", title="Truly missing voyage")
     kept_gone, missing_gone = S.retain_missing_planned([gone], [])
@@ -1283,15 +1581,6 @@ def self_test() -> int:
         "truly missing planned row is still retained",
         kept_gone and kept_gone[0]["id"] == gone["id"] and kept_gone[0]["status"] == "tentative" and missing_gone,
         {"kept": kept_gone, "missing": missing_gone},
-    )
-    twin_a = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0001", title="Shared title")
-    twin_b = dict(entry, id="mfp:eu:g-o-sars:ambiguousold0002", title="Shared title")
-    twin_new = dict(entry, id="mfp:eu:g-o-sars:ambiguousnew0003", title="Shared title")
-    amb_rows, amb_hit, amb_list = reconcile_refreshed_voyages([twin_a, twin_b], [twin_new])
-    ok(
-        "ambiguous voyage match stays unreconciled",
-        not amb_hit and amb_list and amb_rows[0]["id"] == twin_new["id"],
-        {"rows": amb_rows, "hit": amb_hit, "amb": amb_list},
     )
     us = S.make_entry(
         eid="mfp:unols:1", kind="cruise", asset_type="ship", asset_id="MV-0001",

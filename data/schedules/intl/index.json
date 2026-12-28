@@ -63,16 +63,16 @@
   },
   {
    "year": "2026",
-   "entries": 711,
+   "entries": 709,
    "by_asset_type": {
-    "ship": 711
+    "ship": 709
    }
   },
   {
    "year": "2027",
-   "entries": 612,
+   "entries": 592,
    "by_asset_type": {
-    "ship": 612
+    "ship": 592
    }
   }
  ],
@@ -898,7 +898,7 @@
    ]
   },
   "MV-0919": {
-   "n": 32,
+   "n": 31,
    "years": [
     "2020",
     "2021",
@@ -1025,7 +1025,7 @@
    ]
   },
   "MV-0539": {
-   "n": 39,
+   "n": 38,
    "years": [
     "2024",
     "2026",
@@ -1091,7 +1091,7 @@
    ],
    "recent": [
     {
-     "id": "mfp:eu:kronprins-haakon:3271g52f8g019bg5ef2",
+     "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
      "start": "2026-12-08",
      "end": "2027-01-04",
      "status": "confirmed",
@@ -1123,14 +1123,6 @@
      "title": null
     },
     {
-     "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
-     "start": "2026-12-02",
-     "end": "2027-01-04",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town"
-    },
-    {
      "id": "mfp:eu:kronprins-haakon:c97dgc0dcg9a76ge8e5",
      "start": "2026-11-14",
      "end": "2026-12-01",
@@ -1139,6 +1131,14 @@
      "title": "KH - Verksted",
      "title_en": "KH - yard",
      "title_en_unreviewed": true
+    },
+    {
+     "id": "mfp:eu:kronprins-haakon:3120ga389g7317g2328",
+     "start": "2026-11-11",
+     "end": "2026-11-13",
+     "status": "completed",
+     "entry_kind": "transit",
+     "title": "Passage"
     }
    ]
   },
@@ -2156,7 +2156,7 @@
    "recent": []
   },
   "MV-1424": {
-   "n": 25,
+   "n": 24,
    "years": [
     "2026",
     "2027"
@@ -2263,7 +2263,7 @@
    ]
   },
   "MV-0190": {
-   "n": 32,
+   "n": 30,
    "years": [
     "2026",
     "2027"
@@ -2271,14 +2271,6 @@
    "next": [
     {
      "id": "mfp:eu:celtic-explorer:0a29g8bd8g04a6ga2a0",
-     "start": "2027-01-10",
-     "end": "2027-01-24",
-     "status": "tentative",
-     "entry_kind": "transit",
-     "title": "Passage"
-    },
-    {
-     "id": "mfp:eu:celtic-explorer:358bgfbc7g97a3g13eb",
      "start": "2027-01-10",
      "end": "2027-01-25",
      "status": "planned",
@@ -2316,6 +2308,14 @@
      "status": "planned",
      "entry_kind": "transit",
      "title": "Passage"
+    },
+    {
+     "id": "mfp:eu:celtic-explorer:1c85g2fe2g4241g981f",
+     "start": "2027-02-19",
+     "end": "2027-02-19",
+     "status": "planned",
+     "entry_kind": "maintenance",
+     "title": null
     }
    ],
    "recent": [
@@ -2969,7 +2969,7 @@
    ]
   },
   "MV-0877": {
-   "n": 45,
+   "n": 44,
    "years": [
     "2026",
     "2027"
@@ -3743,7 +3743,7 @@
    ]
   },
   "MV-0344": {
-   "n": 47,
+   "n": 46,
    "years": [
     "2026",
     "2027"
@@ -3758,14 +3758,6 @@
      "title": null
     },
     {
-     "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
-     "start": "2026-12-12",
-     "end": "2026-12-21",
-     "status": "tentative",
-     "entry_kind": "cruise",
-     "title": "CRIMAC survey"
-    },
-    {
      "id": "mfp:eu:g-o-sars:8ac1g27bag7555gc815",
      "start": "2026-12-12T14:00:00Z",
      "end": "2026-12-20T22:00:00Z",
@@ -3776,7 +3768,7 @@
      "title_en_unreviewed": true
     },
     {
-     "id": "mfp:eu:g-o-sars:95fcg5947g2c68gcb81",
+     "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
      "start": "2026-12-12T14:00:00Z",
      "end": "2026-12-20T22:00:00Z",
      "status": "completed",
@@ -3801,6 +3793,16 @@
      "entry_kind": "cruise",
      "title": "Rederikonferanse",
      "title_en": "Shipowners conference",
+     "title_en_unreviewed": true
+    },
+    {
+     "id": "mfp:eu:g-o-sars:b976gfff6gcdecg7575",
+     "start": "2027-01-10",
+     "end": "2027-01-10",
+     "status": "planned",
+     "entry_kind": "cruise",
+     "title": "GOS - EK80 Kalibrering",
+     "title_en": "GOS - EK80 calibration",
      "title_en_unreviewed": true
     }
    ],
@@ -4459,7 +4461,7 @@
    ]
   },
   "MV-0176": {
-   "n": 37,
+   "n": 29,
    "years": [
     "2026",
     "2027"
@@ -4685,7 +4687,7 @@
    ]
   },
   "MV-0999": {
-   "n": 31,
+   "n": 24,
    "years": [
     "2027"
    ],
@@ -4731,12 +4733,12 @@
      "title": "Pre-Slip Inspection + ISM Audit"
     },
     {
-     "id": "mfp:au.aims:solander:70fcgcf81ge16cg0e54",
+     "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
      "start": "2027-02-09",
      "end": "2027-03-03",
      "status": "planned",
-     "entry_kind": "cruise",
-     "title": "LTMP Queensland"
+     "entry_kind": "port_period",
+     "title": null
     }
    ],
    "recent": []
@@ -4780,7 +4782,7 @@
   {
    "id": "eu",
    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-   "entries": 775,
+   "entries": 768,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
    "sha256": "b177b169d96ad16a77b3734d96b4c979623cf56036f95320b4794871bfe264e4"
   },
@@ -4794,7 +4796,7 @@
   {
    "id": "aims",
    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-   "entries": 68,
+   "entries": 53,
    "license_note": "No reuse terms stated by the publishing operator; source credited with link",
    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d"
   },
@@ -4824,7 +4826,7 @@
   }
  ],
  "counts": {
-  "entries": 3567,
+  "entries": 3545,
   "years": 10,
   "ships": 59
  }

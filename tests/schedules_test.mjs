@@ -41,6 +41,22 @@ ok('international MFP reconciles a refreshed voyage and still retains a missing 
       runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
     )&&/ok ambiguous voyage match stays unreconciled/.test(
       runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok end date shift with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok start date shift with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok both dates shifted with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok ambiguous overlapping candidates stay unreconciled/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok same title on a different vessel is not matched/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok null asset.id rows are not crossed across unmatched names/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok untitled companion follows a reconciled titled voyage/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok untitled row of a replaced cruise stays unreconciled/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
     ));
 
 for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
@@ -324,9 +340,9 @@ ok('machine English on BSH and Ifremer rows is marked unreviewed',
   unmarked.length===0&&bshRows.some(e=>e.notes_en)&&bshRows.some(e=>e.title_en)
   &&/unreviewed/.test(js)&&/englishLine/.test(js)&&/machineUnreviewed/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
 ok('MFP machine English is tagged and original English is not',
-  mfpTranslated.length===252
+  mfpTranslated.length===250
   &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===180
-  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===214
+  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===212
   &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===19
   &&mfpRows.filter(e=>e.title_en&&e.title_en===e.title).length===0
   &&mfpEnglishOnly.length===0
@@ -1003,10 +1019,12 @@ const foreignCard=await ev(`(()=>{
   const sec=document.getElementById('schedule');
   const text=sec?sec.textContent:'';
   const href=sec?sec.querySelector('a')?.getAttribute('href')||'':'';
-  return {empty:text.includes('No compiled schedule entries'), count:/47 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
+  return {empty:text.includes('No compiled schedule entries'), count:/46 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
 })()`);
 ok('a static foreign ship card lists its international entries',
   foreignCard&&!foreignCard.empty&&foreignCard.count&&foreignCard.voyage&&foreignCard.href.includes('intl=1'),foreignCard);
+ok('G.O. Sars vessel page lists CRIMAC survey once',
+  (readFileSync(root+'vessels/MV-0344.html','utf8').match(/CRIMAC survey/g)||[]).length===1);
 await nav('vessels/MV-0112.html',2000);
 const usCard=await ev(`(()=>{
   const sec=document.getElementById('schedule');

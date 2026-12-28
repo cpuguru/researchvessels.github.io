@@ -4,7 +4,7 @@
  "retrieved": "2026-12-28T20:25:12Z",
  "note": "Shared European programme https://mi.marinefacilitiesplanning.com/programme/gridtimeline plus CSIRO and AIMS. nerc, nioz, and csic repeat the shared rows and are not imported again. nerc-only Third Party placeholders are not in this file. Unscheduled proposal GeoJSON is not imported. Blank event types are imported as cruise. Stored dates are the nested voyage start and end. The ISO application window is request_window and is not used as the voyage date. A numeric date is read only when the same page proves day-first or month-first. A voyage date that is only a month, or is missing, is excluded and is not given a day. Translations are machine and reviewed is false.",
  "counts": {
-  "entries": 885,
+  "entries": 863,
   "by_operator": {
    "Australian Institute of Marine Science": 46,
    "British Antarctic Survey": 9,
@@ -18,25 +18,25 @@
    "National Oceanography Centre": 38,
    "Norwegian Polar Institute": 36,
    "University of Gothenburg": 14,
-   "unknown": 73
+   "unknown": 51
   },
   "by_scheduler": {
-   "au.aims": 68,
+   "au.aims": 53,
    "au.csiro": 42,
-   "es.csic": 101,
-   "es.ieo": 134,
+   "es.csic": 100,
+   "es.ieo": 133,
    "fi.syke": 9,
-   "ie.marine": 99,
+   "ie.marine": 97,
    "nl.nioz": 41,
-   "no.imr": 282,
-   "no.npi": 38,
+   "no.imr": 281,
+   "no.npi": 37,
    "se.gu": 14,
    "uk.bas": 10,
-   "uk.noc": 47
+   "uk.noc": 46
   },
   "by_year": {
-   "2026": 413,
-   "2027": 472
+   "2026": 411,
+   "2027": 452
   },
   "window_differs": 337,
   "blank_event_type": 99,
@@ -45,7 +45,6 @@
   },
   "matched_ships": [
    "Anna Weber-van Bosse",
-   "Celtic Explorer",
    "Discovery",
    "Dr. Fridtjof Nansen",
    "G.M. Dannevig",
@@ -17868,65 +17867,6 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0539",
-    "name_as_published": "Kronprins Haakon"
-   },
-   "start": "2026-12-02",
-   "end": "2027-01-04",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Norwegian Polar Institute; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "no.npi",
-   "ports": {
-    "depart": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "arrive": {
-     "id": "46770",
-     "raw": "Cape Town"
-    },
-    "via": []
-   },
-   "area_text": "Atlanterhavet S, Atlanterhavet N\u00d8",
-   "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town",
-   "purpose_en": "South Atlantic, Northeast Atlantic",
-   "kind_label": "Science",
-   "funding": {
-    "agency": "-",
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Harald Steen",
-    "institution": "NPI"
-   },
-   "confidence": "machine",
-   "translation": {
-    "method": "machine",
-    "lang": "no",
-    "reviewed": false
-   },
-   "request_window": {
-    "start": "2026-11-23T00:00:00Z",
-    "end": "2026-12-02T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:kronprins-haakon:8a65g1db1ge70eg9e1a",
    "entry_kind": "port_period",
    "asset": {
@@ -18478,7 +18418,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:kronprins-haakon:3271g52f8g019bg5ef2",
+   "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -18747,65 +18687,6 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0344",
-    "name_as_published": "G.O. Sars"
-   },
-   "start": "2026-12-12",
-   "end": "2026-12-21",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Institute of Marine Research; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "no.imr",
-   "ports": {
-    "depart": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "arrive": {
-     "id": "21310",
-     "raw": "Tromso"
-    },
-    "via": []
-   },
-   "area_text": "Norskehavet",
-   "title": "CRIMAC survey",
-   "purpose_en": "Norwegian Sea",
-   "kind_label": "Science",
-   "funding": {
-    "agency": "-",
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Nils Olav Handegard",
-    "institution": "IMR"
-   },
-   "confidence": "machine",
-   "translation": {
-    "method": "machine",
-    "lang": "no",
-    "reviewed": false
-   },
-   "request_window": {
-    "start": "2026-11-02T00:00:00Z",
-    "end": "2026-12-06T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:johan-hjort:c89dg0ccfg9dd4ge6ae",
    "entry_kind": "cruise",
    "asset": {
@@ -19044,7 +18925,7 @@
    }
   },
   {
-   "id": "mfp:eu:g-o-sars:95fcg5947g2c68gcb81",
+   "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -21732,50 +21613,6 @@
    "asset": {
     "type": "ship",
     "id": "MV-0190",
-    "name_as_published": "Celtic Explorer"
-   },
-   "start": "2027-01-10",
-   "end": "2027-01-24",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Marine Institute; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "ie.marine",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Bridgetown - Barbados"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "Passage",
-   "kind_label": "Passage",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:eu:celtic-explorer:358bgfbc7g97a3g13eb",
-   "entry_kind": "transit",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0190",
     "name_as_published": "RV Celtic Explorer"
    },
    "start": "2027-01-10",
@@ -23279,51 +23116,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:ramon-margalef:d928geed4gb5a4g735c",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0877",
-    "name_as_published": "R/V Ramon Margalef"
-   },
-   "start": "2027-01-25",
-   "end": "2027-01-25",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Instituto Espa\u00f1ol de Oceanograf\u00eda; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "es.ieo",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Vigo - Spain"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Vigo - Spain"
-    },
-    "via": []
-   },
-   "title": "Alongside",
-   "kind_label": "Alongside",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:eu:ramon-margalef:e5dbgca41g0432g127a",
+   "id": "mfp:eu:ramon-margalef:10ffg6da6ga918g04cf",
    "entry_kind": "transit",
    "asset": {
     "type": "ship",
@@ -23366,15 +23159,15 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:ramon-margalef:10ffg6da6ga918g04cf",
-   "entry_kind": "transit",
+   "id": "mfp:eu:ramon-margalef:d928geed4gb5a4g735c",
+   "entry_kind": "port_period",
    "asset": {
     "type": "ship",
     "id": "MV-0877",
-    "name_as_published": "Ramon Margalef"
+    "name_as_published": "R/V Ramon Margalef"
    },
-   "start": "2027-01-26",
-   "end": "2027-02-02",
+   "start": "2027-01-25",
+   "end": "2027-01-25",
    "precision": "date",
    "tz": "UTC",
    "source": {
@@ -23396,12 +23189,12 @@
     },
     "arrive": {
      "id": null,
-     "raw": null
+     "raw": "Vigo - Spain"
     },
     "via": []
    },
-   "title": "Passage",
-   "kind_label": "Passage",
+   "title": "Alongside",
+   "kind_label": "Alongside",
    "funding": {
     "agency": null,
     "status": null
@@ -24913,7 +24706,49 @@
    }
   },
   {
-   "id": "mfp:au.aims:solander:70fcgcf81ge16cg0e54",
+   "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
+   "entry_kind": "port_period",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0999",
+    "name_as_published": "RV Solander"
+   },
+   "start": "2027-02-09",
+   "end": "2027-03-03",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-28T20:25:12Z",
+    "ingest_method": "html",
+    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
+    "last_seen": "2026-12-28T20:25:12Z"
+   },
+   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
+   "status": "planned",
+   "scheduler_id": "au.aims",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Townsville A (Queensland) - Australia"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Townsville A (Queensland) - Australia"
+    },
+    "via": []
+   },
+   "kind_label": "Reprovisioning",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "confidence": "machine"
+  },
+  {
+   "id": "mfp:au.aims:solander:8099gd6f3g3d44geee1",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -25059,48 +24894,6 @@
    },
    "confidence": "machine",
    "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:solander:f33cg36a4g5d6ag1b4d",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-02-09",
-   "end": "2027-03-03",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-28T20:25:12Z",
-    "ingest_method": "html",
-    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
-    "last_seen": "2026-12-28T20:25:12Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "planned",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine"
   },
   {
    "id": "mfp:eu:hans-brattstrom:73cagecb2g1151ga18e",
@@ -25593,102 +25386,6 @@
     "status": null
    },
    "confidence": "machine"
-  },
-  {
-   "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-02-15",
-   "end": "2027-03-09",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Alongside",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:solander:8099gd6f3g3d44geee1",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-02-15",
-   "end": "2027-03-09",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "via": []
-   },
-   "area_text": "Central GBR",
-   "title": "LTMP Queensland",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Patrick Bunday",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-01-18T00:00:00Z",
-    "end": "2027-02-20T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
    "id": "mfp:eu:angeles-alvarino:bdd3g6706gfca6g31c6",
@@ -29935,7 +29632,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:solander:466bgb640g274fg0233",
+   "id": "mfp:au.aims:solander:69d6g3de4gc423ge54f",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -29987,103 +29684,7 @@
    }
   },
   {
-   "id": "mfp:au.aims:solander:69d6g3de4gc423ge54f",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-03-22",
-   "end": "2027-04-02",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": "53340",
-     "raw": "Cairns"
-    },
-    "arrive": {
-     "id": "54670",
-     "raw": "Darwin"
-    },
-    "via": []
-   },
-   "area_text": "Cairns to Darwin",
-   "title": "Transit to Darwin (includes SRIF/ CDF for Deep Water Capability Development- Fish Sounder/ Deep BRUVS",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Sophie Ferguson",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-03-20T00:00:00Z",
-    "end": "2027-03-26T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:au.aims:solander:d495g2513g6bd9g374f",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-03-22",
-   "end": "2027-04-02",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Cairns (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Darwin (Northern Territory) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Alongside",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:solander:fa56ga568gcc33g0a8b",
    "entry_kind": "port_period",
    "asset": {
     "type": "ship",
@@ -31119,102 +30720,6 @@
     "name_as_published": "RV Cape Ferguson"
    },
    "start": "2027-04-01",
-   "end": "2027-04-07",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:32f4gee9cg3acfg0154",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-04-01",
-   "end": "2027-04-07",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "via": []
-   },
-   "area_text": "Central GBR- Palm Islands",
-   "title": "BR2026_22-PDP Enhancing coral resilience via symbiont replacement",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Cherie Motti",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-04-01T00:00:00Z",
-    "end": "2027-04-20T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:3341g5173g17e3g37e5",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-04-01",
    "end": "2027-04-09",
    "precision": "date",
    "tz": "UTC",
@@ -31249,7 +30754,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:ea65g9f41gdb91gd0f9",
+   "id": "mfp:au.aims:cape-ferguson:32f4gee9cg3acfg0154",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -31798,20 +31303,20 @@
     "name_as_published": "RV Solander"
    },
    "start": "2027-04-04",
-   "end": "2027-04-20",
+   "end": "2027-04-19",
    "precision": "date",
    "tz": "UTC",
    "source": {
     "url": "https://mfp.aims.gov.au/programme/gridtimeline",
     "type": "mfp",
     "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
+    "retrieved": "2026-12-28T20:25:12Z",
     "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
+    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
+    "last_seen": "2026-12-28T20:25:12Z"
    },
    "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
+   "status": "planned",
    "scheduler_id": "au.aims",
    "ports": {
     "depart": {
@@ -31824,16 +31329,15 @@
     },
     "via": []
    },
-   "kind_label": "Alongside",
+   "kind_label": "Reprovisioning",
    "funding": {
     "agency": null,
     "status": null
    },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
+   "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:solander:607bg2372g4158g7916",
+   "id": "mfp:au.aims:solander:d41dgd2bbge858gfed8",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -31883,101 +31387,6 @@
     "start": "2027-03-29T00:00:00Z",
     "end": "2027-04-09T00:00:00Z"
    }
-  },
-  {
-   "id": "mfp:au.aims:solander:981cg0427gf7deg2032",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-04-04",
-   "end": "2027-04-19",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-28T20:25:12Z",
-    "ingest_method": "html",
-    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
-    "last_seen": "2026-12-28T20:25:12Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "planned",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Darwin (Northern Territory) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Broome (Western Australia) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine"
-  },
-  {
-   "id": "mfp:au.aims:solander:d41dgd2bbge858gfed8",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-04-04",
-   "end": "2027-04-20",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": "54670",
-     "raw": "Darwin"
-    },
-    "arrive": {
-     "id": "54670",
-     "raw": "Darwin"
-    },
-    "via": []
-   },
-   "area_text": "Northwest Reefs",
-   "title": "BR2026_11 - Bleaching Impacts - community Composition, Demography & Genetics - NW Oceanic Reefs",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Sophie Ferguson",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-03-29T00:00:00Z",
-    "end": "2027-04-09T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
    "id": "mfp:eu:odon-de-buen:9c2fg785bg1e35g3a93",
@@ -32192,102 +31601,6 @@
     "status": null
    },
    "confidence": "machine"
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:cc98gb0b6g6a07g1fb5",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-04-09",
-   "end": "2027-04-24",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:d0f4g0f3ag326bga4e7",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-04-09",
-   "end": "2027-04-24",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "via": []
-   },
-   "area_text": "Northern GBR",
-   "title": "BR2026_14-PDP Bleaching Contingencies",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Sophie Ferguson",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-04-01T00:00:00Z",
-    "end": "2027-04-20T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
    "id": "mfp:eu:g-o-sars:117ag5e61g74d0g47a0",
@@ -32697,7 +32010,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:4ee8gb384gead8g58ae",
+   "id": "mfp:au.aims:cape-ferguson:cc98gb0b6g6a07g1fb5",
    "entry_kind": "port_period",
    "asset": {
     "type": "ship",
@@ -32739,7 +32052,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:c634geb7cg5b43g4aa2",
+   "id": "mfp:au.aims:cape-ferguson:d0f4g0f3ag326bga4e7",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -33097,58 +32410,6 @@
     "lang": "no",
     "reviewed": false
    }
-  },
-  {
-   "id": "mfp:eu:celtic-explorer:f020g371eg482ag282c",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0190",
-    "name_as_published": "RV Celtic Explorer"
-   },
-   "start": "2027-04-15",
-   "end": "2027-05-12",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Marine Institute; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "ie.marine",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Las Palmas de Gran Canaria"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Las Palmas de Gran Canaria"
-    },
-    "via": []
-   },
-   "title": "TRIDENT",
-   "kind_label": "Science",
-   "funding": {
-    "agency": "Externally Funded",
-    "status": "Funded"
-   },
-   "chief_scientist": {
-    "name": "Claudia Garcia Alcalde",
-    "institution": "MI"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-04-14T23:00:00Z",
-    "end": "2027-04-30T23:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
    "id": "mfp:eu:hans-brattstrom:5ea0g6deeg2645gc2d9",
@@ -34400,59 +33661,6 @@
    }
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:9ab5g663cge9d2ge45e",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-04-26",
-   "end": "2027-05-02",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "via": []
-   },
-   "area_text": "Central GBR",
-   "title": "Out of Season Spawning Coral collection",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Andrea Severati",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-04-17T00:00:00Z",
-    "end": "2027-05-07T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:au.aims:cape-ferguson:cb0ag029ag839eg337d",
    "entry_kind": "port_period",
    "asset": {
@@ -34640,7 +33848,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:sarmiento-de-gamboa:27dag9afcgb21fg7d09",
+   "id": "mfp:eu:sarmiento-de-gamboa:8b56g2af0g196ag4842",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -34770,7 +33978,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:celtic-explorer:ba02g8db4ge8d0gd926",
+   "id": "mfp:eu:celtic-explorer:f020g371eg482ag282c",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -34963,7 +34171,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:6fd4g64a4g33edg430b",
+   "id": "mfp:au.aims:cape-ferguson:9ab5g663cge9d2ge45e",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -36054,59 +35262,6 @@
    }
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:ca97g5522ga661g350a",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-05-04",
-   "end": "2027-05-26",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Townsville A"
-    },
-    "via": []
-   },
-   "area_text": "Central GBR",
-   "title": "LTMP 6 Central",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Mike Emslie",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-04-05T00:00:00Z",
-    "end": "2027-05-15T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:dr-fridtjof-nansen:0911g700fgfad3g1a55",
    "entry_kind": "port_period",
    "asset": {
@@ -36208,7 +35363,7 @@
    }
   },
   {
-   "id": "mfp:eu:discovery:1688gd351gdf1bgb729",
+   "id": "mfp:eu:discovery:02cag6b79gfdfage8ea",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -36260,7 +35415,7 @@
    }
   },
   {
-   "id": "mfp:au.aims:solander:02dcg95dcg34ceg14d3",
+   "id": "mfp:au.aims:solander:de22g7ea8g4d49ge957",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -36312,59 +35467,6 @@
    }
   },
   {
-   "id": "mfp:au.aims:solander:de22g7ea8g4d49ge957",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0999",
-    "name_as_published": "RV Solander"
-   },
-   "start": "2027-05-06",
-   "end": "2027-05-13",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": "54630",
-     "raw": "Broome"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Exmouth"
-    },
-    "via": []
-   },
-   "area_text": "Exmouth",
-   "title": "Transit to Exmouth (includes SRIF/ CDF for Deep Water Capability Development- Fish Sounder/ Deep BRUVS",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Sophie Ferguson",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-05-05T00:00:00Z",
-    "end": "2027-05-09T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:dr-fridtjof-nansen:0ce2g7a29g23eag9f77",
    "entry_kind": "port_period",
    "asset": {
@@ -36413,50 +35515,6 @@
     "lang": "no",
     "reviewed": false
    }
-  },
-  {
-   "id": "mfp:eu:sarmiento-de-gamboa:8b56g2af0g196ag4842",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0919",
-    "name_as_published": "Sarmiento de Gamboa"
-   },
-   "start": "2027-05-06",
-   "end": "2027-06-03",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by CSIC; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "es.csic",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Las Palmas de Gran Canaria (Las Palmas) - Spain"
-    },
-    "arrive": {
-     "id": null,
-     "raw": null
-    },
-    "via": []
-   },
-   "title": "TRIDENT3",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
    "id": "mfp:eu:sarmiento-de-gamboa:d6ecgbdfagfbeag5341",
@@ -36791,60 +35849,7 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:eu:discovery:02cag6b79gfdfage8ea",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-1424",
-    "name_as_published": "Discovery"
-   },
-   "start": "2027-05-08",
-   "end": "2027-05-22",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mi.marinefacilitiesplanning.com/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "6d6199bf20c88c125d43fd66831f3ea40c279a3d55c7e358d8596f92ad53d78a",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by National Oceanography Centre; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "uk.noc",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Sydney"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Saint-John's"
-    },
-    "via": []
-   },
-   "area_text": "Davis Strait, Labrador Sea",
-   "title": "2027 Spring AZOMP",
-   "kind_label": "Charter",
-   "funding": {
-    "agency": "Other",
-    "status": "Pending"
-   },
-   "chief_scientist": {
-    "name": "Marc Ringuette",
-    "institution": "DFO"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2026-04-20T00:00:00Z",
-    "end": "2026-06-11T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:e4f8gf161ge5bcga8ff",
+   "id": "mfp:au.aims:cape-ferguson:ca97g5522ga661g350a",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -39112,102 +38117,6 @@
    "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:9547ge891ga6afgb1f6",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-05-30",
-   "end": "2027-06-17",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Cairns (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine",
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:d113gcf0eg48d4g1d97",
-   "entry_kind": "cruise",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-05-30",
-   "end": "2027-06-17",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-08T23:30:44Z",
-    "ingest_method": "html",
-    "sha256": "76e20b236382355dda5c3549dbe9c0d0aa40e583181f2ca390ed0993cd16ecdb",
-    "last_seen": "2026-12-08T23:30:44Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "tentative",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Gladstone"
-    },
-    "arrive": {
-     "id": "53340",
-     "raw": "Cairns"
-    },
-    "via": []
-   },
-   "area_text": "Gladstone to Cairns sampling inshore water quality",
-   "title": "MMP Fitzroy River to Fitzroy Island",
-   "kind_label": "Science",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "chief_scientist": {
-    "name": "Daniel Moran",
-    "institution": "AIMS"
-   },
-   "confidence": "machine",
-   "request_window": {
-    "start": "2027-05-01T00:00:00Z",
-    "end": "2027-06-05T00:00:00Z"
-   },
-   "status_basis": "Missing from a later snapshot. Kept as tentative and not cancelled."
-  },
-  {
    "id": "mfp:eu:ramon-margalef:542bgc7dbg1d71ga7ca",
    "entry_kind": "cruise",
    "asset": {
@@ -39440,7 +38349,49 @@
    "confidence": "machine"
   },
   {
-   "id": "mfp:au.aims:cape-ferguson:3be4gce62gd7d8gc808",
+   "id": "mfp:au.aims:cape-ferguson:9547ge891ga6afgb1f6",
+   "entry_kind": "port_period",
+   "asset": {
+    "type": "ship",
+    "id": "MV-0176",
+    "name_as_published": "RV Cape Ferguson"
+   },
+   "start": "2027-06-02",
+   "end": "2027-06-19",
+   "precision": "date",
+   "tz": "UTC",
+   "source": {
+    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
+    "type": "mfp",
+    "doc_date": null,
+    "retrieved": "2026-12-28T20:25:12Z",
+    "ingest_method": "html",
+    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
+    "last_seen": "2026-12-28T20:25:12Z"
+   },
+   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
+   "status": "planned",
+   "scheduler_id": "au.aims",
+   "ports": {
+    "depart": {
+     "id": null,
+     "raw": "Townsville A (Queensland) - Australia"
+    },
+    "arrive": {
+     "id": null,
+     "raw": "Cairns (Queensland) - Australia"
+    },
+    "via": []
+   },
+   "kind_label": "Reprovisioning",
+   "funding": {
+    "agency": null,
+    "status": null
+   },
+   "confidence": "machine"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:d113gcf0eg48d4g1d97",
    "entry_kind": "cruise",
    "asset": {
     "type": "ship",
@@ -39490,48 +38441,6 @@
     "start": "2027-05-01T00:00:00Z",
     "end": "2027-06-05T00:00:00Z"
    }
-  },
-  {
-   "id": "mfp:au.aims:cape-ferguson:f9dfgdbacge4d9g56be",
-   "entry_kind": "port_period",
-   "asset": {
-    "type": "ship",
-    "id": "MV-0176",
-    "name_as_published": "RV Cape Ferguson"
-   },
-   "start": "2027-06-02",
-   "end": "2027-06-19",
-   "precision": "date",
-   "tz": "UTC",
-   "source": {
-    "url": "https://mfp.aims.gov.au/programme/gridtimeline",
-    "type": "mfp",
-    "doc_date": null,
-    "retrieved": "2026-12-28T20:25:12Z",
-    "ingest_method": "html",
-    "sha256": "6d4e837b6332234f08ed3d3839b8b7c862dce6686bb1b9726ae8f006d132ca7d",
-    "last_seen": "2026-12-28T20:25:12Z"
-   },
-   "license_note": "No reuse terms stated by Australian Institute of Marine Science; source credited with link",
-   "status": "planned",
-   "scheduler_id": "au.aims",
-   "ports": {
-    "depart": {
-     "id": null,
-     "raw": "Townsville A (Queensland) - Australia"
-    },
-    "arrive": {
-     "id": null,
-     "raw": "Cairns (Queensland) - Australia"
-    },
-    "via": []
-   },
-   "kind_label": "Reprovisioning",
-   "funding": {
-    "agency": null,
-    "status": null
-   },
-   "confidence": "machine"
   },
   {
    "id": "mfp:eu:angeles-alvarino:0ee9g8a59ga353gb96c",
