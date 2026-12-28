@@ -11,8 +11,8 @@ Programme pages use English chrome. That chrome is not an English version of the
 | es | 14 |
 | fi | 2 |
 | nl | 1 |
-| no | 142 |
-| sv | 1 |
+| no | 141 |
+| sv | 2 |
 
 ## Flags
 
@@ -43,13 +43,12 @@ No operator view and no source in this snapshot is entirely non-English. Each op
 | no | title | 2027 - Postsmolttråling Altafjorden | 2027 - Post-smolt trawling in Altafjorden |
 | no | title | 2027 - Postsmolttråling Sognefjorden | 2027 - Post-smolt trawling in Sognefjorden |
 | no | title | 2027 - Utsett av lyttebøyer telemetri laks Møre og Romsdal | 2027 - Deployment of listening buoys for salmon telemetry, Møre og Romsdal |
-| no | title | Akustisk tobistokt i Nordsjøen | Acoustic sandeel survey in the North Sea |
 | no | title | Akustisk tobistokt i Nordsjøen - USV Sounder 1 | Acoustic sandeel survey in the North Sea - USV Sounder 1 |
 | no | title | Akustisk tobistokt i Nordsjøen - USV Sounder 2 | Acoustic sandeel survey in the North Sea - USV Sounder 2 |
 | no | purpose | Atlanterhavet NØ | Northeast Atlantic |
-| no | purpose | Atlanterhavet NØ, Barentshavet | Northeast Atlantic, Barents Sea |
+| no | purpose | Atlanterhavet NØ; Barentshavet | Northeast Atlantic, Barents Sea |
 | no | purpose | Atlanterhavet S | South Atlantic |
-| no | purpose | Atlanterhavet S, Atlanterhavet NØ | South Atlantic, Northeast Atlantic |
+| no | purpose | Atlanterhavet S; Atlanterhavet NØ | South Atlantic, Northeast Atlantic |
 | no | purpose | Barentshavet | Barents Sea |
 | no | title | Beach seine survey (Strandnotundersøkelsene) | Beach seine survey (the beach-seine surveys) |
 | no | title | Bestandskartlegging av kongekrabbe i kvoteregulert område | Stock mapping of red king crab in the quota-regulated area |
@@ -92,7 +91,7 @@ No operator view and no source in this snapshot is entirely non-English. Each op
 | no | title | HYG - Verksted/vedlikehold | HYG - yard and maintenance |
 | no | title | Høy-teknologisk overvåking i de områdene åpnet for havvind utbygging | High-technology monitoring in the areas opened for offshore wind development |
 | no | purpose | Indiske hav | Indian Ocean |
-| no | purpose | Indiske hav, Atlanterhavet S | Indian Ocean, South Atlantic |
+| no | purpose | Indiske hav; Atlanterhavet S | Indian Ocean, South Atlantic |
 | no | purpose | Island/Grønland | Iceland/Greenland |
 | no | title | JH - Internrevisjon | JH - internal audit |
 | no | title | JH - Kalibrering EK80 | JH - EK80 calibration |
@@ -129,20 +128,20 @@ No operator view and no source in this snapshot is entirely non-English. Each op
 | no | title | Målinger av strøm og hydrografi på Frøya- og Trænabanken | Measurements of current and hydrography on Frøyabanken and Trænabanken |
 | no | title | NEMO AP1 Fullskala tokt, kalibrering av AUV og vanlig toktdatainnsamling på kongekrabbe. | NEMO AP1 full-scale survey, AUV calibration, and regular survey data collection on red king crab. |
 | no | purpose | Nordsjøen | North Sea |
-| no | purpose | Nordsjøen, Norskehavet | North Sea, Norwegian Sea |
+| no | purpose | Nordsjøen; Norskehavet | North Sea, Norwegian Sea |
 | no | purpose | Norskehavet | Norwegian Sea |
-| no | purpose | Norskehavet, Barentshavet | Norwegian Sea, Barents Sea |
-| no | purpose | Norskehavet, Barentshavet, Island/Grønland | Norwegian Sea, Barents Sea, Iceland/Greenland |
-| no | purpose | Norskehavet, Barentshavet, Norskekysten: Nordland, Norskekysten: Troms og Finnmark | Norwegian Sea, Barents Sea, Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark |
+| no | purpose | Norskehavet; Barentshavet | Norwegian Sea, Barents Sea |
+| no | purpose | Norskehavet; Barentshavet; Island/Grønland | Norwegian Sea, Barents Sea, Iceland/Greenland |
+| no | purpose | Norskehavet; Barentshavet; Norskekysten: Nordland; Norskekysten: Troms og Finnmark | Norwegian Sea, Barents Sea, Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark |
 | no | purpose | Norskekysten | Norwegian coast |
 | no | purpose | Norskekysten: Nordland | Norwegian coast: Nordland |
-| no | purpose | Norskekysten: Nordland, Norskekysten: Troms og Finnmark | Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark |
+| no | purpose | Norskekysten: Nordland; Norskekysten: Troms og Finnmark | Norwegian coast: Nordland, Norwegian coast: Troms and Finnmark |
 | no | purpose | Norskekysten: Sør- og Østlandet | Norwegian coast: southern and eastern Norway |
 | no | purpose | Norskekysten: Troms og Finnmark | Norwegian coast: Troms and Finnmark |
 | no | purpose | Norskekysten: Trøndelag/Møre | Norwegian coast: Trøndelag/Møre |
 | no | purpose | Norskekysten: Vestlandet | Norwegian coast: Vestlandet |
-| no | purpose | Norskekysten: Vestlandet, Nordsjøen | Norwegian coast: Vestlandet, North Sea |
-| no | purpose | Norskekysten: Vestlandet, Norskekysten: Trøndelag/Møre | Norwegian coast: Vestlandet, Norwegian coast: Trøndelag/Møre |
+| no | purpose | Norskekysten: Vestlandet; Nordsjøen | Norwegian coast: Vestlandet, North Sea |
+| no | purpose | Norskekysten: Vestlandet; Norskekysten: Trøndelag/Møre | Norwegian coast: Vestlandet, Norwegian coast: Trøndelag/Møre |
 | no | title | Overvaking av fremmedstoff inkludert kopar i sediment frå fjernsona til oppdrettsanlegg i Vestland | Monitoring of contaminants, including copper, in sediment from the far zone of fish farms in Vestland |
 | no | title | Overvintringstokt for norsk vårgytende sild | Overwintering survey of Norwegian spring-spawning herring |
 | no | title | Overvåking av det bento-pelagiske økosystem i de områdene åpnet for havvind utbygging | Monitoring of the benthopelagic ecosystem in the areas opened for offshore wind development |
@@ -181,6 +180,7 @@ No operator view and no source in this snapshot is entirely non-English. Each op
 | no | title | Økosystemtokt Oslofjorden 2026 | Oslofjorden ecosystem survey 2026 |
 | no | title | Økosystemtokt Oslofjorden 2026 - Frigg | Oslofjorden ecosystem survey 2026, Frigg |
 | no | title | Økosystemtoktet i Barentshavet | The ecosystem survey in the Barents Sea |
+| sv | title | Marin miljöövervakning mjukbottnar (PMK) | Marine environmental monitoring of soft seabeds (PMK) |
 | sv | title | MAV104 HT26 Det fria vattnet - provtagningsmetodik | MAV104 HT26 The free water: sampling methodology |
 
 ## Not imported

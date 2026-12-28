@@ -1,5 +1,1398 @@
 {
  "schema": "rv-mfp-intl-refresh/1",
  "note": "Planned, tentative, or confirmed rows missing from a later snapshot. They stay, with status tentative, and are not cancelled. last_seen stays at the previous snapshot. The first import has no previous snapshot.",
- "missing": []
+ "missing": [
+  {
+   "id": "mfp:eu:ramon-margalef:1fd7g120ag008egf1bb",
+   "name_as_published": "Ramon Margalef",
+   "title": "TUNIBAL 26",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:wim-wolff:5665g5873g9471g63c5",
+   "name_as_published": "Wim Wolff",
+   "title": "NO-REGRETS WW cruise 2 June-July",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:james-cook:e5e9gc528g0f5ag2414",
+   "name_as_published": "James Cook",
+   "title": "NC-LTSS - 2026 - Darwin Mounds Mooring Turn-around",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:wim-wolff:d7a2g8c86gd2dega146",
+   "name_as_published": "Wim Wolff",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:celtic-explorer:3d6fg28f1gc42cg10d4",
+   "name_as_published": "RV Celtic Explorer",
+   "title": "ISLA_Phase2",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:james-cook:dbdbgcd77gf351gd3ce",
+   "name_as_published": "James Cook",
+   "title": "2026 Fall Maritimes Region Atlantic Zone Monitoring Program (AZMP) and Cetacean Research Mission",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:be78g81bbg38a4gaf66",
+   "name_as_published": "Johan Hjort",
+   "title": "Varanger Stad NOR coastal cruise in autumn 2026",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:dd78g7ff8gc3d7ga2d7",
+   "name_as_published": "Ramon Margalef",
+   "title": "CONTMED 26",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:6ee0ga5a4g6319gee2a",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "REDRESS+SUN-BIO",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-m-dannevig:1007g7447g699fg5be2",
+   "name_as_published": "G.M. Dannevig",
+   "title": "Vinterfiske",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:2269gd401gb924g1bdf",
+   "name_as_published": "G.O. Sars",
+   "title": "Overv\u00e5kning av milj\u00f8 og plankton p\u00e5 snitt i Norskehavet og Barentshavet i november",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:kronprins-haakon:73bagfcc0gc064g9f32",
+   "name_as_published": "Kronprins Haakon",
+   "title": "Weddell Sea MPA phase 2 - transit from Troms\u00f8 to Cape Town",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:odon-de-buen:af2dg6bd0g1c72gd153",
+   "name_as_published": "Od\u00f3n de Buen",
+   "title": "Apertura BAEs + Proyectos",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:ad2dgabf7g847cgd656",
+   "name_as_published": "Ramon Margalef",
+   "title": "RADCAN",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:227bg5754g6c31gd828",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "STOCA 1226 - GUALDAB",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:3278g674fgf713g41f1",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "Passage",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:lura:1facgf0b9g4603g144f",
+   "name_as_published": "Lura",
+   "title": "RADCOR",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:525ege615g7d49g1106",
+   "name_as_published": "Mytilus",
+   "title": "RADIAL VIGO",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:francisco-de-paula-navarro:121bgc10dgf263g3cb4",
+   "name_as_published": "Francisco de Paula Navarro",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:bec1gf5dbgeb21g1853",
+   "name_as_published": "G.O. Sars",
+   "title": "CRIMAC survey",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:c89dg0ccfg9dd4ge6ae",
+   "name_as_published": "Johan Hjort",
+   "title": "Overvintringstokt for norsk v\u00e5rgytende sild",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:usv-frida:02d9g0f43ge838g2b48",
+   "name_as_published": "USV Frida",
+   "title": "Overvintringstokt for norsk v\u00e5rgytende sild",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:945cg7ddag7a65gd7f3",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:ccf5g5c8fgc51agbbbc",
+   "name_as_published": "Mytilus",
+   "title": "RADIAL VIGO",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:aa06g568cg6bc6g0f3e",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:lura:701fg115dg8a63gc5a1",
+   "name_as_published": "Lura",
+   "title": "RADCOR",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:a13bg709ag2047g568f",
+   "name_as_published": "Mytilus",
+   "title": "RADIAL VIGO",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:lura:075dg6f3fg1621gac73",
+   "name_as_published": "Lura",
+   "title": "RADCOR",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:3b38g1b9ag08b5g7271",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:lura:46feg072fgf8d9g9f72",
+   "name_as_published": "Lura",
+   "title": "RADCOR",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:tom-crean:8897g8a85g5e73g7c96",
+   "name_as_published": "Tom Crean",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:dbc2gfb0cg1952gfca5",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:55c1g0653g932dg94e6",
+   "name_as_published": "RV Solander",
+   "title": "3D Reef",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:tom-crean:f248gfa21g5cdege8c3",
+   "name_as_published": "RV Tom Crean",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:pelagia:f0d7g1584gfebcgb683",
+   "name_as_published": "Pelagia",
+   "title": "SANDCAT",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:2b11g2bf9g7665g208f",
+   "name_as_published": "R/V Ramon Margalef",
+   "title": "ReCert",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.csiro:investigator:7efbg4180g4892g8ad4",
+   "name_as_published": "Investigator",
+   "title": "Trials",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.csiro:investigator:c351g433fg4b2bgc420",
+   "name_as_published": "Investigator",
+   "title": "Trials",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:celtic-explorer:0a29g8bd8g04a6ga2a0",
+   "name_as_published": "Celtic Explorer",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:ea3eg0210geadeg3ae3",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:91d2gea86g7364gd671",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:06begc181g1e78g93ca",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Milj\u00f8overv\u00e5kning Skagerrak 1",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:aranda:d4b5g6135g6cc9g2107",
+   "name_as_published": "RV Aranda",
+   "title": "COMBINE 1 2027 leg 2",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:dr-fridtjof-nansen:d307g888cgeb05g25a0",
+   "name_as_published": "Dr. Fridtjof Nansen",
+   "title": "Bottom Habitat survey in Discovery and/or Meteor Seamount Complex",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:3613g9addg73d8gdd14",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "[BIODIV2_A3.3] Mejora del conocimiento del Espacio Marino de Albor\u00e1n (ESZZ16005)",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:ab2eg31f2ga36fg4106",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:d928geed4gb5a4g735c",
+   "name_as_published": "R/V Ramon Margalef",
+   "title": "Alongside",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:10ffg6da6ga918g04cf",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:tom-crean:a40dg4577g4ca7g769b",
+   "name_as_published": "Tom Crean",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:c507gdd8bg6590ge298",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "BIODIV2_A3.2: LICs Sur de Almer\u00eda - Seco de los Olivos (ESZZ16003)",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:0e84g19b3g7394g0f93",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "RADMED0127",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:cffdgab31gb60fg0a2d",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:a4fbg9807gab95gd445",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "VULCANA",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:515fga97dga9bdg2def",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:james-clark-ross:0275g26ecg0c43g5dc8",
+   "name_as_published": "James Clark Ross",
+   "title": "Drivers of Oceanic Change in the Amundsen Sea (DeCAdeS)",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:ad25g7c9bg2308gb0ac",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:odon-de-buen:2aefgb155g077eged93",
+   "name_as_published": "R/V Od\u00f3n de Buen",
+   "title": "GYROVAGO (PID2024-162612NB-I00)",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:a26fg7d2ag57d5g3284",
+   "name_as_published": "RV Solander",
+   "title": "CDF for Deep Water Capability Development- Fish Sounder",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:d9b6g65f7g9bd6g73c1",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:870dg8f7ag98afg4e3b",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:4062g1140ge9ccg3880",
+   "name_as_published": "Johan Hjort",
+   "title": "JH- EK80 Kalibrering",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:6a58g7f8fgbcb8g1aa1",
+   "name_as_published": "Johan Hjort",
+   "title": "Vintertoktet",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:tom-crean:ce2bga01ag0540ga1c2",
+   "name_as_published": "Tom Crean",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:2dd0g9d69gc729gb077",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:8099gd6f3g3d44geee1",
+   "name_as_published": "RV Solander",
+   "title": "LTMP Queensland",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:bdd3g6706gfca6g31c6",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "RADCAN 2702",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:54d0gb3edg6026gf736",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:0a18g7116gf108gd21a",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:b439gac20g9a22gbce7",
+   "name_as_published": "R/V Ramon Margalef",
+   "title": "Alongside",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:3402g4a42g782dg431a",
+   "name_as_published": "R/V Sarmiento de Gamboa",
+   "title": "SHELIDA-5 (PID2023-148046NB-100) - RADCAN",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:james-cook:8120g3e4ag7cedgbff1",
+   "name_as_published": "James Cook",
+   "title": "Mississippi Canyon and US East Coast Canyons (Mooring Recovery Cruise in 2027)",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:004eg1a4bgb1f4g3673",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "CIRCASUR 2027",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:36c1gfd75g6d19gd1f3",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:francisco-de-paula-navarro:2171g8e1cg6380g1cae",
+   "name_as_published": "Francisco de Paula Navarro",
+   "title": "EUT-HPMED 0227",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:632fg142dgf00bg0fa7",
+   "name_as_published": "Johan Hjort",
+   "title": "SFI Smart Ocean Karm\u00f8y - 2026",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:36cbgfeacg83d4gd9f9",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "AMETSHET_2",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:799egd682ge1edgd108",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:discovery:0d98g511bgb4bag1bd8",
+   "name_as_published": "Discovery",
+   "title": "Managing shelf sea carbon cycles and greenhouse gas release from physical disturbance of the seafloo",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:653cgfeabg3368g4d98",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:0ae7g502cg754eg074f",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:92cdgdfc4g1ea3gd674",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "STOCA 2703",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:francisco-de-paula-navarro:57f7g3b59g6730g1fb2",
+   "name_as_published": "Francisco de Paula Navarro",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:1424g15eeg0b20g8616",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:ad91g5d25g2bcegbb9e",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "Impacto de las Artes Est\u00e1ticas en el Bentos (IMPASTO-I)",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:75ceg266egcf1ag39fd",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "Cierre BAEs",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:496fg7888g5fddgad79",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:d711g92c4gb352g5604",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "SECEGSA",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:7922g1da1g1309g26d6",
+   "name_as_published": "R/V Ramon Margalef",
+   "title": "GOOSE: Gaps in the Observation of Ocean Sulfur Emission and its modeling",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:69d6g3de4gc423ge54f",
+   "name_as_published": "RV Solander",
+   "title": "Transit to Darwin (includes SRIF/ CDF for Deep Water Capability Development- Fish Sounder/ Deep BRUVS",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:d495g2513g6bd9g374f",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:c55ag2804g352cge9fa",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:4f49ge815gbab5g82de",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:kronprins-haakon:05a2g3dc2g4c3cgfa27",
+   "name_as_published": "Kronprins Haakon",
+   "title": "Studere mulige effekter av flytende havvindsanlegg p\u00e5 marine organismer og milj\u00f8 - f\u00f8lge opp datainnsamling Obs-FAD og Lander Hywind Tampen",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:5b79g6838g2a68g0434",
+   "name_as_published": "Ramon Margalef",
+   "title": "GESPART2",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:fc91g3416gbbc3g7421",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:2881gc0b0g9610g4b58",
+   "name_as_published": "RV Cape Ferguson",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:32f4gee9cg3acfg0154",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "BR2026_22-PDP Enhancing coral resilience via symbiont replacement",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:b7efg73c7gd36cgb36e",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Milj\u00f8overv\u00e5kning Skagerrak 4",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:1c79g365cge70agf628",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:d41dgd2bbge858gfed8",
+   "name_as_published": "RV Solander",
+   "title": "BR2026_11 - Bleaching Impacts - community Composition, Demography & Genetics - NW Oceanic Reefs",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:odon-de-buen:9c2fg785bg1e35g3a93",
+   "name_as_published": "Od\u00f3n de Buen",
+   "title": "FICARAM_2",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:4f4cg814bg3e3cg8fe6",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:b87fgf7ceg91f6gecb9",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:f5cdg816cgadbbge60b",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:cc98gb0b6g6a07g1fb5",
+   "name_as_published": "RV Cape Ferguson",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:d0f4g0f3ag326bga4e7",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "BR2026_14-PDP Bleaching Contingencies",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:1d10g2000gab0cg9f8f",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "CIRCA-LEBA-2027",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:ef5fgd36bga4efg78dd",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "ESTOC I",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:aranda:d1f5gb944gc26fg6e36",
+   "name_as_published": "RV Aranda",
+   "title": "Combine Spring 2027",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:8b3cge838g77b2g1a52",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:61efgc03cg07c1g1af4",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Gytefeltkartlegging - Finnmark",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:celtic-explorer:f020g371eg482ag282c",
+   "name_as_published": "RV Celtic Explorer",
+   "title": "TRIDENT",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:03eegbab3gfa74g3bcc",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "PECAN 2705",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:ea19ga40ag20aag8400",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:f4dfg2810g4567gd60d",
+   "name_as_published": "G.O. Sars",
+   "title": "Akustisk tobistokt i Nordsj\u00f8en",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:discovery:c29eg25beg0a14g1821",
+   "name_as_published": "Discovery",
+   "title": "Wide-area low-cost sustainable ocean temperature and velocity structure extraction using distributed fibre optic sensing with legacy seafloor cables",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:james-cook:4461gffb4g3062g3a39",
+   "name_as_published": "James Cook",
+   "title": "2027 Spring Maritimes Region Atlantic Zone Monitoring Program (AZMP) Mission",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:9ab5g663cge9d2ge45e",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "Out of Season Spawning Coral collection",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:cb0ag029ag839eg337d",
+   "name_as_published": "RV Cape Ferguson",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:97bbg2c51g48d1g7136",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:b185g9209g1b30g7dae",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:francisco-de-paula-navarro:b1cdg6ca0g8cccgf22e",
+   "name_as_published": "Francisco de Paula Navarro",
+   "title": "PLASTICFLOW 27",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:41d4g20d5g1c90g22e8",
+   "name_as_published": "R/V Sarmiento de Gamboa",
+   "title": "Alongside",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:32e6g1dabg0f20g8f79",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "BIODIV2. Actividad 13: LIC Sistema de Ca\u00f1ones Submarinos Occidentales del Golfo de Le\u00f3n (ESZZ16001)",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:discovery:ab61g5358g53fag5046",
+   "name_as_published": "Discovery",
+   "title": "TRIDENT",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:ca97g5522ga661g350a",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "LTMP 6 Central",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:de22g7ea8g4d49ge957",
+   "name_as_published": "RV Solander",
+   "title": "Transit to Exmouth (includes SRIF/ CDF for Deep Water Capability Development- Fish Sounder/ Deep BRUVS",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:8b56g2af0g196ag4842",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "TRIDENT3",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:d6ecgbdfagfbeag5341",
+   "name_as_published": "R/V Sarmiento de Gamboa",
+   "title": "Alongside",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hesperides:f4degf5d8g9fa8gbaef",
+   "name_as_published": "Hesp\u00e9rides",
+   "title": "ZEE2027",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:276dg121dg038egf2ee",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:discovery:02cag6b79gfdfage8ea",
+   "name_as_published": "Discovery",
+   "title": "2027 Spring AZOMP",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:b8abgca05gc134g11a9",
+   "name_as_published": "Ramon Margalef",
+   "title": "CASABLANCA 27",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:9ad7g7ba7g646dg04cd",
+   "name_as_published": "RV Solander",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:31b0g18ecg94ecgff0e",
+   "name_as_published": "Johan Hjort",
+   "title": "Overv\u00e5kning av klima, milj\u00f8, karbonkjemi og plankton p\u00e5 de forlengete snittene i Norskehavet og Fugl\u00f8ya-Bj\u00f8rn\u00f8ya og utsetting/opptak av rigger og Argo b\u00f8yer",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:d2ffg390bg2a64g38ff",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Toktlederkurs",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:51f2g35f9gf62dgdae8",
+   "name_as_published": "G.O. Sars",
+   "title": "M\u00e5ling av bunnstr\u00f8m over Mohnryggen knyttet til mulig gruvedrift p\u00e5 havbunn",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:e99cgedecg316dgdc6b",
+   "name_as_published": "G.O. Sars",
+   "title": "EBSAMOR - O2 lander deployment",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:77bdg474dg9353g4e7a",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:9786gb721g8721g94d6",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:aranda:2e05g3b81gcd52gc214",
+   "name_as_published": "RV Aranda",
+   "title": "COMBINE 2 2027",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:b08dg137dg0d0dg60e4",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "Quarterly maintenance and Vessel Prep",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:e8a9g0b55ge8b6g9076",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:04d6g6e0fgf22dg6eb1",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:304bg564bg1848g75cc",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "RADCAN 2705",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:eb0dg87c0gbf41gfe93",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Milj\u00f8overv\u00e5kning Skagerrak 5",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:9547ge891ga6afgb1f6",
+   "name_as_published": "RV Cape Ferguson",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:d113gcf0eg48d4g1d97",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "MMP Fitzroy River to Fitzroy Island",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:542bgc7dbg1d71ga7ca",
+   "name_as_published": "Ramon Margalef",
+   "title": "ISUNEPCA 27",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:48d9g68c4ga488ga054",
+   "name_as_published": "R/V Angeles Alvari\u00f1o",
+   "title": "RADMED0727",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:0ee9g8a59ga353gb96c",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "TRANSPOTTING 2.1",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:253dg4893gbad0g4872",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:johan-hjort:6a2bg2834g0813gb92e",
+   "name_as_published": "Johan Hjort",
+   "title": "Development, and testing of alternative methods for estimating minke whale abundance",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:mytilus:3147g2c34g55a5gd4d7",
+   "name_as_published": "Mytilus",
+   "title": "Radial Vigo",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:3202g3f67g1bf0g9602",
+   "name_as_published": "R/V Sarmiento de Gamboa",
+   "title": "Alongside",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:solander:63dbgdfa0g8610g819d",
+   "name_as_published": "Solander",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:d9cbg6262g11d7g8dc8",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:hydrograf:8bc4gd419g93bdg4625",
+   "name_as_published": "Hydrograf",
+   "title": "M\u00e5ling Svalbard",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:odon-de-buen:4541geecega9acg9eba",
+   "name_as_published": "Od\u00f3n de Buen",
+   "title": "RADPROF",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:prinsesse-ingrid-alexandra:7644g7c3eg5d6agc599",
+   "name_as_published": "Prinsesse Ingrid Alexandra",
+   "title": "Milj\u00f8overv\u00e5kning Skagerrak 6",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:82a0g7122g1b83g1df7",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "ISUNEP25",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:bc04g89afg017fg9ee6",
+   "name_as_published": "Ramon Margalef",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:discovery:452dgd3d3g2b5fga79f",
+   "name_as_published": "Discovery",
+   "title": "MISSING LINK: Addressing the overlooked role of landdetached submarine canyons in contemporary particulate transport (Recovery Cruise)",
+   "previous_status": "confirmed",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:2f87g9486g8f45g82d3",
+   "name_as_published": "RV Cape Ferguson",
+   "title": "BR2026_04-PDP Legacy effect of multiple bleaching events",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.aims:cape-ferguson:c0afg8a49g4f13g3f4a",
+   "name_as_published": "RV Cape Ferguson",
+   "title": null,
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:ramon-margalef:0062g2164g5e17g01cd",
+   "name_as_published": "Ramon Margalef",
+   "title": "TUNIBAL 27",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:francisco-de-paula-navarro:0dd1ga6e4gb155g92e2",
+   "name_as_published": "Francisco de Paula Navarro",
+   "title": "EUT-HPMED 0627",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:g-o-sars:7de8g7ff5g4de9gfe89",
+   "name_as_published": "G.O. Sars",
+   "title": "\u00d8kosystem tokt Havvind sommer",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.csiro:investigator:bc34g9a1dg5756gdbcc",
+   "name_as_published": "Investigator",
+   "title": "Trials",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:odon-de-buen:bd90g69c8g8e1ag997e",
+   "name_as_published": "Od\u00f3n de Buen",
+   "title": "RAPROCAN",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:sarmiento-de-gamboa:c342g3134gdadbg0b71",
+   "name_as_published": "Sarmiento de Gamboa",
+   "title": "Portugal1",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:eu:angeles-alvarino:f2f8gf523g09b5gd2f1",
+   "name_as_published": "Angeles Alvari\u00f1o",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.csiro:investigator:d504g4267gb527g689f",
+   "name_as_published": "Investigator",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  },
+  {
+   "id": "mfp:au.csiro:investigator:59cag095bg1a76gc145",
+   "name_as_published": "Investigator",
+   "title": "Passage",
+   "previous_status": "planned",
+   "status": "tentative",
+   "last_seen": "2026-12-08T23:30:44Z"
+  }
+ ]
 }
