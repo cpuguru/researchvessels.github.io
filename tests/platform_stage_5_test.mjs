@@ -28,7 +28,7 @@ ok('43 scope records stay Unknown',KEPT.length===43&&KEPT.every(id=>byP[id]&&byP
 ok('whoi-deep-venture and whoi-dsl120a stay Unknown',byP['whoi-deep-venture'].status==='Unknown'&&byP['whoi-dsl120a'].status==='Unknown');
 ok('crewed HOV Unknown records stay Unknown',HOV.every(id=>byP[id]&&byP[id].status==='Unknown'),HOV.filter(id=>!byP[id]||byP[id].status!=='Unknown'));
 ok('otn-wave-gliders stays Unknown',byP['otn-wave-gliders']&&byP['otn-wave-gliders'].status==='Unknown');
-ok('total Unknown is 51',plat.platforms.filter(p=>p.status==='Unknown').length===51,plat.platforms.filter(p=>p.status==='Unknown').length);
+ok('total Unknown is 53',plat.platforms.filter(p=>p.status==='Unknown').length===53,plat.platforms.filter(p=>p.status==='Unknown').length);
 ok('no platform uses Listed',[...SCOPE].every(id=>byP[id].status!=='Listed'));
 ok('changed records cite a dated status_basis',[...CHANGED].every(id=>/20\d\d/.test(byP[id].status_basis||'')&&/20\d\d/.test(byP[id].status_date||'')));
 ok('changed records have last_verified 2026-12-24',[...CHANGED].every(id=>byP[id].provenance&&byP[id].provenance.last_verified==='2026-12-24'));

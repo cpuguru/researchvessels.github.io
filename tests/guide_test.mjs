@@ -87,7 +87,7 @@ ok('platforms section mentions column-header sort within groups, URL sort, and h
   html.includes('Click a column heading to sort')
   &&html.includes('rows sort inside each institution group')
   &&html.includes('Sort is kept in the URL')
-  &&html.includes('The registry has 152 records')
+  &&html.includes('The registry has 161 records')
   &&html.includes('retired, lost, and dormant')
   &&html.includes('Statuses include Active, Unknown, Probable, Dormant, Unconfirmed, Under Construction, Retired, and Lost')
   &&html.includes('institution affiliations with roles')

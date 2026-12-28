@@ -3,7 +3,7 @@
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "schema_version": "0.2-draft",
  "generated": "2026-12-24",
- "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set. 2026-12-07 leftovers from PR #100 Stage B: added hmrg (parent uh-manoa). 2026-12-24 uncrewed Stage 1: added uw-apl, ooi, c-proof, dfo, otn.",
+ "note": "DRAFT list of institutions and groups (labs, facilities, line offices) that own, operate, develop, host or fund platforms in this registry. parent_id nests a group inside its institution. ROR ids were looked up on ror.org on 2026-11-26. vessel_ids link to the vessel directory by exact operator/owner name match. 2026-12-07 Stage A: ONR ROR set to https://ror.org/00rk2pe57; Saildrone Inc. added. 2026-12-07 Stage 1: added mbari, gfoe, cssf, uh-manoa, hurl, idsse, ndsc, niot, uib; SOI and OET ROR ids set. 2026-12-07 leftovers from PR #100 Stage B: added hmrg (parent uh-manoa). 2026-12-24 uncrewed Stage 1: added uw-apl, ooi, c-proof, dfo, otn. 2026-12-28 uncrewed Stage 4: added voto, socib, plocan, ogs, cnrs, ping, awi.",
  "types": [
   "center",
   "college",
@@ -512,7 +512,7 @@
     "MV-0821",
     "MV-0824"
    ],
-   "platform_count_direct": 4
+   "platform_count_direct": 5
   },
   {
    "institution_id": "geomar-st",
@@ -603,7 +603,7 @@
     "MV-0624",
     "MV-0835"
    ],
-   "platform_count_direct": 3
+   "platform_count_direct": 4
   },
   {
    "institution_id": "imos",
@@ -2535,6 +2535,172 @@
    ],
    "vessel_ids": [],
    "platform_count_direct": 2
+  },
+  {
+   "institution_id": "voto",
+   "name": "Voice of the Ocean Foundation",
+   "short_name": "VOTO",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "SE",
+   "url": "https://voiceoftheocean.org/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "VOTO",
+    "Voice of the Ocean"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operates SeaExplorer gliders and Sailbuoy surface vehicles in the Baltic Sea. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "voto-fleet-tech",
+    "voto-obs-fleet"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 2
+  },
+  {
+   "institution_id": "socib",
+   "name": "Balearic Islands Coastal Observing and Forecasting System",
+   "short_name": "SOCIB",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "ES",
+   "url": "https://www.socib.es/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "SOCIB",
+    "Sistema de Observacion Costero de las Illes Balears"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operates a glider fleet in the western Mediterranean. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "socib-glider-access",
+    "socib-memoria-2024"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "plocan",
+   "name": "Oceanic Platform of the Canary Islands",
+   "short_name": "PLOCAN",
+   "parent_id": null,
+   "type": "national_facility",
+   "country": "ES",
+   "url": "https://plocan.eu/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "PLOCAN",
+    "Plataforma Oceanica de Canarias"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Publishes its glider and USV fleet on the PLOCAN Data Portal. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "plocan-vehicles"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "ogs",
+   "name": "National Institute of Oceanography and Applied Geophysics",
+   "short_name": "OGS",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "IT",
+   "url": "https://www.ogs.it/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "OGS",
+    "Istituto Nazionale di Oceanografia e di Geofisica Sperimentale"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operates SeaGlider and Slocum gliders. The glider pages are hosted with Argo Italy. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "ogs-gliders"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "cnrs",
+   "name": "French National Centre for Scientific Research",
+   "short_name": "CNRS",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "FR",
+   "url": "https://www.cnrs.fr/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "CNRS",
+    "Centre National de la Recherche Scientifique"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Tutelle of the national glider park. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "cnrs-png"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "ping",
+   "name": "National Glider Instrument Park (PING)",
+   "short_name": "PING",
+   "parent_id": "cnrs",
+   "type": "national_facility",
+   "country": "FR",
+   "url": "https://www.ir-ilico.fr/?GLIDERS_Presentation=&lang=en",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "PING",
+    "Parc instrumental national GLIDERS",
+    "PNG",
+    "Parc National Glider"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "IR ILICO describes PING as a park of gliders held across CEFREM, LOV, MIO and LOCEAN. CNRS INSU also uses the name Parc National Glider. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "ir-ilico-ping",
+    "cnrs-png"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
+  },
+  {
+   "institution_id": "awi",
+   "name": "Alfred Wegener Institute, Helmholtz Centre for Polar and Marine Research",
+   "short_name": "AWI",
+   "parent_id": null,
+   "type": "research_institute",
+   "country": "DE",
+   "url": "https://www.awi.de/",
+   "ror_id": null,
+   "contact_url": null,
+   "aliases": [
+    "AWI",
+    "Alfred Wegener Institute"
+   ],
+   "vessel_operator_match": [],
+   "status": null,
+   "note": "Operates the AUV PAUL. No ROR lookup was done for this stage.",
+   "source_ids": [
+    "awi-paul"
+   ],
+   "vessel_ids": [],
+   "platform_count_direct": 1
   }
  ]
 }
