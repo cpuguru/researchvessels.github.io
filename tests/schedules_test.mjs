@@ -34,6 +34,30 @@ ok('MFP stored untitled in-port science day is removed without cancellation',
     /ok stored future untitled in-port science day is removed and not revived as cancelled/.test(
     runPy([root+'tools/import_schedule_mfp.py','--self-test']).out
   ));
+ok('international MFP reconciles a refreshed voyage and still retains a missing planned row',
+    /ok status or text change keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok truly missing planned row is still retained/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok ambiguous voyage match stays unreconciled/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok end date shift with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok start date shift with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok both dates shifted with overlap keeps the stored voyage id/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok ambiguous overlapping candidates stay unreconciled/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok same title on a different vessel is not matched/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok null asset.id rows are not crossed across unmatched names/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok untitled companion follows a reconciled titled voyage/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    )&&/ok untitled row of a replaced cruise stays unreconciled/.test(
+      runPy([root+'tools/import_schedule_mfp_intl.py','--self-test']).out
+    ));
 
 for(const script of ['import_schedule_r2r.py','import_schedule_datacite.py','import_schedule_mfp.py','import_schedule_wcvp.py','import_schedule_ecvp.py','import_schedule_mfp_intl.py','import_schedule_bsh_ifremer.py','check_schedules.py','build_schedules.py']){
   const r=runPy([root+'tools/'+script,'--self-test']);
@@ -111,10 +135,10 @@ ok('static vessel cards show DataCite titles and leave untitled rows as cruise',
   &&readFileSync(root+'vessels/MV-0113.html','utf8').includes('Gene Flow and Species Diversity in Deep-Sea Hydothermal Vent Communities')
   &&!readFileSync(root+'vessels/MV-0215.html','utf8').includes('CB1083'));
 const fkt=r2r.entries.filter(e=>e.asset&&e.asset.name_as_published==='Falkor (too)');
-ok('Falkor (too) R2R rows are on MV-0312',fkt.length===37&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
+ok('Falkor (too) R2R rows are on MV-0312',fkt.length===38&&fkt.every(e=>e.asset.id==='MV-0312'&&/^r2r:FKt/.test(e.id)));
 const fk=r2r.entries.filter(e=>e.asset&&e.asset.id==='MV-0311');
 ok('original Falkor R2R rows stay on MV-0311',fk.length===103&&fk.every(e=>e.asset.name_as_published==='Falkor'));
-ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===37);
+ok('compiled Falkor (too) schedule is MV-0312',index.ships['MV-0312']&&index.ships['MV-0312'].n===38);
 ok('compiled original Falkor schedule is 101 rows',index.ships['MV-0311']&&index.ships['MV-0311'].n===101);
 ok('MFP unmatched names keep asset.id null', (mfp.unmatched||[]).length>=1&&mfp.entries.filter(e=>!(e.asset&&e.asset.id)).every(e=>e.asset&&e.asset.name_as_published));
 const atlMfp=mfp.entries.filter(e=>e.asset&&e.asset.name_as_published==='RV Atlantis');
@@ -234,6 +258,24 @@ const intlRows=loadJsonDir('data/schedules/intl/');
 const usRows=loadJsonDir('data/schedules/');
 const bshRows=intlRows.filter(e=>String(e.id||'').startsWith('bsh:')||String(e.id||'').startsWith('ifremer:'));
 const mfpRows=intlRows.filter(e=>!String(e.id||'').startsWith('bsh:')&&!String(e.id||'').startsWith('ifremer:'));
+function voyageDupGroups(rows, dateOnly){
+  const groups=new Map();
+  for(const e of rows){
+    const asset=e.asset||{};
+    if(!asset.id)continue;
+    const start=dateOnly?String(e.start||'').slice(0,10):String(e.start||'');
+    const end=dateOnly?String(e.end||'').slice(0,10):String(e.end||'');
+    const key=[asset.id, start, end, e.title||'', e.entry_kind||''].join('|');
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(e.id);
+  }
+  return [...groups.values()].filter(ids=>ids.length>1);
+}
+const stagingMfp=JSON.parse(readFileSync(root+'data/sources/schedules/mfp_intl_entries.json','utf8'));
+ok('international MFP staging and published rows have no duplicate voyages',
+  voyageDupGroups(stagingMfp.entries||[]).length===0&&voyageDupGroups(mfpRows).length===0
+  &&voyageDupGroups(stagingMfp.entries||[], true).length===0&&voyageDupGroups(mfpRows, true).length===0,
+  {staging:voyageDupGroups(stagingMfp.entries||[], true).slice(0,3),published:voyageDupGroups(mfpRows, true).slice(0,3)});
 const bySourceYear={};
 for(const e of bshRows){
   const src=String(e.id).startsWith('bsh:')?'bsh':'ifremer';
@@ -298,10 +340,10 @@ ok('machine English on BSH and Ifremer rows is marked unreviewed',
   unmarked.length===0&&bshRows.some(e=>e.notes_en)&&bshRows.some(e=>e.title_en)
   &&/unreviewed/.test(js)&&/englishLine/.test(js)&&/machineUnreviewed/.test(js)&&bothNotes.length>500, {unmarked:unmarked.length,bothNotes:bothNotes.length});
 ok('MFP machine English is tagged and original English is not',
-  mfpTranslated.length===229
-  &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===164
-  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===196
-  &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===17
+  mfpTranslated.length===250
+  &&mfpRows.filter(e=>e.title_en&&e.title_en!==e.title).length===180
+  &&mfpRows.filter(e=>e.purpose_en&&e.purpose_en!==e.area_text).length===212
+  &&mfpRows.filter(e=>e.kind_label_en&&e.kind_label_en!==e.kind_label).length===19
   &&mfpRows.filter(e=>e.title_en&&e.title_en===e.title).length===0
   &&mfpEnglishOnly.length===0
   &&!/startsWith\('bsh:'\)/.test(js),
@@ -977,10 +1019,12 @@ const foreignCard=await ev(`(()=>{
   const sec=document.getElementById('schedule');
   const text=sec?sec.textContent:'';
   const href=sec?sec.querySelector('a')?.getAttribute('href')||'':'';
-  return {empty:text.includes('No compiled schedule entries'), count:/42 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
+  return {empty:text.includes('No compiled schedule entries'), count:/46 compiled entries/.test(text), href, voyage:text.includes('2026-11-10')};
 })()`);
 ok('a static foreign ship card lists its international entries',
   foreignCard&&!foreignCard.empty&&foreignCard.count&&foreignCard.voyage&&foreignCard.href.includes('intl=1'),foreignCard);
+ok('G.O. Sars vessel page lists CRIMAC survey once',
+  (readFileSync(root+'vessels/MV-0344.html','utf8').match(/CRIMAC survey/g)||[]).length===1);
 await nav('vessels/MV-0112.html',2000);
 const usCard=await ev(`(()=>{
   const sec=document.getElementById('schedule');
