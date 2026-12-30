@@ -1,6 +1,7 @@
 // 2026-12-30 follow-up: 3 Unknown platform records changed to Active.
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const DASH=/\u2013|\u2014/;
@@ -41,6 +42,72 @@ ok('total Unknown is 38',plat.platforms.filter(p=>p.status==='Unknown').length==
 ok('follow-up text has no em or en dashes',IDS.every(id=>!DASH.test(byP[id].status_basis||'')&&!DASH.test(byP[id].status_date||'')));
 ok('platforms.js twin matches platforms.json',JSON.stringify(parseAssign(platJs,'RV_PLATFORMS'))===JSON.stringify(plat));
 ok('run_all.sh runs platform_unknown_20261230_test',/platform_unknown_20261230_test/.test(runAll));
+
+const regen=spawnSync('python3',['-c',`
+import copy, importlib.util, json
+from pathlib import Path
+root = Path(${JSON.stringify(root)})
+
+def load(name):
+    spec = importlib.util.spec_from_file_location(name, root/'tools'/f'{name}.py')
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+plat = json.loads((root/'data/platforms.json').read_text())
+inst = json.loads((root/'data/institutions.json').read_text())
+mfr = json.loads((root/'data/manufacturers.json').read_text())
+extra = json.loads((root/'data/vessel_extra.json').read_text())
+vessels = json.loads((root/'data/vessels.json').read_text())
+want = {
+    'cnrs-ping-gliders': ('Active', '2026-11-16', ['ir-ilico-ping','cnrs-mission6-2026','oceangliders-data']),
+    'geomar-anton-luise': ('Active', '2026-01-09', ['geomar-m215-anton-2026','geomar-m215-limassol-2026']),
+    'whoi-deep-venture': ('Active', '2026-06', ['whoi-deepventure-launch','whoi-alvin-recertified','whoi-media-tip-2026-12']),
+}
+errors = []
+
+s2 = load('apply_platform_stage_2')
+p2 = copy.deepcopy(plat)
+s2.apply(p2, copy.deepcopy(inst), copy.deepcopy(mfr), copy.deepcopy(extra), copy.deepcopy(vessels))
+anton = next(r for r in p2['platforms'] if r['platform_id']=='geomar-anton-luise')
+stored = next(r for r in plat['platforms'] if r['platform_id']=='geomar-anton-luise')
+if anton != stored:
+    errors.append('stage 2 apply changed geomar-anton-luise')
+
+s6 = load('apply_platform_stage_6')
+p6 = copy.deepcopy(plat)
+s6.apply(p6, copy.deepcopy(inst), copy.deepcopy(mfr))
+ping = next(r for r in p6['platforms'] if r['platform_id']=='cnrs-ping-gliders')
+stored_ping = next(r for r in plat['platforms'] if r['platform_id']=='cnrs-ping-gliders')
+if ping != stored_ping:
+    errors.append('stage 6 apply changed cnrs-ping-gliders')
+
+lf = load('apply_platform_pr100_leftovers')
+pL = copy.deepcopy(plat)
+lf.apply(pL, copy.deepcopy(inst))
+dv = next(r for r in pL['platforms'] if r['platform_id']=='whoi-deep-venture')
+stored_dv = next(r for r in plat['platforms'] if r['platform_id']=='whoi-deep-venture')
+for key in ('status','status_date','status_basis'):
+    if dv.get(key) != stored_dv.get(key):
+        errors.append('leftovers apply changed whoi-deep-venture ' + key)
+if dv.get('provenance',{}).get('last_verified') != '2026-12-30':
+    errors.append('leftovers apply changed whoi-deep-venture last_verified')
+
+for label, blob in (('stage2', p2), ('stage6', p6), ('leftovers', pL)):
+    by = {r['platform_id']: r for r in blob['platforms']}
+    for pid, (status, date, sources) in want.items():
+        rec = by[pid]
+        if rec.get('status') != status or rec.get('status_date') != date:
+            errors.append(f'{label} {pid} status {rec.get("status")} {rec.get("status_date")}')
+        missing = [s for s in sources if s not in (rec.get('source_ids') or [])]
+        if missing:
+            errors.append(f'{label} {pid} missing sources {missing}')
+
+print(json.dumps({'ok': not errors, 'errors': errors}))
+`], {encoding:'utf8'});
+let regenInfo=null;
+try { regenInfo=JSON.parse(regen.stdout||'{}'); } catch { regenInfo={ok:false, errors:[regen.stdout, regen.stderr]}; }
+ok('generators reproduce the 3 Active records', regen.status===0 && regenInfo && regenInfo.ok, regenInfo);
 
 const failed=checks.filter(c=>!c.pass);
 for(const c of checks)console.log((c.pass?'ok ':'FAIL ')+c.name+(c.pass||c.info==null?'':' '+JSON.stringify(c.info)));
