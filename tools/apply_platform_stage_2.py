@@ -169,7 +169,7 @@ def ensure_source_id(p: dict, sid: str) -> None:
         ids.append(sid)
 
 
-def src_rec(sid: str, title: str, url: str, publisher: str, stype: str = "operator_page", published=None, note=None) -> dict:
+def src_rec(sid: str, title: str, url: str, publisher: str, stype: str = "operator_page", published=None, note=None, accessed=None) -> dict:
     rec = {
         "source_id": sid,
         "title": title,
@@ -177,7 +177,7 @@ def src_rec(sid: str, title: str, url: str, publisher: str, stype: str = "operat
         "publisher": publisher,
         "source_type": stype,
         "published": published,
-        "accessed": ACCESSED,
+        "accessed": ACCESSED if accessed is None else accessed,
     }
     if note:
         rec["note"] = note
@@ -221,6 +221,12 @@ def sources_add() -> list:
         src_rec("ndsc-jiaolong-alt", "Jiaolong (NDSC news, not read in full)", "https://www.ndsc.org.cn/News/Details/94bf9063-a988-49d6-895a-80625efb3f65", "National Deep Sea Center (China)", note="Pass 1: not read in full. No values taken from this URL."),
         src_rec("idsse-instruments", "IDSSE scientific instruments (combined spec table)", "https://english.idsse.cas.cn/research/dset/ddt/scientific_instruments/", "Institute of Deep-sea Science and Engineering, Chinese Academy of Sciences"),
         src_rec("niot-deepseatech", "NIOT deep sea technologies (ROSUB 6000)", "https://niot.res.in/niot_deepseatech_en.php", "National Institute of Ocean Technology"),
+        src_rec("mbari-ventana-squid-2026", "MBARI deep-sea robot films an adorable baby squid in Monterey Bay", "https://www.mbari.org/news/mbari-deep-sea-robot-films-an-adorable-baby-squid-in-monterey-bay/", "Monterey Bay Aquarium Research Institute", "news", published="2026-02-25", accessed="2026-12-27"),
+        src_rec("mbari-mola-milos-2026", "Ready, set, dive!", "https://www.mbari.org/news/ready-set-dive/", "Monterey Bay Aquarium Research Institute", "news", published="2026-10-16", accessed="2026-12-27"),
+        src_rec("cao-nop-r7result", "Cabinet Office of Japan: fiscal 2025 ocean survey results, as of 2026-04-01", "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/nop_r7result.pdf", "Cabinet Office, Government of Japan", "official", published="2026-04-01", accessed="2026-12-27"),
+        src_rec("geosocjp-yk26-06s", "Geological Society of Japan 133rd annual meeting abstract G-P-29: YK26-06S cruise report, Toyama Bay, June 2026", "https://pub.confit.atlas.jp/ja/event/geosocjp133/presentation/2zBrKb25-16", "Geological Society of Japan", "report", published="2026-09-14", accessed="2026-12-27"),
+        src_rec("scio-jiaolong-2026", "China's manned deep-sea submersible completes 7,000-meter sea trials", "http://english.scio.gov.cn/chinavoices/2026-12/22/content_118823260.html", "State Council Information Office of China", "news", published="2026-12-22", note="Xinhua report republished by the State Council Information Office.", accessed="2026-12-27"),
+        src_rec("ncsti-manned-deepsea-2026", "China steps up manned deep-sea exploration", "https://en.ncsti.gov.cn/Latest/news/202612/t20261215_269490.html", "China Daily, republished by NCSTI", "news", published="2026-12-15", accessed="2026-12-27"),
     ]
 
 
@@ -507,14 +513,17 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
 
     ise = mfr_name(mfr, "ise")
     p = blank_record(
-        "mbari-ventana", "ROV Ventana", "ROV", "Listed",
+        "mbari-ventana", "ROV Ventana", "ROV", "Active",
         "mbari-ventana", manufacturer_id="ise", manufacturer=ise,
         manufacturer_basis="operator_page", collection="International", countries=["US"],
         data_completeness="partial",
-        status_basis=listed_basis("4,500 dives as of October 2023. MBARI vehicle pages current on 2026-12-06."),
+        status_basis="MBARI news brief dated 2026-02-25: during a scientific cruise on Rachel Carson on January 29, ROV Ventana filmed a baby glass squid at 475 meters in Monterey Bay. The year 2026 is read from the publication date.",
     )
+    p["status_date"] = "2026-01-29"
+    p["provenance"]["last_verified"] = "2026-12-27"
     ensure_source_id(p, "mbari-news-ventana")
     ensure_source_id(p, "ise-ventana")
+    ensure_source_id(p, "mbari-ventana-squid-2026")
     p["affiliations"] = [
         aff("mbari", "owner", "mbari-ventana", None),
         aff("mbari", "operator", "mbari-ventana", None),
@@ -654,10 +663,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "mbari-mola-auv", "MOLA AUV", "AUV", "Listed",
+        "mbari-mola-auv", "MOLA AUV", "AUV", "Active",
         "mbari-mola-auv", collection="International", countries=["US"],
         data_completeness="partial",
+        status_basis="MBARI expedition log dated 2026-10-16: the MOLA AUV was deployed from Paleochori Beach, Milos, Greece, and its camera imaged hydrothermal chimneys.",
     )
+    p["status_date"] = "2026-10-16"
+    p["provenance"]["last_verified"] = "2026-12-27"
+    ensure_source_id(p, "mbari-mola-milos-2026")
     p["affiliations"] = [aff("mbari", "operator", "mbari-mola-auv", None)]
     p["specs"] = [
         spec("Length", 0.72, "m", "mbari-mola-auv", "length", "Page: 28 in (72 cm)."),
@@ -887,10 +900,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "jamstec-hyper-dolphin", "Hyper-Dolphin", "ROV", "Listed",
+        "jamstec-hyper-dolphin", "Hyper-Dolphin", "ROV", "Active",
         "jamstec-mare3-vehicles", collection="International", countries=["JP"],
         data_completeness="partial",
+        status_basis="Japan Cabinet Office report on fiscal 2025 ocean surveys, as of 2026-04-01: HPD (Hyper-Dolphin) is listed among the instruments used on Shinsei Maru dive survey KS-25-15, 2025-12-28 to 2026-01-06, completed as planned. The report also lists HPD on KS-26-J02, 2026-01-27 to 2026-02-07, where the plan was changed.",
     )
+    p["status_date"] = "2026-01-06"
+    p["provenance"]["last_verified"] = "2026-12-27"
+    ensure_source_id(p, "cao-nop-r7result")
     p["affiliations"] = [aff("jamstec", "owner", "jamstec-mare3-vehicles", None)]
     p["commissioned"] = 2000
     p["depth_rating_m"] = depth_rated(4500, "jamstec-mare3-vehicles", "Maximum operating depth.")
@@ -906,10 +923,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "jamstec-deep-tow", "Deep Tow (Deep Ocean Floor Survey System)", "towed", "Listed",
+        "jamstec-deep-tow", "Deep Tow (Deep Ocean Floor Survey System)", "towed", "Active",
         "jamstec-mare3-vehicles", collection="International", countries=["JP"],
         data_completeness="partial",
+        status_basis="Geological Society of Japan conference abstract presented 2026-09-14 on cruise YK26-06S: the deep-sea towed survey system and SHINKAI 6500 were used in Toyama Bay in June 2026 to observe the seafloor and collect sediment.",
     )
+    p["status_date"] = "2026-06"
+    p["provenance"]["last_verified"] = "2026-12-27"
+    ensure_source_id(p, "geosocjp-yk26-06s")
     p["affiliations"] = [aff("jamstec", "owner", "jamstec-mare3-vehicles", None)]
     p["commissioned"] = 2015
     p["depth_rating_m"] = depth_rated(6000, "jamstec-mare3-vehicles")
@@ -978,11 +999,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "ndsc-jiaolong", "Jiaolong", "HOV", "Listed",
+        "ndsc-jiaolong", "Jiaolong", "HOV", "Active",
         "ndsc-jiaolong", collection="International", countries=["CN"], data_completeness="limited",
-        status_basis=listed_basis("2018 article; no current status page found."),
+        status_basis="Xinhua report published 2026-12-22 by the State Council Information Office: Jiaolong completed its 465th dive on 2026-10-02 to 7,056.9 meters, during an 89-day expedition that returned to Shenzhen in December 2026.",
     )
+    p["status_date"] = "2026-10-02"
+    p["provenance"]["last_verified"] = "2026-12-27"
     ensure_source_id(p, "ndsc-jiaolong-alt")
+    ensure_source_id(p, "scio-jiaolong-2026")
     p["affiliations"] = [aff("ndsc", "operator", "ndsc-jiaolong", None)]
     p["depth_rating_m"] = depth_observed_only(
         7062, "ndsc-jiaolong",
@@ -999,11 +1023,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "idsse-shenhaiyongshi", "Shenhaiyongshi", "HOV", "Listed",
+        "idsse-shenhaiyongshi", "Shenhaiyongshi", "HOV", "Active",
         "idsse-instruments", collection="International", countries=["CN"],
         data_completeness="partial",
-        status_basis=listed_basis("778 dives by 13 December 2024; no 2026 use checked. Listed is the safer label."),
+        status_basis="China Daily coverage published 2026-12-15: the Institute of Deep-sea Science and Engineering stated on Monday, 2026-12-14, that Shenhai Yongshi had completed 113 dives in 2026.",
     )
+    p["status_date"] = "2026-12-14"
+    p["provenance"]["last_verified"] = "2026-12-27"
+    ensure_source_id(p, "ncsti-manned-deepsea-2026")
     p["affiliations"] = [
         aff("idsse", "owner", "idsse-instruments", "Delivered to IDSSE November 2017"),
         aff("idsse", "operator", "idsse-instruments", None),
@@ -1031,11 +1058,14 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
     add(p)
 
     p = blank_record(
-        "idsse-fendouzhe", "Fendouzhe", "HOV", "Listed",
+        "idsse-fendouzhe", "Fendouzhe", "HOV", "Active",
         "idsse-instruments", collection="International", countries=["CN"],
         data_completeness="partial",
-        status_basis=listed_basis("In service March 2021. 336 dives by 13 December 2024."),
+        status_basis="China Daily coverage published 2026-12-15: the Institute of Deep-sea Science and Engineering stated on Monday, 2026-12-14, that Fendouzhe had completed 122 dives in 2026.",
     )
+    p["status_date"] = "2026-12-14"
+    p["provenance"]["last_verified"] = "2026-12-27"
+    ensure_source_id(p, "ncsti-manned-deepsea-2026")
     p["affiliations"] = [aff("idsse", "operator", "idsse-instruments", None)]
     p["commissioned"] = 2021
     p["depth_rating_m"] = depth_rated(
