@@ -313,6 +313,14 @@ def sources_add() -> list:
             note="Mission 6 deployment on 17 June 2026. ALSEAMAR is named as the industrial contractor. Not used as PING fleet activity.",
         ),
         src_rec(
+            "oceangliders-data",
+            "OceanGliders data management",
+            "https://oceangliders.github.io/data/",
+            "OceanGliders",
+            "data_service",
+            note="OceanGliders data page. Used with IR ILICO and CNRS pages because the GDAC deployment metadata files are published at ftp URLs, which the site URL checker does not keep as links.",
+        ),
+        src_rec(
             "imr-drones",
             "Drones and new technology in marine research (Institute of Marine Research)",
             "https://www.hi.no/en/hi/temasider/satsinger/droner-og-ny-teknologi-i-havforskningen",
@@ -733,13 +741,14 @@ def build_records(mfr: dict) -> list:
     p["provenance"]["gaps"] = ["fleet size", "depth rating"]
     out.append(p)
 
-    p = blank_record("cnrs-ping-gliders", "CNRS PING gliders", "glider", "Unknown",
+    p = blank_record("cnrs-ping-gliders", "CNRS PING gliders", "glider", "Active",
                      collection="International", countries=["FR"])
     p.update({
         "aliases": ["Parc instrumental national GLIDERS", "Parc National Glider"],
         "quantity": None,
         "quantity_note": "IR ILICO describes PING as an evolving park of about ten gliders. That is not a firm unit count, so quantity is null.",
-        "status_basis": "No dated PING use within about 12 months of 2026-12-28 was found. CNRS news of 7 May 2025 says the MIO glider cell, part of PING, piloted three gliders on BIOLUMOPS from 13 to 27 March 2025. CNRS INSU news of 30 June 2026 reports a 17 June 2026 deployment of 10 SeaExplorer gliders with ALSEAMAR as industrial contractor; that news does not name PING, so it is not used as PING fleet activity.",
+        "status_date": "2026-11-16",
+        "status_basis": "OceanGliders GDAC deployment metadata, checked 2026-12-30, records 2026 glider deployments whose institution fields CEFREM, OSU STAMAR and LOCEAN match the PING laboratories listed by IR ILICO. A sea002 CEFREM Goflux deployment in the Gulf of Lion started 2026-11-16. IR ILICO lists CEFREM/OMP, LOV/STAMAR, MIO/PYTHEAS and LOCEAN as the PING laboratories. CNRS INSU news of 2026-06-30 reports the 17 June 2026 Mission 6 deployment from Villefranche-sur-Mer; the GDAC metadata for that deployment gives institution OSU STAMAR. High confidence.",
         "sensors": [
             sensor("CTD", "CTD", "cnrs-png"),
             sensor("oxygen", "Dissolved oxygen", "cnrs-png"),
@@ -751,13 +760,14 @@ def build_records(mfr: dict) -> list:
             "IR ILICO: PING gliders and sensors are held across CEFREM/OMP, LOV, MIO/PYTHEAS and LOCEAN. The park was created in 2024 and labelled on 1 September 2024.",
             "CNRS INSU page: the Parc National Glider makes a glider park available to the scientific community. Gliders can dive to 1000 m. That figure is an operating depth, not stored as a depth rating.",
         ],
-        "source_ids": ["ir-ilico-ping", "cnrs-png", "cnrs-biolumops-2025", "cnrs-mission6-2026"],
+        "source_ids": ["ir-ilico-ping", "cnrs-png", "cnrs-biolumops-2025", "cnrs-mission6-2026", "oceangliders-data"],
         "affiliations": [
             aff("ping", "operator", "ir-ilico-ping", "IR ILICO describes PING as the national glider instrument park."),
             aff("cnrs", "owner", "cnrs-png", "The CNRS INSU page lists CNRS as the supervising body of the Parc National Glider."),
         ],
     })
-    p["provenance"]["gaps"] = ["dated use", "fleet size", "depth rating"]
+    p["provenance"]["last_verified"] = "2026-12-30"
+    p["provenance"]["gaps"] = ["fleet size", "depth rating"]
     out.append(p)
 
     p = blank_record("imr-sounder-usvs", "IMR Sounder USVs", "USV", "Active",

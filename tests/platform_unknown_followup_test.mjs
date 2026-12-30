@@ -42,9 +42,9 @@ ok('follow-up records cite dated status_basis text',IDS.every(id=>/20\d\d/.test(
 ok('follow-up source_ids include the new evidence',IDS.every(id=>FOLLOWUP[id].sources.every(s=>(byP[id].source_ids||[]).includes(s)&&plat.sources[s])));
 ok('follow-up records have last_verified 2026-12-27',IDS.every(id=>byP[id].provenance&&byP[id].provenance.last_verified==='2026-12-27'));
 ok('KM-ROV status_basis records medium confidence',/Medium confidence/.test(byP['jamstec-km-rov'].status_basis||''));
-ok('whoi-deep-venture and whoi-dsl120a stay Unknown',byP['whoi-deep-venture'].status==='Unknown'&&byP['whoi-dsl120a'].status==='Unknown');
+ok('whoi-dsl120a stays Unknown',byP['whoi-dsl120a'].status==='Unknown');
 ok('whoi-deepsea-challenger and otn-wave-gliders stay Unknown',byP['whoi-deepsea-challenger'].status==='Unknown'&&byP['otn-wave-gliders'].status==='Unknown');
-ok('total Unknown is 41',plat.platforms.filter(p=>p.status==='Unknown').length===41,plat.platforms.filter(p=>p.status==='Unknown').length);
+ok('total Unknown is 38 after the 2026-12-30 follow-up',plat.platforms.filter(p=>p.status==='Unknown').length===38,plat.platforms.filter(p=>p.status==='Unknown').length);
 ok('follow-up text has no em or en dashes',IDS.every(id=>!DASH.test(byP[id].status_basis||'')&&!DASH.test(byP[id].status_date||'')));
 ok('platforms.js twin matches platforms.json',JSON.stringify(parseAssign(platJs,'RV_PLATFORMS'))===JSON.stringify(plat));
 ok('run_all.sh runs platform_unknown_followup_test',/platform_unknown_followup_test/.test(runAll));

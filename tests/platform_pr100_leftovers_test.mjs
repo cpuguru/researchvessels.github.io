@@ -46,7 +46,7 @@ const w=(dv.specs||[]).find(s=>s.canon==='width');
 const h=(dv.specs||[]).find(s=>s.canon==='height');
 const len=(dv.specs||[]).find(s=>s.canon==='length');
 ok('Deep Venture length width and height are blank with conflict comments',len&&len.value==null&&w&&w.value==null&&h&&h.value==null&&/60 in/.test(w.comment)&&/56 in/.test(h.comment)&&w.source_id&&h.source_id);
-ok('Deep Venture status stays Unknown and cites both WHOI June 2026 pages',dv.status==='Unknown'&&/tested/.test(dv.status_basis)&&(dv.source_ids||[]).includes('whoi-alvin-recertified')&&plat.sources['whoi-alvin-recertified']&&/alvin-recertified/.test(plat.sources['whoi-alvin-recertified'].url)&&(dv.source_ids||[]).includes('whoi-deepventure-launch'));
+ok('Deep Venture status is Active, cites both WHOI June 2026 pages, and records Doug confirmation',dv.status==='Active'&&dv.status_date==='2026-06'&&/tested/.test(dv.status_basis||'')&&/Doug White confirmed on 2026-12-30/.test(dv.status_basis||'')&&(dv.source_ids||[]).includes('whoi-alvin-recertified')&&plat.sources['whoi-alvin-recertified']&&/alvin-recertified/.test(plat.sources['whoi-alvin-recertified'].url)&&(dv.source_ids||[]).includes('whoi-deepventure-launch'));
 ok('Deep Venture has WHOI developer and operator',dv.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='developer')&&dv.affiliations.some(a=>a.institution_id==='whoi'&&a.role==='operator'&&(a.source_id==='whoi-deepventure-launch'||a.source_id==='whoi-alvin-recertified')));
 ok('DSL-120A collection stays WHOI',dsl.collection==='WHOI');
 

@@ -20,7 +20,7 @@ const SCOPE=['whoi-jason','whoi-ndsf-waveglider','whoi-remus-100','whoi-remus-60
 const CHANGED=new Set([...ACTIVE,...DORMANT]);
 const KEPT=SCOPE.filter(id=>!CHANGED.has(id));
 const HOV=['whoi-alvin','ifremer-nautile','jamstec-shinkai6500','whoi-deepsea-challenger','ndsc-jiaolong','idsse-shenhaiyongshi','idsse-fendouzhe'];
-const FOLLOWUP=['whoi-alvin','whoi-slocum','ifremer-nautile','jamstec-shinkai6500','jamstec-deep-tow','jamstec-hyper-dolphin','jamstec-km-rov','mbari-ventana','mbari-mola-auv','ndsc-jiaolong','idsse-shenhaiyongshi','idsse-fendouzhe'];
+const FOLLOWUP=['whoi-alvin','whoi-slocum','ifremer-nautile','jamstec-shinkai6500','jamstec-deep-tow','jamstec-hyper-dolphin','jamstec-km-rov','mbari-ventana','mbari-mola-auv','ndsc-jiaolong','idsse-shenhaiyongshi','idsse-fendouzhe','geomar-anton-luise','whoi-deep-venture'];
 const KEPT_NOW=KEPT.filter(id=>!FOLLOWUP.includes(id));
 const HOV_NOW=HOV.filter(id=>!FOLLOWUP.includes(id));
 
@@ -29,10 +29,10 @@ ok('17 records changed to Active',ACTIVE.length===17&&ACTIVE.every(id=>byP[id]&&
 ok('anfog-seaglider changed to Dormant',byP['anfog-seaglider']&&byP['anfog-seaglider'].status==='Dormant'&&byP['anfog-seaglider'].status_date==='2018-03-10');
 ok('43 scope records were kept Unknown in Stage 2',KEPT.length===43,KEPT.length);
 ok('scope records still Unknown after the 2026-12-27 follow-up stay Unknown',KEPT_NOW.every(id=>byP[id]&&byP[id].status==='Unknown'),KEPT_NOW.filter(id=>!byP[id]||byP[id].status!=='Unknown'));
-ok('whoi-deep-venture and whoi-dsl120a stay Unknown',byP['whoi-deep-venture'].status==='Unknown'&&byP['whoi-dsl120a'].status==='Unknown');
+ok('whoi-deep-venture is Active after the 2026-12-30 follow-up and whoi-dsl120a stays Unknown',byP['whoi-deep-venture'].status==='Active'&&byP['whoi-dsl120a'].status==='Unknown');
 ok('crewed HOV records outside the 2026-12-27 follow-up stay Unknown',HOV_NOW.every(id=>byP[id]&&byP[id].status==='Unknown'),HOV_NOW.filter(id=>!byP[id]||byP[id].status!=='Unknown'));
 ok('otn-wave-gliders stays Unknown',byP['otn-wave-gliders']&&byP['otn-wave-gliders'].status==='Unknown');
-ok('total Unknown is 41',plat.platforms.filter(p=>p.status==='Unknown').length===41,plat.platforms.filter(p=>p.status==='Unknown').length);
+ok('total Unknown is 38',plat.platforms.filter(p=>p.status==='Unknown').length===38,plat.platforms.filter(p=>p.status==='Unknown').length);
 ok('no platform uses Listed',[...SCOPE].every(id=>byP[id].status!=='Listed'));
 ok('changed records cite a dated status_basis',[...CHANGED].every(id=>/20\d\d/.test(byP[id].status_basis||'')&&/20\d\d/.test(byP[id].status_date||'')));
 ok('changed records have last_verified 2026-12-24',[...CHANGED].every(id=>byP[id].provenance&&byP[id].provenance.last_verified==='2026-12-24'));

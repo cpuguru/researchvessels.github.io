@@ -57,7 +57,7 @@ HOV_UNKNOWN = [
     "idsse-fendouzhe",
 ]
 STAGE1_PINNED = ["otn-wave-gliders"]
-# Later 2026-12-27 triage moved these Stage 2 Unknown records to Active.
+# Later triage moved these Stage 2 Unknown records to Active.
 FOLLOWUP_ACTIVE = [
     "whoi-alvin",
     "whoi-slocum",
@@ -71,6 +71,8 @@ FOLLOWUP_ACTIVE = [
     "ndsc-jiaolong",
     "idsse-shenhaiyongshi",
     "idsse-fendouzhe",
+    "geomar-anton-luise",
+    "whoi-deep-venture",
 ]
 
 SCOPE_61 = [
