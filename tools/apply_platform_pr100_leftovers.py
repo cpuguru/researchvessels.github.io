@@ -138,6 +138,16 @@ def sources_add() -> list:
             "accessed": ACCESSED,
             "note": "Same June 2026 Bermuda expedition as the Deep Venture launch release. Describes Deep Venture as tested by engineering and ship teams, not as an operational science dive.",
         },
+        {
+            "source_id": "whoi-media-tip-2026-12",
+            "title": "WHOI Media Tip Sheet, December 2026",
+            "url": "https://www.whoi.edu/press-room/news-tip/media-tip-sheet/",
+            "publisher": "Woods Hole Oceanographic Institution",
+            "source_type": "official",
+            "published": "2026-12-02",
+            "accessed": "2026-12-30",
+            "note": "December 2026 tip sheet: Deep Venture has already demonstrated its potential as a scouting partner for Alvin.",
+        },
     ]
 
 
@@ -254,23 +264,23 @@ def apply_deep_venture(p: dict) -> None:
     )
     set_spec_blank(p, "width", width_comment, "whoi-deepventure")
     set_spec_blank(p, "height", height_comment, "whoi-deepventure")
-    p["status"] = "Unknown"
-    p["status_date"] = TODAY
+    p["status"] = "Active"
+    p["status_date"] = "2026-06"
     p["status_basis"] = (
-        "No dated operational use confirmed. WHOI 20 Nov 2026 launch release describes a June 2026 "
-        "Bermuda companion dive with Alvin (about 6000 m, seafloor imagery). The 1 July 2026 Alvin "
-        "recertification release describes Deep Venture as tested on that same expedition. "
-        "Because WHOI pages disagree on operational dive versus test, status stays Unknown."
+        "WHOI news release dated 2026-11-20: Deep Venture's companion role was demonstrated during a June 2026 expedition near Bermuda with Alvin. "
+        "Before an Alvin dive it descended approximately 6,000 meters and collected high-resolution seafloor imagery that helped the Alvin team choose dive locations. "
+        "WHOI's 2026-07-01 Alvin release says engineering and ship teams also tested Deep Venture on the same expedition. "
+        "Doug White confirmed on 2026-12-30 that this counts as operational use. Medium confidence."
     )
     notes = p.setdefault("notes", [])
     extra_notes = [
         "Width and height are not shown: WHOI vehicle page 1.0 m x 1.3 m (39 x 51 in) versus WHOI 20 Nov 2026 press release 60 in x 56 in. Same length-precedent as PR #100.",
-        "June 2026 Bermuda use is documented but not applied as Active: launch release frames an Alvin companion dive; Alvin recertification release frames a test by engineering and ship teams.",
+        "June 2026 Bermuda use is applied as Active after Doug White confirmed on 2026-12-30 that the dive counts as operational use. The launch release frames an Alvin companion dive; the Alvin recertification release frames a test by engineering and ship teams.",
     ]
     for n in extra_notes:
         if n not in notes:
             notes.append(n)
-    for sid in ["whoi-deepventure", "whoi-deepventure-launch", "whoi-alvin-recertified"]:
+    for sid in ["whoi-deepventure", "whoi-deepventure-launch", "whoi-alvin-recertified", "whoi-media-tip-2026-12"]:
         ensure_source_id(p, sid)
     affs = p.setdefault("affiliations", [])
     if not any(a.get("institution_id") == "whoi" and a.get("role") == "operator" for a in affs):
@@ -287,7 +297,7 @@ def apply_deep_venture(p: dict) -> None:
             "source_id": "whoi-deepventure",
             "note": None,
         })
-    p.setdefault("provenance", {})["last_verified"] = ACCESSED
+    p.setdefault("provenance", {})["last_verified"] = "2026-12-30"
 
 
 def patch_sitemap(inst_ids: list[str]) -> None:
@@ -414,8 +424,12 @@ def validate(plat: dict, inst: dict) -> list:
             errors.append(f"deep venture {canon} must be blank")
         if spec and not spec.get("source_id"):
             errors.append(f"deep venture {canon} missing source_id")
-    if dv.get("status") != "Unknown":
-        errors.append("deep venture status must stay Unknown")
+    if dv.get("status") != "Active":
+        errors.append("deep venture status must be Active")
+    if dv.get("status_date") != "2026-06":
+        errors.append("deep venture status_date must be 2026-06")
+    if "Doug White confirmed on 2026-12-30" not in (dv.get("status_basis") or ""):
+        errors.append("deep venture status_basis must record Doug White confirmation on 2026-12-30")
     dv_roles = {(a.get("institution_id"), a.get("role")) for a in dv.get("affiliations") or []}
     if ("whoi", "developer") not in dv_roles:
         errors.append("deep venture missing whoi developer")

@@ -207,6 +207,8 @@ def sources_add() -> list:
         src_rec("marum-mebo200-system", "MARUM-MeBo200 system description", "https://www.marum.de/en/Sea-floor-drill-rig-MARUM-MeBo200/MARUM-MeBo200-System-description.html", "MARUM, University of Bremen"),
         src_rec("geomar-anton-luise-overview", "AUV Anton and Luise (GEOMAR)", "https://www.geomar.de/st/auv/autonome-unterwasserfahrzeuge/auv-anton-luise", "GEOMAR"),
         src_rec("iqua-girona500-datasheet", "Girona 500 datasheet (IQUA Robotics)", "https://iquarobotics.com/wp-content/uploads/2026/03/Datasheet-GIRONA-500-LR.pdf", "IQUA Robotics", "manufacturer_page", note="Opened 2026-12-06; values were not copied from this datasheet."),
+        src_rec("geomar-m215-anton-2026", "Autonomous over the seabed: AUVs Kalle and Anton on a mission", "https://www.oceanblogs.org/m215/2026/01/09/autonomous-over-the-seabed-auvs-kalle-and-anton-on-a-mission/", "GEOMAR Helmholtz Centre for Ocean Research Kiel", "news", published="2026-01-09", note="METEOR cruise M215 (MMC-3) expedition blog. Names AUVs Kalle and Anton. Does not name Luise."),
+        src_rec("geomar-m215-limassol-2026", "Farewell to Santorini and the Aegean Sea: the FS Meteor docks in Limassol", "https://www.oceanblogs.org/m215/2026/01/10/farewell-to-santorini-and-the-aegean-sea-the-fs-meteor-docks-in-limassol/", "GEOMAR Helmholtz Centre for Ocean Research Kiel", "news", published="2026-01-10"),
         src_rec("uib-gosars-archive", "G.O. Sars / Aglantha (University of Bergen, National Library of Norway archive)", "https://nettarkivet.nb.no/search/20221027103108mp_/http://www.uib.no/gosars/english/index.html", "University of Bergen / National Library of Norway"),
         src_rec("uib-gosars-rov", "G.O. Sars ROV Aglantha equipment page (University of Bergen archive)", "https://nettarkivet.nb.no/search/20221027103108mp_/http:/www.uib.no/gosars/english/specs/equipment/ROV.html", "University of Bergen / National Library of Norway"),
         src_rec("imr-mareco-2004", "MAR-ECO 2004 cruise report, Table 3.1 (IMR)", "https://www.hi.no/resources/publikasjoner/toktrapporter/2004/nr.20_cruise-report_mar-eco_leg2_g.o.sars.pdf", "Institute of Marine Research", "report", published="2004"),
@@ -807,13 +809,18 @@ def build_records(mfr: dict) -> tuple[list[dict], list[dict]]:
 
     iq = mfr_name(mfr, "iqua-robotics")
     p = blank_record(
-        "geomar-anton-luise", "AUV Anton and Luise", "AUV", "Listed",
+        "geomar-anton-luise", "AUV Anton and Luise", "AUV", "Active",
         "geomar-anton-luise-spec", manufacturer_id="iqua-robotics", manufacturer=iq,
         manufacturer_basis="operator_page", model="Girona 500", quantity=2,
         collection="International", countries=["DE"], data_completeness="partial",
+        status_basis="GEOMAR expedition blog for METEOR cruise M215 (MMC-3), posted 2026-01-09: in the last days of the cruise the AUVs were used several times, and the AUV team had two underwater vehicles, Kalle and Anton. METEOR reached Limassol on 2026-01-10. GEOMAR's AUV page is titled AUV Anton Luise und Kalle, so Anton belongs to this record. Luise is not named in the blog. Medium confidence.",
     )
+    p["status_date"] = "2026-01-09"
+    p["provenance"]["last_verified"] = "2026-12-30"
     ensure_source_id(p, "geomar-anton-luise-overview")
     ensure_source_id(p, "iqua-girona500-datasheet")
+    ensure_source_id(p, "geomar-m215-anton-2026")
+    ensure_source_id(p, "geomar-m215-limassol-2026")
     p["affiliations"] = [aff("geomar", "operator", "geomar-anton-luise-spec", None)]
     p["depth_rating_m"] = depth_rated(500, "geomar-anton-luise-spec", "GEOMAR: depth 5 to 500 m.")
     p["specs"] = [

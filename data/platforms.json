@@ -3567,6 +3567,45 @@
    "source_type": "news",
    "published": "2026-12-15",
    "accessed": "2026-12-27"
+  },
+  "oceangliders-data": {
+   "source_id": "oceangliders-data",
+   "title": "OceanGliders data management",
+   "url": "https://oceangliders.github.io/data/",
+   "publisher": "OceanGliders",
+   "source_type": "data_service",
+   "published": null,
+   "accessed": "2026-12-30",
+   "note": "OceanGliders data page. Used with IR ILICO and CNRS pages because the GDAC deployment metadata files are published at ftp URLs, which the site URL checker does not keep as links."
+  },
+  "geomar-m215-anton-2026": {
+   "source_id": "geomar-m215-anton-2026",
+   "title": "Autonomous over the seabed: AUVs Kalle and Anton on a mission",
+   "url": "https://www.oceanblogs.org/m215/2026/01/09/autonomous-over-the-seabed-auvs-kalle-and-anton-on-a-mission/",
+   "publisher": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "source_type": "news",
+   "published": "2026-01-09",
+   "accessed": "2026-12-30",
+   "note": "METEOR cruise M215 (MMC-3) expedition blog. Names AUVs Kalle and Anton. Does not name Luise."
+  },
+  "geomar-m215-limassol-2026": {
+   "source_id": "geomar-m215-limassol-2026",
+   "title": "Farewell to Santorini and the Aegean Sea: the FS Meteor docks in Limassol",
+   "url": "https://www.oceanblogs.org/m215/2026/01/10/farewell-to-santorini-and-the-aegean-sea-the-fs-meteor-docks-in-limassol/",
+   "publisher": "GEOMAR Helmholtz Centre for Ocean Research Kiel",
+   "source_type": "news",
+   "published": "2026-01-10",
+   "accessed": "2026-12-30"
+  },
+  "whoi-media-tip-2026-12": {
+   "source_id": "whoi-media-tip-2026-12",
+   "title": "WHOI Media Tip Sheet, December 2026",
+   "url": "https://www.whoi.edu/press-room/news-tip/media-tip-sheet/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "official",
+   "published": "2026-12-02",
+   "accessed": "2026-12-30",
+   "note": "December 2026 tip sheet: Deep Venture has already demonstrated its potential as a scouting partner for Alvin."
   }
  },
  "platforms": [
@@ -9014,9 +9053,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-07",
-   "status_basis": "No dated operational use confirmed. WHOI 20 Nov 2026 launch release describes a June 2026 Bermuda companion dive with Alvin (about 6000 m, seafloor imagery). The 1 July 2026 Alvin recertification release describes Deep Venture as tested on that same expedition. Because WHOI pages disagree on operational dive versus test, status stays Unknown.",
+   "status": "Active",
+   "status_date": "2026-06",
+   "status_basis": "WHOI news release dated 2026-11-20: Deep Venture's companion role was demonstrated during a June 2026 expedition near Bermuda with Alvin. Before an Alvin dive it descended approximately 6,000 meters and collected high-resolution seafloor imagery that helped the Alvin team choose dive locations. WHOI's 2026-07-01 Alvin release says engineering and ship teams also tested Deep Venture on the same expedition. Doug White confirmed on 2026-12-30 that this counts as operational use. Medium confidence.",
    "specs": [
     {
      "label": "Depth rating",
@@ -9074,12 +9113,13 @@
     "WHOI's Orpheus page now serves the Deep Venture page; whether Deep Venture succeeds Orpheus is not stated.",
     "Length is not shown: WHOI vehicle page and WHOI 20 Nov 2026 press release disagree (typo 8 m vs 70.9 in on the vehicle page; press release 72 in).",
     "Width and height are not shown: WHOI vehicle page 1.0 m x 1.3 m (39 x 51 in) versus WHOI 20 Nov 2026 press release 60 in x 56 in. Same length-precedent as PR #100.",
-    "June 2026 Bermuda use is documented but not applied as Active: launch release frames an Alvin companion dive; Alvin recertification release frames a test by engineering and ship teams."
+    "June 2026 Bermuda use is applied as Active after Doug White confirmed on 2026-12-30 that the dive counts as operational use. The launch release frames an Alvin companion dive; the Alvin recertification release frames a test by engineering and ship teams."
    ],
    "source_ids": [
     "whoi-deepventure",
     "whoi-deepventure-launch",
-    "whoi-alvin-recertified"
+    "whoi-alvin-recertified",
+    "whoi-media-tip-2026-12"
    ],
    "affiliations": [
     {
@@ -9104,7 +9144,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-07",
+    "last_verified": "2026-12-30",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22004,9 +22044,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-01-09",
+   "status_basis": "GEOMAR expedition blog for METEOR cruise M215 (MMC-3), posted 2026-01-09: in the last days of the cruise the AUVs were used several times, and the AUV team had two underwater vehicles, Kalle and Anton. METEOR reached Limassol on 2026-01-10. GEOMAR's AUV page is titled AUV Anton Luise und Kalle, so Anton belongs to this record. Luise is not named in the blog. Medium confidence.",
    "specs": [
     {
      "label": "Depth rating",
@@ -22074,7 +22114,9 @@
    "source_ids": [
     "geomar-anton-luise-spec",
     "geomar-anton-luise-overview",
-    "iqua-girona500-datasheet"
+    "iqua-girona500-datasheet",
+    "geomar-m215-anton-2026",
+    "geomar-m215-limassol-2026"
    ],
    "affiliations": [
     {
@@ -22093,7 +22135,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-30",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -26390,9 +26432,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-28",
-   "status_basis": "No dated PING use within about 12 months of 2026-12-28 was found. CNRS news of 7 May 2025 says the MIO glider cell, part of PING, piloted three gliders on BIOLUMOPS from 13 to 27 March 2025. CNRS INSU news of 30 June 2026 reports a 17 June 2026 deployment of 10 SeaExplorer gliders with ALSEAMAR as industrial contractor; that news does not name PING, so it is not used as PING fleet activity.",
+   "status": "Active",
+   "status_date": "2026-11-16",
+   "status_basis": "OceanGliders GDAC deployment metadata, checked 2026-12-30, records 2026 glider deployments whose institution fields CEFREM, OSU STAMAR and LOCEAN match the PING laboratories listed by IR ILICO. A sea002 CEFREM Goflux deployment in the Gulf of Lion started 2026-11-16. IR ILICO lists CEFREM/OMP, LOV/STAMAR, MIO/PYTHEAS and LOCEAN as the PING laboratories. CNRS INSU news of 2026-06-30 reports the 17 June 2026 Mission 6 deployment from Villefranche-sur-Mer; the GDAC metadata for that deployment gives institution OSU STAMAR. High confidence.",
    "specs": [],
    "sensors": [
     {
@@ -26451,7 +26493,8 @@
     "ir-ilico-ping",
     "cnrs-png",
     "cnrs-biolumops-2025",
-    "cnrs-mission6-2026"
+    "cnrs-mission6-2026",
+    "oceangliders-data"
    ],
    "affiliations": [
     {
@@ -26476,10 +26519,9 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-28",
+    "last_verified": "2026-12-30",
     "verified_by": "Grok Bot (uncrewed catalog Stage 4 research from public operator pages and dated mission reports); not checked by the operator.",
     "gaps": [
-     "dated use",
      "fleet size",
      "depth rating"
     ]
