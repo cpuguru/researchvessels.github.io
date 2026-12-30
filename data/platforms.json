@@ -3485,6 +3485,88 @@
    "source_type": "data_service",
    "published": null,
    "accessed": "2026-12-28"
+  },
+  "whoi-r4w-jb2612": {
+   "source_id": "whoi-r4w-jb2612",
+   "title": "WHOI Robots4Whales: Jefferys Basin, Fall/Winter 2026-2027",
+   "url": "https://dcs.whoi.edu/jb2612/jb2612_we03.shtml",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-27"
+  },
+  "whoi-r4w-gom2612": {
+   "source_id": "whoi-r4w-gom2612",
+   "title": "WHOI Robots4Whales: Gulf of Maine, Winter 2026-2027",
+   "url": "https://dcs.whoi.edu/gom2612/gom2612_we17.shtml",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-27"
+  },
+  "whoi-robots4whales": {
+   "source_id": "whoi-robots4whales",
+   "title": "Robots4Whales: Autonomous Real-time Marine Mammal Research and Conservation",
+   "url": "https://robots4whales.whoi.edu/",
+   "publisher": "Woods Hole Oceanographic Institution",
+   "source_type": "operator_page",
+   "published": null,
+   "accessed": "2026-12-27"
+  },
+  "geosocjp-yk26-06s": {
+   "source_id": "geosocjp-yk26-06s",
+   "title": "Geological Society of Japan 133rd annual meeting abstract G-P-29: YK26-06S cruise report, Toyama Bay, June 2026",
+   "url": "https://pub.confit.atlas.jp/ja/event/geosocjp133/presentation/2zBrKb25-16",
+   "publisher": "Geological Society of Japan",
+   "source_type": "report",
+   "published": "2026-09-14",
+   "accessed": "2026-12-27"
+  },
+  "cao-nop-r7result": {
+   "source_id": "cao-nop-r7result",
+   "title": "Cabinet Office of Japan: fiscal 2025 ocean survey results, as of 2026-04-01",
+   "url": "https://www8.cao.go.jp/ocean/policies/integration/nop/pdf/nop_r7result.pdf",
+   "publisher": "Cabinet Office, Government of Japan",
+   "source_type": "official",
+   "published": "2026-04-01",
+   "accessed": "2026-12-27"
+  },
+  "mbari-ventana-squid-2026": {
+   "source_id": "mbari-ventana-squid-2026",
+   "title": "MBARI deep-sea robot films an adorable baby squid in Monterey Bay",
+   "url": "https://www.mbari.org/news/mbari-deep-sea-robot-films-an-adorable-baby-squid-in-monterey-bay/",
+   "publisher": "Monterey Bay Aquarium Research Institute",
+   "source_type": "news",
+   "published": "2026-02-25",
+   "accessed": "2026-12-27"
+  },
+  "mbari-mola-milos-2026": {
+   "source_id": "mbari-mola-milos-2026",
+   "title": "Ready, set, dive!",
+   "url": "https://www.mbari.org/news/ready-set-dive/",
+   "publisher": "Monterey Bay Aquarium Research Institute",
+   "source_type": "news",
+   "published": "2026-10-16",
+   "accessed": "2026-12-27"
+  },
+  "scio-jiaolong-2026": {
+   "source_id": "scio-jiaolong-2026",
+   "title": "China's manned deep-sea submersible completes 7,000-meter sea trials",
+   "url": "http://english.scio.gov.cn/chinavoices/2026-12/22/content_118823260.html",
+   "publisher": "State Council Information Office of China",
+   "source_type": "news",
+   "published": "2026-12-22",
+   "accessed": "2026-12-27",
+   "note": "Xinhua report republished by the State Council Information Office."
+  },
+  "ncsti-manned-deepsea-2026": {
+   "source_id": "ncsti-manned-deepsea-2026",
+   "title": "China steps up manned deep-sea exploration",
+   "url": "https://en.ncsti.gov.cn/Latest/news/202612/t20261215_269490.html",
+   "publisher": "China Daily, republished by NCSTI",
+   "source_type": "news",
+   "published": "2026-12-15",
+   "accessed": "2026-12-27"
   }
  },
  "platforms": [
@@ -6998,9 +7080,9 @@
    "ownership_note": "Navy ownership per WHOI news release (search-index summary); WHOI operates it for the NDSF.",
    "contacts": [],
    "home_site": "Woods Hole, Massachusetts",
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record. NDSF says the 2020-2022 overhaul made Alvin ready for 6,500 m.",
+   "status": "Active",
+   "status_date": "2026-06-20",
+   "status_basis": "WHOI news release dated 2026-07-01: Alvin completed a seven-hour certification dive on June 20, 2026, and received formal U.S. Navy certification on June 24, 2026. WHOI's 2026-11-20 Deep Venture release also describes a June 2026 Bermuda expedition with Alvin.",
    "specs": [
     {
      "label": "Depth rating",
@@ -7192,7 +7274,9 @@
     "ndsf-alvin-spec",
     "whoi-alvin",
     "ndsf-about",
-    "whoi-alvin-recert"
+    "whoi-alvin-recert",
+    "whoi-alvin-recertified",
+    "whoi-deepventure-launch"
    ],
    "affiliations": [
     {
@@ -7247,7 +7331,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -9197,9 +9281,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "WHOI describes Slocum gliders but publishes no WHOI unit list on the page read.",
+   "status": "Active",
+   "status_date": "2026-12-27",
+   "status_basis": "WHOI Robots4Whales, checked 2026-12-27: Slocum glider missions in Jefferys Basin and the Gulf of Maine in December 2026 are listed as active. The WHOI mission pages name a WHOI principal investigator and list daily analyst reviews through 2026-12-27.",
    "specs": [],
    "sensors": [],
    "applications": [],
@@ -9210,7 +9294,10 @@
     "Page photo credited to Ben Allsup, Teledyne Webb Research. Which WHOI groups hold Slocum units is not stated."
    ],
    "source_ids": [
-    "whoi-slocum"
+    "whoi-slocum",
+    "whoi-r4w-jb2612",
+    "whoi-r4w-gom2612",
+    "whoi-robots4whales"
    ],
    "affiliations": [
     {
@@ -9229,7 +9316,7 @@
    "collection": "WHOI",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -9690,9 +9777,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-09-11",
+   "status_basis": "MoMARSAT 2026 cruise report: 15 Nautile dives at Lucky Strike. Dive 2199 was on 2026-08-27 and dive 2213, the fifteenth, was on 2026-09-11.",
    "specs": [
     {
      "label": "Depth rating",
@@ -9910,7 +9997,8 @@
     "fof-nautile",
     "onisep-ifr-table",
     "fof-systems",
-    "ifr-nautile-detail"
+    "ifr-nautile-detail",
+    "ifremer-momarsat2026-report"
    ],
    "affiliations": [
     {
@@ -9970,7 +10058,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -14206,9 +14294,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-06",
+   "status_basis": "Geological Society of Japan conference abstract presented 2026-09-14 on cruise YK26-06S: SHINKAI 6500 and the Deep Tow system were used in Toyama Bay in June 2026 to observe the seafloor and collect sediment.",
    "specs": [
     {
      "label": "Depth rating",
@@ -14361,7 +14449,8 @@
    ],
    "source_ids": [
     "jamstec-deep",
-    "jamstec-shinkai"
+    "jamstec-shinkai",
+    "geosocjp-yk26-06s"
    ],
    "affiliations": [
     {
@@ -14392,7 +14481,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -15042,9 +15131,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-11-26",
-   "status_basis": "No dated use confirmed. Listed as a current vehicle on the operator's own pages (checked 2026-11-26); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-01",
+   "status_basis": "Japan Cabinet Office report on fiscal 2025 ocean surveys, as of 2026-04-01: KM-ROV is listed among the instruments for Kaimei cruise KM25-12 in the Mariana area, 2025-12-19 to 2026-01-23. The report marks the cruise plan as changed and gives no individual dive date. Medium confidence.",
    "specs": [
     {
      "label": "Depth rating",
@@ -15108,7 +15197,8 @@
    "photos": [],
    "notes": [],
    "source_ids": [
-    "jamstec-deep"
+    "jamstec-deep",
+    "cao-nop-r7result"
    ],
    "affiliations": [
     {
@@ -15133,7 +15223,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-11-26",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -20204,9 +20294,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "4,500 dives as of October 2023. MBARI vehicle pages current on 2026-12-06. Spec status Listed is stored as Unknown.",
+   "status": "Active",
+   "status_date": "2026-01-29",
+   "status_basis": "MBARI news brief dated 2026-02-25: during a scientific cruise on Rachel Carson on January 29, ROV Ventana filmed a baby glass squid at 475 meters in Monterey Bay. The year 2026 is read from the publication date.",
    "specs": [
     {
      "label": "Depth rating",
@@ -20272,7 +20362,8 @@
    "source_ids": [
     "mbari-ventana",
     "mbari-news-ventana",
-    "ise-ventana"
+    "ise-ventana",
+    "mbari-ventana-squid-2026"
    ],
    "affiliations": [
     {
@@ -20297,7 +20388,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -21002,9 +21093,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-10-16",
+   "status_basis": "MBARI expedition log dated 2026-10-16: the MOLA AUV was deployed from Paleochori Beach, Milos, Greece, and its camera imaged hydrothermal chimneys.",
    "specs": [
     {
      "label": "Length",
@@ -21036,7 +21127,8 @@
     "MBARI says it plans to open-source the platform."
    ],
    "source_ids": [
-    "mbari-mola-auv"
+    "mbari-mola-auv",
+    "mbari-mola-milos-2026"
    ],
    "affiliations": [
     {
@@ -21055,7 +21147,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22279,9 +22371,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-01-06",
+   "status_basis": "Japan Cabinet Office report on fiscal 2025 ocean surveys, as of 2026-04-01: HPD (Hyper-Dolphin) is listed among the instruments used on Shinsei Maru dive survey KS-25-15, 2025-12-28 to 2026-01-06, completed as planned. The report also lists HPD on KS-26-J02, 2026-01-27 to 2026-02-07, where the plan was changed.",
    "specs": [
     {
      "label": "Depth rating",
@@ -22343,7 +22435,8 @@
     "The vessel directory used to list this as MV-0430. That entry was merged into this record; old links open this page."
    ],
    "source_ids": [
-    "jamstec-mare3-vehicles"
+    "jamstec-mare3-vehicles",
+    "cao-nop-r7result"
    ],
    "affiliations": [
     {
@@ -22362,7 +22455,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22418,9 +22511,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "No dated use confirmed. Named as a current vehicle on the operator's own pages (checked 2026-12-06); no dated use was checked for this record.",
+   "status": "Active",
+   "status_date": "2026-06",
+   "status_basis": "Geological Society of Japan conference abstract presented 2026-09-14 on cruise YK26-06S: the deep-sea towed survey system and SHINKAI 6500 were used in Toyama Bay in June 2026 to observe the seafloor and collect sediment.",
    "specs": [
     {
      "label": "Depth rating",
@@ -22480,7 +22573,8 @@
    "photos": [],
    "notes": [],
    "source_ids": [
-    "jamstec-mare3-vehicles"
+    "jamstec-mare3-vehicles",
+    "geosocjp-yk26-06s"
    ],
    "affiliations": [
     {
@@ -22499,7 +22593,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22749,9 +22843,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "2018 article; no current status page found. Spec status Listed is stored as Unknown.",
+   "status": "Active",
+   "status_date": "2026-10-02",
+   "status_basis": "Xinhua report published 2026-12-22 by the State Council Information Office: Jiaolong completed its 465th dive on 2026-10-02 to 7,056.9 meters, during an 89-day expedition that returned to Shenzhen in December 2026.",
    "specs": [],
    "sensors": [],
    "applications": [],
@@ -22764,7 +22858,8 @@
    ],
    "source_ids": [
     "ndsc-jiaolong",
-    "ndsc-jiaolong-alt"
+    "ndsc-jiaolong-alt",
+    "scio-jiaolong-2026"
    ],
    "affiliations": [
     {
@@ -22783,7 +22878,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -22832,9 +22927,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "778 dives by 13 December 2024; no 2026 use checked. Listed is the safer label. Spec status Listed is stored as Unknown.",
+   "status": "Active",
+   "status_date": "2026-12-14",
+   "status_basis": "China Daily coverage published 2026-12-15: the Institute of Deep-sea Science and Engineering stated on Monday, 2026-12-14, that Shenhai Yongshi had completed 113 dives in 2026.",
    "specs": [
     {
      "label": "Depth rating",
@@ -22937,7 +23032,8 @@
     "Builder not named."
    ],
    "source_ids": [
-    "idsse-instruments"
+    "idsse-instruments",
+    "ncsti-manned-deepsea-2026"
    ],
    "affiliations": [
     {
@@ -22962,7 +23058,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
@@ -23015,9 +23111,9 @@
    "ownership_note": null,
    "contacts": [],
    "home_site": null,
-   "status": "Unknown",
-   "status_date": "2026-12-06",
-   "status_basis": "In service March 2021. 336 dives by 13 December 2024. Spec status Listed is stored as Unknown.",
+   "status": "Active",
+   "status_date": "2026-12-14",
+   "status_basis": "China Daily coverage published 2026-12-15: the Institute of Deep-sea Science and Engineering stated on Monday, 2026-12-14, that Fendouzhe had completed 122 dives in 2026.",
    "specs": [
     {
      "label": "Depth rating",
@@ -23111,7 +23207,8 @@
     "Builder not named."
    ],
    "source_ids": [
-    "idsse-instruments"
+    "idsse-instruments",
+    "ncsti-manned-deepsea-2026"
    ],
    "affiliations": [
     {
@@ -23130,7 +23227,7 @@
    "collection": "International",
    "provenance": {
     "record_status": "draft",
-    "last_verified": "2026-12-06",
+    "last_verified": "2026-12-27",
     "verified_by": "Compiled from public pages of the operator (see Sources); not checked by the operator.",
     "gaps": []
    },
