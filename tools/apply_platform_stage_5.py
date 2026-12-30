@@ -57,6 +57,21 @@ HOV_UNKNOWN = [
     "idsse-fendouzhe",
 ]
 STAGE1_PINNED = ["otn-wave-gliders"]
+# Later 2026-12-27 triage moved these Stage 2 Unknown records to Active.
+FOLLOWUP_ACTIVE = [
+    "whoi-alvin",
+    "whoi-slocum",
+    "ifremer-nautile",
+    "jamstec-shinkai6500",
+    "jamstec-deep-tow",
+    "jamstec-hyper-dolphin",
+    "jamstec-km-rov",
+    "mbari-ventana",
+    "mbari-mola-auv",
+    "ndsc-jiaolong",
+    "idsse-shenhaiyongshi",
+    "idsse-fendouzhe",
+]
 
 SCOPE_61 = [
     "whoi-jason", "whoi-ndsf-waveglider", "whoi-remus-100", "whoi-remus-600",
@@ -525,15 +540,23 @@ def validate(plat: dict) -> list:
         for sid in p.get("source_ids") or []:
             if sid not in plat["sources"]:
                 errors.append(f"{pid} source_id {sid} is missing")
+    followup = set(FOLLOWUP_ACTIVE)
     for pid in KEPT_UNKNOWN + PROTECTED + HOV_UNKNOWN + STAGE1_PINNED:
         p = by_id.get(pid)
-        if p and p.get("status") != "Unknown":
+        if not p:
+            continue
+        if pid in followup:
+            if p.get("status") != "Active":
+                errors.append(f"{pid} later triage status {p.get('status')!r} != 'Active'")
+            continue
+        if p.get("status") != "Unknown":
             errors.append(f"{pid} should stay Unknown, found {p.get('status')!r}")
     if NOTE_MARK not in (plat.get("note") or ""):
         errors.append("platforms note lacks the uncrewed Stage 2 sentence")
+    kept_after_followup = [pid for pid in KEPT_UNKNOWN if pid not in followup]
     n_unknown_scope = sum(1 for pid in SCOPE_61 if by_id.get(pid, {}).get("status") == "Unknown")
-    if n_unknown_scope != len(KEPT_UNKNOWN):
-        errors.append(f"scope Unknown count {n_unknown_scope} != {len(KEPT_UNKNOWN)}")
+    if n_unknown_scope != len(kept_after_followup):
+        errors.append(f"scope Unknown count {n_unknown_scope} != {len(kept_after_followup)}")
     return errors
 
 
