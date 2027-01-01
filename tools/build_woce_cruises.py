@@ -52,6 +52,31 @@ BELGICA_EXPO = "11BG20220517"
 BELGICA_ALIAS = "11BU20220517"
 BELGICA_OLD = "MV-1442"
 BELGICA_NEW = "MV-1215"
+# WOCE-index cruises whose ships are now on this site. The live index still
+# leaves these rows unlinked. Sogen Maru 49GD9101_1 stays unlinked here.
+WOCE_SITE_LINKS = (
+    {"expocode": "18EN9105_1", "vessel_id": "MV-1571", "ices": "18EN", "confidence": "high"},
+    {"expocode": "18EN9202_1", "vessel_id": "MV-1571", "ices": "18EN", "confidence": "high"},
+    {"expocode": "35LLCOARE156_2", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLCOARE156_3", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLETAMBOT1_1", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLSURTPAC_14", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLSURTPAC_15", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLSURTPAC_16", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "35LLSURTPAC_17", "vessel_id": "MV-1569", "ices": "35LL", "confidence": "high"},
+    {"expocode": "492S9110_1", "vessel_id": "MV-1568", "ices": "492S", "confidence": "high"},
+    {"expocode": "492S9208_1", "vessel_id": "MV-1568", "ices": "492S", "confidence": "high"},
+    {"expocode": "492SSY9411_1", "vessel_id": "MV-1568", "ices": "492S", "confidence": "high"},
+    {"expocode": "61AAKIWI_1", "vessel_id": "MV-1572", "ices": "61AA", "confidence": "high"},
+    {"expocode": "61AAKIWI_2", "vessel_id": "MV-1572", "ices": "61AA", "confidence": "high"},
+    {
+        "expocode": "35MF71JADE_1",
+        "vessel_id": "MV-1567",
+        "ices": "35M1",
+        "confidence": "probable",
+        "match_note": "CCHDO code 35MF covers two Marion Dufresne hulls. The 1992 start is before the 1995 hull MV-0605.",
+    },
+)
 
 
 def today_utc() -> str:
@@ -223,6 +248,67 @@ def find_cruise(doc: dict, expocode: str) -> tuple[str, dict] | tuple[None, None
     return None, None
 
 
+def apply_site_links(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
+    by_expo = {str(row.get("expocode")): row for row in rows if isinstance(row, dict) and row.get("expocode")}
+    unlinked = [row for row in (doc.get("unlinked") or []) if isinstance(row, dict)]
+    kept = []
+    moved = {row["expocode"] for row in WOCE_SITE_LINKS}
+    for item in unlinked:
+        expo = str(item.get("expocode") or "")
+        rule = next((link for link in WOCE_SITE_LINKS if link["expocode"] == expo), None)
+        if not rule:
+            kept.append(item)
+            continue
+        vid = rule["vessel_id"]
+        ship = meta.get(vid) or {}
+        src = by_expo.get(expo) or {}
+        if vid not in live_ids or ship.get("ices") != rule["ices"]:
+            kept.append(item)
+            continue
+        start = day_or_none(src.get("start"))
+        year = built_year(ship.get("built"))
+        if year is not None and isinstance(start, str) and start[:4].isdigit() and int(start[:4]) < year:
+            raise SystemExit("site link refused: " + expo + " starts before the vessel build year")
+        url = cruise_url(expo)
+        if not url:
+            raise SystemExit("could not build a cruise page URL for " + expo)
+        confidence = rule["confidence"]
+        cruise = {
+            "expocode": expo,
+            "start": start,
+            "end": day_or_none(src.get("end")),
+            "lines": lines_or_none(src.get("woce_lines")),
+            "confidence": confidence,
+            "display_ship_name": src.get("display_ship_name") or src.get("ship") or item.get("display_ship_name"),
+            "probable_ship_label": "probable ship" if confidence == "probable" else None,
+            "url": url,
+            "index_vessel_id": vid,
+        }
+        if rule.get("match_note"):
+            cruise["match_note"] = rule["match_note"]
+        bucket = doc["vessels"].setdefault(vid, {"display_ship_names": [], "cruises": []})
+        name = cruise.get("display_ship_name")
+        if name and name not in bucket["display_ship_names"]:
+            bucket["display_ship_names"].append(name)
+            bucket["display_ship_names"].sort()
+        bucket["cruises"].append(cruise)
+        bucket["cruises"].sort(key=lambda row: (row.get("start") or "", row["expocode"]))
+    if any(row.get("expocode") == "49GD9101_1" for row in kept) is False and any(
+        str(row.get("expocode")) == "49GD9101_1" for row in unlinked
+    ):
+        raise SystemExit("Sogen Maru cruise 49GD9101_1 must stay unlinked")
+    doc["unlinked"] = kept
+    doc["site_links"] = [
+        {
+            "expocode": rule["expocode"],
+            "vessel_id": rule["vessel_id"],
+            "confidence": rule["confidence"],
+        }
+        for rule in WOCE_SITE_LINKS
+        if rule["expocode"] in moved
+    ]
+
+
 def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
     by_expo = {str(row.get("expocode")): row for row in rows if isinstance(row, dict) and row.get("expocode")}
     src = by_expo.get(BELGICA_EXPO)
@@ -254,6 +340,11 @@ def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
                 dest["display_ship_names"].sort()
             dest["cruises"].append(cruise)
             dest["cruises"].sort(key=lambda item: (item.get("start") or "", item["expocode"]))
+        elif cruise and current == BELGICA_NEW and not cruise.get("correction"):
+            cruise["correction"] = (
+                "Moved from MV-1442 Belgica (1884) to MV-1215 Belgica built 2020. "
+                "The cruise alias 11BU20220517 matches ICES 11BU."
+            )
         elif cruise and current != BELGICA_NEW:
             raise SystemExit("Belgica cruise is linked to an unexpected ship: " + str(current))
 
@@ -261,14 +352,27 @@ def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
     if cruise and current == "MV-0177":
         cruise["match_note"] = BIOS_EXCEPTION_NOTE
 
+    apply_site_links(doc, rows, live_ids, meta)
+
     for vid, bucket in list(doc["vessels"].items()):
         for cruise in bucket.get("cruises") or []:
             cruise["index_vessel_id"] = vid
         if not bucket.get("cruises"):
             del doc["vessels"][vid]
 
+    high = 0
+    probable = 0
+    for bucket in doc["vessels"].values():
+        for cruise in bucket.get("cruises") or []:
+            if cruise.get("confidence") == "probable":
+                probable += 1
+            elif cruise.get("confidence") == "high":
+                high += 1
     doc["counts"]["ships"] = len(doc["vessels"])
     doc["counts"]["linked"] = sum(len(bucket.get("cruises") or []) for bucket in doc["vessels"].values())
+    doc["counts"]["high"] = high
+    doc["counts"]["probable"] = probable
+    doc["counts"]["unlinked"] = len(doc.get("unlinked") or [])
     doc["alias_resolutions"] = []
     doc["corrections"] = [
         {

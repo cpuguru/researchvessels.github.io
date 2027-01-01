@@ -22,11 +22,11 @@ ok('overlay counts and twin',
   doc.schema==='rv-woce-cruises/1'
   &&doc.source_url==='https://www.oceandata.org/data/woce/cruises.json'
   &&doc.counts.index_cruises===1320
-  &&doc.counts.linked===1260
-  &&doc.counts.unlinked===60
-  &&doc.counts.high===924
-  &&doc.counts.probable===336
-  &&doc.counts.ships===120
+  &&doc.counts.linked===1275
+  &&doc.counts.unlinked===45
+  &&doc.counts.high===938
+  &&doc.counts.probable===337
+  &&doc.counts.ships===125
   &&JSON.stringify(JSON.parse(jsPayload))===JSON.stringify(doc)
   &&jsText.startsWith('/* Generated from data/woce/cruises.json'));
 
@@ -76,8 +76,8 @@ ok('Sogen Maru cruise 49GD9101_1 stays unlinked because the index has no vessel 
 
 const pages=fs.readdirSync(root+'vessels').filter(name=>/^MV-\d{4}\.html$/.test(name));
 const withWoce=pages.filter(name=>read('vessels/'+name).includes('id="woce"'));
-ok('120 live ship pages have a WOCE section',
-  withWoce.length===120
+ok('125 live ship pages have a WOCE section',
+  withWoce.length===125
   &&Object.keys(doc.vessels).every(id=>withWoce.includes(id+'.html')));
 
 const moanaPage=read('vessels/MV-0051.html');
