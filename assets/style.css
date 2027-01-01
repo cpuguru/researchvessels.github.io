@@ -491,6 +491,13 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 .rv-ds-chip{display:inline-flex;align-items:center;gap:.35rem;max-width:100%}
 .rv-ds-note,.rv-ds-status,.rv-ds-recovery{margin-top:.5rem;overflow-wrap:anywhere}
 .rv-ds-row-note{display:block;font-size:.8125rem;color:var(--bs-secondary-color)}
+@media (max-width:575.98px){
+ .rv-woce-table,.rv-woce-table tbody,.rv-woce-table tr,.rv-woce-table td{display:block;width:100%}
+ .rv-woce-table thead{display:none}
+ .rv-woce-table tr{border-bottom:1px solid var(--bs-border-color);padding:.45rem 0}
+ .rv-woce-table td{border:0;padding:.1rem 0;white-space:normal}
+ .rv-woce-table td::before{content:attr(data-label);display:inline-block;min-width:5.5rem;color:var(--bs-secondary-color);font-weight:600}
+}
 @media (max-width:420px){
  .rv-ds-chooser,.rv-ds-chips,.rv-ds-actions{max-width:100%}
 }

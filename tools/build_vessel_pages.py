@@ -1043,6 +1043,15 @@ class Catalog:
         intl_path = ROOT / "data" / "schedules" / "intl" / "index.json"
         if intl_path.exists():
             self.intl_schedules = (load_json(intl_path).get("ships") or {})
+        self.woce = {}
+        self.woce_retrieved = ""
+        self.woce_source_url = ""
+        woce_path = ROOT / "data" / "woce" / "cruises.json"
+        if woce_path.exists():
+            woce_doc = load_json(woce_path)
+            self.woce = woce_doc.get("vessels") or {}
+            self.woce_retrieved = woce_doc.get("retrieved") or ""
+            self.woce_source_url = woce_doc.get("source_url") or ""
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1062,6 +1071,8 @@ class Catalog:
             data["schedule_preview"] = self.schedules.get(vid)
         if vid in self.r2r_links:
             data["r2r_links"] = self.r2r_links.get(vid)
+        if vid in self.woce:
+            data["woce"] = self.woce.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1110,6 +1121,104 @@ def r2r_catalog_html(cat: "Catalog", vid: str) -> str:
         '<p class="small text-body-secondary mb-0">' + esc(credit) + "</p>"
         "</div></section>"
     )
+
+
+def _woce_unknown(value) -> str:
+    if value in (None, ""):
+        return "unknown"
+    return str(value)
+
+
+def _woce_lines(value) -> str:
+    if not isinstance(value, list) or not value:
+        return "unknown"
+    return ", ".join(str(item) for item in value if str(item))
+
+
+def woce_section_html(cat: "Catalog", vid: str) -> str:
+    """WOCE cruise rows from the oceandata.org index. Unknown fields stay unknown."""
+    bucket = cat.woce.get(vid)
+    if not isinstance(bucket, dict):
+        return ""
+    cruises = bucket.get("cruises") or []
+    if not isinstance(cruises, list) or not cruises:
+        return ""
+    names = [str(name) for name in (bucket.get("display_ship_names") or []) if str(name)]
+    retrieved = cat.woce_retrieved if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(cat.woce_retrieved or "")) else ""
+    source = safe_url(cat.woce_source_url) or "https://www.oceandata.org/data/woce/cruises.json"
+    n = len(cruises)
+    probable_n = sum(1 for row in cruises if isinstance(row, dict) and row.get("confidence") == "probable")
+    intro = (
+        str(n)
+        + (" cruise" if n == 1 else " cruises")
+        + " in the oceandata.org WOCE cruise index "
+        + ("links" if n == 1 else "link")
+        + " to this ship."
+    )
+    if retrieved:
+        intro += " Index retrieved " + retrieved + "."
+    name_line = ""
+    if names:
+        name_line = "The index lists this ship as " + ", ".join(names) + "."
+    probable_line = ""
+    if probable_n:
+        probable_line = (
+            str(probable_n)
+            + (" cruise is" if probable_n == 1 else " cruises are")
+            + " a probable match. Probable matches are labeled Probable."
+        )
+    rows = []
+    for cruise in cruises:
+        if not isinstance(cruise, dict):
+            continue
+        expo = str(cruise.get("expocode") or "")
+        href = safe_url(cruise.get("url"))
+        expect = "https://www.oceandata.org/woce-data/cruise/" + expo + "/"
+        if href != expect:
+            href = ""
+        expo_html = link(href, expo) if href else esc(expo or "unknown")
+        start_html = esc(_woce_unknown(cruise.get("start")))
+        end_html = esc(_woce_unknown(cruise.get("end")))
+        line_html = esc(_woce_lines(cruise.get("lines")))
+        confidence = cruise.get("confidence")
+        if confidence == "probable":
+            match_html = '<span class="badge text-bg-warning">Probable</span>'
+        elif confidence == "high":
+            match_html = "High"
+        else:
+            match_html = "unknown"
+        rows.append(
+            "<tr><td data-label=\"Expocode\">" + expo_html
+            + "</td><td class=\"text-nowrap\" data-label=\"Start\">" + start_html
+            + "</td><td class=\"text-nowrap\" data-label=\"End\">" + end_html
+            + "</td><td data-label=\"Line\">" + line_html
+            + "</td><td data-label=\"Match\">" + match_html + "</td></tr>"
+        )
+    if not rows:
+        return ""
+    parts = [
+        '<section class="card mt-4 rv-anchor" id="woce" aria-labelledby="woce-h"><div class="card-body">',
+        '<h2 class="h5 card-title" id="woce-h">WOCE cruises</h2>',
+        '<p class="mb-2">' + esc(intro) + "</p>",
+    ]
+    if name_line:
+        parts.append('<p class="mb-2">' + esc(name_line) + "</p>")
+    if probable_line:
+        parts.append('<p class="mb-2">' + esc(probable_line) + "</p>")
+    parts.append(
+        '<div class="table-responsive"><table class="table table-sm small bg-body border mb-2 rv-woce-table">'
+        '<caption class="visually-hidden">WOCE cruises linked to this ship</caption>'
+        '<thead class="table-light"><tr>'
+        '<th scope="col">Expocode</th><th scope="col">Start</th><th scope="col">End</th>'
+        '<th scope="col">Line</th><th scope="col">Match</th>'
+        "</tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></div>"
+    )
+    credit = "Source: " + link(source, "oceandata.org WOCE cruise index") + ". Unknown dates and lines stay unknown."
+    parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
+    parts.append("</div></section>")
+    return "".join(parts)
 
 
 def badge(status: str) -> str:
@@ -1952,6 +2061,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     r2r_catalog_block = r2r_catalog_html(cat, vid)
     if r2r_catalog_block:
         r2r_catalog_block = "\n" + r2r_catalog_block
+    woce_block = woce_section_html(cat, vid)
+    if woce_block:
+        woce_block = "\n" + woce_block
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2032,7 +2144,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Registry fields filled: <strong>{filled} of {len(TIER2)}</strong> (not a check of accuracy).{src_html}</p>
  </div></section></div>
 </div>
-{schedule_block}{r2r_catalog_block}
+{schedule_block}{r2r_catalog_block}{woce_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -2721,6 +2833,33 @@ def self_test() -> int:
         and 'target="_blank"' in live_ices
         and 'rel="noopener"' in live_ices,
     )
+    if cat.woce:
+        moana = page_html(cat, "MV-0051")
+        moana_bit = moana.split('id="woce"', 1)[-1].split("</section>", 1)[0] if 'id="woce"' in moana else ""
+        check_case(
+            "moana wave woce section",
+            'id="woce"' in moana
+            and "Moana Wave" in moana_bit
+            and "32MW013_1" in moana_bit
+            and 'href="https://www.oceandata.org/woce-data/cruise/32MW013_1/"' in moana_bit
+            and "High" in moana_bit
+            and 'target="_blank"' not in moana_bit,
+        )
+        bird = page_html(cat, "MV-1133")
+        bird_bit = bird.split('id="woce"', 1)[-1].split("</section>", 1)[0] if 'id="woce"' in bird else ""
+        check_case(
+            "weatherbird probable woce matches",
+            'id="woce"' in bird
+            and "BIOS19900108" in bird_bit
+            and "Probable" in bird_bit
+            and "probable match" in bird_bit,
+        )
+        check_case("armstrong has no woce section", 'id="woce"' not in armstrong)
+        multi = page_html(cat, "MV-0851")
+        check_case(
+            "alias index id lands on the canonical ship",
+            'id="woce"' in multi and "MV-0850" not in multi.split('id="woce"', 1)[-1].split("</section>", 1)[0],
+        )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}
     items = crumb.get("itemListElement") or []
