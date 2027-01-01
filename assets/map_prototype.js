@@ -2142,7 +2142,7 @@
     if(!opt.restore)return;
     if(S.panelKind==='ship'){
       const share=readShare(new URLSearchParams(location.search));
-      const o=share.ship&&S.byId[share.ship];
+      const o=mappedShip(share.ship);
       if(o)openShip(o.i,{history:'skip',keepFocus:true});
       return;
     }
@@ -3065,6 +3065,7 @@
     DS.stay=stayMarked();
     const prevDs=datasetHistoryKey();
     const route=applyLinkState({fromHistory:true});
+    rewriteAliasedShipUrl();
     const dsChanged=datasetHistoryKey()!==prevDs;
     if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
     const q=new URLSearchParams(location.search);
@@ -4379,12 +4380,42 @@
     return info.yearKind==='num'&&!(S.years&&S.years.length);
   }
   function shipListReady(){return !!(S.byId&&Object.keys(S.byId).length)}
+  /* Merged ids resolve through RV.resolveAlias and data/vessel_extra.js, the same table vessel pages use. */
+  function canonicalShipId(id){
+    const raw=id==null?'':String(id);
+    if(!raw)return '';
+    if(window.RV&&typeof RV.resolveAlias==='function'){
+      const next=RV.resolveAlias(raw);
+      if(typeof next==='string'&&next)return next;
+    }
+    return raw;
+  }
+  function mappedShip(id){
+    const canon=canonicalShipId(id);
+    return canon&&S.byId&&S.byId[canon]?S.byId[canon]:null;
+  }
   function resolveShip(info){
     if(info.shipKind==='none')return {kind:'none'};
     if(info.shipKind==='invalid')return {kind:'invalid'};
     if(!shipListReady())return {kind:'unknown'};
-    if(S.byId[info.shipVal])return {kind:'valid',id:info.shipVal};
+    const id=canonicalShipId(info.shipVal);
+    if(id&&S.byId[id])return {kind:'valid',id:id};
     return {kind:'invalid'};
+  }
+  function rewriteAliasedShipUrl(){
+    if(!shipListReady())return;
+    const q=new URLSearchParams(location.search);
+    const shipRaw=q.get('ship'),vesselRaw=q.get('vessel'),trackRaw=q.get('trackShip');
+    const raw=shipRaw!=null&&VID.test(String(shipRaw).trim())?String(shipRaw).trim():(vesselRaw!=null&&VID.test(String(vesselRaw).trim())?String(vesselRaw).trim():'');
+    if(raw){
+      const canon=canonicalShipId(raw);
+      if(canon&&canon!==raw&&S.byId[canon])commitQuery({history:'replace',ship:canon});
+    }
+    if(trackRaw!=null&&VID.test(String(trackRaw).trim())){
+      const track=String(trackRaw).trim();
+      const canon=canonicalShipId(track);
+      if(canon&&canon!==track&&S.byId[canon])commitQuery({history:'replace',trackShip:canon});
+    }
   }
   function datasetActive(){return !!(DS.archive.length||DS.device.length)}
   function restrictionOn(){return datasetActive()||!!DS.trackShip||DS.shipInvalid||DS.blocked}
@@ -4587,6 +4618,7 @@
         out.push(tok.raw);
         return;
       }
+      if(name==='vessel'&&typeof opt.ship==='string'&&opt.ship)return;
       if(name==='day'){
         if(seen.day)return;
         seen.day=1;
@@ -5204,8 +5236,8 @@
     }
     const shipRaw=q.get('ship'),vesselRaw=q.get('vessel');
     let ship='';
-    if(shipRaw!=null&&VID.test(String(shipRaw).trim()))ship=String(shipRaw).trim();
-    else if(vesselRaw!=null&&VID.test(String(vesselRaw).trim()))ship=String(vesselRaw).trim();
+    if(shipRaw!=null&&VID.test(String(shipRaw).trim()))ship=canonicalShipId(String(shipRaw).trim());
+    else if(vesselRaw!=null&&VID.test(String(vesselRaw).trim()))ship=canonicalShipId(String(vesselRaw).trim());
     return {tracks,plat,ships,home,year,ship,allYears};
   }
   /* ---------- frame, disclosures, boot ---------- */
@@ -5360,6 +5392,7 @@
     const c=cleanRows(raw);if(!c){$('mp-summary').textContent='Ship positions file was not usable.';return}
     S.rows=c.rows;S.meta=c.meta;
     applyLinkState();
+    rewriteAliasedShipUrl();
     const q=new URLSearchParams(location.search);
     fitFrame();
     const map=window.RV.bindMap(new maplibregl.Map({container:'map',style:basemapStyle(),center:[-40,25],zoom:window.innerWidth<600?0.6:1.4,renderWorldCopies:false,attributionControl:{compact:false}}));
@@ -5402,7 +5435,7 @@
     document.addEventListener('rv-theme',()=>{const want=STYLE_KEY;if(S.styleUrl!==want){S.styleUrl=want;map.setStyle(basemapStyle(),{diff:false})}});
     S.styleUrl=STYLE_KEY;
     map.once('idle',()=>{loadDaily().catch(()=>{})});
-    const sid=S.shareShip;
+    const sid=canonicalShipId(S.shareShip);
     if(sid&&S.byId[sid])map.once('load',()=>openShip(S.byId[sid].i,{fly:true,keepFocus:true}));
     const dq=q.get('day');
     /* Daily may return before the year index. Do not clamp that day until All years or the explicit year is in effect. */

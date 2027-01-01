@@ -1096,6 +1096,12 @@ ok('?ship=MV-0423 opens that ship panel',st&&st.panel&&st.title&&st.title===(awa
 await nav('map.html?vessel=MV-0423',800);
 await waitFor(`${P}&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.byId['MV-0423'].n`,30000);
 ok('?vessel=MV-0423 opens that ship panel',await ev(`!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.byId['MV-0423'].n`));
+await nav('map.html?ship=MV-0818',800);
+await waitFor(`${P}&&${P}.S.byId['MV-0819']&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.byId['MV-0819'].n&&/ship=MV-0819/.test(location.search)`,30000);
+ok('?ship=MV-0818 opens Polar Star MV-0819 and rewrites the shared URL',await ev(`(()=>{const title=document.getElementById('mp-panel-title').textContent;return {panel:!document.getElementById('mp-panel').hidden,title,want:${P}.S.byId['MV-0819']&&${P}.S.byId['MV-0819'].n,search:location.search,share:${P}.S.shareShip}})()`).then(st=>st&&st.panel&&st.title===st.want&&/ship=MV-0819/.test(st.search)&&!/MV-0818/.test(st.search)&&st.share==='MV-0819'));
+await nav('map.html?ship=MV-0869',800);
+await waitFor(`${P}&&${P}.S.byId['MV-0235']&&!document.getElementById('mp-panel').hidden&&document.getElementById('mp-panel-title').textContent===${P}.S.byId['MV-0235'].n&&/ship=MV-0235/.test(location.search)`,30000);
+ok('?ship=MV-0869 opens Cosmo MV-0235 and rewrites the shared URL',await ev(`(()=>{const title=document.getElementById('mp-panel-title').textContent;return {panel:!document.getElementById('mp-panel').hidden,title,want:${P}.S.byId['MV-0235']&&${P}.S.byId['MV-0235'].n,search:location.search,share:${P}.S.shareShip}})()`).then(st=>st&&st.panel&&st.title===st.want&&/ship=MV-0235/.test(st.search)&&!/MV-0869/.test(st.search)&&st.share==='MV-0235'));
 await nav('tracks.html',500);
 let land=await waitUrl(u=>String(u.path||'').endsWith('map.html')&&/tracks=on/.test(u.search||''));
 await waitFor(`${P}&&${P}.S.tracks&&${P}.S.trkFC&&${P}.S.trkFC.features.length>0`,40000);

@@ -118,6 +118,23 @@ if (BASE) {
     found && found.rows.includes('MV-0051') && !found.rows.includes('MV-0642') && !found.rows.includes('MV-0643')
     && /Moana Wave/.test(found.text||''), found);
 
+  const mapAlias=async(alias,canon)=>{
+    await nav('map.html?ship='+alias, 2500);
+    let live=null;
+    for (let i=0;i<20;i++) {
+      live=await ev(`(()=>{const P=window.RV_MAP_PROTOTYPE;const title=document.getElementById('mp-panel-title');return {search:location.search,share:P&&P.S?P.S.shareShip:'',panel:!!(document.getElementById('mp-panel')&&!document.getElementById('mp-panel').hidden),title:title?title.textContent:'',want:P&&P.S&&P.S.byId&&P.S.byId['${canon}']?P.S.byId['${canon}'].n:''}})()`);
+      if (live && live.panel && live.share===canon && live.title && live.title===live.want && String(live.search||'').includes('ship='+canon)) break;
+      await new Promise(r=>setTimeout(r, 250));
+    }
+    return live;
+  };
+  const polar=await mapAlias('MV-0818','MV-0819');
+  okb('map.html?ship=MV-0818 opens Polar Star MV-0819',
+    polar && polar.panel && polar.share==='MV-0819' && polar.title===polar.want && /ship=MV-0819/.test(polar.search||'') && !/MV-0818/.test(polar.search||''), polar);
+  const cosmo=await mapAlias('MV-0869','MV-0235');
+  okb('map.html?ship=MV-0869 opens Cosmo MV-0235',
+    cosmo && cosmo.panel && cosmo.share==='MV-0235' && cosmo.title===cosmo.want && /ship=MV-0235/.test(cosmo.search||'') && !/MV-0869/.test(cosmo.search||''), cosmo);
+
   for (const set of SETS) {
     if (set.search==='Moana Wave') continue;
     await nav('vessels.html?q='+encodeURIComponent(set.search)+'&status=all', 2200);
