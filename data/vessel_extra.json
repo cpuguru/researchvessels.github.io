@@ -35528,6 +35528,200 @@
      "note": "SHIPC 06JS Clupea: call sign YARZ, 1983 to 1991; SHIPC notes say same ship as 06JR"
     }
    ]
+  },
+  "MV-1567": {
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Ateliers et Chantiers du Havre",
+     "source_url": "https://fr.wikipedia.org/wiki/Marion_Dufresne_%281972%29"
+    },
+    {
+     "label": "Fate",
+     "value": "Destroyed in 2004",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35M1/"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Marion Dufresne",
+     "years": "1973-1995",
+     "flag": "France"
+    },
+    {
+     "name": "Fres",
+     "years": "1995-2002",
+     "flag": "Malta"
+    }
+   ],
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/35M1/",
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0605",
+     "text": "Different hull from Marion Dufresne MV-0605 (IMO 9050814, ICES 35MV, built 1995).",
+     "note": "Different hulls with the same published name. Do not merge. Shared cruise prefix 35MF is not stored as this record's ICES code."
+    }
+   ],
+   "sources": [
+    {
+     "title": "French Wikipedia Marion Dufresne (1972)",
+     "url": "https://fr.wikipedia.org/wiki/Marion_Dufresne_%281972%29"
+    },
+    {
+     "title": "NERC C17 35M1 Marion Dufresne (1972)",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/35M1/"
+    }
+   ]
+  },
+  "MV-1568": {
+   "name_history": [
+    {
+     "name": "Shoyo",
+     "years": "1972-1998"
+    },
+    {
+     "name": "Coral Orchid",
+     "years": "1999"
+    }
+   ],
+   "name_history_source": "https://www.mirc.jha.jp/products/MODS2005/status/list/JCG.html",
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0982",
+     "text": "Different hull from Shoyo MV-0982 (IMO 9203019, ICES 49U7, built 1998).",
+     "note": "Different hulls with the same published name. Do not merge."
+    }
+   ],
+   "sources": [
+    {
+     "title": "Japan Hydrographic Association MODS2005 JCG list",
+     "url": "https://www.mirc.jha.jp/products/MODS2005/status/list/JCG.html"
+    },
+    {
+     "title": "NOAA World Ocean Database platform codes",
+     "url": "https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_3_platform.html"
+    },
+    {
+     "title": "NERC C17 492S Shoyo",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/492S/"
+    }
+   ]
+  },
+  "MV-1569": {
+   "specs": [
+    {
+     "label": "Launched",
+     "value": "16 October 1970 at Le Havre",
+     "source_url": "https://www.lemonde.fr/archives/article/1971/09/21/le-noroit-va-appareiller-pour-sa-premiere-campagne_2447706_1819218.html"
+    },
+    {
+     "label": "Service",
+     "value": "Left the fleet in July 1996. New owner: government of the Faroe Islands.",
+     "source_url": "https://irso.info/wp-content/uploads/IRSO-1996-Meeting-Minutes-FINAL.pdf#page=3"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Le Monde 21 September 1971, Le Noroit first campaign",
+     "url": "https://www.lemonde.fr/archives/article/1971/09/21/le-noroit-va-appareiller-pour-sa-premiere-campagne_2447706_1819218.html"
+    },
+    {
+     "title": "IRSO 1996 meeting minutes",
+     "url": "https://irso.info/wp-content/uploads/IRSO-1996-Meeting-Minutes-FINAL.pdf#page=3"
+    },
+    {
+     "title": "NERC C17 35LL Le Noroit",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/35LL/"
+    }
+   ]
+  },
+  "MV-1570": {
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Canadian Vickers, Montreal",
+     "source_url": "https://en.wikipedia.org/wiki/CCGS_Louis_S._St-Laurent"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia CCGS Louis S. St-Laurent",
+     "url": "https://en.wikipedia.org/wiki/CCGS_Louis_S._St-Laurent"
+    },
+    {
+     "title": "Canadian Coast Guard fleet database",
+     "url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
+    },
+    {
+     "title": "NERC C17 18SN Louis S. St-Laurent",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18SN/"
+    }
+   ]
+  },
+  "MV-1571": {
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Yarrows Ltd., Esquimalt",
+     "source_url": "https://en.wikipedia.org/wiki/CNAV_Endeavour"
+    },
+    {
+     "label": "Fate",
+     "value": "Broken up in 2012 at the Ballinger Yard, Jacksonville, Florida.",
+     "source_url": "https://www.forposterityssake.ca/Navy/CNAV_ENDEAVOUR.htm"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Wikipedia CNAV Endeavour",
+     "url": "https://en.wikipedia.org/wiki/CNAV_Endeavour"
+    },
+    {
+     "title": "For Posterity's Sake CNAV Endeavour",
+     "url": "https://www.forposterityssake.ca/Navy/CNAV_ENDEAVOUR.htm"
+    },
+    {
+     "title": "ICES SHIPC 18EN",
+     "url": "https://vocab.ices.dk/services/api/Code/SHIPC"
+    }
+   ]
+  },
+  "MV-1572": {
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Grangemouth Dockyard",
+     "source_url": "https://www.shipspotting.com/photos/1280132"
+    },
+    {
+     "label": "Navy service",
+     "value": "Commissioned 1 July 1975, recommissioned 4 October 1977, decommissioned 24 April 1998. Sold October 1998.",
+     "source_url": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Moana Roa",
+     "years": "1960-1974"
+    },
+    {
+     "name": "Monowai",
+     "years": "1974-1998"
+    }
+   ],
+   "name_history_source": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/",
+   "sources": [
+    {
+     "title": "ShipSpotting photo 1280132",
+     "url": "https://www.shipspotting.com/photos/1280132"
+    },
+    {
+     "title": "National Museum of the Royal New Zealand Navy, Monowai",
+     "url": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/"
+    }
+   ]
   }
  },
  "platform_aliases": {
