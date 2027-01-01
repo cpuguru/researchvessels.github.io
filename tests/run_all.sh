@@ -112,6 +112,7 @@ python3 tools/legacy_translate.py --self-test && python3 tools/legacy_translate.
 python3 tools/schedules_lib.py --self-test || { echo "schedules lib self-test failed"; exit 1; }
 python3 tools/check_schedules.py --self-test || { echo "schedule check self-test failed"; exit 1; }
 python3 tools/build_schedules.py --self-test && python3 tools/build_schedules.py --check || { echo "schedules build check failed"; exit 1; }
+python3 tools/build_woce_cruises.py --self-test && python3 tools/build_woce_cruises.py --check || { echo "woce cruise check failed"; exit 1; }
 python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_freshness.py --check || { echo "data freshness check failed"; exit 1; }
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
@@ -209,6 +210,7 @@ run latin_america_africa_test BASE=$B timeout 600 node tests/latin_america_afric
 run russia_test BASE=$B timeout 600 node tests/russia_test.mjs
 run asia_test BASE=$B timeout 600 node tests/asia_test.mjs
 run woce_missing_vessels_test BASE=$B timeout 600 node tests/woce_missing_vessels_test.mjs
+run woce_ship_sections_test BASE=$B timeout 600 node tests/woce_ship_sections_test.mjs
 run duplicate_merge_test BASE=$B timeout 600 node tests/duplicate_merge_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
