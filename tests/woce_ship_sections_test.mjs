@@ -22,11 +22,11 @@ ok('overlay counts and twin',
   doc.schema==='rv-woce-cruises/1'
   &&doc.source_url==='https://www.oceandata.org/data/woce/cruises.json'
   &&doc.counts.index_cruises===1320
-  &&doc.counts.linked===1275
-  &&doc.counts.unlinked===45
-  &&doc.counts.high===938
-  &&doc.counts.probable===337
-  &&doc.counts.ships===125
+  &&doc.counts.linked===1288
+  &&doc.counts.unlinked===32
+  &&doc.counts.high===948
+  &&doc.counts.probable===340
+  &&doc.counts.ships===127
   &&JSON.stringify(JSON.parse(jsPayload))===JSON.stringify(doc)
   &&jsText.startsWith('/* Generated from data/woce/cruises.json'));
 
@@ -68,16 +68,17 @@ ok('build year flags are recorded and 45-year cases stay linked',
   &&doc.build_year_flags.every(flag=>!flag.reasons.includes('start before build year'))
   &&doc.build_year_flags.every(flag=>doc.vessels[flag.vessel_id].cruises.some(c=>c.expocode===flag.expocode)));
 
-const sogen=doc.unlinked.find(row=>row.expocode==='49GD9101_1');
-ok('Sogen Maru cruise 49GD9101_1 stays unlinked because the index has no vessel id',
-  sogen&&sogen.ship==='SOGEN MARU'
-  &&!Object.values(doc.vessels).some(bucket=>bucket.cruises.some(c=>c.expocode==='49GD9101_1'))
+const sogen=doc.vessels['MV-1573'];
+ok('Sogen Maru cruise 49GD9101_1 links to MV-1573 from the live index',
+  sogen&&sogen.cruises.some(c=>c.expocode==='49GD9101_1'&&c.confidence==='high'&&c.display_ship_name==='SOGEN MARU'&&c.url==='https://www.oceandata.org/woce-data/cruise/49GD9101_1/')
+  &&!doc.unlinked.some(row=>row.expocode==='49GD9101_1')
+  &&!(doc.vessels['MV-0391']&&doc.vessels['MV-0391'].cruises.some(c=>c.expocode==='49GD9101_1'))
   &&JSON.parse(read('data/vessels.json')).some(v=>v.id==='MV-1573'&&v.name==='Sogen Maru'&&v.cs==='JNQK'&&v.ices==='49GD'&&v.status==='Retired'));
 
 const pages=fs.readdirSync(root+'vessels').filter(name=>/^MV-\d{4}\.html$/.test(name));
 const withWoce=pages.filter(name=>read('vessels/'+name).includes('id="woce"'));
-ok('125 live ship pages have a WOCE section',
-  withWoce.length===125
+ok('127 live ship pages have a WOCE section',
+  withWoce.length===127
   &&Object.keys(doc.vessels).every(id=>withWoce.includes(id+'.html')));
 
 const moanaPage=read('vessels/MV-0051.html');
@@ -99,6 +100,9 @@ ok('static pages list expocode, dates, line, and match',
   &&read('vessels/MV-1215.html').includes('11BG20220517')
   &&!read('vessels/MV-1442.html').includes('11BG20220517')
   &&read('vessels/MV-0177.html').includes('Cape Hatteras relieved Weatherbird II in early 1993.')
+  &&read('vessels/MV-1573.html').includes('49GD9101_1')
+  &&read('vessels/MV-1573.html').includes('href="https://www.oceandata.org/woce-data/cruise/49GD9101_1/"')
+  &&!read('vessels/MV-0391.html').includes('49GD9101_1')
   &&!read('vessels/MV-0851.html').includes('MV-0850')
   &&!read('vessels/MV-1345.html').includes('MV-0852'));
 
@@ -136,6 +140,11 @@ if(process.env.BASE){
   s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;return {text:sec.innerText}})()`);
   browserOk('Cape Hatteras page shows the BIOS relief note',
     s&&!s.__err&&/BIOS19930309/.test(s.text)&&/Cape Hatteras relieved Weatherbird II in early 1993/.test(s.text)&&/Probable/.test(s.text),s);
+
+  await nav('vessels/MV-1573.html',2500);
+  s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;const a=[...sec.querySelectorAll('a')].find(x=>(x.getAttribute('href')||'').includes('49GD9101_1'));return {text:sec.innerText,href:a&&a.getAttribute('href')}})()`);
+  browserOk('Sogen Maru static page lists WOCE cruise 49GD9101_1',
+    s&&!s.__err&&/SOGEN MARU/.test(s.text)&&/49GD9101_1/.test(s.text)&&/High/.test(s.text)&&s.href==='https://www.oceandata.org/woce-data/cruise/49GD9101_1/',s);
 
   await viewport(320,800,true);
   await nav('vessels/MV-1133.html#woce',2500);

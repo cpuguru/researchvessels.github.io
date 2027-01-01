@@ -9,11 +9,11 @@
  "note": "Cruise rows come from the oceandata.org WOCE cruise index. Vessel ids are the link fields already stored in that index. An alias id is stored as the canonical ship id. Unknown dates and lines stay unknown. A cruise with no vessel link stays unlinked. Documented corrections are applied after the index is read.",
  "counts": {
   "index_cruises": 1320,
-  "linked": 1275,
-  "unlinked": 45,
-  "high": 938,
-  "probable": 337,
-  "ships": 125
+  "linked": 1288,
+  "unlinked": 32,
+  "high": 948,
+  "probable": 340,
+  "ships": 127
  },
  "alias_resolutions": [],
  "vessels": {
@@ -17391,6 +17391,19 @@
    ],
    "cruises": [
     {
+     "expocode": "35MF68SUZIL",
+     "start": "1991-04-12",
+     "end": "1991-05-20",
+     "lines": [
+      "ISS01"
+     ],
+     "confidence": "probable",
+     "display_ship_name": "MARION DUFRESNE",
+     "probable_ship_label": "probable ship",
+     "url": "https://www.oceandata.org/woce-data/cruise/35MF68SUZIL/",
+     "index_vessel_id": "MV-1567"
+    },
+    {
      "expocode": "35MF71JADE_1",
      "start": "1992-02-17",
      "end": "1992-03-23",
@@ -17401,8 +17414,33 @@
      "display_ship_name": "MARION DUFRESNE",
      "probable_ship_label": "probable ship",
      "url": "https://www.oceandata.org/woce-data/cruise/35MF71JADE_1/",
-     "index_vessel_id": "MV-1567",
-     "match_note": "CCHDO code 35MF covers two Marion Dufresne hulls. The 1992 start is before the 1995 hull MV-0605."
+     "index_vessel_id": "MV-1567"
+    },
+    {
+     "expocode": "35MFCIVA_1",
+     "start": "1993-01-23",
+     "end": "1993-03-09",
+     "lines": [
+      "I06S"
+     ],
+     "confidence": "probable",
+     "display_ship_name": "MARION DUFRESNE",
+     "probable_ship_label": "probable ship",
+     "url": "https://www.oceandata.org/woce-data/cruise/35MFCIVA_1/",
+     "index_vessel_id": "MV-1567"
+    },
+    {
+     "expocode": "35MF75_1",
+     "start": "1993-03-29",
+     "end": "1993-05-18",
+     "lines": [
+      "ISS01"
+     ],
+     "confidence": "probable",
+     "display_ship_name": "MARION DUFRESNE",
+     "probable_ship_label": "probable ship",
+     "url": "https://www.oceandata.org/woce-data/cruise/35MF75_1/",
+     "index_vessel_id": "MV-1567"
     }
    ]
   },
@@ -17438,6 +17476,20 @@
      "index_vessel_id": "MV-1568"
     },
     {
+     "expocode": "492SSY9310_1",
+     "start": "1993-10-14",
+     "end": "1993-11-27",
+     "lines": [
+      "P02",
+      "P02E"
+     ],
+     "confidence": "high",
+     "display_ship_name": "SHOYO",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/492SSY9310_1/",
+     "index_vessel_id": "MV-1568"
+    },
+    {
      "expocode": "492SSY9411_1",
      "start": "1994-11-01",
      "end": "1994-11-14",
@@ -17451,6 +17503,32 @@
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/492SSY9411_1/",
      "index_vessel_id": "MV-1568"
+    },
+    {
+     "expocode": "492SSY9607_1",
+     "start": "1996-07-12",
+     "end": "1996-07-30",
+     "lines": [
+      "P08N"
+     ],
+     "confidence": "high",
+     "display_ship_name": "SHOYO",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/492SSY9607_1/",
+     "index_vessel_id": "MV-1568"
+    },
+    {
+     "expocode": "492SSY9610_1",
+     "start": "1996-10-28",
+     "end": "1996-11-02",
+     "lines": [
+      "P08N"
+     ],
+     "confidence": "high",
+     "display_ship_name": "SHOYO",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/492SSY9610_1/",
+     "index_vessel_id": "MV-1568"
     }
    ]
   },
@@ -17459,6 +17537,19 @@
     "LE NOROIT"
    ],
    "cruises": [
+    {
+     "expocode": "35LL19910103",
+     "start": "1991-01-03",
+     "end": "1991-03-05",
+     "lines": [
+      "ALIZE"
+     ],
+     "confidence": "high",
+     "display_ship_name": "LE NOROIT",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/35LL19910103/",
+     "index_vessel_id": "MV-1569"
+    },
     {
      "expocode": "35LLSURTPAC_14",
      "start": "1991-03-11",
@@ -17555,6 +17646,65 @@
     }
    ]
   },
+  "MV-1570": {
+   "display_ship_names": [
+    "LOUIS S. ST-LAURENT"
+   ],
+   "cruises": [
+    {
+     "expocode": "18SN19940724",
+     "start": "1994-07-24",
+     "end": "1994-09-09",
+     "lines": [
+      "AO94"
+     ],
+     "confidence": "high",
+     "display_ship_name": "LOUIS S. ST-LAURENT",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/18SN19940724/",
+     "index_vessel_id": "MV-1570"
+    },
+    {
+     "expocode": "18SN19970803",
+     "start": "1997-08-03",
+     "end": "1997-08-18",
+     "lines": [
+      "JOIS97"
+     ],
+     "confidence": "high",
+     "display_ship_name": "LOUIS S. ST-LAURENT",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/18SN19970803/",
+     "index_vessel_id": "MV-1570"
+    },
+    {
+     "expocode": "18SN19970831",
+     "start": "1997-08-31",
+     "end": "1997-09-16",
+     "lines": [
+      "JOIS97"
+     ],
+     "confidence": "high",
+     "display_ship_name": "LOUIS S. ST-LAURENT",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/18SN19970831/",
+     "index_vessel_id": "MV-1570"
+    },
+    {
+     "expocode": "18SN19970924",
+     "start": "1997-09-18",
+     "end": "1997-10-20",
+     "lines": [
+      "JOIS97"
+     ],
+     "confidence": "high",
+     "display_ship_name": "LOUIS S. ST-LAURENT",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/18SN19970924/",
+     "index_vessel_id": "MV-1570"
+    }
+   ]
+  },
   "MV-1571": {
    "display_ship_names": [
     "ENDEAVOUR"
@@ -17586,6 +17736,17 @@
      "display_ship_name": "ENDEAVOUR",
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/18EN9202_1/",
+     "index_vessel_id": "MV-1571"
+    },
+    {
+     "expocode": "18EN19920327",
+     "start": "1992-03-27",
+     "end": "1992-04-12",
+     "lines": null,
+     "confidence": "high",
+     "display_ship_name": "ENDEAVOUR",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/18EN19920327/",
      "index_vessel_id": "MV-1571"
     }
    ]
@@ -17622,100 +17783,32 @@
      "index_vessel_id": "MV-1572"
     }
    ]
+  },
+  "MV-1573": {
+   "display_ship_names": [
+    "SOGEN MARU"
+   ],
+   "cruises": [
+    {
+     "expocode": "49GD9101_1",
+     "start": "1991-01-04",
+     "end": "1991-01-12",
+     "lines": [
+      "PR01",
+      "PR01S",
+      "PR01S/PR23",
+      "PR23"
+     ],
+     "confidence": "high",
+     "display_ship_name": "SOGEN MARU",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/49GD9101_1/",
+     "index_vessel_id": "MV-1573"
+    }
+   ]
   }
  },
  "unlinked": [
-  {
-   "expocode": "18EN19920327",
-   "ship": "ENDEAVOUR",
-   "display_ship_name": "ENDEAVOUR",
-   "ship_code": "18EN",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "18SN19940724",
-   "ship": "LOUIS S. ST-LAURENT",
-   "display_ship_name": "LOUIS S. ST-LAURENT",
-   "ship_code": "18SN",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "18SN19970803",
-   "ship": "LOUIS S. ST-LAURENT",
-   "display_ship_name": "LOUIS S. ST-LAURENT",
-   "ship_code": "18SN",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "18SN19970831",
-   "ship": "LOUIS S. ST-LAURENT",
-   "display_ship_name": "LOUIS S. ST-LAURENT",
-   "ship_code": "18SN",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "18SN19970924",
-   "ship": "LOUIS S. ST-LAURENT",
-   "display_ship_name": "LOUIS S. ST-LAURENT",
-   "ship_code": "18SN",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "35LL19910103",
-   "ship": "LE NOROIT",
-   "display_ship_name": "LE NOROIT",
-   "ship_code": "35LL",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "35MF68SUZIL",
-   "ship": "MARION DUFRESNE",
-   "display_ship_name": "MARION DUFRESNE",
-   "ship_code": "35MF",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "35MF75_1",
-   "ship": "MARION DUFRESNE",
-   "display_ship_name": "MARION DUFRESNE",
-   "ship_code": "35MF",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "35MFCIVA_1",
-   "ship": "MARION DUFRESNE",
-   "display_ship_name": "MARION DUFRESNE",
-   "ship_code": "35MF",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "492SSY9310_1",
-   "ship": "SHOYO",
-   "display_ship_name": "SHOYO",
-   "ship_code": "492S",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "492SSY9607_1",
-   "ship": "SHOYO",
-   "display_ship_name": "SHOYO",
-   "ship_code": "492S",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "492SSY9610_1",
-   "ship": "SHOYO",
-   "display_ship_name": "SHOYO",
-   "ship_code": "492S",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
-  {
-   "expocode": "49GD9101_1",
-   "ship": "SOGEN MARU",
-   "display_ship_name": "SOGEN MARU",
-   "ship_code": "49GD",
-   "reason": "no vessel link in the oceandata.org WOCE cruise index"
-  },
   {
    "expocode": "BIOS19910530",
    "ship": null,
@@ -17941,6 +18034,83 @@
    "reason": "no vessel link in the oceandata.org WOCE cruise index"
   }
  ],
+ "site_links": [
+  {
+   "expocode": "18EN9105_1",
+   "vessel_id": "MV-1571",
+   "confidence": "high"
+  },
+  {
+   "expocode": "18EN9202_1",
+   "vessel_id": "MV-1571",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLCOARE156_2",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLCOARE156_3",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLETAMBOT1_1",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLSURTPAC_14",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLSURTPAC_15",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLSURTPAC_16",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35LLSURTPAC_17",
+   "vessel_id": "MV-1569",
+   "confidence": "high"
+  },
+  {
+   "expocode": "492S9110_1",
+   "vessel_id": "MV-1568",
+   "confidence": "high"
+  },
+  {
+   "expocode": "492S9208_1",
+   "vessel_id": "MV-1568",
+   "confidence": "high"
+  },
+  {
+   "expocode": "492SSY9411_1",
+   "vessel_id": "MV-1568",
+   "confidence": "high"
+  },
+  {
+   "expocode": "61AAKIWI_1",
+   "vessel_id": "MV-1572",
+   "confidence": "high"
+  },
+  {
+   "expocode": "61AAKIWI_2",
+   "vessel_id": "MV-1572",
+   "confidence": "high"
+  },
+  {
+   "expocode": "35MF71JADE_1",
+   "vessel_id": "MV-1567",
+   "confidence": "probable"
+  }
+ ],
  "corrections": [
   {
    "expocode": "11BG20220517",
@@ -18031,83 +18201,6 @@
    "reasons": [
     "start more than 45 years after build year"
    ]
-  }
- ],
- "site_links": [
-  {
-   "expocode": "18EN9105_1",
-   "vessel_id": "MV-1571",
-   "confidence": "high"
-  },
-  {
-   "expocode": "18EN9202_1",
-   "vessel_id": "MV-1571",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLCOARE156_2",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLCOARE156_3",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLETAMBOT1_1",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLSURTPAC_14",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLSURTPAC_15",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLSURTPAC_16",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35LLSURTPAC_17",
-   "vessel_id": "MV-1569",
-   "confidence": "high"
-  },
-  {
-   "expocode": "492S9110_1",
-   "vessel_id": "MV-1568",
-   "confidence": "high"
-  },
-  {
-   "expocode": "492S9208_1",
-   "vessel_id": "MV-1568",
-   "confidence": "high"
-  },
-  {
-   "expocode": "492SSY9411_1",
-   "vessel_id": "MV-1568",
-   "confidence": "high"
-  },
-  {
-   "expocode": "61AAKIWI_1",
-   "vessel_id": "MV-1572",
-   "confidence": "high"
-  },
-  {
-   "expocode": "61AAKIWI_2",
-   "vessel_id": "MV-1572",
-   "confidence": "high"
-  },
-  {
-   "expocode": "35MF71JADE_1",
-   "vessel_id": "MV-1567",
-   "confidence": "probable"
   }
  ]
 }

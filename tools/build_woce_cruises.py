@@ -52,8 +52,9 @@ BELGICA_EXPO = "11BG20220517"
 BELGICA_ALIAS = "11BU20220517"
 BELGICA_OLD = "MV-1442"
 BELGICA_NEW = "MV-1215"
-# WOCE-index cruises whose ships are now on this site. The live index still
-# leaves these rows unlinked. Sogen Maru 49GD9101_1 stays unlinked here.
+# WOCE-index cruises whose ships are now on this site. These links apply only
+# when the live index still leaves the row unlinked. A live vessel id is kept.
+# Sogen Maru 49GD9101_1 is never invented here.
 WOCE_SITE_LINKS = (
     {"expocode": "18EN9105_1", "vessel_id": "MV-1571", "ices": "18EN", "confidence": "high"},
     {"expocode": "18EN9202_1", "vessel_id": "MV-1571", "ices": "18EN", "confidence": "high"},
@@ -293,10 +294,6 @@ def apply_site_links(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
             bucket["display_ship_names"].sort()
         bucket["cruises"].append(cruise)
         bucket["cruises"].sort(key=lambda row: (row.get("start") or "", row["expocode"]))
-    if any(row.get("expocode") == "49GD9101_1" for row in kept) is False and any(
-        str(row.get("expocode")) == "49GD9101_1" for row in unlinked
-    ):
-        raise SystemExit("Sogen Maru cruise 49GD9101_1 must stay unlinked")
     doc["unlinked"] = kept
     doc["site_links"] = [
         {
@@ -645,6 +642,11 @@ def validate_doc(doc: dict, live_ids: set, aliases: dict) -> list[str]:
         fails.append("unlinked count")
     if counts.get("index_cruises") != linked + len(unlinked):
         fails.append("index count")
+    sogen_vid, sogen = find_cruise(doc, "49GD9101_1")
+    if sogen and sogen_vid != "MV-1573":
+        fails.append("49GD9101_1 linked to " + str(sogen_vid))
+    if sogen and sogen.get("confidence") != "high":
+        fails.append("49GD9101_1 confidence")
     blob = json.dumps(doc, ensure_ascii=False)
     if any(ch in blob for ch in DASHES):
         fails.append("dash")
@@ -876,6 +878,25 @@ def self_test() -> int:
     sogen = next(item for item in doc["unlinked"] if item["expocode"] == "49GD9101_1")
     check_case("sogen stays unlinked", sogen["ship"] == "SOGEN MARU" and "MV-0851" not in json.dumps(sogen))
     check_case("validate fixture", validate_doc(doc, live_ids, aliases) == [])
+    linked_rows = [dict(row) for row in rows]
+    for row in linked_rows:
+        if row.get("expocode") == "49GD9101_1":
+            row["vessel"] = {
+                "id": "MV-1573",
+                "name": "SOGEN MARU",
+                "confidence": "high",
+            }
+            row["vessel_link_confidence"] = "high"
+    live_ids.add("MV-1573")
+    linked_doc = build_doc(linked_rows, "2027-01-01", live_ids, aliases, built, meta)
+    sogen_vid, sogen_cruise = find_cruise(linked_doc, "49GD9101_1")
+    check_case(
+        "sogen links only when the index names MV-1573",
+        sogen_vid == "MV-1573"
+        and sogen_cruise
+        and sogen_cruise.get("confidence") == "high"
+        and not any(item.get("expocode") == "49GD9101_1" for item in linked_doc["unlinked"]),
+    )
     check_case("atlantis absent", "MV-0112" not in doc["vessels"])
 
     refused = False
@@ -931,9 +952,13 @@ def summarize(doc: dict) -> None:
     print("probable", counts["probable"])
     print("unlinked", counts["unlinked"])
     print_build_year_flags(doc)
-    sogen = [row for row in doc["unlinked"] if row.get("expocode") == "49GD9101_1"]
+    sogen_vid, sogen = find_cruise(doc, "49GD9101_1")
     if sogen:
-        print("unlinked 49GD9101_1", sogen[0].get("ship") or sogen[0].get("display_ship_name"))
+        print("linked 49GD9101_1", sogen_vid, sogen.get("confidence"))
+    else:
+        unlinked_sogen = [row for row in doc["unlinked"] if row.get("expocode") == "49GD9101_1"]
+        if unlinked_sogen:
+            print("unlinked 49GD9101_1", unlinked_sogen[0].get("ship") or unlinked_sogen[0].get("display_ship_name"))
     belg_vid, _ = find_cruise(doc, BELGICA_EXPO)
     print("Belgica", BELGICA_EXPO, belg_vid)
 
