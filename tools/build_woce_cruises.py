@@ -3,8 +3,9 @@
 
 Reads the oceandata.org WOCE cruise index and keeps only the vessel link
 fields already stored there. A cruise with no vessel id stays unlinked.
-An index id that is an alias on this site is stored on the canonical ship.
-Unknown dates and lines stay unknown. This script does not invent matches.
+An index id that is an alias on this site is stored as the canonical ship id.
+Unknown dates and lines stay unknown. Documented corrections are applied
+after the index is read. This script does not invent other matches.
 
     python3 tools/build_woce_cruises.py
     python3 tools/build_woce_cruises.py --offline /path/to/cruises.json
@@ -44,6 +45,13 @@ VID_RE = re.compile(r"^MV-\d{4}$")
 DAY_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LINE_RE = re.compile(r"^[A-Za-z0-9?][A-Za-z0-9?_./+, -]{0,40}$")
 CONFIDENCE = frozenset({"high", "probable"})
+STALE_IDS = frozenset({"MV-0850", "MV-0852"})
+BIOS_EXCEPTION = "BIOS19930309"
+BIOS_EXCEPTION_NOTE = "Cape Hatteras relieved Weatherbird II in early 1993."
+BELGICA_EXPO = "11BG20220517"
+BELGICA_ALIAS = "11BU20220517"
+BELGICA_OLD = "MV-1442"
+BELGICA_NEW = "MV-1215"
 
 
 def today_utc() -> str:
@@ -100,14 +108,38 @@ def load_offline(path: Path) -> list:
     return as_list(load_json(path))
 
 
-def registry() -> tuple[set, dict]:
+def built_year(value) -> int | None:
+    text = str(value or "")
+    if len(text) >= 4 and text[:4].isdigit():
+        year = int(text[:4])
+        if 1800 <= year <= 2100:
+            return year
+    return None
+
+
+def registry() -> tuple[set, dict, dict, dict]:
     vessels = load_json(VESSELS_PATH)
-    ids = {row["id"] for row in vessels if isinstance(row, dict) and row.get("id")}
+    ids = set()
+    built = {}
+    meta = {}
+    for row in vessels:
+        if not isinstance(row, dict) or not row.get("id"):
+            continue
+        vid = row["id"]
+        ids.add(vid)
+        year = built_year(row.get("built"))
+        if year is not None:
+            built[vid] = year
+        meta[vid] = {
+            "name": row.get("name"),
+            "built": year,
+            "ices": row.get("ices"),
+        }
     extra = load_json(EXTRA_PATH)
     aliases = extra.get("aliases") or {}
     if not isinstance(aliases, dict):
         aliases = {}
-    return ids, {str(k): str(v) for k, v in aliases.items()}
+    return ids, {str(k): str(v) for k, v in aliases.items()}, built, meta
 
 
 def resolve_id(vid: str, live_ids: set, aliases: dict) -> str:
@@ -173,12 +205,126 @@ def vessel_link(row: dict):
     }
 
 
-def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict) -> dict:
+def alias_values(row: dict) -> list[str]:
+    out = []
+    for item in row.get("aliases") or []:
+        if isinstance(item, dict) and item.get("value"):
+            out.append(str(item["value"]))
+        elif isinstance(item, str) and item:
+            out.append(item)
+    return out
+
+
+def find_cruise(doc: dict, expocode: str) -> tuple[str, dict] | tuple[None, None]:
+    for vid, bucket in (doc.get("vessels") or {}).items():
+        for cruise in bucket.get("cruises") or []:
+            if isinstance(cruise, dict) and cruise.get("expocode") == expocode:
+                return vid, cruise
+    return None, None
+
+
+def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
+    by_expo = {str(row.get("expocode")): row for row in rows if isinstance(row, dict) and row.get("expocode")}
+    src = by_expo.get(BELGICA_EXPO)
+    if src:
+        old_meta = meta.get(BELGICA_OLD) or {}
+        new_meta = meta.get(BELGICA_NEW) or {}
+        alias_ok = BELGICA_ALIAS in alias_values(src)
+        years_ok = old_meta.get("built") == 1884 and new_meta.get("built") == 2020
+        codes_ok = old_meta.get("ices") == "11BG" and new_meta.get("ices") == "11BU"
+        if not (alias_ok and years_ok and codes_ok and BELGICA_NEW in live_ids):
+            raise SystemExit(
+                "Belgica correction refused: alias, build years, or ICES codes do not match the records"
+            )
+        current, cruise = find_cruise(doc, BELGICA_EXPO)
+        if cruise and current == BELGICA_OLD:
+            bucket = doc["vessels"][BELGICA_OLD]
+            bucket["cruises"] = [row for row in bucket["cruises"] if row.get("expocode") != BELGICA_EXPO]
+            if not bucket["cruises"]:
+                del doc["vessels"][BELGICA_OLD]
+            cruise["index_vessel_id"] = BELGICA_NEW
+            cruise["correction"] = (
+                "Moved from MV-1442 Belgica (1884) to MV-1215 Belgica built 2020. "
+                "The cruise alias 11BU20220517 matches ICES 11BU."
+            )
+            dest = doc["vessels"].setdefault(BELGICA_NEW, {"display_ship_names": [], "cruises": []})
+            name = cruise.get("display_ship_name")
+            if name and name not in dest["display_ship_names"]:
+                dest["display_ship_names"].append(name)
+                dest["display_ship_names"].sort()
+            dest["cruises"].append(cruise)
+            dest["cruises"].sort(key=lambda item: (item.get("start") or "", item["expocode"]))
+        elif cruise and current != BELGICA_NEW:
+            raise SystemExit("Belgica cruise is linked to an unexpected ship: " + str(current))
+
+    current, cruise = find_cruise(doc, BIOS_EXCEPTION)
+    if cruise and current == "MV-0177":
+        cruise["match_note"] = BIOS_EXCEPTION_NOTE
+
+    for vid, bucket in list(doc["vessels"].items()):
+        for cruise in bucket.get("cruises") or []:
+            cruise["index_vessel_id"] = vid
+        if not bucket.get("cruises"):
+            del doc["vessels"][vid]
+
+    doc["counts"]["ships"] = len(doc["vessels"])
+    doc["counts"]["linked"] = sum(len(bucket.get("cruises") or []) for bucket in doc["vessels"].values())
+    doc["alias_resolutions"] = []
+    doc["corrections"] = [
+        {
+            "expocode": BELGICA_EXPO,
+            "from": BELGICA_OLD,
+            "to": BELGICA_NEW,
+            "reason": (
+                "CCHDO alias 11BU20220517 points to the Belgica built in 2020, "
+                "ICES 11BU. MV-1442 is Belgica (1884), ICES 11BG."
+            ),
+        },
+        {
+            "expocode": BIOS_EXCEPTION,
+            "vessel_id": "MV-0177",
+            "reason": BIOS_EXCEPTION_NOTE,
+        },
+    ]
+
+
+def build_year_flags(doc: dict, built: dict, meta: dict) -> list[dict]:
+    flags = []
+    for vid, bucket in (doc.get("vessels") or {}).items():
+        year = built.get(vid)
+        if year is None:
+            continue
+        ship = (meta.get(vid) or {}).get("name")
+        for cruise in bucket.get("cruises") or []:
+            start = cruise.get("start")
+            if not isinstance(start, str) or len(start) < 4 or not start[:4].isdigit():
+                continue
+            start_year = int(start[:4])
+            reasons = []
+            if start_year < year:
+                reasons.append("start before build year")
+            if start_year > year + 45:
+                reasons.append("start more than 45 years after build year")
+            if not reasons:
+                continue
+            flags.append({
+                "expocode": cruise.get("expocode"),
+                "ship": cruise.get("display_ship_name") or ship,
+                "start": start,
+                "vessel_id": vid,
+                "vessel_name": ship,
+                "built": year,
+                "reasons": reasons,
+            })
+    flags.sort(key=lambda item: (item.get("start") or "", item.get("expocode") or ""))
+    return flags
+
+
+def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict, built: dict | None = None, meta: dict | None = None) -> dict:
     if not rows:
         raise SystemExit("WOCE cruise index is empty")
     vessels: dict[str, dict] = {}
     unlinked = []
-    alias_resolutions: dict[tuple[str, str], int] = {}
     high = 0
     probable = 0
     linked = 0
@@ -228,7 +374,7 @@ def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict) -> dict:
             "display_ship_name": link["display_ship_name"],
             "probable_ship_label": link["probable_ship_label"],
             "url": url,
-            "index_vessel_id": link["index_vessel_id"],
+            "index_vessel_id": canonical,
         }
         bucket = vessels.setdefault(canonical, {
             "display_ship_names": [],
@@ -242,19 +388,11 @@ def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict) -> dict:
             high += 1
         else:
             probable += 1
-        if canonical != link["index_vessel_id"]:
-            key = (link["index_vessel_id"], canonical)
-            alias_resolutions[key] = alias_resolutions.get(key, 0) + 1
-
     for vid, bucket in vessels.items():
         bucket["display_ship_names"].sort()
         bucket["cruises"].sort(key=lambda item: (item.get("start") or "", item["expocode"]))
 
     unlinked.sort(key=lambda item: item["expocode"])
-    resolutions = [
-        {"from": src, "to": dest, "cruises": n}
-        for (src, dest), n in sorted(alias_resolutions.items())
-    ]
     doc = {
         "schema": SCHEMA,
         "license": "CC BY 4.0",
@@ -266,9 +404,10 @@ def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict) -> dict:
         "note": (
             "Cruise rows come from the oceandata.org WOCE cruise index. "
             "Vessel ids are the link fields already stored in that index. "
-            "An alias id is stored on the canonical ship. "
+            "An alias id is stored as the canonical ship id. "
             "Unknown dates and lines stay unknown. "
-            "A cruise with no vessel link stays unlinked."
+            "A cruise with no vessel link stays unlinked. "
+            "Documented corrections are applied after the index is read."
         ),
         "counts": {
             "index_cruises": len(rows),
@@ -278,10 +417,13 @@ def build_doc(rows: list, retrieved: str, live_ids: set, aliases: dict) -> dict:
             "probable": probable,
             "ships": len(vessels),
         },
-        "alias_resolutions": resolutions,
+        "alias_resolutions": [],
         "vessels": {vid: vessels[vid] for vid in sorted(vessels)},
         "unlinked": unlinked,
     }
+    apply_corrections(doc, rows, live_ids, meta or {})
+    doc["build_year_flags"] = build_year_flags(doc, built or {}, meta or {})
+    doc["vessels"] = {vid: doc["vessels"][vid] for vid in sorted(doc["vessels"])}
     return doc
 
 
@@ -365,8 +507,10 @@ def validate_doc(doc: dict, live_ids: set, aliases: dict) -> list[str]:
             if cruise.get("confidence") not in CONFIDENCE:
                 fails.append("confidence " + str(expo))
             index_id = cruise.get("index_vessel_id")
-            if not isinstance(index_id, str) or resolve_id(index_id, live_ids, aliases) != vid:
+            if index_id != vid:
                 fails.append("index id " + str(expo))
+            if index_id in STALE_IDS or vid in STALE_IDS:
+                fails.append("stale id " + str(expo))
             if cruise.get("confidence") == "probable" and not cruise.get("probable_ship_label"):
                 fails.append("probable label " + str(expo))
             if cruise.get("start") not in (None,) and not DAY_RE.fullmatch(str(cruise.get("start") or "")):
@@ -400,16 +544,52 @@ def validate_doc(doc: dict, live_ids: set, aliases: dict) -> list[str]:
     blob = json.dumps(doc, ensure_ascii=False)
     if any(ch in blob for ch in DASHES):
         fails.append("dash")
+    if "MV-0850" in blob or "MV-0852" in blob:
+        fails.append("stale merged id")
+    current, cruise = find_cruise(doc, BELGICA_EXPO)
+    if cruise and current != BELGICA_NEW:
+        fails.append("belgica ship")
+    current, cruise = find_cruise(doc, BIOS_EXCEPTION)
+    if cruise and (current != "MV-0177" or cruise.get("match_note") != BIOS_EXCEPTION_NOTE):
+        fails.append("bios exception")
+    flags = doc.get("build_year_flags")
+    if not isinstance(flags, list):
+        fails.append("build year flags")
+    else:
+        for flag in flags:
+            if not isinstance(flag, dict):
+                fails.append("build year flag row")
+                continue
+            if "start before build year" in (flag.get("reasons") or []):
+                fails.append("start before build " + str(flag.get("expocode")))
     return fails
 
 
+def print_build_year_flags(doc: dict) -> None:
+    flags = doc.get("build_year_flags") or []
+    print("build year flags", len(flags))
+    for flag in flags:
+        print(
+            " ",
+            flag.get("expocode"),
+            flag.get("ship"),
+            flag.get("start"),
+            flag.get("vessel_id"),
+            flag.get("built"),
+            "; ".join(flag.get("reasons") or []),
+        )
+
+
 def check_committed() -> int:
-    live_ids, aliases = registry()
+    live_ids, aliases, built, meta = registry()
     if not OUT_JSON.exists() or not OUT_JS.exists():
         print("CHECK FAILED: committed WOCE overlay is missing")
         return 1
     doc = load_json(OUT_JSON)
     fails = validate_doc(doc, live_ids, aliases)
+    expected_flags = build_year_flags(doc, built, meta)
+    if doc.get("build_year_flags") != expected_flags:
+        fails.append("build year flags stale")
     js = OUT_JS.read_text(encoding="utf-8")
     if not js.startswith(JS_HEADER) or "window.RV_WOCE_CRUISES=" not in js:
         fails.append("js header")
@@ -432,6 +612,7 @@ def check_committed() -> int:
     print("high", doc["counts"]["high"])
     print("probable", doc["counts"]["probable"])
     print("unlinked", doc["counts"]["unlinked"])
+    print_build_year_flags(doc)
     return 0
 
 
@@ -443,8 +624,15 @@ def self_test() -> int:
             fails.append(name)
         print(("ok " if cond else "FAIL ") + name)
 
-    live_ids = {"MV-0051", "MV-0851", "MV-1133", "MV-0112"}
+    live_ids = {"MV-0051", "MV-0851", "MV-1133", "MV-0112", "MV-0177", "MV-1442", "MV-1215"}
     aliases = {"MV-0850": "MV-0851"}
+    built = {"MV-0051": 1974, "MV-0851": 1983, "MV-1133": 1982, "MV-0177": 1981, "MV-1442": 1884, "MV-1215": 2020}
+    meta = {
+        "MV-1442": {"name": "Belgica (1884)", "built": 1884, "ices": "11BG"},
+        "MV-1215": {"name": "BELGICA", "built": 2020, "ices": "11BU"},
+        "MV-0177": {"name": "Cape Hatteras", "built": 1981, "ices": "32KZ"},
+        "MV-0263": {"name": "Discovery", "built": 1962, "ices": "74E3"},
+    }
     rows = [
         {
             "expocode": "32MW013_1",
@@ -518,13 +706,46 @@ def self_test() -> int:
             "woce_lines": ["A01"],
             "vessel": {"id": "MV-9999", "name": "Unknown", "confidence": "high"},
         },
+        {
+            "expocode": "11BG20220517",
+            "aliases": [{"organization": "CCHDO", "value": "11BU20220517"}],
+            "start": "2022-05-17",
+            "end": "2022-05-26",
+            "woce_lines": None,
+            "display_ship_name": "BELGICA",
+            "vessel": {"id": "MV-1442", "name": "BELGICA", "confidence": "high"},
+        },
+        {
+            "expocode": "BIOS19930309",
+            "start": "1993-03-09",
+            "end": "1993-03-13",
+            "woce_lines": ["ARS01"],
+            "display_ship_name": "Cape Hatteras",
+            "probable_ship_label": "probable ship",
+            "vessel": {
+                "id": "MV-0177",
+                "name": "Cape Hatteras",
+                "confidence": "probable",
+                "probable_ship_label": "probable ship",
+            },
+        },
+        {
+            "expocode": "74DI20080820",
+            "start": "2008-08-20",
+            "end": "2008-09-01",
+            "woce_lines": ["A05"],
+            "display_ship_name": "DISCOVERY",
+            "vessel": {"id": "MV-0263", "name": "DISCOVERY", "confidence": "high"},
+        },
     ]
-    doc = build_doc(rows, "2027-01-01", live_ids, aliases)
+    live_ids.add("MV-0263")
+    built["MV-0263"] = 1962
+    doc = build_doc(rows, "2027-01-01", live_ids, aliases, built, meta)
     check_case("schema", doc["schema"] == SCHEMA)
-    check_case("linked four known ships", doc["counts"]["linked"] == 4)
+    check_case("linked known ships", doc["counts"]["linked"] == 7)
     check_case("unlinked sogen and unknown id", doc["counts"]["unlinked"] == 2)
-    check_case("high and probable", doc["counts"]["high"] == 3 and doc["counts"]["probable"] == 1)
-    check_case("ships after alias", doc["counts"]["ships"] == 3)
+    check_case("high and probable", doc["counts"]["high"] == 5 and doc["counts"]["probable"] == 2)
+    check_case("ships after alias and Belgica move", doc["counts"]["ships"] == 6)
     moana = doc["vessels"]["MV-0051"]["cruises"]
     check_case("moana wave name", moana[0]["display_ship_name"] == "Moana Wave")
     check_case("moana url", moana[0]["url"] == CRUISE_PAGE + "32MW013_1/")
@@ -533,8 +754,21 @@ def self_test() -> int:
     bird = doc["vessels"]["MV-1133"]["cruises"][0]
     check_case("probable label", bird["confidence"] == "probable" and bird["probable_ship_label"] == "probable ship")
     alias_row = doc["vessels"]["MV-0851"]["cruises"][0]
-    check_case("alias stored on canonical ship", alias_row["index_vessel_id"] == "MV-0850")
-    check_case("alias resolution recorded", doc["alias_resolutions"] == [{"from": "MV-0850", "to": "MV-0851", "cruises": 1}])
+    check_case("alias stored as canonical ship id", alias_row["index_vessel_id"] == "MV-0851")
+    check_case("stale merged ids absent", "MV-0850" not in json.dumps(doc) and "MV-0852" not in json.dumps(doc))
+    belg_vid, belg = find_cruise(doc, "11BG20220517")
+    check_case("Belgica 2022 cruise lands on MV-1215", belg_vid == "MV-1215" and belg and belg.get("index_vessel_id") == "MV-1215")
+    check_case("Belgica 1884 page has no 2022 cruise", "MV-1442" not in doc["vessels"])
+    bios_vid, bios = find_cruise(doc, "BIOS19930309")
+    check_case("BIOS exception stays on Cape Hatteras", bios_vid == "MV-0177" and bios.get("match_note") == BIOS_EXCEPTION_NOTE)
+    flags = doc.get("build_year_flags") or []
+    check_case(
+        "45 year flag recorded and not rewritten",
+        len(flags) == 1
+        and flags[0]["expocode"] == "74DI20080820"
+        and flags[0]["vessel_id"] == "MV-0263"
+        and "MV-0263" in doc["vessels"],
+    )
     sogen = next(item for item in doc["unlinked"] if item["expocode"] == "49GD9101_1")
     check_case("sogen stays unlinked", sogen["ship"] == "SOGEN MARU" and "MV-0851" not in json.dumps(sogen))
     check_case("validate fixture", validate_doc(doc, live_ids, aliases) == [])
@@ -592,11 +826,12 @@ def summarize(doc: dict) -> None:
     print("high", counts["high"])
     print("probable", counts["probable"])
     print("unlinked", counts["unlinked"])
-    for item in doc.get("alias_resolutions") or []:
-        print("alias", item["from"], "->", item["to"], item["cruises"])
+    print_build_year_flags(doc)
     sogen = [row for row in doc["unlinked"] if row.get("expocode") == "49GD9101_1"]
     if sogen:
         print("unlinked 49GD9101_1", sogen[0].get("ship") or sogen[0].get("display_ship_name"))
+    belg_vid, _ = find_cruise(doc, BELGICA_EXPO)
+    print("Belgica", BELGICA_EXPO, belg_vid)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -620,8 +855,8 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("retrieved date must be YYYY-MM-DD")
     rows = load_offline(args.offline) if args.offline else fetch_index()
     refuse_unusable(rows)
-    live_ids, aliases = registry()
-    doc = build_doc(rows, retrieved, live_ids, aliases)
+    live_ids, aliases, built, meta = registry()
+    doc = build_doc(rows, retrieved, live_ids, aliases, built, meta)
     refuse_drop(committed_linked_count(), doc["counts"]["linked"], args.allow_drop)
     write_out(doc)
     summarize(doc)

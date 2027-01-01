@@ -1187,6 +1187,9 @@ def woce_section_html(cat: "Catalog", vid: str) -> str:
             match_html = "High"
         else:
             match_html = "unknown"
+        note = cruise.get("match_note")
+        if isinstance(note, str) and note.strip():
+            match_html += '<div class="small text-body-secondary">' + esc(note.strip()) + "</div>"
         rows.append(
             "<tr><td data-label=\"Expocode\">" + expo_html
             + "</td><td class=\"text-nowrap\" data-label=\"Start\">" + start_html
@@ -1205,6 +1208,14 @@ def woce_section_html(cat: "Catalog", vid: str) -> str:
         parts.append('<p class="mb-2">' + esc(name_line) + "</p>")
     if probable_line:
         parts.append('<p class="mb-2">' + esc(probable_line) + "</p>")
+    notes = []
+    for cruise in cruises:
+        if isinstance(cruise, dict) and isinstance(cruise.get("match_note"), str) and cruise.get("match_note").strip():
+            note = cruise["match_note"].strip()
+            if note not in notes:
+                notes.append(note)
+    for note in notes:
+        parts.append('<p class="mb-2">' + esc(note) + "</p>")
     parts.append(
         '<div class="table-responsive"><table class="table table-sm small bg-body border mb-2 rv-woce-table">'
         '<caption class="visually-hidden">WOCE cruises linked to this ship</caption>'
@@ -2859,6 +2870,21 @@ def self_test() -> int:
         check_case(
             "alias index id lands on the canonical ship",
             'id="woce"' in multi and "MV-0850" not in multi.split('id="woce"', 1)[-1].split("</section>", 1)[0],
+        )
+        belg = page_html(cat, "MV-1215")
+        old_belg = page_html(cat, "MV-1442")
+        check_case(
+            "Belgica 2022 cruise is on the 2020 ship",
+            'id="woce"' in belg
+            and "11BG20220517" in belg
+            and "11BG20220517" not in old_belg,
+        )
+        hatt = page_html(cat, "MV-0177")
+        check_case(
+            "Cape Hatteras BIOS exception shows the relief note",
+            "BIOS19930309" in hatt
+            and "Cape Hatteras relieved Weatherbird II in early 1993." in hatt
+            and "Probable" in hatt,
         )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}

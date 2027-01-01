@@ -6,7 +6,7 @@
  "source_url": "https://www.oceandata.org/data/woce/cruises.json",
  "cruise_page_prefix": "https://www.oceandata.org/woce-data/cruise/",
  "retrieved": "2027-01-01",
- "note": "Cruise rows come from the oceandata.org WOCE cruise index. Vessel ids are the link fields already stored in that index. An alias id is stored on the canonical ship. Unknown dates and lines stay unknown. A cruise with no vessel link stays unlinked.",
+ "note": "Cruise rows come from the oceandata.org WOCE cruise index. Vessel ids are the link fields already stored in that index. An alias id is stored as the canonical ship id. Unknown dates and lines stay unknown. A cruise with no vessel link stays unlinked. Documented corrections are applied after the index is read.",
  "counts": {
   "index_cruises": 1320,
   "linked": 1260,
@@ -15,18 +15,7 @@
   "probable": 336,
   "ships": 120
  },
- "alias_resolutions": [
-  {
-   "from": "MV-0850",
-   "to": "MV-0851",
-   "cruises": 1
-  },
-  {
-   "from": "MV-0852",
-   "to": "MV-1345",
-   "cruises": 2
-  }
- ],
+ "alias_resolutions": [],
  "vessels": {
   "MV-0001": {
    "display_ship_names": [
@@ -1793,7 +1782,8 @@
      "display_ship_name": "Cape Hatteras",
      "probable_ship_label": "probable ship",
      "url": "https://www.oceandata.org/woce-data/cruise/BIOS19930309/",
-     "index_vessel_id": "MV-0177"
+     "index_vessel_id": "MV-0177",
+     "match_note": "Cape Hatteras relieved Weatherbird II in early 1993."
     }
    ]
   },
@@ -9496,7 +9486,7 @@
      "display_ship_name": "PROFESSOR MULTANOVSKYI",
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/90CT40_1/",
-     "index_vessel_id": "MV-0850"
+     "index_vessel_id": "MV-0851"
     }
    ]
   },
@@ -16195,6 +16185,25 @@
     }
    ]
   },
+  "MV-1215": {
+   "display_ship_names": [
+    "BELGICA"
+   ],
+   "cruises": [
+    {
+     "expocode": "11BG20220517",
+     "start": "2022-05-17",
+     "end": "2022-05-26",
+     "lines": null,
+     "confidence": "high",
+     "display_ship_name": "BELGICA",
+     "probable_ship_label": null,
+     "url": "https://www.oceandata.org/woce-data/cruise/11BG20220517/",
+     "index_vessel_id": "MV-1215",
+     "correction": "Moved from MV-1442 Belgica (1884) to MV-1215 Belgica built 2020. The cruise alias 11BU20220517 matches ICES 11BU."
+    }
+   ]
+  },
   "MV-1227": {
    "display_ship_names": [
     "SIR WILFRID LAURIER"
@@ -16482,7 +16491,7 @@
      "display_ship_name": "PROFESSOR SHTOKMAN",
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/90P431_1/",
-     "index_vessel_id": "MV-0852"
+     "index_vessel_id": "MV-1345"
     },
     {
      "expocode": "90P436_1",
@@ -16497,7 +16506,7 @@
      "display_ship_name": "PROFESSOR SHTOKMAN",
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/90P436_1/",
-     "index_vessel_id": "MV-0852"
+     "index_vessel_id": "MV-1345"
     }
    ]
   },
@@ -16668,24 +16677,6 @@
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/74EQ20200203/",
      "index_vessel_id": "MV-1424"
-    }
-   ]
-  },
-  "MV-1442": {
-   "display_ship_names": [
-    "BELGICA"
-   ],
-   "cruises": [
-    {
-     "expocode": "11BG20220517",
-     "start": "2022-05-17",
-     "end": "2022-05-26",
-     "lines": null,
-     "confidence": "high",
-     "display_ship_name": "BELGICA",
-     "probable_ship_label": null,
-     "url": "https://www.oceandata.org/woce-data/cruise/11BG20220517/",
-     "index_vessel_id": "MV-1442"
     }
    ]
   },
@@ -17815,6 +17806,98 @@
    "display_ship_name": null,
    "ship_code": "ZZ99",
    "reason": "no vessel link in the oceandata.org WOCE cruise index"
+  }
+ ],
+ "corrections": [
+  {
+   "expocode": "11BG20220517",
+   "from": "MV-1442",
+   "to": "MV-1215",
+   "reason": "CCHDO alias 11BU20220517 points to the Belgica built in 2020, ICES 11BU. MV-1442 is Belgica (1884), ICES 11BG."
+  },
+  {
+   "expocode": "BIOS19930309",
+   "vessel_id": "MV-0177",
+   "reason": "Cape Hatteras relieved Weatherbird II in early 1993."
+  }
+ ],
+ "build_year_flags": [
+  {
+   "expocode": "08EA0192_1",
+   "ship": "EL AUSTRAL",
+   "start": "1992-10-13",
+   "vessel_id": "MV-0288",
+   "vessel_name": "El Austral",
+   "built": 1930,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "74DI20080820",
+   "ship": "DISCOVERY",
+   "start": "2008-08-20",
+   "vessel_id": "MV-0263",
+   "vessel_name": "Discovery",
+   "built": 1962,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "18HU20090517",
+   "ship": "HUDSON",
+   "start": "2009-05-17",
+   "vessel_id": "MV-1502",
+   "vessel_name": "Hudson",
+   "built": 1963,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "74DI20100106",
+   "ship": "DISCOVERY",
+   "start": "2010-01-06",
+   "vessel_id": "MV-0263",
+   "vessel_name": "Discovery",
+   "built": 1962,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "18HU20100513",
+   "ship": "HUDSON",
+   "start": "2010-05-13",
+   "vessel_id": "MV-1502",
+   "vessel_name": "Hudson",
+   "built": 1963,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "18HU20110506",
+   "ship": "HUDSON",
+   "start": "2011-05-06",
+   "vessel_id": "MV-1502",
+   "vessel_name": "Hudson",
+   "built": 1963,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
+  },
+  {
+   "expocode": "74DI20110715",
+   "ship": "DISCOVERY",
+   "start": "2011-07-15",
+   "vessel_id": "MV-0263",
+   "vessel_name": "Discovery",
+   "built": 1962,
+   "reasons": [
+    "start more than 45 years after build year"
+   ]
   }
  ]
 }

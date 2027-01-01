@@ -321,7 +321,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   const has=id=>{const x=document.getElementById(id);return !!(x&&(x.children.length||x.textContent.trim()))};
   const eqEl=document.getElementById('eq-public');
   const eqShow=!!(eqEl&&((eqEl.getAttribute('data-items')||'0')!=='0'||eqEl.querySelector('#eq-adcp')));
-  const items=[['specs','Specs',has('specs')],['rv-schedule','Schedule',has('rv-schedule')],['woce-cruises','WOCE',has('woce-cruises')],['eq-public','Equipment',eqShow],['vx-uncrewed','Vehicles',has('vx-uncrewed')],
+  const items=[['specs','Specs',has('specs')],['rv-schedule','Schedule',has('rv-schedule')],['eq-public','Equipment',eqShow],['vx-uncrewed','Vehicles',has('vx-uncrewed')],
    ['cruises','Cruises',has('r2r-cr')||cr.length>0],['map-section','Map',!!document.getElementById('map-section')],['ais-tracks','AIS',has('ais-tracks')||has('ais-span')],['update','Update',has('update')]];
   const target=id=>id==='cruises'&&!has('r2r-cr')?'legacy-cruises':(id==='ais-tracks'&&!has('ais-tracks')&&has('ais-span')?'ais-span':id);
   const ul=h('ul',{class:'nav nav-pills small flex-nowrap'});

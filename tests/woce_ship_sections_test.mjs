@@ -44,14 +44,29 @@ ok('Weatherbird II BIOS cruises stay probable',
   &&bird.cruises.every(c=>c.confidence==='probable'&&c.probable_ship_label==='probable ship')
   &&bird.cruises.some(c=>c.expocode==='BIOS19900108'));
 
-ok('alias ids land on the canonical ships',
-  JSON.stringify(doc.alias_resolutions)===JSON.stringify([
-    {from:'MV-0850',to:'MV-0851',cruises:1},
-    {from:'MV-0852',to:'MV-1345',cruises:2}
-  ])
-  &&doc.vessels['MV-0851'].cruises.every(c=>c.index_vessel_id==='MV-0850')
-  &&doc.vessels['MV-1345'].cruises.every(c=>c.index_vessel_id==='MV-0852')
-  &&!doc.vessels['MV-0850']&&!doc.vessels['MV-0852']);
+ok('canonical ids replace stale merged ids in the overlay',
+  doc.vessels['MV-0851'].cruises.every(c=>c.index_vessel_id==='MV-0851')
+  &&doc.vessels['MV-1345'].cruises.every(c=>c.index_vessel_id==='MV-1345')
+  &&!doc.vessels['MV-0850']&&!doc.vessels['MV-0852']
+  &&!JSON.stringify(doc).includes('MV-0850')
+  &&!JSON.stringify(doc).includes('MV-0852')
+  &&!jsText.includes('MV-0850')
+  &&!jsText.includes('MV-0852'));
+
+const belg=doc.vessels['MV-1215'];
+ok('Belgica 2022 cruise is on MV-1215, not MV-1442',
+  belg&&belg.cruises.some(c=>c.expocode==='11BG20220517'&&c.start==='2022-05-17'&&c.index_vessel_id==='MV-1215')
+  &&!(doc.vessels['MV-1442']&&doc.vessels['MV-1442'].cruises.some(c=>c.expocode==='11BG20220517')));
+
+const hatt=doc.vessels['MV-0177'];
+ok('BIOS19930309 stays on Cape Hatteras with the relief note',
+  hatt&&hatt.cruises.some(c=>c.expocode==='BIOS19930309'&&c.confidence==='probable'&&c.match_note==='Cape Hatteras relieved Weatherbird II in early 1993.'));
+
+ok('build year flags are recorded and 45-year cases stay linked',
+  Array.isArray(doc.build_year_flags)
+  &&doc.build_year_flags.every(flag=>flag.expocode&&flag.vessel_id&&flag.start&&flag.built&&Array.isArray(flag.reasons))
+  &&doc.build_year_flags.every(flag=>!flag.reasons.includes('start before build year'))
+  &&doc.build_year_flags.every(flag=>doc.vessels[flag.vessel_id].cruises.some(c=>c.expocode===flag.expocode)));
 
 const sogen=doc.unlinked.find(row=>row.expocode==='49GD9101_1');
 ok('Sogen Maru cruise 49GD9101_1 stays unlinked',
@@ -80,7 +95,12 @@ ok('static pages list expocode, dates, line, and match',
   &&!DASH.test(moanaPage.split('id="woce"')[1].split('</section>')[0]+birdPage.split('id="woce"')[1].split('</section>')[0]+jsText+read('assets/woce_cruises.js'))
   &&!/innerHTML/.test(read('assets/woce_cruises.js'))
   &&read('vessel.html').includes('src="data/woce/cruises.js"')
-  &&read('vessel.html').includes('src="assets/woce_cruises.js"'));
+  &&read('vessel.html').includes('src="assets/woce_cruises.js"')
+  &&read('vessels/MV-1215.html').includes('11BG20220517')
+  &&!read('vessels/MV-1442.html').includes('11BG20220517')
+  &&read('vessels/MV-0177.html').includes('Cape Hatteras relieved Weatherbird II in early 1993.')
+  &&!read('vessels/MV-0851.html').includes('MV-0850')
+  &&!read('vessels/MV-1345.html').includes('MV-0852'));
 
 if(process.env.BASE){
   const BASE=process.env.BASE;
@@ -106,6 +126,16 @@ if(process.env.BASE){
   s=await waitEv(t,`(()=>{const h1=document.querySelector('h1');const sec=document.getElementById('woce-cruises');return {name:h1&&h1.textContent,text:sec&&!sec.hidden?sec.innerText:''}})()`);
   browserOk('retired alias MV-0850 opens the canonical ship with its WOCE cruise',
     s&&!s.__err&&/MULTANOVSKIY/i.test(s.name||'')&&/90CT40_1/.test(s.text||''),s);
+
+  await nav('vessels/MV-1215.html',2500);
+  s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;return {text:sec.innerText}})()`);
+  browserOk('Belgica 2020 page lists cruise 11BG20220517',
+    s&&!s.__err&&/11BG20220517/.test(s.text),s);
+
+  await nav('vessels/MV-0177.html',2500);
+  s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;return {text:sec.innerText}})()`);
+  browserOk('Cape Hatteras page shows the BIOS relief note',
+    s&&!s.__err&&/BIOS19930309/.test(s.text)&&/Cape Hatteras relieved Weatherbird II in early 1993/.test(s.text)&&/Probable/.test(s.text),s);
 
   await viewport(320,800,true);
   await nav('vessels/MV-1133.html#woce',2500);

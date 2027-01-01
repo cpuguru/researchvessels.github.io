@@ -73,6 +73,12 @@
         )
       );
     }
+    const notes = [];
+    cruises.forEach((row) => {
+      const note = row && typeof row.match_note === "string" ? row.match_note.trim() : "";
+      if (note && notes.indexOf(note) === -1) notes.push(note);
+    });
+    notes.forEach((note) => body.append(h("p", { class: "mb-2" }, note)));
     const tbody = h("tbody");
     cruises.forEach((row) => {
       if (!row) return;
@@ -84,6 +90,9 @@
         match = h("span", { class: "badge text-bg-warning" }, "Probable");
       } else if (row.confidence === "high") {
         match = "High";
+      }
+      if (row.match_note) {
+        match = [match, h("div", { class: "small text-body-secondary" }, String(row.match_note))];
       }
       tbody.append(
         h(
