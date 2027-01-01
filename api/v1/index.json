@@ -19,7 +19,7 @@
    "format": "json",
    "source": "/data/vessels.json",
    "copied": true,
-   "count": 1560,
+   "count": 1566,
    "fields": [
     "ais",
     "autonomy",
@@ -67,7 +67,7 @@
    "format": "json",
    "source": "/data/vessel_status.json",
    "copied": true,
-   "count": 1554,
+   "count": 1560,
    "description": "Reviewed ship status overlay. The site reads this file. The same reviewed status, status_date, and status_source are copied onto each record in vessels.json."
   },
   {

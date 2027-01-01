@@ -13036,6 +13036,54 @@
    "status_date": "2026-12-09",
    "status_source": "NERC C17 76XA",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/76XA/"
+  },
+  "MV-1567": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 35M1 marks this hull out of service. Destroyed in 2004. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2027-01-01",
+   "status_source": "NERC C17 35M1",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35M1/"
+  },
+  "MV-1568": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Japan Hydrographic Association MODS2005 lists JCOD HL01 in survey service from February 1972 through February 1998. Historic vessels are kept so scientists can match published data to the ship that collected it.",
+   "status_date": "2027-01-01",
+   "status_source": "JHA MODS2005 JCOD",
+   "status_url": "https://www.mirc.jha.jp/products/MODS2005/status/list/JCG.html"
+  },
+  "MV-1569": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "IRSO 1996 fleet report records that Le Noroit left the fleet in July 1996 and that its new owner was the government of the Faroe Islands.",
+   "status_date": "2027-01-01",
+   "status_source": "IRSO 1996 fleet report",
+   "status_url": "https://irso.info/wp-content/uploads/IRSO-1996-Meeting-Minutes-FINAL.pdf#page=3"
+  },
+  "MV-1570": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "Canadian Coast Guard fleet database lists CCGS Louis S. St-Laurent as current. Overlay is Listed.",
+   "status_date": "2027-01-01",
+   "status_source": "Canadian Coast Guard fleet database",
+   "status_url": "https://www.canada.ca/en/canadian-coast-guard/services/fleet/fleet-database.html"
+  },
+  "MV-1571": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Canadian naval history for AGOR 171 records the ship as retired. Broken up in 2012 at the Ballinger Yard, Jacksonville, Florida.",
+   "status_date": "2027-01-01",
+   "status_source": "Canadian naval history, AGOR 171",
+   "status_url": "https://www.forposterityssake.ca/Navy/CNAV_ENDEAVOUR.htm"
+  },
+  "MV-1572": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "National Museum of the Royal New Zealand Navy records that Moana Roa was handed to the Navy and renamed Monowai on 15 August 1974, then decommissioned on 24 April 1998 and sold in October 1998.",
+   "status_date": "2027-01-01",
+   "status_source": "National Museum of the Royal New Zealand Navy",
+   "status_url": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/"
   }
  }
 }

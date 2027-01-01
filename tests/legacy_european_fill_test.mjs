@@ -59,7 +59,7 @@ const nums=ids.map(id=>{const m=/^MV-(\d{4})$/.exec(id);return m?Number(m[1]):nu
 
 ok('vessels.js matches vessels.json',JSON.stringify(sandbox.window.RV_VESSELS)===JSON.stringify(vessels));
 ok('no new vessel records; ICES SHIPC and Canada/AU/NZ ids were not written',
-  vessels.length===1560
+  vessels.length===1566
   &&applied.fills.every(f=>by[f.vessel_id])
   &&applied.fills.every(f=>!(Number(f.vessel_id.slice(3))>=1204&&Number(f.vessel_id.slice(3))<=1423))
   &&applied.fills.every(f=>Number(f.vessel_id.slice(3))<1486));
