@@ -5356,7 +5356,7 @@
     }
    ],
    "status_note": {
-    "text": "The legacy owner text (\"Independent Administrative Institution, Japan Agency for Marine-Earth (formerly known as JAMSTEC)\") was a garbled copy of the agency name and is now JAMSTEC. The Cabinet Office register lists Hakuho Maru as an academic research vessel owned and operated by JAMSTEC. This record is the 1989 hull (IMO 8714700, ICES 49HH). No separate 1967 Hakuho Maru record is in this registry.",
+    "text": "The legacy owner text (\"Independent Administrative Institution, Japan Agency for Marine-Earth (formerly known as JAMSTEC)\") was a garbled copy of the agency name and is now JAMSTEC. The Cabinet Office register lists Hakuho Maru as an academic research vessel owned and operated by JAMSTEC. This record is the 1989 hull (IMO 8714700, ICES 49HH). The first Hakuho Maru, later Sogen Maru, is MV-1573.",
     "sources": [
      {
       "title": "Cabinet Office: survey ship register FY2026 (as of 1 April 2026)",
@@ -5392,6 +5392,14 @@
     {
      "title": "NERC/ICES 49HH (Hakuho Maru)",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49HH/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "predecessor",
+     "id": "MV-1573",
+     "text": "Replaced Sogen Maru MV-1573, the first Hakuho Maru (ICES 49GD, call sign JNQK).",
+     "note": "Different hull. AORI records that the 1989 Hakuho-Maru was built to replace the old Hakuho-Maru completed in March 1967."
     }
    ]
   },
@@ -36158,6 +36166,125 @@
    ],
    "name_history": [
     "Livonia"
+   ]
+  },
+  "MV-1573": {
+   "formerly": [
+    "Hakuho Maru"
+   ],
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "49GD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49GD/",
+     "note": "NERC C17 49GD is the deprecated code for Sogen Maru."
+    },
+    {
+     "label": "Call sign",
+     "value": "JNQK",
+     "source_url": "http://mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "4700",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt",
+     "note": "NCEI platform list: 49GD 4700 SOGEN MARU."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Completed",
+     "value": "March 1967",
+     "source_url": "http://ofgs.aori.u-tokyo.ac.jp/hakuho.html",
+     "note": "AORI records the old Hakuho-Maru as completed in March 1967. MIRC lists commissioned 1967/03/31."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "3225.54",
+     "source_url": "http://mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "label": "Hakuho Maru service",
+     "value": "1967 to 1989",
+     "source_url": "https://opensci.aori.u-tokyo.ac.jp/cruise-en.html"
+    },
+    {
+     "label": "Decommissioned as Sogen Maru",
+     "value": "1996",
+     "source_url": "http://mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Hakuho Maru",
+     "years": "1967-1989",
+     "flag": "Japan"
+    },
+    {
+     "name": "Sogen Maru",
+     "years": "1989-1996",
+     "flag": "Japan"
+    }
+   ],
+   "name_history_source": "https://opensci.aori.u-tokyo.ac.jp/cruise-en.html",
+   "relations": [
+    {
+     "rel": "successor",
+     "id": "MV-0391",
+     "text": "Replaced by Hakuho Maru MV-0391 (IMO 8714700, ICES 49HH).",
+     "note": "Different hull. AORI records that the 1989 Hakuho-Maru was built to replace the old Hakuho-Maru completed in March 1967."
+    }
+   ],
+   "status_note": {
+    "text": "This is the first Hakuho Maru, completed in March 1967, later renamed Sogen Maru. It is a different hull from Hakuho Maru MV-0391. MIRC lists Sogen Maru as decommissioned in 1996. CCHDO cruise 49GD9101_1 names the ship SOGEN MARU.",
+    "sources": [
+     {
+      "title": "AORI: R/V Hakuho-Maru",
+      "url": "http://ofgs.aori.u-tokyo.ac.jp/hakuho.html"
+     },
+     {
+      "title": "AORI research vessel list",
+      "url": "https://opensci.aori.u-tokyo.ac.jp/cruise-en.html"
+     },
+     {
+      "title": "MIRC ship code list",
+      "url": "http://mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+     },
+     {
+      "title": "CCHDO cruise 49GD9101_1",
+      "url": "https://cchdo.ucsd.edu/cruise/49GD9101_1"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 49GD Sogen Maru",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49GD/"
+    },
+    {
+     "title": "MIRC ship code list",
+     "url": "http://mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "title": "NCEI platform list",
+     "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    },
+    {
+     "title": "AORI: R/V Hakuho-Maru",
+     "url": "http://ofgs.aori.u-tokyo.ac.jp/hakuho.html"
+    },
+    {
+     "title": "AORI research vessel list",
+     "url": "https://opensci.aori.u-tokyo.ac.jp/cruise-en.html"
+    },
+    {
+     "title": "CCHDO cruise 49GD9101_1",
+     "url": "https://cchdo.ucsd.edu/cruise/49GD9101_1"
+    },
+    {
+     "title": "WOCE acknowledgements, Sogen Maru JNQK",
+     "url": "https://www.coaps.fsu.edu/woce/html/acknow.htm"
+    }
    ]
   }
  },

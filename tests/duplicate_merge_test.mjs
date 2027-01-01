@@ -41,7 +41,7 @@ const fleets=J('data/fleet_memberships.json').vessels||{};
 const legacyText=read('data/legacy_shipids.js');
 const legacy=JSON.parse(legacyText.slice(legacyText.indexOf('RV_LEGACY_SHIPIDS=')+18).trim().replace(/;$/, ''));
 
-ok('directory has 1555 records after the ten merges', vessels.length===1555 && new Set(vessels.map(v=>v.id)).size===1555);
+ok('directory has 1556 records after the ten merges and Sogen Maru', vessels.length===1556 && new Set(vessels.map(v=>v.id)).size===1556);
 
 for (const set of SETS) {
   ok(set.canon+' remains the canonical record', !!by[set.canon] && (by[set.canon].merged_ids||[]).join()===set.aliases.join());
