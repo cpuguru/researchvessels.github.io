@@ -135,6 +135,33 @@ if (BASE) {
   okb('map.html?ship=MV-0869 opens Cosmo MV-0235',
     cosmo && cosmo.panel && cosmo.share==='MV-0235' && cosmo.title===cosmo.want && /ship=MV-0235/.test(cosmo.search||'') && !/MV-0869/.test(cosmo.search||''), cosmo);
 
+  const classicAlias=async(url,alias,canon)=>{
+    await nav(url, 2500);
+    let live=null;
+    for (let i=0;i<24;i++) {
+      live=await ev(`(()=>{const share=window.__rvMapShare?window.__rvMapShare():null;return {path:location.pathname,search:location.search,ship:share&&share.ship||'',want:share&&share.want||'',known:window.__rvMapParse&&window.__rvMapParse.knownVessel?window.__rvMapParse.knownVessel('${alias}'):''}})()`);
+      if (live && String(live.path||'').endsWith('map_classic.html') && live.ship===canon && /ship=/.test(live.search||'') && String(live.search||'').includes('ship='+canon)) break;
+      await new Promise(r=>setTimeout(r, 250));
+    }
+    return live;
+  };
+  const polarClassic=await classicAlias('map.html?ship=MV-0818&bbox=-180,-85,180,85','MV-0818','MV-0819');
+  okb('map.html?ship=MV-0818&bbox= redirects to the classic map on MV-0819',
+    polarClassic && String(polarClassic.path||'').endsWith('map_classic.html') && polarClassic.ship==='MV-0819' && polarClassic.known==='MV-0819'
+    && /bbox=/.test(polarClassic.search||'') && /ship=MV-0819/.test(polarClassic.search||'') && !/MV-0818/.test(polarClassic.search||''), polarClassic);
+  const cosmoClassic=await classicAlias('map.html?ship=MV-0869&bbox=-180,-85,180,85','MV-0869','MV-0235');
+  okb('map.html?ship=MV-0869&bbox= redirects to the classic map on MV-0235',
+    cosmoClassic && String(cosmoClassic.path||'').endsWith('map_classic.html') && cosmoClassic.ship==='MV-0235' && cosmoClassic.known==='MV-0235'
+    && /bbox=/.test(cosmoClassic.search||'') && /ship=MV-0235/.test(cosmoClassic.search||'') && !/MV-0869/.test(cosmoClassic.search||''), cosmoClassic);
+  const polarDirect=await classicAlias('map_classic.html?ship=MV-0818&bbox=-180,-85,180,85','MV-0818','MV-0819');
+  okb('map_classic.html?ship=MV-0818 selects Polar Star MV-0819',
+    polarDirect && polarDirect.ship==='MV-0819' && polarDirect.known==='MV-0819'
+    && /ship=MV-0819/.test(polarDirect.search||'') && !/MV-0818/.test(polarDirect.search||''), polarDirect);
+  const cosmoDirect=await classicAlias('map_classic.html?ship=MV-0869&bbox=-180,-85,180,85','MV-0869','MV-0235');
+  okb('map_classic.html?ship=MV-0869 selects Cosmo MV-0235',
+    cosmoDirect && cosmoDirect.ship==='MV-0235' && cosmoDirect.known==='MV-0235'
+    && /ship=MV-0235/.test(cosmoDirect.search||'') && !/MV-0869/.test(cosmoDirect.search||''), cosmoDirect);
+
   for (const set of SETS) {
     if (set.search==='Moana Wave') continue;
     await nav('vessels.html?q='+encodeURIComponent(set.search)+'&status=all', 2200);

@@ -2545,7 +2545,7 @@
     }
     if(info.yearKind==='bad'||info.yearKind==='repeat'){
       const route=applyLinkState();
-      if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
+      if(route.redirect){location.replace(classicRedirectTarget());return}
       if(restricted||DS.yearBad||DS.yearHold)return holdUnavailableYear();
     }
     if(S.urlYear){
@@ -2553,13 +2553,13 @@
         dropSharedDay=true;settleYearBoot();
         const route=applyLinkState();
         maybeConsumeOpen();
-        if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
+        if(route.redirect){location.replace(classicRedirectTarget());return}
         DS.yearHold=true;hideRestrictedTracks();paintDatasetUi();syncYear();return;
       }
       S.year=S.urlYear;
     }else if(info.yearKind==='classic'||info.yearKind==='bad'||info.yearKind==='repeat'){
       const route=applyLinkState();
-      if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
+      if(route.redirect){location.replace(classicRedirectTarget());return}
       if(restricted||DS.yearHold||DS.yearBad){
         if(info.yearKind==='classic'&&(stay||DS.blocked))DS.yearHold=true;
         return holdUnavailableYear();
@@ -3067,7 +3067,7 @@
     const route=applyLinkState({fromHistory:true});
     rewriteAliasedShipUrl();
     const dsChanged=datasetHistoryKey()!==prevDs;
-    if(route.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
+    if(route.redirect){location.replace(classicRedirectTarget());return}
     const q=new URLSearchParams(location.search);
     const share=readShare(q);
     const nextFleet=readFleet(q);
@@ -4417,6 +4417,19 @@
       if(canon&&canon!==track&&S.byId[canon])commitQuery({history:'replace',trackShip:canon});
     }
   }
+  function classicRedirectTarget(){
+    const q=new URLSearchParams(location.search);
+    let changed=false;
+    ['ship','vessel','ais_vessel','trackShip'].forEach(key=>{
+      if(!q.has(key))return;
+      const raw=String(q.get(key)||'').trim();
+      const canon=canonicalShipId(raw);
+      if(canon&&canon!==raw){q.set(key,canon);changed=true}
+    });
+    if(!changed)return '/map_classic.html'+location.search+location.hash;
+    const search=q.toString();
+    return '/map_classic.html'+(search?'?'+search:'')+location.hash;
+  }
   function datasetActive(){return !!(DS.archive.length||DS.device.length)}
   function restrictionOn(){return datasetActive()||!!DS.trackShip||DS.shipInvalid||DS.blocked}
   function tracksWithheld(){return !!(DS.blocked||DS.shipUnknown||DS.yearHold||DS.yearBad||(datasetActive()&&!DS.index))}
@@ -5346,7 +5359,7 @@
   async function boot(){
     DS.stay=stayMarked();
     const route0=applyLinkState();
-    if(route0.redirect){location.replace('/map_classic.html'+location.search+location.hash);return}
+    if(route0.redirect){location.replace(classicRedirectTarget());return}
     const q0=new URLSearchParams(location.search);
     S.fleet=readFleet(q0);
     const share=readShare(q0);
