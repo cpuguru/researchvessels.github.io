@@ -64,6 +64,9 @@ PHONE_RES = (
 # removed later (issue 141): 3175 is the US Researcher (later Malcolm Baldrige)
 # and 74EX is the UK DAFS Explorer, not the Philippines ships MV-0880 and MV-0305.
 HOLD_ICES = {(301, "ESLW"), (247, "314J"), (32, "90CI"), (145, "3175"), (144, "74EX")}
+# After the 2027-01-01 merge, European shipID 98 matches MV-0049. Built 1988
+# stays unwritten because NERC C17 06A4 lists built 1986 and commissioned 1988.
+HOLD_BUILT = {(98, "1988")}
 HOLD_ICES_REASON = {
     (301, "ESLW"): "ESLW may be a call sign, not an ICES platform code. Not written.",
     (145, "3175"): (
@@ -346,6 +349,16 @@ def classify(vessels, extra, status, cruises, european):
             proposed = {k: v for k, v in proposed.items() if k != "ices"}
         for field, value in proposed.items():
             stored = vessel.get(field)
+            if field == "built" and (rec.get("shipID"), str(value)) in HOLD_BUILT:
+                held_codes.append({
+                    "vessel_id": vid,
+                    "legacy_ship_id": rec.get("shipID"),
+                    "legacy_name": rec.get("shipname"),
+                    "field": "built",
+                    "value": str(value),
+                    "reason": "Built 1988 was not written on MV-0049 because NERC C17 06A4 lists built 1986 and commissioned 1988.",
+                })
+                continue
             if empty(stored):
                 fills.append({
                     "vessel_id": vid,
@@ -507,9 +520,13 @@ def check() -> None:
     names = {c["legacy_name"] for c in review.get("candidates") or []}
     if names != {"Lavrentyev", "Vantuna", "Sea Surveyor", "John H. Martin"}:
         raise SystemExit(f"unmatched names are {names}")
-    livonia = by_id.get("MV-0577") or {}
+    livonia_id = aliases.get("MV-0577", "MV-0577")
+    livonia = by_id.get(livonia_id) or {}
     if livonia.get("ices") == "ESLW":
         raise SystemExit("Livonia ESLW was written as ICES")
+    alliance = by_id.get("MV-0049") or {}
+    if str(alliance.get("built") or "") == "1988":
+        raise SystemExit("Alliance built 1988 was written on MV-0049")
     held_codes = review.get("held_identifier_codes") or []
     if not any(h.get("value") == "ESLW" and h.get("legacy_name") == "Livonia" for h in held_codes):
         raise SystemExit("Livonia ESLW is missing from the review file")

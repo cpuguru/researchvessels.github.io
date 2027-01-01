@@ -370,13 +370,6 @@
     "url": "https://www.geomar.de/en/alkor"
    }
   },
-  "MV-0047": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0048": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -4419,13 +4412,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0530": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0531": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -4799,13 +4785,6 @@
     "label": "operator page",
     "url": "https://www.geomar.de/en/centre/research-infrastructure/geomar-research-vessels/littorina"
    }
-  },
-  "MV-0577": {
-   "legacy_status": "out of service",
-   "status": "Retired",
-   "status_basis": "The legacy registry marks it out of service. Not re-checked.",
-   "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
   },
   "MV-0578": {
    "legacy_status": "active",
@@ -6912,13 +6891,6 @@
     "url": "https://www.bangor.ac.uk/sos/the-rv-prince-madog"
    }
   },
-  "MV-0833": {
-   "legacy_status": "out of service",
-   "status": "Retired",
-   "status_basis": "The legacy registry marks it out of service. Not re-checked.",
-   "status_date": null,
-   "status_source": "ResearchVessels.org legacy database"
-  },
   "MV-0834": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -7696,13 +7668,6 @@
    "status_source": null
   },
   "MV-0926": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
-  "MV-0927": {
    "legacy_status": "active",
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",

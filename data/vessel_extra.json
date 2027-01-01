@@ -15,7 +15,12 @@
   "MV-0818": "MV-0819",
   "MV-0850": "MV-0851",
   "MV-0852": "MV-1345",
-  "MV-0265": "MV-1407"
+  "MV-0265": "MV-1407",
+  "MV-0927": "MV-1296",
+  "MV-0530": "MV-1405",
+  "MV-0047": "MV-0049",
+  "MV-0833": "MV-1325",
+  "MV-0577": "MV-0102"
  },
  "alias_notes": {
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
@@ -29,7 +34,12 @@
   "MV-0818": "Merged 2027-01-01: duplicate of MV-0819 Polar Star. Same hull, ICES 32PZ, length 122.0 m. NERC C17 32PZ gives IMO 7367471, call sign NBTM, built 1976 and pennant WAGB-10. This row stored the pennant WAGB10 as a call sign. Legacy shipID 164, cruise rows, home port and historic positions move to MV-0819.",
   "MV-0850": "Merged 2027-01-01: duplicate of MV-0851 Professor Multanovskiy. Same hull, IMO 8010362. NERC C17 90CT and RUCT agree on that IMO. Legacy shipID 422, call sign UJFO, ICES 90CT and WOD 6362 stay searchable on MV-0851.",
   "MV-0852": "Merged 2027-01-01: duplicate of MV-1345 Professor Shtokman. Same hull, built 1979. NERC C17 90P4 records the call sign change from UUOM to UAUQ. RUPS gives IMO 7703027. Legacy shipID 442, the Shtockman spelling and ICES 90P4 stay searchable on MV-1345. Canonical length 68 m from RUPS is unchanged.",
-  "MV-0265": "Merged 2027-01-01: duplicate of MV-1407 Dmitry Mendeleyev. Same hull, built 1968, ICES 90MD. NERC C17 90MD lists Dmitry Mendeleev as a synonym and gives IMO 6806896. Legacy shipID 419, the Mendeleev spelling and the Shirshov Institute operator stay on MV-1407."
+  "MV-0265": "Merged 2027-01-01: duplicate of MV-1407 Dmitry Mendeleyev. Same hull, built 1968, ICES 90MD. NERC C17 90MD lists Dmitry Mendeleev as a synonym and gives IMO 6806896. Legacy shipID 419, the Mendeleev spelling and the Shirshov Institute operator stay on MV-1407.",
+  "MV-0927": "Merged 2027-01-01: duplicate of MV-1296 Ke Xue Yi Hao. Same hull, IMO 8427034, ICES 76SC, call sign BCCU, built 1980. NERC C17 76SC lists length 104 m, operator Institute of Oceanology, Chinese Academy of Sciences, and the names Science 1 and Kexue-I. Legacy shipID 283 stays on MV-1296.",
+  "MV-0530": "Merged 2027-01-01: duplicate of MV-1405 PROFESSOR KOLESNIKOV. Same hull, IMO 6726084, ICES 90CK, call sign USKQ, built 1962, former name Ay-Todor. The name Kolesnikov stays searchable. Legacy shipID 128, length 63.8 m, operator Marine Hydrophysical Institute, gross tonnage 997 and 24 berths move onto MV-1405. Conversion year is not asserted.",
+  "MV-0047": "Merged 2027-01-01: duplicate of MV-0049 Alliance, the NATO research vessel. Same hull, IMO 8833752, ICES 06A4, length 93 m, call sign IALL. MV-0048 is a different Alliance and is unchanged. Legacy shipID 98 and gross tonnage 3180 move onto MV-0049. Canonical berths 24 stay. Built year 1988 on this row was not copied because NERC C17 06A4 lists built 1986 and commissioned 1988.",
+  "MV-0833": "Merged 2027-01-01: duplicate of MV-1325 Madog. Same hull, IMO 6615467, call sign V4DR, built 1967. The name Prince Madog stays searchable. MV-0832 is the 2001 successor and is unchanged. Legacy shipID 69 and former ICES 74PD stay on MV-1325. Length 28.4 m and the Bangor operator on this row were not copied because they conflict with NERC C17 KNO4. Rename year is not published.",
+  "MV-0577": "Merged 2027-01-01: duplicate of MV-0102 Arnold Veimer. Same hull, IMO 8119027, MMSI 265837000, ICES 90LW, call sign SGFQ, built 1984, length 71.6 m. The name Livonia stays searchable as a former name. Legacy shipID 301 stays mapped to MV-0102. ESLW was not written as an ICES code. Canonical berths 28 and operator stay."
  },
  "vessels": {
   "MV-0013": {
@@ -19584,6 +19594,14 @@
     {
      "title": "NERC C17 KNO4",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/KNO4/"
+    },
+    {
+     "title": "NERC C17 74PD Prince Madog",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/74PD/"
+    },
+    {
+     "title": "Legacy shipID 69",
+     "url": "https://researchvessels.org/ship_details.html?shipID=69"
     }
    ],
    "identifiers": [
@@ -19611,6 +19629,22 @@
      "label": "Country",
      "value": "Saint Kitts and Nevis",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/KNO4/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "74PD",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74PD/",
+     "note": "NERC C17 74PD is Prince Madog, IMO 6615467. Current ICES code KNO4 stays on the directory record."
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0833",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/74PD/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "69",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=69"
     }
    ],
    "specs": [
@@ -19629,7 +19663,31 @@
      "value": "2009-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/KNO4/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "185",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=69",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "8",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=69",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Retired row length",
+     "value": "28.4 m on MV-0833; not copied",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/KNO4/",
+     "note": "NERC C17 KNO4 lists length 25.86 m. The canonical length stays empty."
     }
+   ],
+   "formerly": [
+    "Prince Madog"
+   ],
+   "name_history": [
+    "Prince Madog"
    ]
   },
   "MV-1285": {
@@ -28020,6 +28078,10 @@
     {
      "title": "NERC C17 76KE",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/76KE/"
+    },
+    {
+     "title": "Legacy shipID 283",
+     "url": "https://researchvessels.org/ship_details.html?shipID=283"
     }
    ],
    "identifiers": [
@@ -28047,6 +28109,26 @@
      "label": "Country",
      "value": "China",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+    },
+    {
+     "label": "Also known as",
+     "value": "Science 1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+    },
+    {
+     "label": "Also known as",
+     "value": "Kexue-I",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0927",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "283",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=283"
     }
    ],
    "specs": [
@@ -28060,6 +28142,29 @@
      "value": "1980-; 1980-",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "104 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+    },
+    {
+     "label": "Operator",
+     "value": "Institute of Oceanology",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=283",
+     "note": "ResearchVessels.org legacy database. NERC C17 76SC names the Institute of Oceanology, Chinese Academy of Sciences."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2250",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=283",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "50",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=283",
+     "note": "ResearchVessels.org legacy database"
     }
    ],
    "name_history": [
@@ -28072,9 +28177,15 @@
      "name": "Ke Xue Yi Hao",
      "years": "1980-",
      "flag": "China"
-    }
+    },
+    "Science 1",
+    "Kexue-I"
    ],
-   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/"
+   "name_history_source": "https://vocab.nerc.ac.uk/collection/C17/current/76SC/",
+   "formerly": [
+    "Science 1",
+    "Kexue-I"
+   ]
   },
   "MV-1374": {
    "sources": [
@@ -30279,6 +30390,10 @@
     {
      "title": "NERC C17 90CK",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/"
+    },
+    {
+     "title": "Legacy shipID 128",
+     "url": "https://researchvessels.org/ship_details.html?shipID=128"
     }
    ],
    "identifiers": [
@@ -30306,6 +30421,21 @@
      "label": "Country",
      "value": "USSR",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/"
+    },
+    {
+     "label": "Former name spelling",
+     "value": "Kolesnikov",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=128"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0530",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "128",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=128"
     }
    ],
    "specs": [
@@ -30329,7 +30459,37 @@
      "value": "1982-1992",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Length",
+     "value": "63.8 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CK/"
+    },
+    {
+     "label": "Operator",
+     "value": "Marine Hydrophysical Institute",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=128",
+     "note": "ResearchVessels.org legacy database. NERC C17 90CK names Marine Hydrophysical Institute (MHI)."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "997",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=128",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "24",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=128",
+     "note": "ResearchVessels.org legacy database"
     }
+   ],
+   "formerly": [
+    "Ay-Todor",
+    "Kolesnikov"
+   ],
+   "name_history": [
+    "Kolesnikov"
    ]
   },
   "MV-1205": {
@@ -35920,6 +36080,84 @@
      "source_url": "https://researchvessels.org/ship_details.html?shipID=422",
      "note": "ResearchVessels.org legacy database"
     }
+   ]
+  },
+  "MV-0049": {
+   "sources": [
+    {
+     "title": "NERC C17 06A4",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/06A4/"
+    },
+    {
+     "title": "Legacy shipID 98",
+     "url": "https://researchvessels.org/ship_details.html?shipID=98"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Merged record",
+     "value": "MV-0047",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A4/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "98",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=98"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Gross tonnage",
+     "value": "3180",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=98",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Retired row built year",
+     "value": "1988 on MV-0047; not copied",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06A4/",
+     "note": "NERC C17 06A4 lists built 1986 and commissioned 1988. The canonical built year stays empty."
+    }
+   ]
+  },
+  "MV-0102": {
+   "sources": [
+    {
+     "title": "NERC C17 90LW",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90LW/"
+    },
+    {
+     "title": "Legacy shipID 301",
+     "url": "https://researchvessels.org/ship_details.html?shipID=301"
+    },
+    {
+     "title": "Wikipedia: HSwMS Trosso",
+     "url": "https://en.wikipedia.org/wiki/HSwMS_Tross%C3%B6"
+    }
+   ],
+   "formerly": [
+    "Livonia"
+   ],
+   "identifiers": [
+    {
+     "label": "Former name",
+     "value": "Livonia",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=301"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0577",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90LW/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "301",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=301",
+     "note": "Legacy shipID 182 also maps to this hull."
+    }
+   ],
+   "name_history": [
+    "Livonia"
    ]
   }
  },
