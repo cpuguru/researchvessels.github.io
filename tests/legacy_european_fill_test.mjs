@@ -61,7 +61,7 @@ ok('vessels.js matches vessels.json',JSON.stringify(sandbox.window.RV_VESSELS)==
 const extraAliases=JSON.parse(readFileSync(root+'data/vessel_extra.json','utf8')).aliases||{};
 const liveFill=f=>by[extraAliases[f.vessel_id]||f.vessel_id];
 ok('no new vessel records; ICES SHIPC and Canada/AU/NZ ids were not written',
-  vessels.length===1555
+  vessels.length===1556
   &&applied.fills.every(f=>liveFill(f))
   &&applied.fills.every(f=>!(Number(f.vessel_id.slice(3))>=1204&&Number(f.vessel_id.slice(3))<=1423))
   &&applied.fills.every(f=>Number(f.vessel_id.slice(3))<1486));

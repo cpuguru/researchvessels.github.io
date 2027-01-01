@@ -14,11 +14,25 @@ const B=Object.fromEntries(VES.map(v=>[v.id,v]));
 const NEW=['MV-1567','MV-1568','MV-1569','MV-1570','MV-1571','MV-1572'];
 await viewport(1280,900,false);
 
-ok('six new ids MV-1567 to MV-1572 are present, unique, and Sogen Maru is not added',
-  VES.length===vesselRecords(__ROOT).raw&&VES.length===1555
+ok('six new ids MV-1567 to MV-1572 are present and unique',
+  VES.length===vesselRecords(__ROOT).raw&&VES.length===1556
   &&NEW.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===VES.length
-  &&B['MV-1566']&&!VES.some(v=>/Sogen Maru/i.test(v.name||''))
-  &&!VES.some(v=>v.ices==='49GD'||v.wod==='4700'),VES.length);
+  &&B['MV-1566'],VES.length);
+
+ok('Sogen Maru MV-1573 is a retired separate hull from Hakuho Maru MV-0391',
+  B['MV-1573']&&B['MV-1573'].name==='Sogen Maru'&&(B['MV-1573'].former_names||[]).includes('Hakuho Maru')
+  &&B['MV-1573'].cs==='JNQK'&&B['MV-1573'].ices==='49GD'&&B['MV-1573'].wod==='4700'
+  &&B['MV-1573'].built==='1967'&&B['MV-1573'].status==='Retired'&&B['MV-1573'].country==='Japan'
+  &&B['MV-0391'].imo==='8714700'&&B['MV-0391'].ices==='49HH'&&B['MV-0391'].cs==='JDSS'
+  &&ST['MV-1573']&&ST['MV-1573'].status==='Retired'
+  &&(EX['MV-1573'].relations||[]).some(r=>r.id==='MV-0391'&&r.rel==='successor')
+  &&(EX['MV-0391'].relations||[]).some(r=>r.id==='MV-1573'&&r.rel==='predecessor')
+  &&!/same hull/i.test(JSON.stringify(EX['MV-1573'].relations))
+  &&JSON.stringify(EX['MV-1573'].name_history).includes('Hakuho Maru')
+  &&JSON.stringify(EX['MV-1573'].name_history).includes('Sogen Maru')
+  &&fs.existsSync(__ROOT+'vessels/MV-1573.html')
+  &&/49GD/.test(fs.readFileSync(__ROOT+'vessels/MV-1573.html','utf8'))
+  &&/JNQK/.test(fs.readFileSync(__ROOT+'vessels/MV-1573.html','utf8')));
 
 ok('Listed vs Retired overlays match directory status on the new ids',
   NEW.every(i=>ST[i]&&ST[i].status===B[i].status&&ST[i].status_date==='2027-01-01'&&ST[i].status_source===B[i].status_source)
@@ -74,7 +88,7 @@ let s=await waitEv(t,`(()=>{const B=RV.byId();return {n:RV.vessels().length,list
 ok('vessel list keeps Listed Louis S. St-Laurent and drops Retired Marion Dufresne 1972 from in service',
   s.listed===true&&s.retired===false,s);
 
-for(const q of [['Marion Dufresne (1972)','MV-1567'],['Shoyo (1972)','MV-1568'],['Le Noroit','MV-1569'],['Louis S. St-Laurent','MV-1570'],['18EN','MV-1571'],['Moana Roa','MV-1572'],['7208388','MV-1567']]){
+for(const q of [['Marion Dufresne (1972)','MV-1567'],['Shoyo (1972)','MV-1568'],['Le Noroit','MV-1569'],['Louis S. St-Laurent','MV-1570'],['18EN','MV-1571'],['Moana Roa','MV-1572'],['7208388','MV-1567'],['Sogen Maru','MV-1573'],['49GD','MV-1573'],['JNQK','MV-1573']]){
   await nav('vessels.html?q='+encodeURIComponent(q[0])+'&status=all',2500);
   const ids=await ev(`[...document.querySelectorAll('#rows a[href*="/vessels/MV-"]')].map(a=>((a.getAttribute('href')||'').match(/MV-\\d+/)||[])[0])`);
   ok('search "'+q[0]+'" finds '+q[1],(ids||[]).includes(q[1]),ids);

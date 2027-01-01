@@ -13001,6 +13001,14 @@
    "status_date": "2027-01-01",
    "status_source": "National Museum of the Royal New Zealand Navy",
    "status_url": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/"
+  },
+  "MV-1573": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "MIRC lists Hakuho Maru I as decommissioned in 1989 and Sogen Maru as decommissioned in 1996. NERC C17 49GD is deprecated. AORI lists Hakuho-Maru I as 1967 to 1989.",
+   "status_date": "2027-01-01",
+   "status_source": "MIRC ship code list",
+   "status_url": "https://mirc.jp/knowledge/survey/shipcode/ShipCodeList.html"
   }
  }
 }

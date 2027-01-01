@@ -69,10 +69,10 @@ ok('build year flags are recorded and 45-year cases stay linked',
   &&doc.build_year_flags.every(flag=>doc.vessels[flag.vessel_id].cruises.some(c=>c.expocode===flag.expocode)));
 
 const sogen=doc.unlinked.find(row=>row.expocode==='49GD9101_1');
-ok('Sogen Maru cruise 49GD9101_1 stays unlinked',
+ok('Sogen Maru cruise 49GD9101_1 stays unlinked because the index has no vessel id',
   sogen&&sogen.ship==='SOGEN MARU'
   &&!Object.values(doc.vessels).some(bucket=>bucket.cruises.some(c=>c.expocode==='49GD9101_1'))
-  &&!JSON.parse(read('data/vessels.json')).some(v=>/Sogen Maru/i.test(v.name||'')));
+  &&JSON.parse(read('data/vessels.json')).some(v=>v.id==='MV-1573'&&v.name==='Sogen Maru'&&v.cs==='JNQK'&&v.ices==='49GD'&&v.status==='Retired'));
 
 const pages=fs.readdirSync(root+'vessels').filter(name=>/^MV-\d{4}\.html$/.test(name));
 const withWoce=pages.filter(name=>read('vessels/'+name).includes('id="woce"'));
