@@ -174,7 +174,20 @@ document.addEventListener('DOMContentLoaded',()=>{
  const flagOn=s=>/^(on|1|yes|true|show)$/i.test(String(s||''));
  const flagOff=s=>/^(off|0|no|false|hide)$/i.test(String(s||''));
  const aisYearOk=y=>/^20[0-9]{2}$/.test(String(y))&&+y>=2015&&+y<=2025;
- const knownVessel=id=>{const k=id==null?'':String(id);return /^MV-[0-9]{4}$/.test(k)&&Object.prototype.hasOwnProperty.call(VB,k)?k:''};
+ const knownVessel=id=>{let k=id==null?'':String(id);if(window.RV&&typeof RV.resolveAlias==='function')k=RV.resolveAlias(k);return /^MV-[0-9]{4}$/.test(k)&&Object.prototype.hasOwnProperty.call(VB,k)?k:''};
+ (function canonicalizeAliasParams(){
+  try{
+   const u=new URL(location.href);
+   let changed=false;
+   ['ship','vessel','ais_vessel'].forEach(key=>{
+    if(!u.searchParams.has(key))return;
+    const raw=String(u.searchParams.get(key)||'');
+    const canon=knownVessel(raw);
+    if(canon&&canon!==raw){u.searchParams.set(key,canon);changed=true}
+   });
+   if(changed)history.replaceState(null,'',u.pathname+u.search+u.hash);
+  }catch(err){}
+ })();
  const clamp= (n,lo,hi)=>Math.min(hi,Math.max(lo,n));
  const parseNum=(raw)=>{const n=parseFloat(String(raw==null?'':raw).trim());return isFinite(n)?n:null};
  const parseLon=raw=>{const n=parseNum(raw);return n==null?null:clamp(n,-179,179)};

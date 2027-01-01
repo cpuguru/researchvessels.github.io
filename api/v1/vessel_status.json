@@ -2192,13 +2192,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0265": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0266": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -5364,26 +5357,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0642": {
-   "legacy_status": "out of service",
-   "status": "Retired",
-   "status_basis": "University of Hawaii history row for the hull now named Alpha Crucis (MV-0051). R2R catalogs one inactive ship, Moana Wave, IMO 7319008, operator University of Hawaii, cruises 1987-1999. This id is kept so older links still resolve. It is not a second hull.",
-   "status_date": "2026-12-01",
-   "status_source": "R2R vessel catalog (CC0); directory record MV-0051",
-   "status_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
-   "r2r_id": "Moana Wave",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
-  },
-  "MV-0643": {
-   "legacy_status": "out of service",
-   "status": "Retired",
-   "status_basis": "University of Hawaii history row for the hull now named Alpha Crucis (MV-0051). R2R catalogs one inactive ship, Moana Wave, IMO 7319008, operator University of Hawaii, cruises 1987-1999. This id is kept so older links still resolve. It is not a second hull.",
-   "status_date": "2026-12-01",
-   "status_source": "R2R vessel catalog (CC0); directory record MV-0051",
-   "status_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
-   "r2r_id": "Moana Wave",
-   "r2r_url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
-  },
   "MV-0644": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -6817,13 +6790,6 @@
    "r2r_id": "Polar Sea",
    "r2r_url": "https://www.rvdata.us/search/vessel/Polar%20Sea"
   },
-  "MV-0818": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0819": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -7071,21 +7037,7 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0850": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0851": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
-  "MV-0852": {
    "legacy_status": "active",
    "status": "Unconfirmed",
    "status_basis": "Legacy record: not yet verified against a current source.",

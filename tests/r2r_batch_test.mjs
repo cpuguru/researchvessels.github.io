@@ -42,8 +42,8 @@ ok('Ocean Geograph IMO is the 7-digit Gardline number 9267388',B['MV-0726'].imo=
 ok('seven unconfirmed bad IMOs stay blank; Onnuri 9011583 is left as stored for owner review',
  ['MV-0207','MV-0264','MV-0341','MV-0466','MV-0698','MV-1133','MV-1156'].every(i=>!B[i].imo),['MV-0754'].map(i=>B[i].imo));
 ok('Hokko Maru MMSI comes from the AIS index; Kairei was not given Kaiyo Maru\'s MMSI',B['MV-0414'].mmsi==='431800050'&&!B['MV-0498'].mmsi);
-ok('Moana Wave MV-0642 is 64.0 m; Thuwal II has no built year and is Under Construction; Phantom 300 is an ROV',
- B['MV-0642'].len===64&&!B['MV-1067'].built&&ST['MV-1067'].status==='Under Construction'&&B['MV-0795'].vehicle_class==='ROV'&&B['MV-0795'].autonomy==='remotely operated');
+ok('Moana Wave alias MV-0642 is merged into Alpha Crucis; Thuwal II has no built year and is Under Construction; Phantom 300 is an ROV',
+ !B['MV-0642']&&EX.aliases['MV-0642']==='MV-0051'&&B['MV-0051'].len===64&&!B['MV-1067'].built&&ST['MV-1067'].status==='Under Construction'&&B['MV-0795'].vehicle_class==='ROV'&&B['MV-0795'].autonomy==='remotely operated');
 ok('Mtafiti aliases point at MV-0655, which now has call sign 5ZZI, keeps ORBB as the former call sign, and holds IMO 8424903',
  !B['MV-0653']&&!B['MV-0654']&&EX.aliases['MV-0653']==='MV-0655'&&EX.aliases['MV-0654']==='MV-0655'&&B['MV-0655'].imo==='8424903'&&B['MV-0655'].cs==='5ZZI'&&B['MV-0655'].cs_former==='ORBB'&&B['MV-0655'].mmsi==='634124000');
 

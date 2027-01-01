@@ -15,7 +15,7 @@ const NEW=['MV-1567','MV-1568','MV-1569','MV-1570','MV-1571','MV-1572'];
 await viewport(1280,900,false);
 
 ok('six new ids MV-1567 to MV-1572 are present, unique, and Sogen Maru is not added',
-  VES.length===vesselRecords(__ROOT).raw&&VES.length===1566
+  VES.length===vesselRecords(__ROOT).raw&&VES.length===1560
   &&NEW.every(i=>B[i])&&new Set(VES.map(v=>v.id)).size===VES.length
   &&B['MV-1566']&&!VES.some(v=>/Sogen Maru/i.test(v.name||''))
   &&!VES.some(v=>v.ices==='49GD'||v.wod==='4700'),VES.length);

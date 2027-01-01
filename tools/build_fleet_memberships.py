@@ -485,7 +485,7 @@ def self_test() -> int:
     check("live navy count", live_counts["navy"] == 31)
     check("live noaa count", live_counts["noaa"] == 41)
     check("live soi count", live_counts["soi"] == 2)
-    check("live uscg count", live_counts["uscg"] == 4)
+    check("live uscg count", live_counts["uscg"] == 3)
     check("live nsf count", live_counts["nsf"] == 11)
     raw_navy = [row["id"] for row in live if navy_rule(row)]
     check("live navy before exclusions", len(raw_navy) == 38)
@@ -497,8 +497,8 @@ def self_test() -> int:
     check("seven navy exclusions", len(excluded) == 7)
     for vid in ("MV-0163", "MV-0164", "MV-0606", "MV-0607"):
         check(vid + " tagged navy as its own record", "navy" in live_doc["vessels"].get(vid, []))
-    for vid in ("MV-0818", "MV-0819"):
-        check(vid + " tagged uscg as its own record", "uscg" in live_doc["vessels"].get(vid, []))
+    check("MV-0819 tagged uscg as its own record", "uscg" in live_doc["vessels"].get("MV-0819", []))
+    check("MV-0818 is not a live fleet record", "MV-0818" not in live_doc["vessels"])
     for vid in ("MV-0177", "MV-0178"):
         check(vid + " tagged nsf as its own record", "nsf" in live_doc["vessels"].get(vid, []))
     overlap = sorted(vid for vid, tags in live_doc["vessels"].items() if "navy" in tags and "unols" in tags)

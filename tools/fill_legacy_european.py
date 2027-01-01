@@ -484,15 +484,20 @@ def check() -> None:
     if still:
         raise SystemExit(f"classify would still fill {len(still)} fields; apply is not done")
     stored = load_json(APPLIED_JSON).get("fills") or []
+    aliases = (load_json(EXTRA_JSON).get("aliases") or {})
     for item in stored:
-        rec = by_id.get(item["vessel_id"]) or {}
+        live_id = aliases.get(item["vessel_id"], item["vessel_id"])
+        rec = by_id.get(live_id) or {}
         if (item["vessel_id"], item["field"], item["value"]) in reverted_keys:
             if not empty(rec.get(item["field"])):
                 raise SystemExit(f"{item['vessel_id']} {item['field']} was removed later but is filled again")
             continue
-        if rec.get(item["field"]) != item["value"]:
+        current = rec.get(item["field"])
+        former = rec.get("ices_former") if item["field"] == "ices" else None
+        if current != item["value"] and not (isinstance(former, list) and item["value"] in former):
             raise SystemExit(f"{item['vessel_id']} {item['field']} does not match applied.json")
-        if SRC_TOKEN not in str(rec.get("src") or ""):
+        merged = live_id != item["vessel_id"]
+        if SRC_TOKEN not in str(rec.get("src") or "") and not merged:
             raise SystemExit(f"{item['vessel_id']} src does not cite the legacy database")
         if LM.reserved_id(item["vessel_id"]):
             raise SystemExit(f"reserved id {item['vessel_id']} was written")

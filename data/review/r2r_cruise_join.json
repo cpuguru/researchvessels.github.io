@@ -5,33 +5,27 @@
   "note": "Join of data/r2r/cruises/ onto existing data/cruises.json rows. A row is linked only when the stage 1 ship has exactly one R2R cruise whose dates overlap that row, and that cruise overlaps exactly one legacy row. A cruise id in the legacy text links the same pair when the dates also overlap. Everything else in this file was not linked. No cruise rows were added. The stage 1 unmatched ships stay unmatched.",
   "counts": {
     "stage1_ships": 45,
-    "ships_with_legacy_cruises": 32,
-    "ships_without_legacy_cruises": 13,
-    "r2r_cruises_on_ships_with_legacy": 8650,
-    "linked": 3183,
+    "ships_with_legacy_cruises": 33,
+    "ships_without_legacy_cruises": 12,
+    "r2r_cruises_on_ships_with_legacy": 8730,
+    "linked": 3228,
     "linked_by_cruise_id": 0,
-    "linked_by_dates": 3183,
-    "linked_exact_dates": 2434,
-    "linked_partial_overlap": 749,
-    "existing_entries_linked": 3183,
+    "linked_by_dates": 3228,
+    "linked_exact_dates": 2471,
+    "linked_partial_overlap": 757,
+    "existing_entries_linked": 3228,
     "new_entries": 0,
     "legacy_rows": 25219,
     "legacy_ships": 189,
-    "ambiguous_legacy_rows": 2571,
-    "ambiguous_r2r_cruises": 1216,
+    "ambiguous_legacy_rows": 2613,
+    "ambiguous_r2r_cruises": 1237,
     "cruise_id_text_not_linked": 7,
     "endpoint_only": 9,
     "url_problems": 0,
-    "r2r_cruises_with_no_candidate": 4251,
+    "r2r_cruises_with_no_candidate": 4265,
     "kept_unmatched_ships": 7
   },
   "ships_without_legacy_cruises": [
-    {
-      "vessel_id": "MV-0051",
-      "r2r_id": "Moana Wave",
-      "cruises": 80,
-      "reason": "this ship has an R2R cruise file and no legacy cruises, so nothing was added"
-    },
     {
       "vessel_id": "MV-0233",
       "r2r_id": "Corwith Cramer",
@@ -153,6 +147,468 @@
     }
   ],
   "ambiguous_legacy": [
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 79,
+      "start": "1994-09-04",
+      "end": "1994-09-25",
+      "r2r_ids": [
+        "HOT-057"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 81,
+      "start": "1994-09-21",
+      "end": "1994-09-26",
+      "r2r_ids": [
+        "HOT-057"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 131,
+      "start": "1997-01-06",
+      "end": "1997-01-10",
+      "r2r_ids": [
+        "HOT-079"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 132,
+      "start": "1997-01-06",
+      "end": "1997-01-10",
+      "r2r_ids": [
+        "HOT-079"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 140,
+      "start": "1997-03-10",
+      "end": "1997-03-14",
+      "r2r_ids": [
+        "HOT-081"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 141,
+      "start": "1997-03-10",
+      "end": "1997-03-14",
+      "r2r_ids": [
+        "HOT-081"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 144,
+      "start": "1997-04-07",
+      "end": "1997-04-11",
+      "r2r_ids": [
+        "HOT-082"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 145,
+      "start": "1997-04-07",
+      "end": "1997-04-11",
+      "r2r_ids": [
+        "HOT-082"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 149,
+      "start": "1997-05-05",
+      "end": "1997-05-09",
+      "r2r_ids": [
+        "HOT-083"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 150,
+      "start": "1997-05-05",
+      "end": "1997-05-09",
+      "r2r_ids": [
+        "HOT-083"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 155,
+      "start": "1997-06-02",
+      "end": "1997-06-06",
+      "r2r_ids": [
+        "HOT-084"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 156,
+      "start": "1997-06-02",
+      "end": "1997-06-06",
+      "r2r_ids": [
+        "HOT-084"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 160,
+      "start": "1997-07-07",
+      "end": "1997-07-11",
+      "r2r_ids": [
+        "HOT-085"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 161,
+      "start": "1997-07-07",
+      "end": "1997-07-11",
+      "r2r_ids": [
+        "HOT-085"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 164,
+      "start": "1997-07-28",
+      "end": "1997-08-01",
+      "r2r_ids": [
+        "HOT-086"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 165,
+      "start": "1997-07-31",
+      "end": "1997-08-04",
+      "r2r_ids": [
+        "HOT-086"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 178,
+      "start": "1997-12-02",
+      "end": "1997-12-08",
+      "r2r_ids": [
+        "HOT-088"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 179,
+      "start": "1997-12-03",
+      "end": "1997-12-07",
+      "r2r_ids": [
+        "HOT-088"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 183,
+      "start": "1998-01-09",
+      "end": "1998-01-13",
+      "r2r_ids": [
+        "HOT-089"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 184,
+      "start": "1998-01-09",
+      "end": "1998-01-13",
+      "r2r_ids": [
+        "HOT-089"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 187,
+      "start": "1998-02-17",
+      "end": "1998-02-21",
+      "r2r_ids": [
+        "HOT-090"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 188,
+      "start": "1998-02-17",
+      "end": "1998-02-21",
+      "r2r_ids": [
+        "HOT-090"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 189,
+      "start": "1998-03-16",
+      "end": "1998-03-20",
+      "r2r_ids": [
+        "HOT-091"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 190,
+      "start": "1998-03-16",
+      "end": "1998-03-20",
+      "r2r_ids": [
+        "HOT-091"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 195,
+      "start": "1998-04-13",
+      "end": "1998-04-17",
+      "r2r_ids": [
+        "HOT-092"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 196,
+      "start": "1998-04-13",
+      "end": "1998-04-17",
+      "r2r_ids": [
+        "HOT-092"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 205,
+      "start": "1998-05-11",
+      "end": "1998-05-15",
+      "r2r_ids": [
+        "MW9812"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 206,
+      "start": "1998-05-11",
+      "end": "1998-05-15",
+      "r2r_ids": [
+        "MW9812"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 209,
+      "start": "1998-06-15",
+      "end": "1998-06-19",
+      "r2r_ids": [
+        "HOT-094"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 210,
+      "start": "1998-06-15",
+      "end": "1998-06-19",
+      "r2r_ids": [
+        "HOT-094"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 211,
+      "start": "1998-07-13",
+      "end": "1998-07-17",
+      "r2r_ids": [
+        "HOT-095"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 212,
+      "start": "1998-07-13",
+      "end": "1998-07-17",
+      "r2r_ids": [
+        "HOT-095"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 215,
+      "start": "1998-08-08",
+      "end": "1998-08-12",
+      "r2r_ids": [
+        "MW9817"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 216,
+      "start": "1998-08-08",
+      "end": "1998-08-12",
+      "r2r_ids": [
+        "MW9817"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 221,
+      "start": "1998-09-26",
+      "end": "1998-09-30",
+      "r2r_ids": [
+        "MW9820"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 222,
+      "start": "1998-09-26",
+      "end": "1998-09-30",
+      "r2r_ids": [
+        "MW9820"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 223,
+      "start": "1998-10-17",
+      "end": "1998-10-21",
+      "r2r_ids": [
+        "HOT-098"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 224,
+      "start": "1998-10-17",
+      "end": "1998-10-21",
+      "r2r_ids": [
+        "HOT-098"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 229,
+      "start": "1998-11-09",
+      "end": "1998-11-12",
+      "r2r_ids": [
+        "HOT-099"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 230,
+      "start": "1998-11-09",
+      "end": "1998-11-13",
+      "r2r_ids": [
+        "HOT-099"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 233,
+      "start": "1998-12-07",
+      "end": "1998-12-11",
+      "r2r_ids": [
+        "HOT-100"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "row": 234,
+      "start": "1998-12-07",
+      "end": "1998-12-11",
+      "r2r_ids": [
+        "HOT-100"
+      ],
+      "reason": "the only overlapping R2R cruise also overlaps other legacy cruises"
+    },
     {
       "vessel_id": "MV-0052",
       "r2r_vessel": "Alpha Helix",
@@ -30307,6 +30763,258 @@
     }
   ],
   "ambiguous_r2r": [
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-057",
+      "dep": "1994-09-21",
+      "arr": "1994-09-26",
+      "rows": [
+        79,
+        81
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-079",
+      "dep": "1997-01-06",
+      "arr": "1997-01-10",
+      "rows": [
+        131,
+        132
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-081",
+      "dep": "1997-03-10",
+      "arr": "1997-03-14",
+      "rows": [
+        140,
+        141
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-082",
+      "dep": "1997-04-07",
+      "arr": "1997-04-11",
+      "rows": [
+        144,
+        145
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-083",
+      "dep": "1997-05-05",
+      "arr": "1997-05-09",
+      "rows": [
+        149,
+        150
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-084",
+      "dep": "1997-06-02",
+      "arr": "1997-06-06",
+      "rows": [
+        155,
+        156
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-085",
+      "dep": "1997-07-07",
+      "arr": "1997-07-11",
+      "rows": [
+        160,
+        161
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-086",
+      "dep": "1997-07-31",
+      "arr": "1997-08-04",
+      "rows": [
+        164,
+        165
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-088",
+      "dep": "1997-12-03",
+      "arr": "1997-12-07",
+      "rows": [
+        178,
+        179
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-089",
+      "dep": "1998-01-09",
+      "arr": "1998-01-13",
+      "rows": [
+        183,
+        184
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-090",
+      "dep": "1998-02-17",
+      "arr": "1998-02-21",
+      "rows": [
+        187,
+        188
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-091",
+      "dep": "1998-03-16",
+      "arr": "1998-03-20",
+      "rows": [
+        189,
+        190
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-092",
+      "dep": "1998-04-13",
+      "arr": "1998-04-17",
+      "rows": [
+        195,
+        196
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "MW9812",
+      "dep": "1998-05-11",
+      "arr": "1998-05-15",
+      "rows": [
+        205,
+        206
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-094",
+      "dep": "1998-06-15",
+      "arr": "1998-06-19",
+      "rows": [
+        209,
+        210
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-095",
+      "dep": "1998-07-13",
+      "arr": "1998-07-17",
+      "rows": [
+        211,
+        212
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "MW9817",
+      "dep": "1998-08-08",
+      "arr": "1998-08-12",
+      "rows": [
+        215,
+        216
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "MW9820",
+      "dep": "1998-09-26",
+      "arr": "1998-09-30",
+      "rows": [
+        221,
+        222
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-098",
+      "dep": "1998-10-17",
+      "arr": "1998-10-21",
+      "rows": [
+        223,
+        224
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-099",
+      "dep": "1998-11-09",
+      "arr": "1998-11-12",
+      "rows": [
+        229,
+        230
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
+    {
+      "vessel_id": "MV-0051",
+      "r2r_vessel": "Moana Wave",
+      "r2r_id": "HOT-100",
+      "dep": "1998-12-07",
+      "arr": "1998-12-11",
+      "rows": [
+        233,
+        234
+      ],
+      "reason": "this R2R cruise overlaps more than one legacy cruise"
+    },
     {
       "vessel_id": "MV-0052",
       "r2r_vessel": "Alpha Helix",

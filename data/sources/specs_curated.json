@@ -6,7 +6,7 @@
  "note": "Curated overlay of sourced specification values. Merged over data/vessel_specs.json at load and page generation. Remove this file and data/specs_curated.js to back out the batch. This file does not change data/vessel_specs.json or data/vessels.json. kind replace overrides a non-empty base value and records previous_value. Fields with needs_operator_confirmation and an alternates list are for the operator data-entry form; discrepancies wait on operator review. 2026-12-06 quality pass: dropped truncated sentences, other-ship URL bleed, brochure year mix-ups, and endurance days stored as crew or scientist counts. Rewrote a value only when the same cited URL already prints the replacement.",
  "counts": {
   "fill_empty": 189,
-  "no_spec_row": 96,
+  "no_spec_row": 93,
   "new_field": 46,
   "confirms": 214,
   "replace": 33
@@ -7406,62 +7406,6 @@
        "as_of": "2026-12-05"
       }
      ]
-    }
-   }
-  },
-  "MV-0818": {
-   "name": "Polar Star",
-   "fields": {
-    "propulsion_hp": {
-     "value": 75000,
-     "unit": "hp",
-     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Cutters/cgcPolarStar/",
-     "published_text": "up to 75,000 horsepower",
-     "published": {
-      "text": "up to 75,000 horsepower",
-      "number": 75000,
-      "unit": "hp"
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "85ae04d994725052e9654a9aec41baea3d4b5f7de655d37116d468ee53d8e5ac"
-    },
-    "builder": {
-     "value": "Lockheed Shipbuilding",
-     "unit": null,
-     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Cutters/cgcPolarStar/",
-     "published_text": "built by Lockheed Shipbuilding",
-     "published": {
-      "text": "built by Lockheed Shipbuilding",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "85ae04d994725052e9654a9aec41baea3d4b5f7de655d37116d468ee53d8e5ac"
-    },
-    "commissioned": {
-     "value": 1976,
-     "unit": null,
-     "source_url": "https://www.pacificarea.uscg.mil/Our-Organization/Cutters/cgcPolarStar/",
-     "published_text": "Commissioned in 1976",
-     "published": {
-      "text": "Commissioned in 1976",
-      "number": null,
-      "unit": null
-     },
-     "as_of": "2026-12-05",
-     "as_of_basis": "retrieval_date",
-     "basis": "retrieval_date",
-     "kind": "no_spec_row",
-     "confidence": "high",
-     "source_sha256": "85ae04d994725052e9654a9aec41baea3d4b5f7de655d37116d468ee53d8e5ac"
     }
    }
   },
