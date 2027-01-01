@@ -622,7 +622,7 @@ def self_test():
         prow("Q0", "OPERATIONAL", ["VOS"], "VOS-US", ship(299, "FILLER", "WF0", "9000199")),
     ]}}, "external": empty_ext}
     reg3 = [
-        {"id": "MV-0844", "name": "PROFESSOR KHROMOV", "cs": "UBNR", "imo": "8726325", "country": "Russia", "status": "Unconfirmed"},
+        {"id": "MV-0844", "name": "PROFESSOR KHROMOV", "cs": "UBNR", "imo": "9000844", "country": "Russia", "status": "Unconfirmed"},
         {"id": "MV-0108", "name": "Atair (IV)", "cs": "DBBI", "imo": "9835496", "country": "Germany", "status": "Unconfirmed"},
         {"id": "MV-0400", "name": "Golf", "cs": "WG5", "imo": "9000400", "country": "United States", "status": "Listed"},
     ]
@@ -674,8 +674,8 @@ def self_test():
         ok("committed inputs: no overlap row has two different IMOs", ovr and not imo_conflicts(ovr))
         ok("committed inputs: each Atair hull keeps only its own IMO match",
            pairs([o for o in ovr if o["registry_id"] in ("MV-0107", "MV-0108")]) == [("MV-0107", "1005615"), ("MV-0108", "1023722")])
-        ok("committed inputs: Professor Khromov IMO disagreement is not an overlap",
-           not any(o["registry_id"] == "MV-0844" for o in ovr))
+        ok("committed inputs: Professor Khromov matches OceanOPS by call sign and IMO 8010350",
+           any(o["registry_id"] == "MV-0844" and o["registry_imo"] == "8010350" and o["oceanops_imo"] == "8010350" for o in ovr))
     failed = [n for n, c in checks if not c]
     for n, c in checks:
         print(("ok   " if c else "FAIL ") + n)
