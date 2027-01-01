@@ -1,7 +1,7 @@
 {
  "as_of": "2026-12-04",
  "script": "tools/id_crosswalk.py",
- "note": "Per-field provenance for the identifier crosswalk. Vessel records do not each carry a source. A reviewed subset of the identifier conflicts was applied on 2026-12-04. Rows still open stay in data/review/id_crosswalk_conflicts.json. The applied rows are listed in data/review/id_crosswalk_applied.json.",
+ "note": "Per-field provenance for the identifier crosswalk. Vessel records do not each carry a source. A reviewed subset of the identifier conflicts was applied on 2026-12-04. Rows still open stay in data/review/id_crosswalk_conflicts.json. The applied rows are listed in data/review/id_crosswalk_applied.json. On 2026-12-31 the reviewed IMO for MV-0844 was set to 8010350 from FERHRI (https://ferhri.ru/en/our-fleet/research-vessel-pr-khromov.html) and NERC C17 RUCI (https://vocab.nerc.ac.uk/collection/C17/current/RUCI/). Crosswalk conflict 134 is kept as history.",
  "sources": {
   "existing_wiki": {
    "title": "Wikipedia and Wikidata URLs already in the wiki field"
@@ -31,6 +31,16 @@
    "title": "NCEI platform code list",
    "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt",
    "fetched": "2026-12-04"
+  },
+  "ferhri": {
+   "title": "FERHRI: Research vessel Professor Khromov",
+   "url": "https://ferhri.ru/en/our-fleet/research-vessel-pr-khromov.html",
+   "fetched": "2026-12-31"
+  },
+  "nerc_c17_ruci": {
+   "title": "NERC Vocabulary Server collection C17, RUCI",
+   "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUCI/",
+   "fetched": "2026-12-31"
   }
  },
  "fields": {
@@ -1685,6 +1695,7 @@
    "wod": "nerc_c17"
   },
   "MV-0844": {
+   "imo": "nerc_c17",
    "wod": "ncei_platformlist"
   },
   "MV-0845": {

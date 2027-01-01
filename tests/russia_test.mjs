@@ -138,7 +138,8 @@ ok('held collisions stay out of the new id range',
   &&PHASE.held.some(h=>/90AV/.test(h.name||''))
   &&PHASE.held.some(h=>/Ashamba/.test(h.name||''))
   &&!NEW.some(id=>B[id].imo==='8010350'||B[id].imo==='8726325')
-  &&B['MV-0844'].imo==='8726325'&&!B['MV-0844'].ices
+  &&B['MV-0844'].imo==='8010350'&&!B['MV-0844'].ices
+  &&B['MV-0844'].len===71.06&&B['MV-0844'].gt==='1759'
   &&B['MV-0265']&&!B['MV-0265'].imo);
 
 ok('new review, extra, status and test files have no em or en dash',
