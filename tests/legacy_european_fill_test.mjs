@@ -61,7 +61,7 @@ ok('vessels.js matches vessels.json',JSON.stringify(sandbox.window.RV_VESSELS)==
 const extraAliases=JSON.parse(readFileSync(root+'data/vessel_extra.json','utf8')).aliases||{};
 const liveFill=f=>by[extraAliases[f.vessel_id]||f.vessel_id];
 ok('no new vessel records; ICES SHIPC and Canada/AU/NZ ids were not written',
-  vessels.length===1560
+  vessels.length===1555
   &&applied.fills.every(f=>liveFill(f))
   &&applied.fills.every(f=>!(Number(f.vessel_id.slice(3))>=1204&&Number(f.vessel_id.slice(3))<=1423))
   &&applied.fills.every(f=>Number(f.vessel_id.slice(3))<1486));
@@ -85,7 +85,8 @@ ok('implausible Polarstern tonnage and Bartlett length were not written',
   by['MV-0822']&&String(by['MV-0822'].gt||'')!=='17.3'
   &&by['MV-0125']&&by['MV-0125'].len==null);
 ok('Livonia ESLW was held and not written as ICES',
-  by['MV-0577']&&by['MV-0577'].ices!=='ESLW'&&!by['MV-0577'].ices
+  extraAliases['MV-0577']==='MV-0102'&&!by['MV-0577']
+  &&by['MV-0102']&&by['MV-0102'].ices==='90LW'&&by['MV-0102'].ices!=='ESLW'
   &&review.held_identifier_codes.some(h=>h.legacy_name==='Livonia'&&h.value==='ESLW')
   &&!applied.fills.some(f=>f.vessel_id==='MV-0577'));
 ok('Lee 314J was held by the European pass and later set from ICES SHIPC in the issue 141 review',

@@ -38,22 +38,18 @@
   {
    "key": "alliance",
    "ids": [
-    "MV-0047",
     "MV-0048",
     "MV-0049"
    ],
    "names": [
     "Alliance",
-    "Alliance",
     "Alliance"
    ],
    "imos": [
     null,
-    null,
     "8833752"
    ],
    "countries": [
-    "NATO",
     "United States",
     "Italy"
    ]
