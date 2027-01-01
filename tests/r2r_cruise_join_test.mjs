@@ -38,7 +38,7 @@ ok('join self-test passes',/self-test ok/.test(self)&&/SELF-TEST OK/.test(self)
 let check='';
 try{check=execFileSync('python3',[root+'tools/join_r2r_cruises.py','--check'],{encoding:'utf8'})}
 catch(e){check=(e.stdout||'')+(e.stderr||'');console.log(check)}
-ok('fresh join matches cruises.json',/check ok/.test(check)&&/linked 3183 existing entries, new entries 0/.test(check),check);
+ok('fresh join matches cruises.json',/check ok/.test(check)&&/linked 3228 existing entries, new entries 0/.test(check),check);
 
 const tool=readFileSync(root+'tools/join_r2r_cruises.py','utf8');
 const html=readFileSync(root+'vessel.html','utf8');
@@ -62,13 +62,16 @@ ok('source credits R2R and adds no cruise rows',
   cruises.fields.slice(-2).join()==='r2r_id,r2r_url'
   &&cruises.cruises&&Object.keys(cruises.cruises).length===189
   &&review.counts.legacy_rows===25219&&review.counts.new_entries===0
-  &&review.counts.existing_entries_linked===3183&&review.counts.linked===3183
-  &&review.counts.linked_by_cruise_id===0&&review.counts.linked_by_dates===3183
-  &&review.counts.linked_exact_dates===2434&&review.counts.linked_partial_overlap===749
-  &&review.counts.ambiguous_legacy_rows===2571&&review.counts.ambiguous_r2r_cruises===1216
+  &&review.counts.existing_entries_linked===3228&&review.counts.linked===3228
+  &&review.counts.linked_by_cruise_id===0&&review.counts.linked_by_dates===3228
+  &&review.counts.linked_exact_dates===2471&&review.counts.linked_partial_overlap===757
+  &&review.counts.ambiguous_legacy_rows===2613&&review.counts.ambiguous_r2r_cruises===1237
   &&review.counts.cruise_id_text_not_linked===7&&review.counts.endpoint_only===9
   &&review.counts.kept_unmatched_ships===7&&review.counts.stage1_ships===45
-  &&review.counts.ships_without_legacy_cruises===13
+  &&review.counts.ships_without_legacy_cruises===12
+  &&review.counts.ships_with_legacy_cruises===33
+  &&review.counts.r2r_cruises_on_ships_with_legacy===8730
+  &&review.counts.r2r_cruises_with_no_candidate===4265
   &&/Rolling Deck to Repository \(R2R\)/.test(cruises.source)
   &&/rvdata\.us/.test(cruises.source)
   &&/No new cruise rows were added/.test(cruises.source));
@@ -93,7 +96,7 @@ for(const [vid,list] of Object.entries(cruises.cruises)){
   }
 }
 ok('every link is one public R2R cruise page and ids are not repeated on a ship',
-  rows===25219&&linked===3183&&bad===0&&dup===0);
+  rows===25219&&linked===3228&&bad===0&&dup===0);
 
 let missing=0, offship=0;
 for(const [vid,ids] of seen){
@@ -132,8 +135,8 @@ const textOnMention=review.cruise_id_text.filter(item=>{
   return item.rows.some(i=>list[i]&&list[i][idAt]===item.r2r_id);
 }).length;
 ok('ambiguous cruises are not linked, and cruise-id mentions do not select their row',
-  review.ambiguous_r2r.length===1216&&review.ambiguous_legacy.length===2571
-  &&review.cruise_id_text.length===7&&ambiguousIds.size===1216
+  review.ambiguous_r2r.length===1237&&review.ambiguous_legacy.length===2613
+  &&review.cruise_id_text.length===7&&ambiguousIds.size===1237
   &&ambiguousLinked===0&&textOnMention===0
   &&review.ships_without_legacy_cruises.every(item=>!cruises.cruises[item.vessel_id]),
   {ambiguousLinked,textOnMention});

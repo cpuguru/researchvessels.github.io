@@ -1,10 +1,10 @@
 {
  "schema": "rv-vessel-specs-coverage/2026-12",
  "extracted": "2026-12-04",
- "directory_ships": 1566,
+ "directory_ships": 1560,
  "with_any_spec": 60,
  "histogram_fields_filled": {
-  "0": 1506,
+  "0": 1500,
   "2": 1,
   "3": 14,
   "4": 2,
@@ -168,7 +168,7 @@
    "reason": "Joined MV-0051 Alpha Crucis by imo, but the names do not share a word, so the dimensions were not copied."
   }
  ],
- "not_covered_count": 1358,
+ "not_covered_count": 1352,
  "not_covered": [
   {
    "id": "MV-0001",
@@ -1946,13 +1946,6 @@
    "name": "DISCOVERY II",
    "country": "United States",
    "operator": "The International SeaKeepers Society",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-0265",
-   "name": "Dmitry Mendeleev",
-   "country": "Russia",
-   "operator": "P.P. Shirshov Institute of Oceanology",
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
@@ -4455,20 +4448,6 @@
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
-   "id": "MV-0642",
-   "name": "Moana Wave",
-   "country": "United States",
-   "operator": "University of Hawaii",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-0643",
-   "name": "Moana Wave",
-   "country": "United States",
-   "operator": "University of Hawaii",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
    "id": "MV-0644",
    "name": "Mogami Maru",
    "country": "Japan",
@@ -5575,13 +5554,6 @@
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
-   "id": "MV-0818",
-   "name": "Polar Star",
-   "country": "United States",
-   "operator": "USCGC POLAR STAR (WAGB 10)",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
    "id": "MV-0819",
    "name": "Polar Star",
    "country": "United States",
@@ -5799,24 +5771,10 @@
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
-   "id": "MV-0850",
-   "name": "Professor Multanovskiy",
-   "country": "Russia",
-   "operator": "SCS Shipping Consulting & Service GmbH",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
    "id": "MV-0851",
    "name": "PROFESSOR MULTANOVSKIY",
    "country": "Russia",
    "operator": "Far Eastern Regional Hydrometeorological Institute (FERHRI)",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-0852",
-   "name": "Professor Shtockman",
-   "country": "Russia",
-   "operator": "P.P. Shirshov Institute of Oceanology",
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {

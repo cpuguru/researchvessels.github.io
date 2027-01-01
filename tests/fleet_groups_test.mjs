@@ -41,7 +41,7 @@ ok('top note names owner and operator fields',typeof doc.note==='string'&&doc.no
 
 const unols=['MV-0110','MV-0112','MV-0152','MV-0309','MV-0423','MV-0524','MV-0600','MV-0690','MV-0789','MV-0890','MV-0893','MV-0913','MV-0923','MV-0988','MV-1063'];
 ok('unols is still the 15-ship set',idsOf('unols').join()===unols.join(),String(count('unols')));
-ok('counts',count('navy')===31&&count('noaa')===41&&count('soi')===2&&count('uscg')===4&&count('nsf')===11,{navy:count('navy'),noaa:count('noaa'),soi:count('soi'),uscg:count('uscg'),nsf:count('nsf')});
+ok('counts',count('navy')===31&&count('noaa')===41&&count('soi')===2&&count('uscg')===3&&count('nsf')===11,{navy:count('navy'),noaa:count('noaa'),soi:count('soi'),uscg:count('uscg'),nsf:count('nsf')});
 
 const navyUnols=['MV-0112','MV-0524','MV-0690','MV-0893','MV-0913','MV-1063'];
 ok('navy and unols overlap',navyUnols.every(id=>doc.vessels[id].includes('navy')&&doc.vessels[id].includes('unols'))&&idsOf('navy').filter(id=>unols.includes(id)).join()===navyUnols.join());
@@ -57,7 +57,7 @@ ok('Erline is in navy (operator has no trailing period)',(doc.vessels['MV-0301']
 ok('sanctuary boats stay out of noaa',['MV-0341','MV-0965','MV-1022'].every(id=>!(doc.vessels[id]||[]).includes('noaa')));
 ok('duplicate records are tagged separately',
   ['MV-0163','MV-0164','MV-0606','MV-0607'].every(id=>(doc.vessels[id]||[]).includes('navy'))
-  &&['MV-0818','MV-0819'].every(id=>(doc.vessels[id]||[]).includes('uscg'))
+  &&(doc.vessels['MV-0819']||[]).includes('uscg')&&!doc.vessels['MV-0818']
   &&['MV-0177','MV-0178'].every(id=>(doc.vessels[id]||[]).includes('nsf')));
 ok('Schmidt ships are soi and Gaia Blu is not',(doc.vessels['MV-0311']||[]).includes('soi')&&(doc.vessels['MV-0312']||[]).includes('soi')&&!(doc.vessels['MV-0345']||[]).includes('soi'));
 ok('Healy is uscg and not unols',JSON.stringify(doc.vessels['MV-0398'])==='["uscg"]');

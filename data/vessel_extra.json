@@ -9,7 +9,13 @@
   "MV-0653": "MV-0655",
   "MV-0654": "MV-0655",
   "MV-0869": "MV-0235",
-  "MV-1249": "MV-0060"
+  "MV-1249": "MV-0060",
+  "MV-0642": "MV-0051",
+  "MV-0643": "MV-0051",
+  "MV-0818": "MV-0819",
+  "MV-0850": "MV-0851",
+  "MV-0852": "MV-1345",
+  "MV-0265": "MV-1407"
  },
  "alias_notes": {
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
@@ -17,7 +23,13 @@
   "MV-0653": "Merged 2026-11-30: same KMFRI ship as MV-0655 (RV Mtafiti, ex-Zeeleeuw). This row had the name and operator and no separate identifier.",
   "MV-0654": "Merged 2026-11-30: same hull as MV-0655. Both carried MMSI 634124000. IMO 8424903 was kept on MV-0655. Call sign 5ZZI on this row was not written over ORBB. On 2026-12-04 the reviewed identifier pass set the call sign on MV-0655 to 5ZZI and kept ORBB as cs_former.",
   "MV-0869": "Merged 2026-12-08: duplicate of MV-0235 Cosmo. The GMSO fleet page lists one R/V Cosmo (17.3 m, 62 GT, flag USA). The Greenwater Foundation owner page names R/V Cosmo, a 2013 Bruce Roberts 52 steel/aluminum trawler yacht. Gross tonnage 62 matches on both rows. The alias homeport TBD, Panama, United States was not copied. Length 17.3 m from the GMSO fleet page is stored as an extra spec; the canonical length 17.0 m is unchanged.",
-  "MV-1249": "Merged 2026-12-08: ICES SHIPC added this row as Angeles Alvarino (IMO 9524645, ICES 29AJ, call sign EASE). The same hull is already MV-0060. The ICES id is kept as an alias and is not reused."
+  "MV-1249": "Merged 2026-12-08: ICES SHIPC added this row as Angeles Alvarino (IMO 9524645, ICES 29AJ, call sign EASE). The same hull is already MV-0060. The ICES id is kept as an alias and is not reused.",
+  "MV-0642": "Merged 2027-01-01: duplicate of MV-0051 Alpha Crucis. Same hull, IMO 7319008. University of Hawaii row, legacy shipID 708, length 64.0 m, built 1973 on that row. Canonical built year 1974, length 64.0 m, call sign PQ3082 and ICES 32MW stay on MV-0051. The name Moana Wave stays searchable on the canonical record.",
+  "MV-0643": "Merged 2027-01-01: duplicate of MV-0051 Alpha Crucis. Same hull, IMO 7319008, ICES 32MW. University of Hawaii row, legacy shipID 77, length 65.5 m, built 1973 on that row. Canonical built year 1974 and length 64.0 m stay on MV-0051. Directory cruise rows from this id move to MV-0051. Legacy shipID 77 is kept on MV-0051.",
+  "MV-0818": "Merged 2027-01-01: duplicate of MV-0819 Polar Star. Same hull, ICES 32PZ, length 122.0 m. NERC C17 32PZ gives IMO 7367471, call sign NBTM, built 1976 and pennant WAGB-10. This row stored the pennant WAGB10 as a call sign. Legacy shipID 164, cruise rows, home port and historic positions move to MV-0819.",
+  "MV-0850": "Merged 2027-01-01: duplicate of MV-0851 Professor Multanovskiy. Same hull, IMO 8010362. NERC C17 90CT and RUCT agree on that IMO. Legacy shipID 422, call sign UJFO, ICES 90CT and WOD 6362 stay searchable on MV-0851.",
+  "MV-0852": "Merged 2027-01-01: duplicate of MV-1345 Professor Shtokman. Same hull, built 1979. NERC C17 90P4 records the call sign change from UUOM to UAUQ. RUPS gives IMO 7703027. Legacy shipID 442, the Shtockman spelling and ICES 90P4 stay searchable on MV-1345. Canonical length 68 m from RUPS is unchanged.",
+  "MV-0265": "Merged 2027-01-01: duplicate of MV-1407 Dmitry Mendeleyev. Same hull, built 1968, ICES 90MD. NERC C17 90MD lists Dmitry Mendeleev as a synonym and gives IMO 6806896. Legacy shipID 419, the Mendeleev spelling and the Shirshov Institute operator stay on MV-1407."
  },
  "vessels": {
   "MV-0013": {
@@ -9962,6 +9974,12 @@
      "value": "3.5 m",
      "source_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
      "note": "R2R max draft, metres"
+    },
+    {
+     "label": "Hawaii directory length",
+     "value": "65.5 m on MV-0643; 64.0 m kept",
+     "source_url": "https://www.rvdata.us/search/vessel/Moana%20Wave",
+     "note": "The two Hawaii rows stored 64.0 m and 65.5 m. Canonical length 64.0 m is unchanged. NERC C17 32MW lists length 50, which was not applied."
     }
    ],
    "sources": [
@@ -9976,6 +9994,10 @@
     {
      "title": "NERC C17 14AI",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/14AI/"
+    },
+    {
+     "title": "NERC C17 32MW Moana Wave",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/"
     }
    ],
    "identifiers": [
@@ -9984,6 +10006,42 @@
      "value": "14AI",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/14AI/",
      "note": "SHIPC 14AI Alpha Crucis (Brazil): same IMO 7319008 and call sign PQ3082, previous name Moana Wave"
+    },
+    {
+     "label": "Former call sign",
+     "value": "WUS9293",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/",
+     "note": "NERC C17 32MW lists call sign WUS9293 for Moana Wave. Current call sign PQ3082 stays on the directory record."
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0642",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0643",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32MW/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "77",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=77",
+     "note": "Legacy shipID 708 also maps to this hull."
+    }
+   ],
+   "name_history": [
+    {
+     "name": "Moana Wave",
+     "years": "1974-2012",
+     "flag": "United States",
+     "operator": "University of Hawaii"
+    },
+    {
+     "name": "Alpha Crucis",
+     "years": "2012-",
+     "flag": "Brazil",
+     "operator": "University of São Paulo"
     }
    ]
   },
@@ -10928,52 +10986,6 @@
      "url": "https://service.rvdata.us/api/cruise/"
     }
    ]
-  },
-  "MV-0642": {
-   "relations": [
-    {
-     "rel": "successor",
-     "id": "MV-0051",
-     "text": "Same hull, now",
-     "note": "renamed Alpha Crucis; IMO 7319008 stays on MV-0051"
-    }
-   ],
-   "status_note": {
-    "text": "Duplicate University of Hawaii row for Moana Wave. The current record is Alpha Crucis (MV-0051). Legacy shipID 708, length 64.0 m.",
-    "sources": [
-     {
-      "title": "R2R vessel page: Moana Wave",
-      "url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
-     },
-     {
-      "title": "Wikipedia: Alpha Crucis (research vessel)",
-      "url": "https://en.wikipedia.org/wiki/Alpha_Crucis_(research_vessel)"
-     }
-    ]
-   }
-  },
-  "MV-0643": {
-   "relations": [
-    {
-     "rel": "successor",
-     "id": "MV-0051",
-     "text": "Same hull, now",
-     "note": "renamed Alpha Crucis; IMO 7319008 stays on MV-0051"
-    }
-   ],
-   "status_note": {
-    "text": "Duplicate University of Hawaii row for Moana Wave. The current record is Alpha Crucis (MV-0051). Legacy shipID 77, length 65.5 m. The length was not changed.",
-    "sources": [
-     {
-      "title": "R2R vessel page: Moana Wave",
-      "url": "https://www.rvdata.us/search/vessel/Moana%20Wave"
-     },
-     {
-      "title": "Wikipedia: Alpha Crucis (research vessel)",
-      "url": "https://en.wikipedia.org/wiki/Alpha_Crucis_(research_vessel)"
-     }
-    ]
-   }
   },
   "MV-0177": {
    "relations": [
@@ -16299,6 +16311,22 @@
      "label": "Former ICES platform code",
      "value": "RUMH",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUMH/"
+    },
+    {
+     "label": "Former name spelling",
+     "value": "Dmitry Mendeleev",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/",
+     "note": "NERC C17 90MD lists synonym Dmitry Mendeleev."
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0265",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "419",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=419"
     }
    ],
    "specs": [
@@ -16322,7 +16350,34 @@
      "value": "1968-1995",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90MD/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
+    },
+    {
+     "label": "Operator",
+     "value": "P.P. Shirshov Institute of Oceanology",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=419",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Length",
+     "value": "124.2 m",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=419",
+     "note": "Legacy directory length. NERC C17 90MD lists length 124."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "5560",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=419",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "77",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=419",
+     "note": "ResearchVessels.org legacy database"
     }
+   ],
+   "formerly": [
+    "Dmitry Mendeleev"
    ]
   },
   "MV-1263": {
@@ -22320,6 +22375,10 @@
     {
      "title": "NERC C17 RUPS",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
+    },
+    {
+     "title": "NERC C17 90P4 Professor Shtokman",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90P4/"
     }
    ],
    "identifiers": [
@@ -22352,6 +22411,33 @@
      "label": "MMSI",
      "value": "273416400",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
+    },
+    {
+     "label": "Former call sign",
+     "value": "UUOM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90P4/",
+     "note": "NERC C17 90P4: OLD CALLSIGN UUOM; NEW UAUQ."
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "90P4",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90P4/"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0852",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90P4/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "442",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=442"
+    },
+    {
+     "label": "Former name spelling",
+     "value": "Professor Shtockman",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=442",
+     "note": "ResearchVessels.org legacy database"
     }
    ],
    "specs": [
@@ -22375,6 +22461,24 @@
      "label": "Length",
      "value": "68 m",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUPS/"
+    },
+    {
+     "label": "Operator",
+     "value": "P.P. Shirshov Institute of Oceanology",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=442",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1177",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=442",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "25",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=442",
+     "note": "ResearchVessels.org legacy database"
     }
    ]
   },
@@ -35720,6 +35824,101 @@
     {
      "title": "National Museum of the Royal New Zealand Navy, Monowai",
      "url": "https://navymuseum.co.nz/explore/by-collections/ships/monowai-hydrographic-survey-ship/"
+    }
+   ]
+  },
+  "MV-0819": {
+   "sources": [
+    {
+     "title": "NERC C17 32PZ Polar Star",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/32PZ/"
+    },
+    {
+     "title": "Wikipedia: USCGC Polar Star",
+     "url": "https://en.wikipedia.org/wiki/USCGC_Polar_Star"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Pennant",
+     "value": "WAGB-10",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PZ/",
+     "note": "Stored as hull. The duplicate row used WAGB10 as a call sign."
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0818",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PZ/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "164",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=164"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1976",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PZ/"
+    },
+    {
+     "label": "Commissioned",
+     "value": "1976",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/32PZ/"
+    }
+   ]
+  },
+  "MV-0851": {
+   "sources": [
+    {
+     "title": "NERC C17 90CT Professor Multanovsky",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/90CT/"
+    },
+    {
+     "title": "NERC C17 RUCT Professor Multanovsky",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUCT/"
+    },
+    {
+     "title": "NOAA World Ocean Database platform codes",
+     "url": "https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_3_platform.html"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Former call sign",
+     "value": "UJFO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CT/",
+     "note": "Legacy directory call sign on MV-0850. Current call sign UCLA stays."
+    },
+    {
+     "label": "WOD platform code",
+     "value": "6362",
+     "source_url": "https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_3_platform.html"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0850",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90CT/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "422",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=422"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Gross tonnage",
+     "value": "1753",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=422",
+     "note": "ResearchVessels.org legacy database"
+    },
+    {
+     "label": "Science berths",
+     "value": "28",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=422",
+     "note": "ResearchVessels.org legacy database"
     }
    ]
   }

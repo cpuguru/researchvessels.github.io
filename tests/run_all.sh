@@ -209,6 +209,7 @@ run latin_america_africa_test BASE=$B timeout 600 node tests/latin_america_afric
 run russia_test BASE=$B timeout 600 node tests/russia_test.mjs
 run asia_test BASE=$B timeout 600 node tests/asia_test.mjs
 run woce_missing_vessels_test BASE=$B timeout 600 node tests/woce_missing_vessels_test.mjs
+run duplicate_merge_test BASE=$B timeout 600 node tests/duplicate_merge_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
 run r2r_cruises_test timeout 120 node tests/r2r_cruises_test.mjs

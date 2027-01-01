@@ -590,8 +590,8 @@ def apply_quality(vessels, extra, status):
     notes.append({"id": "MV-0498", "action": "mmsi not filled", "detail": "AIS index MMSI 431899000 is named Kairei but vessel_ids are MV-0498 and MV-1184. MV-1184 already has 431899000. The number was not copied onto Kairei."})
 
     # 210 feet on the University of Hawaii HOT page. 210 * 0.3048 = 64.008 m.
-    mw = by_id["MV-0642"]
-    if mw.get("len") in (210, 210.0, "210", "210.0"):
+    mw = by_id.get("MV-0642")
+    if mw and mw.get("len") in (210, 210.0, "210", "210.0"):
         mw["len"] = 64.0
         add_src(mw, "UH HOT")
         notes.append({"id": "MV-0642", "action": "length converted", "detail": "210 ft on the UH HOT Moana Wave page, stored as 64.0 m. A SOEST poster gives 64.6 m after the 1984 stretch; that figure was not substituted.", "source": "https://www.soest.hawaii.edu/HOT_WOCE/moanawave.html"})

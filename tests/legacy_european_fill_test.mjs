@@ -58,16 +58,18 @@ const ids=vessels.map(v=>v.id);
 const nums=ids.map(id=>{const m=/^MV-(\d{4})$/.exec(id);return m?Number(m[1]):null}).filter(n=>n!=null);
 
 ok('vessels.js matches vessels.json',JSON.stringify(sandbox.window.RV_VESSELS)===JSON.stringify(vessels));
+const extraAliases=JSON.parse(readFileSync(root+'data/vessel_extra.json','utf8')).aliases||{};
+const liveFill=f=>by[extraAliases[f.vessel_id]||f.vessel_id];
 ok('no new vessel records; ICES SHIPC and Canada/AU/NZ ids were not written',
-  vessels.length===1566
-  &&applied.fills.every(f=>by[f.vessel_id])
+  vessels.length===1560
+  &&applied.fills.every(f=>liveFill(f))
   &&applied.fills.every(f=>!(Number(f.vessel_id.slice(3))>=1204&&Number(f.vessel_id.slice(3))<=1423))
   &&applied.fills.every(f=>Number(f.vessel_id.slice(3))<1486));
 ok('only empty ICES cells were filled; other fields were not overwritten',
   applied.fills.length===166&&applied.fills.every(f=>f.field==='ices')
-  &&applied.fills.every(f=>by[f.vessel_id]&&(removed.has(f.vessel_id+'|'+f.value)?!by[f.vessel_id].ices:by[f.vessel_id].ices===f.value))
+  &&applied.fills.every(f=>{const rec=liveFill(f);return rec&&(removed.has(f.vessel_id+'|'+f.value)?!rec.ices:(rec.ices===f.value||(rec.ices_former||[]).includes(f.value)));})
   &&removed.size===2&&removed.has('MV-0880|3175')&&removed.has('MV-0305|74EX')
-  &&applied.fills.every(f=>String(by[f.vessel_id].src||'').includes('legacy researchvessels.org database'))
+  &&applied.fills.every(f=>{const rec=liveFill(f);return rec&&(String(rec.src||'').includes('legacy researchvessels.org database')||!!extraAliases[f.vessel_id]);})
   &&review.counts.conflicts===202
   &&review.counts.held_identifier_codes===3
   &&review.conflicts.some(c=>c.vessel_id==='MV-0288'&&c.field==='ices'&&c.existing==='08AH'&&c.legacy==='08EA'));
