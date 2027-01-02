@@ -5,7 +5,7 @@
  "source": "oceandata.org WOCE cruise index",
  "source_url": "https://www.oceandata.org/data/woce/cruises.json",
  "cruise_page_prefix": "https://www.oceandata.org/woce-data/cruise/",
- "retrieved": "2027-01-01",
+ "retrieved": "2027-01-02",
  "note": "Cruise rows come from the oceandata.org WOCE cruise index. Vessel ids are the link fields already stored in that index. An alias id is stored as the canonical ship id. Unknown dates and lines stay unknown. A cruise with no vessel link stays unlinked. Documented corrections are applied after the index is read.",
  "counts": {
   "index_cruises": 1320,
