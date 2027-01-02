@@ -2,7 +2,7 @@
  "license": "CC BY 4.0",
  "attribution": "Data compiled by Doug White / researchvessels.org",
  "note": "Curated extended vessel details (name history, predecessor/successor links, extra specs, equipment, history, photos with licence, port supplements). Hand-maintained; survives regeneration of vessels.json. Every string is rendered as text through the DOM builder; URLs pass RV.safeUrl.",
- "updated": "2026-12-15",
+ "updated": "2027-01-02",
  "aliases": {
   "MV-0192": "MV-0191",
   "MV-0802": "MV-0803",
@@ -20,7 +20,10 @@
   "MV-0530": "MV-1405",
   "MV-0047": "MV-0049",
   "MV-0833": "MV-1325",
-  "MV-0577": "MV-0102"
+  "MV-0577": "MV-0102",
+  "MV-0970": "MV-1302",
+  "MV-0031": "MV-0030",
+  "MV-0983": "MV-1040"
  },
  "alias_notes": {
   "MV-0192": "Merged 2026-11-19: duplicate of MV-0191 (same hull, IMO 9154842; NERC/ICES 45CV links IMO 9154842 with MMSI 250089000).",
@@ -39,7 +42,10 @@
   "MV-0530": "Merged 2027-01-01: duplicate of MV-1405 PROFESSOR KOLESNIKOV. Same hull, IMO 6726084, ICES 90CK, call sign USKQ, built 1962, former name Ay-Todor. The name Kolesnikov stays searchable. Legacy shipID 128, length 63.8 m, operator Marine Hydrophysical Institute, gross tonnage 997 and 24 berths move onto MV-1405. Conversion year is not asserted.",
   "MV-0047": "Merged 2027-01-01: duplicate of MV-0049 Alliance, the NATO research vessel. Same hull, IMO 8833752, ICES 06A4, length 93 m, call sign IALL. MV-0048 is a different Alliance and is unchanged. Legacy shipID 98 and gross tonnage 3180 move onto MV-0049. Canonical berths 24 stay. Built year 1988 on this row was not copied because NERC C17 06A4 lists built 1986 and commissioned 1988.",
   "MV-0833": "Merged 2027-01-01: duplicate of MV-1325 Madog. Same hull, IMO 6615467, call sign V4DR, built 1967. The name Prince Madog stays searchable. MV-0832 is the 2001 successor and is unchanged. Legacy shipID 69 and former ICES 74PD stay on MV-1325. Length 28.4 m and the Bangor operator on this row were not copied because they conflict with NERC C17 KNO4. Rename year is not published.",
-  "MV-0577": "Merged 2027-01-01: duplicate of MV-0102 Arnold Veimer. Same hull, IMO 8119027, MMSI 265837000, ICES 90LW, call sign SGFQ, built 1984, length 71.6 m. The name Livonia stays searchable as a former name. Legacy shipID 301 stays mapped to MV-0102. ESLW was not written as an ICES code. Canonical berths 28 and operator stay."
+  "MV-0577": "Merged 2027-01-01: duplicate of MV-0102 Arnold Veimer. Same hull, IMO 8119027, MMSI 265837000, ICES 90LW, call sign SGFQ, built 1984, length 71.6 m. The name Livonia stays searchable as a former name. Legacy shipID 301 stays mapped to MV-0102. ESLW was not written as an ICES code. Canonical berths 28 and operator stay.",
+  "MV-0970": "Merged 2027-01-02: duplicate of MV-1302 SHI YAN 3. Same hull, ICES 76WJ, IMO 8427046, built 1981. NERC C17 76WJ lists length 104.21 m, call sign BXMC, MMSI 412988000 and WOD 6149. The South China Sea Institute of Oceanology page gives complement 94 and Hudong Shanghai as the yard. Legacy shipID 287, the name Shi Yan No. 3, operator and legacy gross tonnage 2609 stay on MV-1302. The 50 berths on this row were not carried as total complement.",
+  "MV-0031": "Merged 2027-01-02: duplicate of MV-0030 AKADEMIK SHOKALSKIY. Same hull, IMO 8010336, built 1982. NERC C17 RUBE lists length 71.06 m and call sign UBNF. FERHRI lists gross tonnage 1764, length 71.06 m, 56 passengers and 24 crew. Wikipedia lists displacement 2140 tonnes. Legacy shipID 441 and the Shokalsky spelling stay on MV-0030. The 2140 value stored as gross tonnage on this row was not copied. Length 71.6 m was not copied.",
+  "MV-0983": "Merged 2027-01-02: duplicate of MV-1040 Syoyo Maru, the 1972 Fisheries Agency Shoyo Maru, length 72 m. JHA MODS2005 lists call sign JDRD for this hull. Legacy shipIDs 370 and 375 map to MV-1040. Call sign 7JWX belongs to PEGASUS ACE. Wikidata Q122794944 is a different ship built in 1980. MMSI 431013452 had no source and was not copied. Three 2001 to 2002 legacy cruise rows moved onto MV-1040 and are not confirmed observations after the April 1998 decommissioning. 566 historic positions from 2011 to 2014 were not moved. The six Shoyo cruises stay on MV-1568. The 1998 Shoyo Maru record was not created."
  },
  "vessels": {
   "MV-0013": {
@@ -7972,31 +7978,6 @@
      "id": "MV-1565",
      "text": "Succeeded Shirase (1982) MV-1565 (ICES 49ZS, 134 m, decommissioned 2008).",
      "note": "C17 49ZS icebreaker decommissioned 2008-07-30."
-    }
-   ]
-  },
-  "MV-0983": {
-   "status_note": {
-    "text": "The legacy IMO number 9800483 was removed on 2026-11-28: it fails the IMO check-digit test (the check digit for 980048 is 9, not 3) and no source found gives it. Shoyo Maru is not on the Fisheries Agency or FRA ship lists, so the ship itself is unconfirmed; MMSI 431013452 and call sign 7JWX are registry values with no source.",
-    "sources": [
-     {
-      "title": "FRA: research ship list",
-      "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
-     },
-     {
-      "title": "Fisheries Agency: Kaiyo Maru (the Agency’s survey-ship page)",
-      "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
-     }
-    ]
-   },
-   "sources": [
-    {
-     "title": "FRA: research ship list",
-     "url": "https://www.fra.go.jp/home/about/gyogyouchousasenrennsyuusen.html"
-    },
-    {
-     "title": "Fisheries Agency: Kaiyo Maru (the Agency’s survey-ship page)",
-     "url": "https://www.jfa.maff.go.jp/j/senpaku/ships/kaiyo_maru.html"
     }
    ]
   },
@@ -17237,6 +17218,18 @@
     {
      "title": "NERC C17 76WJ",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "title": "South China Sea Institute of Oceanology fleet page",
+     "url": "https://scsio.cas.cn/org/zcbm/kccd/"
+    },
+    {
+     "title": "NOAA World Ocean Database platform codes",
+     "url": "https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_3_platform.html"
+    },
+    {
+     "title": "Legacy shipID 287",
+     "url": "https://researchvessels.org/ship_details.html?shipID=287"
     }
    ],
    "identifiers": [
@@ -17274,6 +17267,26 @@
      "label": "WOD",
      "value": "6149",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "Also known as",
+     "value": "Shi Yan No. 3",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=287"
+    },
+    {
+     "label": "Also known as",
+     "value": "Shiyan 3",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0970",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "287",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=287"
     }
    ],
    "specs": [
@@ -17297,7 +17310,34 @@
      "label": "Length",
      "value": "104.21 m",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/76WJ/"
+    },
+    {
+     "label": "Operator",
+     "value": "South China Sea Institute of Oceanology",
+     "source_url": "https://scsio.cas.cn/org/zcbm/kccd/",
+     "note": "The institute fleet page names the operator of Shi Yan 3."
+    },
+    {
+     "label": "Builder",
+     "value": "Hudong Shipyard, Shanghai",
+     "source_url": "https://scsio.cas.cn/org/zcbm/kccd/",
+     "note": "The institute page says the ship was built by Hudong Shipyard in Shanghai in 1981."
+    },
+    {
+     "label": "Complement",
+     "value": "94",
+     "source_url": "https://scsio.cas.cn/org/zcbm/kccd/",
+     "note": "Institute complement. The 50 berths on retired MV-0970 were not carried as total complement."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2609",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=287",
+     "note": "ResearchVessels.org legacy database. No outside source for this figure was found."
     }
+   ],
+   "formerly": [
+    "Shi Yan No. 3"
    ]
   },
   "MV-1291": {
@@ -32632,7 +32672,8 @@
     {
      "label": "Built",
      "value": "1931",
-     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+     "source_url": "https://www.dla.whoi.edu/ships/776503d6-babd-4478-a209-f886d9b13bd2",
+     "note": "WHOI Data Library lists Built 1931. NERC C17 08AH also lists built 1931."
     },
     {
      "label": "Commissioned as Houssay",
@@ -32648,12 +32689,46 @@
      "label": "NERC notes",
      "value": "Oceanographic motorsailer. It was built between 1929 and 1930 in Denmark as Atlantis. Served as the first and also the main research vessel for the Woods Hole Oceanographic Institution 1931-1964. Sold to Argentina and renamed El Austral in 1966. She was entirely rebuilt and designed. Commissioned as an oceanographic research vessel in the Argentine Naval Prefecture as the Dr. Bernardo A. Houssay in 2012.",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "label": "Launched",
+     "value": "31 December 1930",
+     "source_url": "https://www.whoi.edu/who-we-are/about-us/history-legacy/",
+     "note": "WHOI says Atlantis was launched December 31, 1930."
+    },
+    {
+     "label": "Displacement",
+     "value": "490 tons",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=36",
+     "note": "Legacy directory value, relabelled from gross tonnage. No gross tonnage is stored. WHOI sources checked here do not give 490 tons."
+    },
+    {
+     "label": "Rebuild",
+     "value": "The present Dr. Bernardo Houssay was extensively rebuilt in the 2000s. Sources differ on whether it is largely a new hull.",
+     "source_url": "https://tandanor.com.ar/buque-oceanografico-dr-b-houssay/",
+     "note": "Tandanor describes a reconstruction that replaced whole sections and built a new Houssay. NERC C17 08AH says the ship was entirely rebuilt. The directory keeps one record."
     }
    ],
    "sources": [
     {
      "title": "NERC C17 08AH Dr. Bernardo Houssay",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+    },
+    {
+     "title": "WHOI History and Legacy",
+     "url": "https://www.whoi.edu/who-we-are/about-us/history-legacy/"
+    },
+    {
+     "title": "WHOI Data Library Atlantis",
+     "url": "https://www.dla.whoi.edu/ships/776503d6-babd-4478-a209-f886d9b13bd2"
+    },
+    {
+     "title": "WHOI Under Construction",
+     "url": "https://www.whoi.edu/ocean-learning-hub/multimedia/under-construction/"
+    },
+    {
+     "title": "Tandanor Dr. Bernardo Houssay reconstruction",
+     "url": "https://tandanor.com.ar/buque-oceanografico-dr-b-houssay/"
     }
    ],
    "relations": [
@@ -32669,7 +32744,20 @@
      "text": "A different hull from Atlantis II,",
      "note": "Atlantis II 31AN"
     }
-   ]
+   ],
+   "status_note": {
+    "text": "The present Dr. Bernardo Houssay was extensively rebuilt in the 2000s. Sources differ on whether it is largely a new hull. This directory keeps one record and does not split the hull.",
+    "sources": [
+     {
+      "title": "Tandanor Dr. Bernardo Houssay reconstruction",
+      "url": "https://tandanor.com.ar/buque-oceanografico-dr-b-houssay/"
+     },
+     {
+      "title": "NERC C17 08AH Dr. Bernardo Houssay",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/08AH/"
+     }
+    ]
+   }
   },
   "MV-1112": {
    "identifiers": [
@@ -33034,6 +33122,26 @@
     {
      "title": "NERC C17 90BQ Akademik Shokalskiy",
      "url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    },
+    {
+     "title": "NERC C17 RUBE Akademik Shokalskiy",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/"
+    },
+    {
+     "title": "FERHRI research vessel Ak. Shokalsky",
+     "url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "title": "Wikipedia Akademik Shokalskiy",
+     "url": "https://en.wikipedia.org/wiki/Akademik_Shokalskiy"
+    },
+    {
+     "title": "NOAA World Ocean Database platform codes",
+     "url": "https://www.ncei.noaa.gov/access/world-ocean-database/CODES/s_3_platform.html"
+    },
+    {
+     "title": "Legacy shipID 441",
+     "url": "https://researchvessels.org/ship_details.html?shipID=441"
     }
    ],
    "identifiers": [
@@ -33041,6 +33149,41 @@
      "label": "WOD",
      "value": "6335",
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    },
+    {
+     "label": "IMO",
+     "value": "8010336",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/"
+    },
+    {
+     "label": "Call sign",
+     "value": "UBNF",
+     "source_url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "RUBE",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/"
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "90BQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    },
+    {
+     "label": "Also known as",
+     "value": "Akademik Shokalsky",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=441"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0031",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/90BQ/"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "441",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=441"
     }
    ],
    "relations": [
@@ -33050,6 +33193,43 @@
      "text": "Different hull from Akademik Shokalskiy (1940) MV-1553 (ICES 90TJ).",
      "note": "Same published name or a former name on a different hull. Do not merge."
     }
+   ],
+   "specs": [
+    {
+     "label": "Length",
+     "value": "71.06 m",
+     "source_url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1764",
+     "source_url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "label": "Displacement",
+     "value": "2140 tonnes",
+     "source_url": "https://en.wikipedia.org/wiki/Akademik_Shokalskiy",
+     "note": "Wikipedia lists displacement 2140 tonnes. The 2140 value stored as gross tonnage on retired MV-0031 was not copied."
+    },
+    {
+     "label": "Passengers",
+     "value": "56",
+     "source_url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "label": "Crew",
+     "value": "24",
+     "source_url": "https://ferhri.ru/en/our-fleet/research-vessel-ak-shokalsky.html"
+    },
+    {
+     "label": "Retired row length",
+     "value": "71.6 m on MV-0031; not copied",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/RUBE/",
+     "note": "NERC C17 RUBE and FERHRI list length 71.06 m."
+    }
+   ],
+   "formerly": [
+    "Akademik Shokalsky"
    ]
   },
   "MV-1529": {
@@ -36286,6 +36466,114 @@
      "url": "https://www.coaps.fsu.edu/woce/html/acknow.htm"
     }
    ]
+  },
+  "MV-1040": {
+   "sources": [
+    {
+     "title": "Japan Hydrographic Association MODS2005 call sign list",
+     "url": "https://www.mirc.jha.jp/products/MODS2005/status/list/ByCS.html"
+    },
+    {
+     "title": "MIRC ship code list",
+     "url": "https://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "title": "NERC C17 49SY Shoyo Maru",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49SY/"
+    },
+    {
+     "title": "Legacy shipID 370",
+     "url": "https://researchvessels.org/ship_details.html?shipID=370"
+    },
+    {
+     "title": "Legacy shipID 375",
+     "url": "https://researchvessels.org/ship_details.html?shipID=375"
+    },
+    {
+     "title": "ClassNK PEGASUS ACE",
+     "url": "https://www.classnk.or.jp/register/regships/one_dsp.aspx?imo=9150341"
+    },
+    {
+     "title": "Wikidata Q122794944",
+     "url": "https://www.wikidata.org/wiki/Q122794944"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "JDRD",
+     "source_url": "https://www.mirc.jha.jp/products/MODS2005/status/list/ByCS.html",
+     "note": "JHA MODS2005 lists JDRD as Shoyo Maru, commissioned 1974/03 and decommissioned 1998/04."
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49SY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49SY/",
+     "note": "NERC C17 49SY is the deprecated Shoyo Maru code. Legacy shipID 370 stored NODC 49SY."
+    },
+    {
+     "label": "Also known as",
+     "value": "Shoyo Maru",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=370"
+    },
+    {
+     "label": "Merged record",
+     "value": "MV-0983",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=370"
+    },
+    {
+     "label": "Legacy shipID",
+     "value": "375",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=375",
+     "note": "Legacy shipID 370 also maps to this hull."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Completed",
+     "value": "1972",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=375",
+     "note": "Directory built year 1972 stays. JHA MODS2005 lists commissioning of call sign JDRD in March 1974."
+    },
+    {
+     "label": "Length",
+     "value": "72 m",
+     "source_url": "https://researchvessels.org/ship_details.html?shipID=375",
+     "note": "Both legacy rows store length 72 m."
+    },
+    {
+     "label": "Dropped identifiers from MV-0983",
+     "value": "Call sign 7JWX, Wikidata Q122794944, and MMSI 431013452 were not copied",
+     "source_url": "https://www.classnk.or.jp/register/regships/one_dsp.aspx?imo=9150341",
+     "note": "ClassNK lists call sign 7JWX for PEGASUS ACE. Wikidata Q122794944 is a different ship built in 1980, IMO 8021385. MMSI 431013452 had no source."
+    },
+    {
+     "label": "Cruise and position rows",
+     "value": "Three 2001 to 2002 legacy cruise rows moved onto this record. 566 historic positions from 2011 to 2014 were not moved",
+     "source_url": "https://www.mirc.jha.jp/products/MODS2005/status/list/ByCS.html",
+     "note": "JHA lists this hull as decommissioned in April 1998. The moved cruise rows are legacy schedule links, not confirmed observations after that date. The later positions were not treated as observations of the 1972 ship. The 1998 Shoyo Maru record was not created."
+    }
+   ],
+   "formerly": [
+    "Shoyo Maru"
+   ],
+   "status_note": {
+    "text": "MV-0983 was merged into this 1972 Fisheries Agency hull. Call sign 7JWX, Wikidata Q122794944, and MMSI 431013452 from that row were dropped. The unsourced IMO 9800483 on MV-0983 had already been removed because it fails the check digit.",
+    "sources": [
+     {
+      "title": "Japan Hydrographic Association MODS2005 call sign list",
+      "url": "https://www.mirc.jha.jp/products/MODS2005/status/list/ByCS.html"
+     },
+     {
+      "title": "ClassNK PEGASUS ACE",
+      "url": "https://www.classnk.or.jp/register/regships/one_dsp.aspx?imo=9150341"
+     },
+     {
+      "title": "Wikidata Q122794944",
+      "url": "https://www.wikidata.org/wiki/Q122794944"
+     }
+    ]
+   }
   }
  },
  "platform_aliases": {

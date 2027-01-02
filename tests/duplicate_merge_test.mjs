@@ -22,6 +22,9 @@ const SETS=[
   {canon:'MV-0049', aliases:['MV-0047'], legacy:['98'], search:'IALL'},
   {canon:'MV-1325', aliases:['MV-0833'], legacy:['69'], search:'Prince Madog'},
   {canon:'MV-0102', aliases:['MV-0577'], legacy:['301'], search:'Livonia'},
+  {canon:'MV-1302', aliases:['MV-0970'], legacy:['287'], search:'Shi Yan No. 3'},
+  {canon:'MV-0030', aliases:['MV-0031'], legacy:['441'], search:'Akademik Shokalsky'},
+  {canon:'MV-1040', aliases:['MV-0983'], legacy:['370'], search:'Shoyo Maru'},
 ];
 const NEW_MAP=[
   ['MV-0927','MV-1296'],
@@ -29,6 +32,9 @@ const NEW_MAP=[
   ['MV-0047','MV-0049'],
   ['MV-0833','MV-1325'],
   ['MV-0577','MV-0102'],
+  ['MV-0970','MV-1302'],
+  ['MV-0031','MV-0030'],
+  ['MV-0983','MV-1040'],
 ];
 
 const vessels=J('data/vessels.json');
@@ -41,7 +47,7 @@ const fleets=J('data/fleet_memberships.json').vessels||{};
 const legacyText=read('data/legacy_shipids.js');
 const legacy=JSON.parse(legacyText.slice(legacyText.indexOf('RV_LEGACY_SHIPIDS=')+18).trim().replace(/;$/, ''));
 
-ok('directory has 1556 records after the ten merges and Sogen Maru', vessels.length===1556 && new Set(vessels.map(v=>v.id)).size===1556);
+ok('directory has 1553 records after the thirteen merges and Sogen Maru', vessels.length===1553 && new Set(vessels.map(v=>v.id)).size===1553);
 
 for (const set of SETS) {
   ok(set.canon+' remains the canonical record', !!by[set.canon] && (by[set.canon].merged_ids||[]).join()===set.aliases.join());
@@ -133,6 +139,51 @@ ok('Livonia stays searchable on MV-0102 and ESLW is not an ICES code',
 
 ok('retired ids in the second batch have no cruise, position or fleet rows left behind',
   ['MV-0927','MV-0530','MV-0047','MV-0833','MV-0577'].every(id=>
+    !cruises[id] && positions.every(p=>p[0]!==id) && !fleets[id]));
+
+ok('Shi Yan 3 keeps IMO 8427046 and does not take 50 berths as complement',
+  by['MV-1302'].imo==='8427046' && by['MV-1302'].ices==='76WJ' && by['MV-1302'].built==='1981'
+  && by['MV-1302'].operator==='South China Sea Institute of Oceanology'
+  && by['MV-1302'].gt==='2609' && !by['MV-1302'].berths
+  && (by['MV-1302'].former_names||[]).includes('Shi Yan No. 3')
+  && (extra.vessels['MV-1302'].specs||[]).some(row=>row.label==='Complement' && row.value==='94')
+  && read('vessels/MV-1302.html').includes('Shi Yan No. 3')
+  && !read('vessels/MV-1302.html').includes('Science berths'));
+
+ok('Akademik Shokalskiy keeps IMO 8010336, length 71.06 m and gross tonnage 1764',
+  by['MV-0030'].imo==='8010336' && by['MV-0030'].len===71.06 && by['MV-0030'].gt==='1764'
+  && by['MV-0030'].berths==='56' && by['MV-0030'].gt!=='2140'
+  && (by['MV-0030'].former_names||[]).includes('Akademik Shokalsky')
+  && by['MV-1553'] && by['MV-1553'].ices==='90TJ'
+  && read('vessels/MV-0030.html').includes('71.06')
+  && read('vessels/MV-0030.html').includes('1764')
+  && read('vessels/MV-0030.html').includes('2140 tonnes'));
+
+ok('Syoyo Maru keeps the 1972 hull and drops the wrong identifiers',
+  by['MV-1040'].name==='Syoyo Maru' && by['MV-1040'].built==='1972' && by['MV-1040'].len===72
+  && by['MV-1040'].cs==='JDRD' && by['MV-1040'].ices==='49SY'
+  && !by['MV-1040'].mmsi && !by['MV-1040'].wikidata && by['MV-1040'].cs!=='7JWX'
+  && (by['MV-1040'].former_names||[]).includes('Shoyo Maru')
+  && (cruises['MV-1040']||[]).length===3
+  && positions.every(p=>p[0]!=='MV-0983' && p[0]!=='MV-1040')
+  && by['MV-1568'] && by['MV-1568'].cs==='JCOD' && by['MV-1568'].ices==='492S'
+  && !!by['MV-0982']
+  && read('vessels/MV-1040.html').includes('JDRD')
+  && read('vessels/MV-1040.html').includes('were not copied'));
+
+ok('El Austral keeps one record with built 1931 and no gross tonnage',
+  by['MV-0288'].built==='1931' && !by['MV-0288'].gt
+  && by['MV-0288'].ices==='08AH' && by['MV-0288'].cs==='L2EF'
+  && (extra.vessels['MV-0288'].specs||[]).some(row=>row.label==='Launched' && row.value==='31 December 1930')
+  && (extra.vessels['MV-0288'].specs||[]).some(row=>row.label==='Displacement' && row.value==='490 tons')
+  && (extra.vessels['MV-0288'].specs||[]).some(row=>row.label==='Built' && row.value==='1931')
+  && /extensively rebuilt in the 2000s/.test(JSON.stringify(extra.vessels['MV-0288']))
+  && read('vessels/MV-0288.html').includes('1931')
+  && read('vessels/MV-0288.html').includes('Displacement')
+  && !read('vessels/MV-0288.html').includes('Gross tonnage'));
+
+ok('retired ids in the third batch have no leftover position or fleet rows',
+  ['MV-0970','MV-0031','MV-0983'].every(id=>
     !cruises[id] && positions.every(p=>p[0]!==id) && !fleets[id]));
 
 ok('alias notes and the new test have no em or en dash',
