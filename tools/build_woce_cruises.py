@@ -48,6 +48,16 @@ CONFIDENCE = frozenset({"high", "probable"})
 STALE_IDS = frozenset({"MV-0850", "MV-0852"})
 BIOS_EXCEPTION = "BIOS19930309"
 BIOS_EXCEPTION_NOTE = "Cape Hatteras relieved Weatherbird II in early 1993."
+# Doug decided 18DD20020630 uses the Line P section dates everywhere.
+TULLY_EXPO = "18DD20020630"
+TULLY_SHIP = "MV-0476"
+TULLY_START = "2002-06-30"
+TULLY_CCHDO_END = "2002-06-07"
+TULLY_LINEP_END = "2002-07-07"
+TULLY_NOTE = (
+    "Line P section dates are 2002-06-30 to 2002-07-07. "
+    "CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07."
+)
 BELGICA_EXPO = "11BG20220517"
 BELGICA_ALIAS = "11BU20220517"
 BELGICA_OLD = "MV-1442"
@@ -349,6 +359,19 @@ def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
     if cruise and current == "MV-0177":
         cruise["match_note"] = BIOS_EXCEPTION_NOTE
 
+    src = by_expo.get(TULLY_EXPO)
+    current, cruise = find_cruise(doc, TULLY_EXPO)
+    if src or cruise:
+        if not src or not cruise:
+            raise SystemExit("18DD20020630 is missing from the WOCE overlay")
+        if current != TULLY_SHIP:
+            raise SystemExit("18DD20020630 is linked to an unexpected ship: " + str(current))
+        if day_or_none(src.get("start")) != TULLY_START or day_or_none(src.get("end")) != TULLY_CCHDO_END:
+            raise SystemExit("18DD20020630 WOCE index interval changed")
+        cruise["start"] = TULLY_START
+        cruise["end"] = TULLY_LINEP_END
+        cruise["match_note"] = TULLY_NOTE
+
     apply_site_links(doc, rows, live_ids, meta)
 
     for vid, bucket in list(doc["vessels"].items()):
@@ -385,6 +408,11 @@ def apply_corrections(doc: dict, rows: list, live_ids: set, meta: dict) -> None:
             "expocode": BIOS_EXCEPTION,
             "vessel_id": "MV-0177",
             "reason": BIOS_EXCEPTION_NOTE,
+        },
+        {
+            "expocode": TULLY_EXPO,
+            "vessel_id": TULLY_SHIP,
+            "reason": TULLY_NOTE,
         },
     ]
 
@@ -658,6 +686,14 @@ def validate_doc(doc: dict, live_ids: set, aliases: dict) -> list[str]:
     current, cruise = find_cruise(doc, BIOS_EXCEPTION)
     if cruise and (current != "MV-0177" or cruise.get("match_note") != BIOS_EXCEPTION_NOTE):
         fails.append("bios exception")
+    current, cruise = find_cruise(doc, TULLY_EXPO)
+    if cruise and (
+        current != TULLY_SHIP
+        or cruise.get("start") != TULLY_START
+        or cruise.get("end") != TULLY_LINEP_END
+        or cruise.get("match_note") != TULLY_NOTE
+    ):
+        fails.append("tully line p dates")
     flags = doc.get("build_year_flags")
     if not isinstance(flags, list):
         fails.append("build year flags")
@@ -709,6 +745,15 @@ def check_committed() -> int:
             parsed = None
         if parsed != doc:
             fails.append("js twin")
+    current, cruise = find_cruise(doc, TULLY_EXPO)
+    if (
+        current != TULLY_SHIP
+        or not cruise
+        or cruise.get("start") != TULLY_START
+        or cruise.get("end") != TULLY_LINEP_END
+        or cruise.get("match_note") != TULLY_NOTE
+    ):
+        fails.append("tully line p dates")
     if fails:
         print("CHECK FAILED: " + ", ".join(fails))
         return 1
@@ -867,6 +912,27 @@ def self_test() -> int:
     check_case("Belgica 1884 page has no 2022 cruise", "MV-1442" not in doc["vessels"])
     bios_vid, bios = find_cruise(doc, "BIOS19930309")
     check_case("BIOS exception stays on Cape Hatteras", bios_vid == "MV-0177" and bios.get("match_note") == BIOS_EXCEPTION_NOTE)
+    tully_rows = [
+        {
+            "expocode": TULLY_EXPO,
+            "start": TULLY_START,
+            "end": TULLY_CCHDO_END,
+            "woce_lines": None,
+            "display_ship_name": "JOHN P. TULLY",
+            "vessel": {"id": TULLY_SHIP, "name": "JOHN P. TULLY", "confidence": "high"},
+        }
+    ]
+    live_ids.add(TULLY_SHIP)
+    tully_doc = build_doc(tully_rows, "2027-01-01", live_ids, aliases, built, meta)
+    tully_vid, tully = find_cruise(tully_doc, TULLY_EXPO)
+    check_case(
+        "Tully 18DD20020630 uses Line P dates",
+        tully_vid == TULLY_SHIP
+        and tully
+        and tully.get("start") == TULLY_START
+        and tully.get("end") == TULLY_LINEP_END
+        and tully.get("match_note") == TULLY_NOTE,
+    )
     flags = doc.get("build_year_flags") or []
     check_case(
         "45 year flag recorded and not rewritten",

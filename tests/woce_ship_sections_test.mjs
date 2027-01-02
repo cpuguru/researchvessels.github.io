@@ -62,6 +62,11 @@ const hatt=doc.vessels['MV-0177'];
 ok('BIOS19930309 stays on Cape Hatteras with the relief note',
   hatt&&hatt.cruises.some(c=>c.expocode==='BIOS19930309'&&c.confidence==='probable'&&c.match_note==='Cape Hatteras relieved Weatherbird II in early 1993.'));
 
+const tully=doc.vessels['MV-0476'];
+ok('Tully 18DD20020630 uses Line P dates and notes the reversed CCHDO interval',
+  tully&&tully.cruises.some(c=>c.expocode==='18DD20020630'&&c.start==='2002-06-30'&&c.end==='2002-07-07'&&c.match_note==='Line P section dates are 2002-06-30 to 2002-07-07. CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07.')
+  &&tully.cruises.filter(c=>c.expocode==='18DD20020630').length===1);
+
 ok('build year flags are recorded and 45-year cases stay linked',
   Array.isArray(doc.build_year_flags)
   &&doc.build_year_flags.every(flag=>flag.expocode&&flag.vessel_id&&flag.start&&flag.built&&Array.isArray(flag.reasons))
@@ -100,6 +105,10 @@ ok('static pages list expocode, dates, line, and match',
   &&read('vessels/MV-1215.html').includes('11BG20220517')
   &&!read('vessels/MV-1442.html').includes('11BG20220517')
   &&read('vessels/MV-0177.html').includes('Cape Hatteras relieved Weatherbird II in early 1993.')
+  &&read('vessels/MV-0476.html').includes('18DD20020630')
+  &&/18DD20020630<\/a><\/td><td class="text-nowrap" data-label="Start">2002-06-30<\/td><td class="text-nowrap" data-label="End">2002-07-07<\/td>/.test(read('vessels/MV-0476.html').split('id="woce"')[1].split('</section>')[0])
+  &&read('vessels/MV-0476.html').split('id="woce"')[1].split('</section>')[0].includes('CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07.')
+  &&!read('vessels/MV-0476.html').split('id="woce"')[1].split('</section>')[0].includes('data-label="End">2002-06-07')
   &&read('vessels/MV-1573.html').includes('49GD9101_1')
   &&read('vessels/MV-1573.html').includes('href="https://www.oceandata.org/woce-data/cruise/49GD9101_1/"')
   &&!read('vessels/MV-0391.html').includes('49GD9101_1')
@@ -145,6 +154,16 @@ if(process.env.BASE){
   s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;const a=[...sec.querySelectorAll('a')].find(x=>(x.getAttribute('href')||'').includes('49GD9101_1'));return {text:sec.innerText,href:a&&a.getAttribute('href')}})()`);
   browserOk('Sogen Maru static page lists WOCE cruise 49GD9101_1',
     s&&!s.__err&&/SOGEN MARU/.test(s.text)&&/49GD9101_1/.test(s.text)&&/High/.test(s.text)&&s.href==='https://www.oceandata.org/woce-data/cruise/49GD9101_1/',s);
+
+  await nav('vessels/MV-0476.html#woce',2500);
+  s=await waitEv(t,`(()=>{const sec=document.getElementById('woce');if(!sec)return null;const row=[...sec.querySelectorAll('tbody tr')].find(tr=>(tr.innerText||'').includes('18DD20020630'));const cells=row?[...row.querySelectorAll('td')].map(td=>td.innerText.trim()):[];return {text:sec.innerText,start:cells[1]||'',end:cells[2]||''}})()`);
+  browserOk('Tully WOCE section uses Line P dates for 18DD20020630',
+    s&&!s.__err&&s.start==='2002-06-30'&&s.end==='2002-07-07'&&/CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07/.test(s.text||''),s);
+
+  await nav('vessel.html?id=MV-0476',3000);
+  s=await waitEv(t,`(()=>{const sec=document.getElementById('woce-cruises');if(!sec||sec.hidden)return null;const row=[...sec.querySelectorAll('tbody tr')].find(tr=>(tr.innerText||'').includes('18DD20020630'));const cells=row?[...row.querySelectorAll('td')].map(td=>td.innerText.trim()):[];return {text:sec.innerText,start:cells[1]||'',end:cells[2]||''}})()`);
+  browserOk('Tully interactive WOCE section uses Line P dates for 18DD20020630',
+    s&&!s.__err&&s.start==='2002-06-30'&&s.end==='2002-07-07'&&/CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07/.test(s.text||''),s);
 
   await viewport(320,800,true);
   await nav('vessels/MV-1133.html#woce',2500);
