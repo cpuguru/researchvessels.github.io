@@ -30595,6 +30595,14 @@
      "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/06FT/",
      "note": "Years from ICES SHIPC Commissioned and Decommissioned. No end date is a weak signal."
     }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1574",
+     "text": "Different hull from Coriolis (1964) MV-1574 (ICES 35CO, call sign FNMZ, France).",
+     "note": "Different hulls with the same published name. Do not merge. CCHDO code 35CO is not this record."
+    }
    ]
   },
   "MV-1412": {
@@ -36574,6 +36582,107 @@
      }
     ]
    }
+  },
+  "MV-1574": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "35CO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/",
+     "note": "NERC C17 35CO is the French research vessel Coriolis."
+    },
+    {
+     "label": "Call sign",
+     "value": "FNMZ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+    },
+    {
+     "label": "WOD platform code",
+     "value": "4111",
+     "source_url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt",
+     "note": "NCEI platform list: 35CO 4111 FNMZ CORIOLIS."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "Dieppe, 1963",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/",
+     "note": "NERC C17 notes: Research vessel built in Dieppe in 1963. Length 37.5 m."
+    },
+    {
+     "label": "Commissioned",
+     "value": "1964",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+    },
+    {
+     "label": "Delivered",
+     "value": "31 January 1964",
+     "source_url": "https://penobscotmarinemuseum.historyit.com/items/view/digital-collection/262483/gallery",
+     "note": "National Fisherman Collection caption: delivered January 31, 1964, built by Ateliers et Chantiers de la Manche for ORSTOM."
+    },
+    {
+     "label": "Length",
+     "value": "37.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1990",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1205",
+     "text": "Different hull from CORIOLIS MV-1205 (IMO 1029144, ICES 06FT, built 2024, Germany).",
+     "note": "Different hulls with the same published name. Do not merge. CCHDO code 35CO stays on this record."
+    }
+   ],
+   "status_note": {
+    "text": "This is the French ORSTOM research vessel Coriolis, ICES 35CO, call sign FNMZ. It is a different hull from CORIOLIS MV-1205. NERC C17 records decommissioning in 1990. No IMO number is stored: the sources used here do not give one.",
+    "sources": [
+     {
+      "title": "NERC C17 35CO Coriolis",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+     },
+     {
+      "title": "NCEI platform list",
+      "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+     },
+     {
+      "title": "Ifremer 1987 French oceanographic cruise recueil",
+      "url": "https://archimer.ifremer.fr/doc/00716/82847/87669.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 35CO Coriolis",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+    },
+    {
+     "title": "NCEI platform list",
+     "url": "https://www.ncei.noaa.gov/data/oceans/nodc/codelists/platformlist.txt"
+    },
+    {
+     "title": "GTSPP platform codes",
+     "url": "https://www.nodc.noaa.gov/gtspp/document/codetbls/shipcode/csgn_A-J.html"
+    },
+    {
+     "title": "Ifremer 1987 French oceanographic cruise recueil",
+     "url": "https://archimer.ifremer.fr/doc/00716/82847/87669.pdf"
+    },
+    {
+     "title": "Penobscot Marine Museum, Coriolis delivery caption",
+     "url": "https://penobscotmarinemuseum.historyit.com/items/view/digital-collection/262483/gallery"
+    },
+    {
+     "title": "NOAA NCEI TOGA platform note, Coriolis 1964-1990",
+     "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:WCRP-TOGA"
+    }
+   ]
   }
  },
  "platform_aliases": {

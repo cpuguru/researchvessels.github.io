@@ -1052,6 +1052,15 @@ class Catalog:
             self.woce = woce_doc.get("vessels") or {}
             self.woce_retrieved = woce_doc.get("retrieved") or ""
             self.woce_source_url = woce_doc.get("source_url") or ""
+        self.cchdo_repeat = {}
+        self.cchdo_repeat_retrieved = ""
+        self.cchdo_repeat_source_url = ""
+        repeat_path = ROOT / "data" / "cchdo_repeat" / "cruises.json"
+        if repeat_path.exists():
+            repeat_doc = load_json(repeat_path)
+            self.cchdo_repeat = repeat_doc.get("vessels") or {}
+            self.cchdo_repeat_retrieved = repeat_doc.get("retrieved") or ""
+            self.cchdo_repeat_source_url = repeat_doc.get("source_url") or ""
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1073,6 +1082,8 @@ class Catalog:
             data["r2r_links"] = self.r2r_links.get(vid)
         if vid in self.woce:
             data["woce"] = self.woce.get(vid)
+        if vid in self.cchdo_repeat:
+            data["cchdo_repeat"] = self.cchdo_repeat.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1227,6 +1238,103 @@ def woce_section_html(cat: "Catalog", vid: str) -> str:
         + "</tbody></table></div>"
     )
     credit = "Source: " + link(source, "oceandata.org WOCE cruise index") + ". Unknown dates and lines stay unknown."
+    parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
+    parts.append("</div></section>")
+    return "".join(parts)
+
+
+def cchdo_repeat_section_html(cat: "Catalog", vid: str) -> str:
+    """CCHDO repeat hydrography rows. Unknown fields stay unknown."""
+    bucket = cat.cchdo_repeat.get(vid)
+    if not isinstance(bucket, dict):
+        return ""
+    cruises = bucket.get("cruises") or []
+    if not isinstance(cruises, list) or not cruises:
+        return ""
+    names = [str(name) for name in (bucket.get("display_ship_names") or []) if str(name)]
+    retrieved = cat.cchdo_repeat_retrieved if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(cat.cchdo_repeat_retrieved or "")) else ""
+    source = safe_url(cat.cchdo_repeat_source_url) or "https://cchdo.ucsd.edu/api/v1/cruise/all"
+    n = len(cruises)
+    probable_n = sum(1 for row in cruises if isinstance(row, dict) and row.get("confidence") == "probable")
+    intro = (
+        str(n)
+        + (" CCHDO repeat hydrography cruise" if n == 1 else " CCHDO repeat hydrography cruises")
+        + " "
+        + ("links" if n == 1 else "link")
+        + " to this ship."
+    )
+    if retrieved:
+        intro += " CCHDO list retrieved " + retrieved + "."
+    name_line = ""
+    if names:
+        name_line = "CCHDO lists this ship as " + ", ".join(names) + "."
+    probable_line = ""
+    if probable_n:
+        probable_line = (
+            str(probable_n)
+            + (" cruise is" if probable_n == 1 else " cruises are")
+            + " a probable match. Probable matches are labeled Probable."
+        )
+    rows = []
+    for cruise in cruises:
+        if not isinstance(cruise, dict):
+            continue
+        expo = str(cruise.get("expocode") or "")
+        href = safe_url(cruise.get("url"))
+        expect = "https://cchdo.ucsd.edu/cruise/" + expo
+        if href != expect:
+            href = ""
+        expo_html = link(href, expo) if href else esc(expo or "unknown")
+        start_html = esc(_woce_unknown(cruise.get("start")))
+        end_html = esc(_woce_unknown(cruise.get("end")))
+        line_html = esc(_woce_lines(cruise.get("lines")))
+        confidence = cruise.get("confidence")
+        if confidence == "probable":
+            match_html = '<span class="badge text-bg-warning">Probable</span>'
+        elif confidence == "high":
+            match_html = "High"
+        else:
+            match_html = "unknown"
+        note = cruise.get("match_note")
+        if isinstance(note, str) and note.strip():
+            match_html += '<div class="small text-body-secondary">' + esc(note.strip()) + "</div>"
+        rows.append(
+            "<tr><td data-label=\"Expocode\">" + expo_html
+            + "</td><td class=\"text-nowrap\" data-label=\"Start\">" + start_html
+            + "</td><td class=\"text-nowrap\" data-label=\"End\">" + end_html
+            + "</td><td data-label=\"Line\">" + line_html
+            + "</td><td data-label=\"Match\">" + match_html + "</td></tr>"
+        )
+    if not rows:
+        return ""
+    parts = [
+        '<section class="card mt-4 rv-anchor" id="cchdo-repeat" aria-labelledby="cchdo-repeat-h"><div class="card-body">',
+        '<h2 class="h5 card-title" id="cchdo-repeat-h">CCHDO repeat hydrography cruises</h2>',
+        '<p class="mb-2">' + esc(intro) + "</p>",
+    ]
+    if name_line:
+        parts.append('<p class="mb-2">' + esc(name_line) + "</p>")
+    if probable_line:
+        parts.append('<p class="mb-2">' + esc(probable_line) + "</p>")
+    notes = []
+    for cruise in cruises:
+        if isinstance(cruise, dict) and isinstance(cruise.get("match_note"), str) and cruise.get("match_note").strip():
+            note = cruise["match_note"].strip()
+            if note not in notes:
+                notes.append(note)
+    for note in notes:
+        parts.append('<p class="mb-2">' + esc(note) + "</p>")
+    parts.append(
+        '<div class="table-responsive"><table class="table table-sm small bg-body border mb-2 rv-cchdo-repeat-table">'
+        '<caption class="visually-hidden">CCHDO repeat hydrography cruises linked to this ship</caption>'
+        '<thead class="table-light"><tr>'
+        '<th scope="col">Expocode</th><th scope="col">Start</th><th scope="col">End</th>'
+        '<th scope="col">Line</th><th scope="col">Match</th>'
+        "</tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></div>"
+    )
+    credit = "Source: " + link(source, "CCHDO cruise list") + ". Unknown dates and lines stay unknown."
     parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
     parts.append("</div></section>")
     return "".join(parts)
@@ -2075,6 +2183,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     woce_block = woce_section_html(cat, vid)
     if woce_block:
         woce_block = "\n" + woce_block
+    repeat_block = cchdo_repeat_section_html(cat, vid)
+    if repeat_block:
+        repeat_block = "\n" + repeat_block
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2155,7 +2266,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Registry fields filled: <strong>{filled} of {len(TIER2)}</strong> (not a check of accuracy).{src_html}</p>
  </div></section></div>
 </div>
-{schedule_block}{r2r_catalog_block}{woce_block}
+{schedule_block}{r2r_catalog_block}{woce_block}{repeat_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -2885,6 +2996,29 @@ def self_test() -> int:
             "BIOS19930309" in hatt
             and "Cape Hatteras relieved Weatherbird II in early 1993." in hatt
             and "Probable" in hatt,
+        )
+    if cat.cchdo_repeat:
+        ryofu = page_html(cat, "MV-1561")
+        ryofu_bit = ryofu.split('id="cchdo-repeat"', 1)[-1].split("</section>", 1)[0] if 'id="cchdo-repeat"' in ryofu else ""
+        check_case(
+            "ryofu maru cchdo repeat section",
+            'id="cchdo-repeat"' in ryofu
+            and "CCHDO repeat hydrography cruises" in ryofu_bit
+            and "49RY67_1" in ryofu_bit
+            and 'href="https://cchdo.ucsd.edu/cruise/49RY67_1"' in ryofu_bit
+            and "WOCE cruises" not in ryofu_bit,
+        )
+        cirolana = page_html(cat, "MV-0210")
+        check_case(
+            "cindy elizabeth cruise stays probable on Cirolana",
+            "74CZ88_6" in cirolana
+            and "Probable" in cirolana.split('id="cchdo-repeat"', 1)[-1]
+            and "CINDY ELIZABETH" in cirolana,
+        )
+        coriolis_new = page_html(cat, "MV-1205")
+        check_case(
+            "2024 Coriolis has no 35CO cruise",
+            "35CO" not in coriolis_new.split('id="cchdo-repeat"', 1)[-1] if 'id="cchdo-repeat"' in coriolis_new else "35COPREFIL_4" not in coriolis_new,
         )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}

@@ -12988,6 +12988,14 @@
    "status_date": "2027-01-01",
    "status_source": "MIRC ship code list",
    "status_url": "https://mirc.jp/knowledge/survey/shipcode/ShipCodeList.html"
+  },
+  "MV-1574": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 35CO records the French research vessel Coriolis as decommissioned in 1990. Call sign FNMZ. Built in Dieppe in 1963 and commissioned in 1964.",
+   "status_date": "2027-01-01",
+   "status_source": "NERC C17 35CO",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
   }
  }
 }

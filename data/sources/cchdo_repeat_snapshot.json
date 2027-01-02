@@ -1,0 +1,1034 @@
+{
+ "schema": "rv-cchdo-repeat-snapshot/1",
+ "source_url": "https://cchdo.ucsd.edu/api/v1/cruise/all",
+ "retrieved": "2027-01-01",
+ "retrieved_utc": "2027-01-01T22:25:32Z",
+ "source_sha256": "d1d898913e5ab749248bbd65343df7c6a4ec1c3bd04a7f2b0c4687dae6e4f489",
+ "source_records": 2560,
+ "license": "CCHDO cruise metadata, CC0 collection policy",
+ "note": "Compact snapshot of the 71 CCHDO repeat hydrography cruises that are in the CLIVAR, GO-SHIP, or Repeat primary set and absent from the WOCE cruise index. Chief scientist names, files, and tracks are omitted.",
+ "selection": "Program tag CLIVAR, GO-SHIP, or GO-SHIP associated, or a collection group whose name contains Repeat. Repeat plus Timeseries cruises whose programs are HOT, BATS, or Hydrostation S stay out unless the cruise is also GO-SHIP or CLIVAR.",
+ "cruises": [
+  {
+   "expocode": "06AQANTVIII_2",
+   "ship": "Polarstern",
+   "country": "DE",
+   "start": "1989-09-06",
+   "end": "1989-10-30",
+   "groups": [
+    "SCM02",
+    "South Atlantic",
+    "Southern Current Meter",
+    "Southern Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "SR02",
+    "SR02/SR04",
+    "SR04"
+   ]
+  },
+  {
+   "expocode": "09FA1089_1",
+   "ship": "Franklin",
+   "country": "AU",
+   "start": "1989-08-15",
+   "end": "1989-09-27",
+   "groups": [
+    "PCM03",
+    "PR13",
+    "Pacific Current Meter",
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR11",
+    "PR11/PR13N",
+    "PR13N"
+   ]
+  },
+  {
+   "expocode": "316N19831007",
+   "ship": "KNORR",
+   "country": "US",
+   "start": "1983-10-07",
+   "end": "1983-11-05",
+   "groups": [
+    "Repeat Hydrography"
+   ],
+   "programs": [],
+   "lines": [
+    "A13",
+    "A13.5",
+    "AJAX"
+   ]
+  },
+  {
+   "expocode": "316N19840111",
+   "ship": "KNORR",
+   "country": "US",
+   "start": "1984-01-11",
+   "end": "1984-02-15",
+   "groups": [
+    "Repeat Hydrography"
+   ],
+   "programs": [],
+   "lines": [
+    "A13",
+    "A13.5",
+    "AJAX"
+   ]
+  },
+  {
+   "expocode": "35COPREFIL_4",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1983-01-24",
+   "end": "1983-02-08",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COPREFIL_9",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1984-05-09",
+   "end": "1984-05-24",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COPROPPAC_1",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1987-09-08",
+   "end": "1987-10-10",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COPROPPAC_2",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1988-03-27",
+   "end": "1988-04-27",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COPROPPAC_3",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1988-09-11",
+   "end": "1988-10-11",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_1",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1984-01-09",
+   "end": "1984-01-31",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_10",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1988-06-12",
+   "end": "1988-07-12",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_11",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1989-01-04",
+   "end": "1989-02-05",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_2",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1984-08-03",
+   "end": "1984-08-27",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_3",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1985-01-09",
+   "end": "1985-02-02",
+   "groups": [
+    "East Pacific",
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_4",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1985-06-27",
+   "end": "1985-07-19",
+   "groups": [
+    "Pacific Repeat",
+    "West Pacific"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_5",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1986-01-08",
+   "end": "1986-02-04",
+   "groups": [
+    "East Pacific",
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_6",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1986-06-15",
+   "end": "1986-07-12",
+   "groups": [
+    "Pacific Repeat",
+    "West Pacific"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_7",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1987-01-08",
+   "end": "1987-02-04",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_8",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1987-07-01",
+   "end": "1987-07-28",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTPAC_9",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": "1988-01-15",
+   "end": "1988-02-11",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35COSURTRO11_1",
+   "ship": "CORIOLIS",
+   "country": "FR",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35LUPROPPAC_4",
+   "ship": "LE SUROIT",
+   "country": "FR",
+   "start": "1989-10-30",
+   "end": "1989-11-26",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35LUSURTPAC_12",
+   "ship": "LE SUROIT",
+   "country": "FR",
+   "start": "1989-06-28",
+   "end": "1989-07-28",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35LUSURTPAC_13",
+   "ship": "LE SUROIT",
+   "country": "FR",
+   "start": "1989-11-29",
+   "end": "1989-12-29",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35LUSURTRO12_1",
+   "ship": "LE SUROIT",
+   "country": "FR",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR15"
+   ]
+  },
+  {
+   "expocode": "35MF62JADE_1",
+   "ship": "MARION DUFRESNE",
+   "country": "FR",
+   "start": "1989-07-30",
+   "end": "1989-09-09",
+   "groups": [
+    "ICM06",
+    "Indian",
+    "Indian Current Meter",
+    "Indian Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "IR06"
+   ]
+  },
+  {
+   "expocode": "49RY67_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": "1967-01-11",
+   "end": "1967-01-23",
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY68_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY69_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY70_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY71_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY72_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY72_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY73_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY73_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY74_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY74_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY75_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY75_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY76_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY76_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY77_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY77_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY78_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY78_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY79_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY79_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY80_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY80_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY81_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY81_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY82_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY82_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY83_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY83_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY84_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY84_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY85_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY85_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY86_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY86_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY87_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY87_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY88_1",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "49RY88_6",
+   "ship": "RYOFU MARU",
+   "country": "JP",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR02"
+   ]
+  },
+  {
+   "expocode": "74CZ88_6",
+   "ship": "CINDY ELIZABETH",
+   "country": "GB",
+   "start": "1988-06-21",
+   "end": "1988-07-09",
+   "groups": [
+    "ACM08",
+    "Atlantic Current Meter",
+    "Atlantic Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "AR25"
+   ]
+  },
+  {
+   "expocode": "74CZ89_6",
+   "ship": "CIROLANA",
+   "country": "GB",
+   "start": "1989-06-21",
+   "end": "1989-07-20",
+   "groups": [
+    "ACM08",
+    "Atlantic Current Meter",
+    "Atlantic Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "AR25"
+   ]
+  },
+  {
+   "expocode": "76ADPR17",
+   "ship": "XIANG YANG HONG 16",
+   "country": "CN",
+   "start": null,
+   "end": null,
+   "groups": [
+    "PCM05",
+    "Pacific Current Meter",
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR17"
+   ]
+  },
+  {
+   "expocode": "76ADPR18",
+   "ship": "XIANG YANG HONG 16",
+   "country": "CN",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR18"
+   ]
+  },
+  {
+   "expocode": "76ADPR19",
+   "ship": "XIANG YANG HONG 16",
+   "country": "CN",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR19"
+   ]
+  },
+  {
+   "expocode": "76ADPR21",
+   "ship": "XIANG YANG HONG 16",
+   "country": "CN",
+   "start": null,
+   "end": null,
+   "groups": [
+    "Pacific Repeat"
+   ],
+   "programs": [],
+   "lines": [
+    "PR21"
+   ]
+  }
+ ]
+}

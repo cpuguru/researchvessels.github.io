@@ -113,6 +113,8 @@ python3 tools/schedules_lib.py --self-test || { echo "schedules lib self-test fa
 python3 tools/check_schedules.py --self-test || { echo "schedule check self-test failed"; exit 1; }
 python3 tools/build_schedules.py --self-test && python3 tools/build_schedules.py --check || { echo "schedules build check failed"; exit 1; }
 python3 tools/build_woce_cruises.py --self-test && python3 tools/build_woce_cruises.py --check || { echo "woce cruise check failed"; exit 1; }
+python3 tools/add_historic_coriolis.py --check || { echo "historic Coriolis check failed"; exit 1; }
+python3 tools/build_cchdo_repeat_cruises.py --self-test && python3 tools/build_cchdo_repeat_cruises.py --check || { echo "cchdo repeat cruise check failed"; exit 1; }
 python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_freshness.py --check || { echo "data freshness check failed"; exit 1; }
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
@@ -211,6 +213,7 @@ run russia_test BASE=$B timeout 600 node tests/russia_test.mjs
 run asia_test BASE=$B timeout 600 node tests/asia_test.mjs
 run woce_missing_vessels_test BASE=$B timeout 600 node tests/woce_missing_vessels_test.mjs
 run woce_ship_sections_test BASE=$B timeout 600 node tests/woce_ship_sections_test.mjs
+run cchdo_repeat_ship_sections_test BASE=$B timeout 600 node tests/cchdo_repeat_ship_sections_test.mjs
 run duplicate_merge_test BASE=$B timeout 600 node tests/duplicate_merge_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs
