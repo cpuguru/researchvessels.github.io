@@ -116,6 +116,27 @@ if(process.env.BASE){
   s=await ev(`({sw:document.documentElement.scrollWidth,cw:document.documentElement.clientWidth,text:(document.getElementById('cchdo-repeat')||{}).innerText||''})`);
   browserOk('Ryofu Maru CCHDO repeat section fits a 320 px screen',
     s&&s.sw<=s.cw+1&&/CCHDO repeat hydrography/.test(s.text)&&/49RY67_1/.test(s.text),s);
+
+  await nav('vessels/MV-1574.html#cchdo-repeat',2500);
+  s=await ev(`(()=>{
+    const sec=document.getElementById('cchdo-repeat');
+    const table=sec&&sec.querySelector('.rv-cchdo-repeat-table');
+    const row=table&&[...table.querySelectorAll('tbody tr')].find(tr=>(tr.innerText||'').includes('35COPREFIL_4'));
+    const labels=row?[...row.querySelectorAll('td')].map(td=>getComputedStyle(td,'::before').content.replace(/["']/g,'')):[];
+    const cells=row?[...row.querySelectorAll('td')].map(td=>(td.innerText||'').trim()):[];
+    return {
+      sw:document.documentElement.scrollWidth,
+      cw:document.documentElement.clientWidth,
+      display:table?getComputedStyle(table).display:'',
+      labels,cells,
+      text:sec?sec.innerText:''
+    };
+  })()`);
+  browserOk('Coriolis CCHDO repeat table stacks labeled rows at 320 px',
+    s&&s.sw<=s.cw+1&&s.display==='block'
+    &&s.labels.join('|')==='Expocode|Start|End|Line|Match'
+    &&s.cells[0]==='35COPREFIL_4'&&s.cells[1]==='1983-01-24'&&s.cells[2]==='1983-02-08'
+    &&s.cells[3]==='PR15'&&s.cells[4]==='High',s);
   t.close();
   t.R.checks.forEach(c=>checks.push(c));
 }
