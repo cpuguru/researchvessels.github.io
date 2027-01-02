@@ -10,7 +10,7 @@ const __OUT=process.env.RV_OUT||fileURLToPath(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
-const BEFORE_DT=3208;
+const BEFORE_DT=3225;
 // 3352 before 2026-12-11. Four per-value source links on MV-1419 cited only the dead C17 BHFM concept page. Those hrefs are gone. The values stay.
 // 3348 before 2026-12-15. Sixteen new timeline source links sit in this span: Belgica 5, Falkor (too) 3, Investigator 5, Nuyina 3.
 // 3364 before 2026-12-22. Six sourced rows left the Sharp and Daiber pages after the Stage A overlay corrections.
@@ -18,7 +18,7 @@ const BEFORE_DT=3208;
 // 3182 values and 3367 source links before the 2027-01-01 duplicate merges. Nine sourced extra rows moved onto the canonical pages.
 // 3191 values and 3376 source links before the second 2027-01-01 duplicate merges.
 // 3204 values and 3389 source links before Sogen Maru MV-1573.
-const BEFORE_SRC=3393;
+const BEFORE_SRC=3410;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});

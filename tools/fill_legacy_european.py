@@ -67,6 +67,9 @@ HOLD_ICES = {(301, "ESLW"), (247, "314J"), (32, "90CI"), (145, "3175"), (144, "7
 # After the 2027-01-01 merge, European shipID 98 matches MV-0049. Built 1988
 # stays unwritten because NERC C17 06A4 lists built 1986 and commissioned 1988.
 HOLD_BUILT = {(98, "1988")}
+# El Austral shipID 36 stores 490 as a legacy tonnage. On 2027-01-02 that
+# figure was relabelled as displacement. Do not write it back as gross tonnage.
+HOLD_GT = {(36, "490")}
 HOLD_ICES_REASON = {
     (301, "ESLW"): "ESLW may be a call sign, not an ICES platform code. Not written.",
     (145, "3175"): (
@@ -359,6 +362,16 @@ def classify(vessels, extra, status, cruises, european):
                     "reason": "Built 1988 was not written on MV-0049 because NERC C17 06A4 lists built 1986 and commissioned 1988.",
                 })
                 continue
+            if field == "gt" and (rec.get("shipID"), str(value)) in HOLD_GT:
+                held_codes.append({
+                    "vessel_id": vid,
+                    "legacy_ship_id": rec.get("shipID"),
+                    "legacy_name": rec.get("shipname"),
+                    "field": "gt",
+                    "value": str(value),
+                    "reason": "490 on El Austral MV-0288 is displacement, not gross tonnage. Not written as gt.",
+                })
+                continue
             if empty(stored):
                 fills.append({
                     "vessel_id": vid,
@@ -527,6 +540,9 @@ def check() -> None:
     alliance = by_id.get("MV-0049") or {}
     if str(alliance.get("built") or "") == "1988":
         raise SystemExit("Alliance built 1988 was written on MV-0049")
+    austral = by_id.get("MV-0288") or {}
+    if austral.get("gt"):
+        raise SystemExit("El Austral 490 was written back as gross tonnage")
     held_codes = review.get("held_identifier_codes") or []
     if not any(h.get("value") == "ESLW" and h.get("legacy_name") == "Livonia" for h in held_codes):
         raise SystemExit("Livonia ESLW is missing from the review file")
@@ -579,6 +595,7 @@ def self_test() -> int:
     ok("hold livonia eslw", (301, "ESLW") in HOLD_ICES)
     ok("hold lee 314j", (247, "314J") in HOLD_ICES)
     ok("hold khromov 90ci", (32, "90CI") in HOLD_ICES)
+    ok("hold el austral 490 gt", (36, "490") in HOLD_GT)
     ok(
         "scrub mussel comms",
         scrub_free_text("VHF, Cell phone (707.529.7984)")

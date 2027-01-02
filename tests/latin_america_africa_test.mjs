@@ -70,7 +70,7 @@ ok('Ambariaka MV-1518 and Ombango MV-1526 are Retired historic hulls',
 
 ok('existing fills: El Austral 08AH/L2EF, Providencia 8003802/22PL, Holmberg 08EH, Vidal 20VD, Sea Surveyor 7813901',
   B['MV-0288'].ices==='08AH'&&B['MV-0288'].cs==='L2EF'&&B['MV-0288'].mmsi==='701006249'
-  &&B['MV-0288'].name==='El Austral'&&B['MV-0288'].built==='1930'&&B['MV-0288'].len===44.3
+  &&B['MV-0288'].name==='El Austral'&&B['MV-0288'].built==='1931'&&B['MV-0288'].len===44.3&&!B['MV-0288'].gt
   &&(B['MV-0288'].name_variants||[]).includes('Dr. Bernardo Houssay')
   &&ST['MV-0288'].status==='Listed'
   &&B['MV-0087'].imo==='8003802'&&B['MV-0087'].ices==='22PL'&&B['MV-0087'].cs==='HKLO'&&B['MV-0087'].wod==='11807'

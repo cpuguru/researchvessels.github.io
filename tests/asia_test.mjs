@@ -149,7 +149,7 @@ ok('held collisions stay out of the new id range',
   &&PHASE.held.some(h=>/XueLong/.test(h.name||''))
   &&!NEW.some(id=>B[id].imo==='9882762')
   &&B['MV-0541'].imo==='9860570'&&!B['MV-0541'].ices
-  &&B['MV-0970']&&!B['MV-0970'].imo);
+  &&!B['MV-0970']&&J('data/vessel_extra.json').aliases['MV-0970']==='MV-1302'&&B['MV-1302'].imo==='8427046');
 
 ok('new review, extra, status and test files have no em or en dash',
   !DASH.test(fs.readFileSync(__ROOT+'data/review/asia.json','utf8'))

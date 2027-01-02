@@ -238,13 +238,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0031": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0032": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -8036,13 +8029,6 @@
    "status_date": null,
    "status_source": null
   },
-  "MV-0970": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
-  },
   "MV-0971": {
    "legacy_status": "active",
    "status": "Unconfirmed",
@@ -8144,13 +8130,6 @@
     "label": "operator page",
     "url": "https://www1.kaiho.mlit.go.jp/info/vessels/msa.html"
    }
-  },
-  "MV-0983": {
-   "legacy_status": "active",
-   "status": "Unconfirmed",
-   "status_basis": "Legacy record: not yet verified against a current source.",
-   "status_date": null,
-   "status_source": null
   },
   "MV-0984": {
    "legacy_status": "active",
