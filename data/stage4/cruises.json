@@ -5,7 +5,7 @@
  "source": "CCHDO cruise list, approved Bermuda and Line P link lists, and the grouped CARINA station crosswalk",
  "source_url": "https://cchdo.ucsd.edu/api/v1/cruise/all",
  "retrieved": "2027-01-02",
- "note": "Stage 4 time series and CARINA cruises. Hydrostation S and BATS rows are labeled by program. Unknown dates stay unknown. Reversed CCHDO intervals stay reversed. Holdouts marked none, Madornina, and the 16 unresolved Irminger Sea stations stay unlinked. First Arni Fridriksson grouped rows stay on the GLODAP and CARINA overlay.",
+ "note": "Stage 4 time series and CARINA cruises. Hydrostation S and BATS rows are labeled by program. Unknown dates stay unknown. Reversed CCHDO intervals stay reversed, except 18DD20020630, which uses the Line P section dates 2002-06-30 to 2002-07-07. Holdouts marked none, Madornina, and the 16 unresolved Irminger Sea stations stay unlinked. First Arni Fridriksson grouped rows stay on the GLODAP and CARINA overlay.",
  "counts": {
   "linked": 991,
   "high": 912,
@@ -6518,12 +6518,12 @@
     {
      "cruise_id": "18DD20020630",
      "start": "2002-06-30",
-     "end": "2002-06-07",
+     "end": "2002-07-07",
      "program": "Line P",
      "display_ship_name": "JOHN P. TULLY",
      "url": "https://cchdo.ucsd.edu/cruise/18DD20020630",
      "confidence": "high",
-     "match_note": "CCHDO dates are kept as published, including the reversed interval 2002-06-30 to 2002-06-07.",
+     "match_note": "Line P section dates are 2002-06-30 to 2002-07-07. CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07.",
      "aliases": [],
      "vessel_id": "MV-0476"
     }

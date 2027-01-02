@@ -304,16 +304,26 @@ def build_doc() -> dict:
     if linep_n != 84:
         raise SystemExit("Line P new-ship cruise count is not 84")
 
-    for exp, vid in (("18EN19821124", "MV-1571"), ("18DD20020630", "MV-0476")):
-        meta = by_expo[exp]
-        note = reverse_note(meta.get("start"), meta.get("end"))
-        if not note:
-            raise SystemExit(exp + " reversed interval is missing")
-        link(
-            exp, vid, "high", program_label(meta.get("programs"), meta.get("groups")),
-            meta.get("start"), meta.get("end"), meta.get("ship"), meta["url"], note,
-            meta.get("aliases") or [],
-        )
+    meta = by_expo["18EN19821124"]
+    note = reverse_note(meta.get("start"), meta.get("end"))
+    if not note:
+        raise SystemExit("18EN19821124 reversed interval is missing")
+    link(
+        "18EN19821124", "MV-1571", "high", program_label(meta.get("programs"), meta.get("groups")),
+        meta.get("start"), meta.get("end"), meta.get("ship"), meta["url"], note,
+        meta.get("aliases") or [],
+    )
+
+    # Doug decided on 1 January 2027 that 18DD20020630 uses the Line P section dates.
+    meta = by_expo["18DD20020630"]
+    if meta.get("start") != "2002-06-30" or meta.get("end") != "2002-06-07":
+        raise SystemExit("18DD20020630 CCHDO reversed interval changed")
+    link(
+        "18DD20020630", "MV-0476", "high", program_label(meta.get("programs"), meta.get("groups")),
+        "2002-06-30", "2002-07-07", meta.get("ship"), meta["url"],
+        "Line P section dates are 2002-06-30 to 2002-07-07. CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07.",
+        meta.get("aliases") or [],
+    )
 
     hot = by_expo["33KB20170122"]
     if hot.get("ship") != "KA'IMIKAI-O-KANALOA":
@@ -405,7 +415,7 @@ def build_doc() -> dict:
         "source": "CCHDO cruise list, approved Bermuda and Line P link lists, and the grouped CARINA station crosswalk",
         "source_url": "https://cchdo.ucsd.edu/api/v1/cruise/all",
         "retrieved": snap.get("retrieved"),
-        "note": "Stage 4 time series and CARINA cruises. Hydrostation S and BATS rows are labeled by program. Unknown dates stay unknown. Reversed CCHDO intervals stay reversed. Holdouts marked none, Madornina, and the 16 unresolved Irminger Sea stations stay unlinked. First Arni Fridriksson grouped rows stay on the GLODAP and CARINA overlay.",
+        "note": "Stage 4 time series and CARINA cruises. Hydrostation S and BATS rows are labeled by program. Unknown dates stay unknown. Reversed CCHDO intervals stay reversed, except 18DD20020630, which uses the Line P section dates 2002-06-30 to 2002-07-07. Holdouts marked none, Madornina, and the 16 unresolved Irminger Sea stations stay unlinked. First Arni Fridriksson grouped rows stay on the GLODAP and CARINA overlay.",
         "counts": {
             "linked": high_n + probable_n,
             "high": high_n,
@@ -444,6 +454,7 @@ def self_test() -> int:
     check("no suroit alias", "MV-0562" not in vessels or all(c["cruise_id"] != "35LU19890509" for c in vessels.get("MV-0562", {}).get("cruises") or []))
     check("reversed bermuda", any(c["cruise_id"] == "BIOS20030122" and c["start"] == "2003-01-22" and c["end"] == "2003-01-04" for c in vessels["MV-1133"]["cruises"]))
     check("reversed vancouver", any(c["cruise_id"] == "18VC19730531" and c["end"] < c["start"] for c in vessels["MV-1587"]["cruises"]))
+    check("tully line p dates", any(c["cruise_id"] == "18DD20020630" and c["start"] == "2002-06-30" and c["end"] == "2002-07-07" and "CCHDO lists the interval reversed" in str(c.get("match_note") or "") for c in vessels["MV-0476"]["cruises"]))
     check("none unlinked", all(any(row["cruise_id"] == exp for row in doc["unlinked"]) for exp in NONE_HOLDOUTS))
     check("madornina unlinked", all("Madornina" not in str(c.get("display_ship_name") or "") for bucket in vessels.values() for c in bucket["cruises"]))
     check("jm8 probable", any(c["cruise_id"] == "OMEX1NS JM8" and c["confidence"] == "probable" for c in vessels["MV-0460"]["cruises"]))
