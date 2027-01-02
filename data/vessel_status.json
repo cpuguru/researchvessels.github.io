@@ -12996,6 +12996,102 @@
    "status_date": "2027-01-01",
    "status_source": "NERC C17 35CO",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/35CO/"
+  },
+  "MV-1575": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Geological Survey of Japan records that Hakurei Maru retired at the end of March 2000. Later names are Teknik Perdana and S Perdana. Distinct from Hakurei Maru No. 2 MV-1373.",
+   "status_date": "2027-01-02",
+   "status_source": "Geological Survey of Japan, March 2000 retirement note",
+   "status_url": "https://www.gsj.jp/data/chishitsunews/00_05_03.pdf"
+  },
+  "MV-1576": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The second Hokko Maru served the Hokkaido National Fisheries Research Institute from 1976. The third Hokko Maru was completed on 31 August 2004. The 1976 hull later became the yacht Northern Sun. Distinct from MV-0414.",
+   "status_date": "2027-01-02",
+   "status_source": "Journal of the JIME, 2005, third Hokko Maru completed 31 August 2004",
+   "status_url": "https://doi.org/10.5988/jime.40.65"
+  },
+  "MV-1577": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "Fisheries and Oceans Canada lists CCGS Henry Larsen as operational. Transport Canada lists built 1986. Commissioned 1988. Length 99.8 m. Wikidata 70 m is not used.",
+   "status_date": "2027-01-02",
+   "status_source": "Fisheries and Oceans Canada fleet page",
+   "status_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+  },
+  "MV-1578": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The 1965 Thomas G. Thompson, AGOR-9, later Pacific Escort II, was sunk on 14 November 2004. Distinct from MV-1063, the 1991 hull. IMO stays blank.",
+   "status_date": "2027-01-02",
+   "status_source": "NavSource, sunk 14 November 2004",
+   "status_url": "https://navsource.org/archives/09/57/5709.htm"
+  },
+  "MV-1579": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18TH records that Theta sank on 9 April 1981. Built 1953 by James Lamont, Port Glasgow. Tonnage stays blank.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 18TH",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+  },
+  "MV-1580": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "USS Pogy (SSN-647) was commissioned in 1971, decommissioned in 1999, and recycled in 2000. New York Shipbuilding started the hull; Ingalls completed it.",
+   "status_date": "2027-01-02",
+   "status_source": "DANFS Pogy II",
+   "status_url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+  },
+  "MV-1581": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The first Keifu Maru was built in 1969 and became Kaze Maru in 2000. Distinct from MV-0517. The May 2000 cruise belongs to this ship. Tonnage stays blank.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 49FA",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+  },
+  "MV-1582": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Stena Arctica, IMO 7519282, was built in 1978 and scrapped at Alang in 2011. ICES code is 77OP. Deprecated code 58A1 is not stored as the current code.",
+   "status_date": "2027-01-02",
+   "status_source": "ShipPhotos Columbialand note, Alang 2011",
+   "status_url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+  },
+  "MV-1583": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "Profesor Siedlecki, IMO 7043518, was built in 1972 and reported scrapped in 1992.",
+   "status_date": "2027-01-02",
+   "status_source": "National Marine Fisheries Research Institute note",
+   "status_url": "https://mir.gdynia.pl/45-years-since-the-commissioning-of-rv-profesor-siedlecki/?lang=en"
+  },
+  "MV-1584": {
+   "legacy_status": "active",
+   "status": "Listed",
+   "status_basis": "Swedish Maritime Administration icebreaker Ymer remains in service. The 2026 fleet note describes a life extension. Not marked retired.",
+   "status_date": "2027-01-02",
+   "status_source": "Swedish Maritime Administration icebreaker Ymer, 2026",
+   "status_url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf"
+  },
+  "MV-1585": {
+   "legacy_status": "active",
+   "status": "Unconfirmed",
+   "status_basis": "NERC C17 56J8 lists Al Amir Moulay Abdallah, built 2001. Yard stays blank.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 56J8",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+  },
+  "MV-1586": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "The first Arni Fridriksson, IMO 6710358, was built in 1967. Icelandic service ended in 2001. Renamed Mars Chaser in 2001, same IMO. Distinct from MV-0101 and from Quest MV-0866.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 46AN",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
   }
  }
 }

@@ -47,7 +47,7 @@ const fleets=J('data/fleet_memberships.json').vessels||{};
 const legacyText=read('data/legacy_shipids.js');
 const legacy=JSON.parse(legacyText.slice(legacyText.indexOf('RV_LEGACY_SHIPIDS=')+18).trim().replace(/;$/, ''));
 
-ok('directory has 1554 records after the thirteen merges, Sogen Maru, and historic Coriolis', vessels.length===1554 && new Set(vessels.map(v=>v.id)).size===1554);
+ok('directory has 1566 records after the thirteen merges, Sogen Maru, historic Coriolis, and the 12 GLODAP CARINA ships', vessels.length===1566 && new Set(vessels.map(v=>v.id)).size===1566);
 
 for (const set of SETS) {
   ok(set.canon+' remains the canonical record', !!by[set.canon] && (by[set.canon].merged_ids||[]).join()===set.aliases.join());
