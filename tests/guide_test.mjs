@@ -235,7 +235,7 @@ ok('map section leads with plain-language steps and keeps the technical referenc
   &&mapSec.includes('<details class="mt-3"><summary class="fw-semibold">Map reference: exact rules, links and settings</summary>')
   &&mapSec.includes('On a phone that sheet sits under the map so Legend and Layers stay tappable.')
   &&/<h2 id="map-h" class="h3 mb-3"><a href="map.html">Ship map<\/a><\/h2>/.test(html));
-ok('glossary lists 52 terms in seven groups and explains the 1,541 / 1,554 vessel counts',
+ok('glossary lists 52 terms in seven groups and explains the 1,553 / 1,566 vessel counts',
   html.includes('id="glossary"')
   &&['#gl-start','#gl-ids','#gl-data','#gl-orgs','#gl-vehicles','#gl-instruments','#gl-history'].every(id=>html.includes('href="'+id+'"'))
   &&(html.match(/id="term-/g)||[]).length===52
@@ -258,8 +258,8 @@ ok('glossary lists 52 terms in seven groups and explains the 1,541 / 1,554 vesse
   &&!html.includes('Dr. Ferris')
   &&html.includes('id="vessel-counts"')
   &&html.includes('data/vessels.json')
-  &&html.includes('1,554')
-  &&html.includes('1,541')
+  &&html.includes('1,566')
+  &&html.includes('1,553')
   &&html.includes('platform_aliases')
   &&html.includes('platforms.html')
   &&html.includes('all 52 entries checked December 22, 2026')

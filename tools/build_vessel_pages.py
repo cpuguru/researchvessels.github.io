@@ -1061,6 +1061,15 @@ class Catalog:
             self.cchdo_repeat = repeat_doc.get("vessels") or {}
             self.cchdo_repeat_retrieved = repeat_doc.get("retrieved") or ""
             self.cchdo_repeat_source_url = repeat_doc.get("source_url") or ""
+        self.glodap_carina = {}
+        self.glodap_carina_retrieved = ""
+        self.glodap_carina_source_url = ""
+        carbon_path = ROOT / "data" / "glodap_carina" / "cruises.json"
+        if carbon_path.exists():
+            carbon_doc = load_json(carbon_path)
+            self.glodap_carina = carbon_doc.get("vessels") or {}
+            self.glodap_carina_retrieved = carbon_doc.get("retrieved") or ""
+            self.glodap_carina_source_url = carbon_doc.get("source_url") or ""
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1084,6 +1093,8 @@ class Catalog:
             data["woce"] = self.woce.get(vid)
         if vid in self.cchdo_repeat:
             data["cchdo_repeat"] = self.cchdo_repeat.get(vid)
+        if vid in self.glodap_carina:
+            data["glodap_carina"] = self.glodap_carina.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1335,6 +1346,106 @@ def cchdo_repeat_section_html(cat: "Catalog", vid: str) -> str:
         + "</tbody></table></div>"
     )
     credit = "Source: " + link(source, "CCHDO cruise list") + ". Unknown dates and lines stay unknown."
+    parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
+    parts.append("</div></section>")
+    return "".join(parts)
+
+
+def glodap_carina_section_html(cat: "Catalog", vid: str) -> str:
+    """GLODAP and CARINA rows. Unknown fields stay unknown."""
+    bucket = cat.glodap_carina.get(vid)
+    if not isinstance(bucket, dict):
+        return ""
+    cruises = bucket.get("cruises") or []
+    if not isinstance(cruises, list) or not cruises:
+        return ""
+    names = [str(name) for name in (bucket.get("display_ship_names") or []) if str(name)]
+    retrieved = cat.glodap_carina_retrieved if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(cat.glodap_carina_retrieved or "")) else ""
+    source = safe_url(cat.glodap_carina_source_url) or "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    n = len(cruises)
+    probable_n = sum(1 for row in cruises if isinstance(row, dict) and row.get("confidence") == "probable")
+    intro = (
+        str(n)
+        + (" GLODAP or CARINA cruise" if n == 1 else " GLODAP or CARINA cruises")
+        + " "
+        + ("links" if n == 1 else "link")
+        + " to this ship."
+    )
+    if retrieved:
+        intro += " Cruise tables retrieved " + retrieved + "."
+    name_line = ""
+    if names:
+        name_line = "The cruise tables list this ship as " + ", ".join(names) + "."
+    probable_line = ""
+    if probable_n:
+        probable_line = (
+            str(probable_n)
+            + (" cruise is" if probable_n == 1 else " cruises are")
+            + " a probable match. Probable matches are labeled Probable."
+        )
+    rows = []
+    allowed = (
+        "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html",
+        "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/CARINA/Carina_table.html",
+    )
+    for cruise in cruises:
+        if not isinstance(cruise, dict):
+            continue
+        cruise_id = str(cruise.get("cruise_id") or "")
+        href = safe_url(cruise.get("url"))
+        if href not in allowed and not (href or "").startswith("https://cchdo.ucsd.edu/cruise/"):
+            href = ""
+        id_html = link(href, cruise_id) if href else esc(cruise_id or "unknown")
+        start_html = esc(_woce_unknown(cruise.get("start")))
+        end_html = esc(_woce_unknown(cruise.get("end")))
+        program_html = esc(cruise.get("program") or "unknown")
+        confidence = cruise.get("confidence")
+        if confidence == "probable":
+            match_html = '<span class="badge text-bg-warning">Probable</span>'
+        elif confidence == "high":
+            match_html = "High"
+        else:
+            match_html = "unknown"
+        note = cruise.get("match_note")
+        if isinstance(note, str) and note.strip():
+            match_html += '<div class="small text-body-secondary">' + esc(note.strip()) + "</div>"
+        rows.append(
+            "<tr><td data-label=\"Cruise\">" + id_html
+            + "</td><td class=\"text-nowrap\" data-label=\"Start\">" + start_html
+            + "</td><td class=\"text-nowrap\" data-label=\"End\">" + end_html
+            + "</td><td data-label=\"Program\">" + program_html
+            + "</td><td data-label=\"Match\">" + match_html + "</td></tr>"
+        )
+    if not rows:
+        return ""
+    parts = [
+        '<section class="card mt-4 rv-anchor" id="glodap-carina" aria-labelledby="glodap-carina-h"><div class="card-body">',
+        '<h2 class="h5 card-title" id="glodap-carina-h">GLODAP and CARINA cruises</h2>',
+        '<p class="mb-2">' + esc(intro) + "</p>",
+    ]
+    if name_line:
+        parts.append('<p class="mb-2">' + esc(name_line) + "</p>")
+    if probable_line:
+        parts.append('<p class="mb-2">' + esc(probable_line) + "</p>")
+    notes = []
+    for cruise in cruises:
+        if isinstance(cruise, dict) and isinstance(cruise.get("match_note"), str) and cruise.get("match_note").strip():
+            note = cruise["match_note"].strip()
+            if note not in notes:
+                notes.append(note)
+    for note in notes:
+        parts.append('<p class="mb-2">' + esc(note) + "</p>")
+    parts.append(
+        '<div class="table-responsive"><table class="table table-sm small bg-body border mb-2 rv-glodap-carina-table">'
+        '<caption class="visually-hidden">GLODAP and CARINA cruises linked to this ship</caption>'
+        '<thead class="table-light"><tr>'
+        '<th scope="col">Cruise</th><th scope="col">Start</th><th scope="col">End</th>'
+        '<th scope="col">Program</th><th scope="col">Match</th>'
+        "</tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></div>"
+    )
+    credit = "Source: " + link(source, "GLODAP cruise table") + ". Unknown dates stay unknown."
     parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
     parts.append("</div></section>")
     return "".join(parts)
@@ -2186,6 +2297,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     repeat_block = cchdo_repeat_section_html(cat, vid)
     if repeat_block:
         repeat_block = "\n" + repeat_block
+    carbon_block = glodap_carina_section_html(cat, vid)
+    if carbon_block:
+        carbon_block = "\n" + carbon_block
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2266,7 +2380,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Registry fields filled: <strong>{filled} of {len(TIER2)}</strong> (not a check of accuracy).{src_html}</p>
  </div></section></div>
 </div>
-{schedule_block}{r2r_catalog_block}{woce_block}{repeat_block}
+{schedule_block}{r2r_catalog_block}{woce_block}{repeat_block}{carbon_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -3018,7 +3132,22 @@ def self_test() -> int:
         coriolis_new = page_html(cat, "MV-1205")
         check_case(
             "2024 Coriolis has no 35CO cruise",
-            "35CO" not in coriolis_new.split('id="cchdo-repeat"', 1)[-1] if 'id="cchdo-repeat"' in coriolis_new else "35COPREFIL_4" not in coriolis_new,
+            "35CO" not in coriolis_new.split('id="cchdo-repeat"', 1)[-1] if 'id="cchdo-repeat"' in coriolis_new else             "35COPREFIL_4" not in coriolis_new,
+        )
+    if cat.glodap_carina:
+        thompson = page_html(cat, "MV-1578")
+        thompson_bit = thompson.split('id="glodap-carina"', 1)[-1].split("</section>", 1)[0] if 'id="glodap-carina"' in thompson else ""
+        check_case(
+            "1965 Thompson page shows the 1985 GLODAP cruises",
+            'id="glodap-carina"' in thompson
+            and "31TTTPS24_2" in thompson_bit
+            and "325019850504" in thompson_bit
+            and "GLODAP and CARINA cruises" in thompson_bit,
+        )
+        later = page_html(cat, "MV-1063")
+        check_case(
+            "1991 Thompson page does not take the 1985 cruises",
+            "31TTTPS24_2" not in later and "325019850504" not in later,
         )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}

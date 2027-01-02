@@ -482,13 +482,13 @@ def self_test() -> int:
     live_doc = build_document(live)
     live_counts = counts(live_doc)
     check("live unols count", live_counts["unols"] == 15)
-    check("live navy count", live_counts["navy"] == 31)
+    check("live navy count", live_counts["navy"] == 32)
     check("live noaa count", live_counts["noaa"] == 41)
     check("live soi count", live_counts["soi"] == 2)
     check("live uscg count", live_counts["uscg"] == 3)
     check("live nsf count", live_counts["nsf"] == 11)
     raw_navy = [row["id"] for row in live if navy_rule(row)]
-    check("live navy before exclusions", len(raw_navy) == 38)
+    check("live navy before exclusions", len(raw_navy) == 39)
     excluded = []
     for vid in raw_navy:
         reason = navy_exclusion(by_id[vid])

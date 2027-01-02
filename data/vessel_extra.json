@@ -36683,7 +36683,918 @@
      "url": "https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.nodc:WCRP-TOGA"
     }
    ]
-  }
+  },
+  "MV-1575": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "7353999",
+     "source_url": "https://www.shipspotting.com/photos/963841"
+    },
+    {
+     "label": "Call sign",
+     "value": "JBHT",
+     "source_url": "http://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49HG",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49HG/",
+     "note": "NERC C17 49HG is deprecated. The code is still the GLODAP and NODC ship code."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Delivered",
+     "value": "March 1974",
+     "source_url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm",
+     "note": "JODC: delivered March 1974 by Mitsubishi Heavy Industries, Shimonoseki."
+    },
+    {
+     "label": "Builder",
+     "value": "Mitsubishi Heavy Industries, Shimonoseki",
+     "source_url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm"
+    },
+    {
+     "label": "Length",
+     "value": "86.95 m",
+     "source_url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "1821.6 gross",
+     "source_url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm"
+    }
+   ],
+   "former_names": [
+    "Teknik Perdana",
+    "S Perdana"
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1373",
+     "text": "Different hull from HAKUREI MARU NO.2 MV-1373 (IMO 7804780, ICES 49NW, built 1980).",
+     "note": "Different hulls. Do not merge."
+    }
+   ],
+   "status_note": {
+    "text": "This is the 1974 Hakurei Maru, IMO 7353999, call sign JBHT, ICES 49HG. It is a different hull from Hakurei Maru No. 2 MV-1373.",
+    "sources": [
+     {
+      "title": "JODC Hakurei-Maru particulars",
+      "url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm"
+     },
+     {
+      "title": "MIRC ship code list",
+      "url": "http://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+     },
+     {
+      "title": "GLODAP cruise table",
+      "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JODC Hakurei-Maru particulars",
+     "url": "https://www.jodc.go.jp/JGOFS_DMO/testpage/Ships/Hakurei.htm"
+    },
+    {
+     "title": "MIRC ship code list",
+     "url": "http://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "title": "NERC C17 49HG",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49HG/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1576": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "7527617",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49H5/"
+    },
+    {
+     "label": "Call sign",
+     "value": "8LRY",
+     "source_url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49H5",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49H5/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1976",
+     "source_url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html",
+     "note": "JODC: delivered 30 June 1976 by Narasaki Shipyard."
+    },
+    {
+     "label": "Builder",
+     "value": "Narasaki",
+     "source_url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+    },
+    {
+     "label": "Length",
+     "value": "49.73 m",
+     "source_url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "466.49 gross",
+     "source_url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+    }
+   ],
+   "former_names": [
+    "Northern Sun"
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0414",
+     "text": "Different hull from Hokko Maru MV-0414 (IMO 9291511, ICES 49I1, built 2004). MV-0414 lists 8LRY as a former call sign.",
+     "note": "Do not match cruises on 8LRY alone. Limit by service dates."
+    }
+   ],
+   "status_note": {
+    "text": "This is the 1976 Hokko Maru, IMO 7527617, call sign 8LRY, ICES 49H5. The 2004 Hokko Maru is MV-0414. Call sign 8LRY alone does not identify a cruise.",
+    "sources": [
+     {
+      "title": "JODC Hokko Maru particulars",
+      "url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+     },
+     {
+      "title": "NERC C17 49H5",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49H5/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "JODC Hokko Maru particulars",
+     "url": "https://www.jodc.go.jp/project/gcmaps/odate/odate-coll/ships/8LRY.html"
+    },
+    {
+     "title": "NERC C17 49H5",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49H5/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1577": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "8409329",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGHL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "18HS",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1986",
+     "source_url": "https://gangwayais.com/ais/ship/316013000-henry-larsen/",
+     "note": "Transport Canada Canadian Register of Large Vessels lists built 1986. Commissioned 1988."
+    },
+    {
+     "label": "Commissioned",
+     "value": "1988",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+    },
+    {
+     "label": "Builder",
+     "value": "Versatile Pacific",
+     "source_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+    },
+    {
+     "label": "Length",
+     "value": "99.8 m",
+     "source_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "6166.5 gross",
+     "source_url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+    }
+   ],
+   "status_note": {
+    "text": "Built 1986 per Transport Canada and commissioned in 1988. Length is 99.8 m. The Wikidata 70 m length is not used.",
+    "sources": [
+     {
+      "title": "Fisheries and Oceans Canada, Henry Larsen",
+      "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+     },
+     {
+      "title": "NERC C17 18HS",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Fisheries and Oceans Canada, Henry Larsen",
+     "url": "https://inter-j02.dfo-mpo.gc.ca/fdat/navires/report/70"
+    },
+    {
+     "title": "NERC C17 18HS",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18HS/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1578": {
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "KGWT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31TT/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "31TT",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/31TT/",
+     "note": "NERC C17 31TT is Thomas G. Thompson, 1965-1991, call sign KGWT."
+    },
+    {
+     "label": "Hull number",
+     "value": "AGOR-9",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1965",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm",
+     "note": "Marinette Marine. University of Washington service from 1965."
+    },
+    {
+     "label": "Builder",
+     "value": "Marinette Marine",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm"
+    },
+    {
+     "label": "Length",
+     "value": "63.7 m (209 ft)",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm"
+    },
+    {
+     "label": "Displacement",
+     "value": "1370 tons full-load displacement",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm"
+    },
+    {
+     "label": "Sunk",
+     "value": "14 November 2004",
+     "source_url": "https://navsource.org/archives/09/57/5709.htm"
+    }
+   ],
+   "former_names": [
+    "Pacific Escort II"
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1063",
+     "text": "Different hull from Thomas G. Thompson MV-1063 (IMO 8814419, ICES 3250, built 1991).",
+     "note": "GLODAP 325019850504 and the two 1985 Thompson cruises belong to this 1965 record."
+    }
+   ],
+   "status_note": {
+    "text": "This is the 1965 Thomas G. Thompson, AGOR-9, call sign KGWT, ICES 31TT. IMO is blank. It is a different hull from MV-1063.",
+    "sources": [
+     {
+      "title": "NERC C17 31TT",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/31TT/"
+     },
+     {
+      "title": "NavSource AGOR-9",
+      "url": "https://navsource.org/archives/09/57/5709.htm"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 31TT",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/31TT/"
+    },
+    {
+     "title": "NavSource AGOR-9",
+     "url": "https://navsource.org/archives/09/57/5709.htm"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1579": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "5358830",
+     "source_url": "https://skipshistorie.net/sandefjord/sfj002thordahl/tekster/sfj00219530200000-theta.pdf"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "18TH",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1953",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+    },
+    {
+     "label": "Builder",
+     "value": "James Lamont, Port Glasgow",
+     "source_url": "https://skipshistorie.net/sandefjord/sfj002thordahl/tekster/sfj00219530200000-theta.pdf"
+    },
+    {
+     "label": "Sank",
+     "value": "9 April 1981",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+    }
+   ],
+   "status_note": {
+    "text": "Theta, IMO 5358830, ICES 18TH, built 1953 by James Lamont, Port Glasgow. Sank 9 April 1981. Tonnage is blank.",
+    "sources": [
+     {
+      "title": "NERC C17 18TH",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+     },
+     {
+      "title": "Skipshistorie Theta note",
+      "url": "https://skipshistorie.net/sandefjord/sfj002thordahl/tekster/sfj00219530200000-theta.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 18TH",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18TH/"
+    },
+    {
+     "title": "Skipshistorie Theta note",
+     "url": "https://skipshistorie.net/sandefjord/sfj002thordahl/tekster/sfj00219530200000-theta.pdf"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1580": {
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "NERO",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33PY/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "33PY",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/33PY/"
+    },
+    {
+     "label": "Hull number",
+     "value": "SSN-647",
+     "source_url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Commissioned",
+     "value": "1971",
+     "source_url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+    },
+    {
+     "label": "Decommissioned",
+     "value": "1999",
+     "source_url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+    },
+    {
+     "label": "Recycled",
+     "value": "2000",
+     "source_url": "https://usspogy647.com/main/index.html"
+    },
+    {
+     "label": "Builder",
+     "value": "New York Shipbuilding, completed by Ingalls",
+     "source_url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+    }
+   ],
+   "status_note": {
+    "text": "USS Pogy (SSN-647), call sign NERO, ICES 33PY. Commissioned 1971, decommissioned 1999, recycled 2000.",
+    "sources": [
+     {
+      "title": "DANFS Pogy II",
+      "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+     },
+     {
+      "title": "NERC C17 33PY",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/33PY/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "DANFS Pogy II",
+     "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/p/pogy-ii.html"
+    },
+    {
+     "title": "NERC C17 33PY",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/33PY/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1581": {
+   "identifiers": [
+    {
+     "label": "Call sign",
+     "value": "JBOA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "49FA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1969",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/",
+     "note": "Ishikawajima-Harima, Tokyo."
+    },
+    {
+     "label": "Builder",
+     "value": "Ishikawajima-Harima, Tokyo",
+     "source_url": "http://oceania.pbworks.com/w/page/25832019/Ishikawajima"
+    },
+    {
+     "label": "Length",
+     "value": "about 81.6 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/",
+     "note": "NERC C17 lists 81.7 m. The verified length used here is about 81.6 m."
+    },
+    {
+     "label": "Renamed",
+     "value": "Kaze Maru in 2000",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+    }
+   ],
+   "former_names": [
+    "Kaze Maru"
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0517",
+     "text": "Different hull from Keifu Maru MV-0517 (IMO 9237838, ICES 49UF, built 2000).",
+     "note": "The May 2000 cruise 49FA20000509 belongs to this first ship."
+    }
+   ],
+   "status_note": {
+    "text": "This is the first Keifu Maru, call sign JBOA, ICES 49FA, built 1969. It became Kaze Maru in 2000. It is a different hull from MV-0517. Tonnage is blank. NERC C17 49FA lists MMSI 431560000, which belongs to the later ship and is not stored here.",
+    "sources": [
+     {
+      "title": "NERC C17 49FA",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+     },
+     {
+      "title": "MIRC ship code list",
+      "url": "http://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 49FA",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/49FA/"
+    },
+    {
+     "title": "MIRC ship code list",
+     "url": "http://www.mirc.jha.jp/knowledge/survey/shipcode/ShipCodeList.html"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1582": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "7519282",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77OP/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SFHC",
+     "source_url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html",
+     "note": "Call sign SFHC is the verified identifier for this hull."
+    },
+    {
+     "label": "ICES platform code",
+     "value": "77OP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77OP/",
+     "note": "Use 77OP. Deprecated code 58A1 is not the current ICES code."
+    },
+    {
+     "label": "Former ICES platform code",
+     "value": "58A1",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/58A1/",
+     "note": "NERC C17 58A1 is deprecated. CCHDO expocode 58A119890214 still uses that prefix."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1978",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77OP/",
+     "note": "Eriksbergs, Gothenburg."
+    },
+    {
+     "label": "Builder",
+     "value": "Eriksbergs, Gothenburg",
+     "source_url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+    },
+    {
+     "label": "Length",
+     "value": "185.83 m",
+     "source_url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "21892 gross as built",
+     "source_url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+    },
+    {
+     "label": "Scrapped",
+     "value": "Alang, 2011",
+     "source_url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+    }
+   ],
+   "former_names": [
+    "Columbialand",
+    "Seatrain London",
+    "Med Salvador"
+   ],
+   "status_note": {
+    "text": "Stena Arctica, IMO 7519282, call sign SFHC, ICES 77OP. Built 1978. Scrapped at Alang in 2011. CCHDO cruise 58A119890214 uses the deprecated prefix 58A1.",
+    "sources": [
+     {
+      "title": "NERC C17 77OP",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77OP/"
+     },
+     {
+      "title": "ShipPhotos Columbialand",
+      "url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 77OP",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77OP/"
+    },
+    {
+     "title": "NERC C17 58A1",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/58A1/"
+    },
+    {
+     "title": "ShipPhotos Columbialand",
+     "url": "https://www.shipphotos.co.uk/ship/?ship=columbialand"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1583": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "7043518",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "label": "Call sign",
+     "value": "SQAC",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "67SL",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/67SL/",
+     "note": "NERC C17 67SL is deprecated. The code is still the GLODAP and CCHDO ship code."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1972",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf",
+     "note": "Gdansk Shipyard. Entered service 1 August 1972."
+    },
+    {
+     "label": "Builder",
+     "value": "Gdansk Shipyard",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "label": "Length",
+     "value": "89.34 m",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "2798 GRT",
+     "source_url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "label": "Scrapped",
+     "value": "reported 1992",
+     "source_url": "https://mir.gdynia.pl/45-years-since-the-commissioning-of-rv-profesor-siedlecki/?lang=en"
+    }
+   ],
+   "status_note": {
+    "text": "Profesor Siedlecki, IMO 7043518, call sign SQAC, ICES 67SL. Built 1972. Reported scrapped 1992.",
+    "sources": [
+     {
+      "title": "MIR Gdynia Siedlecki note",
+      "url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+     },
+     {
+      "title": "NERC C17 67SL",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/67SL/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "MIR Gdynia Siedlecki note",
+     "url": "https://mir.gdynia.pl/wp-content/uploads/2017/08/siedlecki.pdf"
+    },
+    {
+     "title": "NERC C17 67SL",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/67SL/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1584": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "7505346",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77YM/"
+    },
+    {
+     "label": "Call sign",
+     "value": "SDIA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77YM/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "77YM",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/77YM/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1977",
+     "source_url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf",
+     "note": "Wartsila, Helsinki."
+    },
+    {
+     "label": "Builder",
+     "value": "Wartsila, Helsinki",
+     "source_url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf"
+    },
+    {
+     "label": "Length",
+     "value": "104.70 m",
+     "source_url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "7470 gross",
+     "source_url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html",
+     "note": "Verified gross tonnage 7470. Other published figures are not used."
+    }
+   ],
+   "status_note": {
+    "text": "Ymer, IMO 7505346, call sign SDIA, ICES 77YM, remains in service. Not marked retired.",
+    "sources": [
+     {
+      "title": "Swedish Maritime Administration, icebreaker Ymer 2026",
+      "url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf"
+     },
+     {
+      "title": "NERC C17 77YM",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/77YM/"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "Swedish Maritime Administration, icebreaker Ymer 2026",
+     "url": "https://www.sjofartsverket.se/globalassets/om-oss/det-har-ar-sjofartsverket/sjofartsverkets-fartygsflotta/ymer_2026.pdf"
+    },
+    {
+     "title": "NERC C17 77YM",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/77YM/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1585": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "9242510",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CNA3524",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "56J8",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "2001",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    },
+    {
+     "label": "Length",
+     "value": "38.5 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "293 gross",
+     "source_url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html",
+     "note": "Verified gross tonnage 293. Yard stays blank."
+    }
+   ],
+   "status_note": {
+    "text": "Al Amir Moulay Abdallah, IMO 9242510, call sign CNA3524, ICES 56J8, built 2001. Yard is blank.",
+    "sources": [
+     {
+      "title": "NERC C17 56J8",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+     },
+     {
+      "title": "GLODAP cruise table",
+      "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 56J8",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/56J8/"
+    },
+    {
+     "title": "GLODAP cruise table",
+     "url": "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/GLODAPv2/cruise_table.html"
+    }
+   ]
+  },
+  "MV-1586": {
+   "identifiers": [
+    {
+     "label": "IMO number",
+     "value": "6710358",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+    },
+    {
+     "label": "Call sign",
+     "value": "TFJA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+    },
+    {
+     "label": "ICES platform code",
+     "value": "46AN",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/",
+     "note": "Use 46AN. Code 46FR spans two ships and is not stored as this record's code."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Built",
+     "value": "1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+    },
+    {
+     "label": "Icelandic service ended",
+     "value": "2001",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+    },
+    {
+     "label": "Renamed",
+     "value": "Mars Chaser, 2001, same IMO",
+     "source_url": "https://www.shipspotting.com/photos/382722"
+    }
+   ],
+   "former_names": [
+    "Mars Chaser"
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-0101",
+     "text": "Different hull from Arni Fridriksson MV-0101 (IMO 9192404, ICES 46AS). The MV-0101 build year is unchanged.",
+     "note": "Do not merge. Do not change the MV-0101 build year."
+    },
+    {
+     "rel": "related",
+     "id": "MV-0866",
+     "text": "Kept separate from Quest MV-0866.",
+     "note": "Do not merge with Quest MV-0866."
+    }
+   ],
+   "status_note": {
+    "text": "This is the first Arni Fridriksson, IMO 6710358, call sign TFJA, ICES 46AN, built 1967. Alias Mars Chaser, renamed 2001, same IMO. Code 46FR is not used. Distinct from MV-0101 and from Quest MV-0866.",
+    "sources": [
+     {
+      "title": "NERC C17 46AN",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+     },
+     {
+      "title": "Marine and Freshwater Research Institute",
+      "url": "https://www.hafogvatn.is/en/about/research-vessels"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 46AN",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+    },
+    {
+     "title": "NERC C17 46FR",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/46FR/"
+    },
+    {
+     "title": "Marine and Freshwater Research Institute",
+     "url": "https://www.hafogvatn.is/en/about/research-vessels"
+    }
+   ]
+  },
+  "MV-0101": {},
+  "MV-0866": {}
  },
  "platform_aliases": {
   "MV-0054": "whoi-alvin",

@@ -52,7 +52,7 @@ ok('api/v1/vessels.json matches data/vessels.json',JSON.stringify(api)===JSON.st
 ok('api/v1/vessel_status.json matches data/vessel_status.json',JSON.stringify(apiOverlay)===JSON.stringify(overlay));
 
 const ids=vessels.map(v=>v.id);
-ok('record ids stay unique and in order',ids.length===1554&&new Set(ids).size===ids.length&&ids.every((id,i)=>i===0||ids[i-1]<id));
+ok('record ids stay unique and in order',ids.length===1566&&new Set(ids).size===ids.length&&ids.every((id,i)=>i===0||ids[i-1]<id));
 
 const legacyCounts={};
 const statusCounts={};
@@ -78,12 +78,12 @@ for(const v of vessels){
   }
 }
 ok('every record has status, legacy_status, status_date, and status_source',fieldOk);
-ok('legacy_status keeps the old vocabulary',legacyOk&&legacyCounts.active===1272&&legacyCounts['out of service']===268&&legacyCounts['under construction']===4&&legacyCounts.null===10,legacyCounts);
+ok('legacy_status keeps the old vocabulary',legacyOk&&legacyCounts.active===1275&&legacyCounts['out of service']===277&&legacyCounts['under construction']===4&&legacyCounts.null===10,legacyCounts);
 ok('download status matches the overlay, and the six with no overlay use normStatus',matchOk&&NO_OVERLAY.every(id=>vessels.find(v=>v.id===id).status==='Unconfirmed'&&vessels.find(v=>v.id===id).legacy_status==='active'),{bad,statusCounts});
 ok('reviewed counts are the overlay plus six Unconfirmed',
-  statusCounts.Active===23&&statusCounts.Listed===464&&statusCounts.Probable===undefined
-  &&statusCounts.Dormant===1&&statusCounts.Unconfirmed===784
-  &&statusCounts['Under Construction']===5&&statusCounts.Retired===277,statusCounts);
+  statusCounts.Active===23&&statusCounts.Listed===466&&statusCounts.Probable===undefined
+  &&statusCounts.Dormant===1&&statusCounts.Unconfirmed===785
+  &&statusCounts['Under Construction']===5&&statusCounts.Retired===286,statusCounts);
 
 const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
 ok('Taani is Under Construction from the Oregon State University page, without the Rachel Carson MFP row',
@@ -121,7 +121,7 @@ ok('a year-only evidence date is copied as stored',by['MV-0334'].status_date==='
 const endpoint=index.endpoints.find(e=>e.id==='vessel_status');
 const vesselEndpoint=index.endpoints.find(e=>e.id==='vessels');
 ok('api/v1/index.json lists the overlay and the new vessel fields',
-  endpoint&&endpoint.href==='/api/v1/vessel_status.json'&&endpoint.source==='/data/vessel_status.json'&&endpoint.count===1548
+  endpoint&&endpoint.href==='/api/v1/vessel_status.json'&&endpoint.source==='/data/vessel_status.json'&&endpoint.count===1560
   &&vesselEndpoint.fields.includes('legacy_status')&&vesselEndpoint.fields.includes('status')
   &&vesselEndpoint.fields.includes('status_date')&&vesselEndpoint.fields.includes('status_source'));
 

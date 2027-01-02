@@ -1,10 +1,10 @@
 {
  "schema": "rv-vessel-specs-coverage/2026-12",
  "extracted": "2026-12-04",
- "directory_ships": 1554,
+ "directory_ships": 1566,
  "with_any_spec": 60,
  "histogram_fields_filled": {
-  "0": 1494,
+  "0": 1506,
   "2": 1,
   "3": 14,
   "4": 2,
@@ -168,7 +168,7 @@
    "reason": "Joined MV-0051 Alpha Crucis by imo, but the names do not share a word, so the dimensions were not copied."
   }
  ],
- "not_covered_count": 1346,
+ "not_covered_count": 1358,
  "not_covered": [
   {
    "id": "MV-0001",
@@ -7983,6 +7983,27 @@
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
+   "id": "MV-1196",
+   "name": "OceanXplorer",
+   "country": "Marshall Islands",
+   "operator": "OceanX",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1197",
+   "name": "Calypso",
+   "country": null,
+   "operator": "The Cousteau Society",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1198",
+   "name": "Alcyone",
+   "country": null,
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
    "id": "MV-1199",
    "name": "Tethys",
    "country": "United States",
@@ -8015,34 +8036,6 @@
    "name": "Las Cruces",
    "country": "United States",
    "operator": "Smithsonian Tropical Research Institute (STRI)",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-1196",
-   "name": "OceanXplorer",
-   "country": "Marshall Islands",
-   "operator": "OceanX",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-1197",
-   "name": "Calypso",
-   "country": null,
-   "operator": "The Cousteau Society",
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-1198",
-   "name": "Alcyone",
-   "country": null,
-   "operator": null,
-   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
-  },
-  {
-   "id": "MV-1424",
-   "name": "Discovery",
-   "country": "United Kingdom",
-   "operator": "National Oceanography Centre (NOC)",
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
@@ -9579,6 +9572,13 @@
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   },
   {
+   "id": "MV-1424",
+   "name": "Discovery",
+   "country": "United Kingdom",
+   "operator": "National Oceanography Centre (NOC)",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
    "id": "MV-1573",
    "name": "Sogen Maru",
    "country": "Japan",
@@ -9590,6 +9590,90 @@
    "name": "Coriolis (1964)",
    "country": "France",
    "operator": "ORSTOM",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1575",
+   "name": "Hakurei Maru",
+   "country": "Japan",
+   "operator": "Metal Mining Agency of Japan",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1576",
+   "name": "Hokko Maru II",
+   "country": "Japan",
+   "operator": "Hokkaido National Fisheries Research Institute",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1577",
+   "name": "Henry Larsen",
+   "country": "Canada",
+   "operator": "Canadian Coast Guard",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1578",
+   "name": "Thomas G. Thompson (AGOR-9)",
+   "country": "United States",
+   "operator": "University of Washington",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1579",
+   "name": "Theta",
+   "country": "Canada",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1580",
+   "name": "USS Pogy (SSN-647)",
+   "country": "United States",
+   "operator": "US Navy",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1581",
+   "name": "Keifu Maru (first)",
+   "country": "Japan",
+   "operator": "Japan Meteorological Agency",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1582",
+   "name": "Stena Arctica",
+   "country": "Sweden",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1583",
+   "name": "Profesor Siedlecki",
+   "country": "Poland",
+   "operator": "Sea Fisheries Institute, Gdynia",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1584",
+   "name": "Ymer",
+   "country": "Sweden",
+   "operator": "Swedish Maritime Administration",
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1585",
+   "name": "Al Amir Moulay Abdallah",
+   "country": "Morocco",
+   "operator": null,
+   "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
+  },
+  {
+   "id": "MV-1586",
+   "name": "Arni Fridriksson (first)",
+   "country": "Iceland",
+   "operator": null,
    "reason": "No value in the UNOLS sheets, the cruise planning table, an OMAO ship page, SCSShore, a fetched operator spec page, or a joined R2R vessel profile."
   }
  ]
