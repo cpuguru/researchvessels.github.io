@@ -115,8 +115,10 @@ python3 tools/build_schedules.py --self-test && python3 tools/build_schedules.py
 python3 tools/build_woce_cruises.py --self-test && python3 tools/build_woce_cruises.py --check || { echo "woce cruise check failed"; exit 1; }
 python3 tools/add_historic_coriolis.py --check || { echo "historic Coriolis check failed"; exit 1; }
 python3 tools/add_glodap_carina_ships.py --check || { echo "GLODAP CARINA ships check failed"; exit 1; }
+python3 tools/add_linep_ships.py --check || { echo "Line P ships check failed"; exit 1; }
 python3 tools/build_cchdo_repeat_cruises.py --self-test && python3 tools/build_cchdo_repeat_cruises.py --check || { echo "cchdo repeat cruise check failed"; exit 1; }
 python3 tools/build_glodap_carina_cruises.py --self-test && python3 tools/build_glodap_carina_cruises.py --check || { echo "GLODAP CARINA cruise check failed"; exit 1; }
+python3 tools/build_stage4_cruises.py --self-test && python3 tools/build_stage4_cruises.py --check || { echo "stage 4 cruise check failed"; exit 1; }
 python3 tools/build_vessel_pages.py --self-test && python3 tools/build_vessel_pages.py --check || { echo "vessel pages check failed"; exit 1; }
 python3 tools/build_data_freshness.py --self-test && python3 tools/build_data_freshness.py --check || { echo "data freshness check failed"; exit 1; }
 python3 tools/build_home.py --self-test && python3 tools/build_home.py --check || { echo "home stats check failed"; exit 1; }
@@ -217,6 +219,7 @@ run woce_missing_vessels_test BASE=$B timeout 600 node tests/woce_missing_vessel
 run woce_ship_sections_test BASE=$B timeout 600 node tests/woce_ship_sections_test.mjs
 run cchdo_repeat_ship_sections_test BASE=$B timeout 600 node tests/cchdo_repeat_ship_sections_test.mjs
 run glodap_carina_ships_test BASE=$B timeout 600 node tests/glodap_carina_ships_test.mjs
+run stage4_time_series_test BASE=$B timeout 600 node tests/stage4_time_series_test.mjs
 run duplicate_merge_test BASE=$B timeout 600 node tests/duplicate_merge_test.mjs
 run r2r_equipment_test BASE=$B timeout 600 node tests/r2r_equipment_test.mjs
 run archive_links_test BASE=$B timeout 600 node tests/archive_links_test.mjs

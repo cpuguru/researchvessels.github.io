@@ -21,7 +21,7 @@ const by=Object.fromEntries(vessels.map(v=>[v.id,v]));
 const extra=JSON.parse(read('data/vessel_extra.json'));
 const status=JSON.parse(read('data/vessel_status.json'));
 ok('twelve ships use MV-1575 through MV-1586',
-  vessels.length===1566
+  vessels.length===1569
   &&by['MV-1575']&&by['MV-1575'].name==='Hakurei Maru'&&by['MV-1575'].imo==='7353999'&&by['MV-1575'].cs==='JBHT'&&by['MV-1575'].ices==='49HG'
   &&by['MV-1576']&&by['MV-1576'].name==='Hokko Maru II'&&by['MV-1576'].imo==='7527617'&&by['MV-1576'].cs==='8LRY'
   &&by['MV-1577']&&by['MV-1577'].built==='1986'&&by['MV-1577'].len===99.8&&by['MV-1577'].gt==='6166.5'

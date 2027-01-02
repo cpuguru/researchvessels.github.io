@@ -10,7 +10,7 @@ const __OUT=process.env.RV_OUT||fileURLToPath(new URL('out/',import.meta.url));
 const BASE=process.env.BASE||'http://127.0.0.1:8877/';
 const SHOTS=process.env.SHOTS||__OUT+'shots/sourced_specs/';
 const DASH=/\u2014|\u2013/;
-const BEFORE_DT=3279;
+const BEFORE_DT=3292;
 // 3352 before 2026-12-11. Four per-value source links on MV-1419 cited only the dead C17 BHFM concept page. Those hrefs are gone. The values stay.
 // 3348 before 2026-12-15. Sixteen new timeline source links sit in this span: Belgica 5, Falkor (too) 3, Investigator 5, Nuyina 3.
 // 3364 before 2026-12-22. Six sourced rows left the Sharp and Daiber pages after the Stage A overlay corrections.
@@ -20,7 +20,8 @@ const BEFORE_DT=3279;
 // 3204 values and 3389 source links before Sogen Maru MV-1573.
 // 3225 values and 3410 source links before historic Coriolis MV-1574.
 // 3230 values and 3415 source links before the 12 GLODAP and CARINA ships.
-const BEFORE_SRC=3464;
+// 3279 values and 3464 source links before the 3 Line P ships and the MV-1132 probable note.
+const BEFORE_SRC=3477;
 
 const checks=[];
 const ok=(name,pass,info)=>checks.push({name,pass:!!pass,info:info??null});

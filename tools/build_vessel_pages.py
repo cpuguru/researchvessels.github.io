@@ -1070,6 +1070,15 @@ class Catalog:
             self.glodap_carina = carbon_doc.get("vessels") or {}
             self.glodap_carina_retrieved = carbon_doc.get("retrieved") or ""
             self.glodap_carina_source_url = carbon_doc.get("source_url") or ""
+        self.stage4 = {}
+        self.stage4_retrieved = ""
+        self.stage4_source_url = ""
+        stage4_path = ROOT / "data" / "stage4" / "cruises.json"
+        if stage4_path.exists():
+            stage4_doc = load_json(stage4_path)
+            self.stage4 = stage4_doc.get("vessels") or {}
+            self.stage4_retrieved = stage4_doc.get("retrieved") or ""
+            self.stage4_source_url = stage4_doc.get("source_url") or ""
 
     def payload(self, vid: str) -> dict:
         data = {
@@ -1095,6 +1104,8 @@ class Catalog:
             data["cchdo_repeat"] = self.cchdo_repeat.get(vid)
         if vid in self.glodap_carina:
             data["glodap_carina"] = self.glodap_carina.get(vid)
+        if vid in self.stage4:
+            data["stage4"] = self.stage4.get(vid)
         return data
 
     def content_ids(self) -> list:
@@ -1446,6 +1457,102 @@ def glodap_carina_section_html(cat: "Catalog", vid: str) -> str:
         + "</tbody></table></div>"
     )
     credit = "Source: " + link(source, "GLODAP cruise table") + ". Unknown dates stay unknown."
+    parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
+    parts.append("</div></section>")
+    return "".join(parts)
+
+
+def stage4_section_html(cat: "Catalog", vid: str) -> str:
+    """Hydrostation S, BATS, Line P, HOT, and CARINA rows. Unknown fields stay unknown."""
+    bucket = cat.stage4.get(vid)
+    if not isinstance(bucket, dict):
+        return ""
+    cruises = bucket.get("cruises") or []
+    if not isinstance(cruises, list) or not cruises:
+        return ""
+    names = [str(name) for name in (bucket.get("display_ship_names") or []) if str(name)]
+    retrieved = cat.stage4_retrieved if re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(cat.stage4_retrieved or "")) else ""
+    source = safe_url(cat.stage4_source_url) or "https://cchdo.ucsd.edu/api/v1/cruise/all"
+    n = len(cruises)
+    probable_n = sum(1 for row in cruises if isinstance(row, dict) and row.get("confidence") == "probable")
+    intro = (
+        str(n)
+        + (" time series or CARINA cruise" if n == 1 else " time series or CARINA cruises")
+        + " "
+        + ("links" if n == 1 else "link")
+        + " to this ship. Rows are labeled by program, including Hydrostation S and BATS."
+    )
+    if retrieved:
+        intro += " Sources retrieved " + retrieved + "."
+    name_line = ""
+    if names:
+        name_line = "The source tables list this ship as " + ", ".join(names) + "."
+    probable_line = ""
+    if probable_n:
+        probable_line = (
+            str(probable_n)
+            + (" cruise is" if probable_n == 1 else " cruises are")
+            + " a probable match. Probable matches are labeled Probable."
+        )
+    rows = []
+    for cruise in cruises:
+        if not isinstance(cruise, dict):
+            continue
+        cruise_id = str(cruise.get("cruise_id") or "")
+        href = safe_url(cruise.get("url"))
+        if href != "https://www.ncei.noaa.gov/access/ocean-carbon-acidification-data-system/oceans/CARINA/Carina_table.html" and not (href or "").startswith("https://cchdo.ucsd.edu/cruise/") and not (href or "").startswith("https://cchdo.ucsd.edu/data/"):
+            href = ""
+        id_html = link(href, cruise_id) if href else esc(cruise_id or "unknown")
+        start_html = esc(_woce_unknown(cruise.get("start")))
+        end_html = esc(_woce_unknown(cruise.get("end")))
+        program_html = esc(cruise.get("program") or "unknown")
+        confidence = cruise.get("confidence")
+        if confidence == "probable":
+            match_html = '<span class="badge text-bg-warning">Probable</span>'
+        elif confidence == "high":
+            match_html = "High"
+        else:
+            match_html = "unknown"
+        note = cruise.get("match_note")
+        if isinstance(note, str) and note.strip():
+            match_html += '<div class="small text-body-secondary">' + esc(note.strip()) + "</div>"
+        rows.append(
+            "<tr><td data-label=\"Cruise\">" + id_html
+            + "</td><td class=\"text-nowrap\" data-label=\"Start\">" + start_html
+            + "</td><td class=\"text-nowrap\" data-label=\"End\">" + end_html
+            + "</td><td data-label=\"Program\">" + program_html
+            + "</td><td data-label=\"Match\">" + match_html + "</td></tr>"
+        )
+    if not rows:
+        return ""
+    parts = [
+        '<section class="card mt-4 rv-anchor" id="time-series" aria-labelledby="time-series-h"><div class="card-body">',
+        '<h2 class="h5 card-title" id="time-series-h">Hydrostation S, BATS, Line P, HOT, and CARINA cruises</h2>',
+        '<p class="mb-2">' + esc(intro) + "</p>",
+    ]
+    if name_line:
+        parts.append('<p class="mb-2">' + esc(name_line) + "</p>")
+    if probable_line:
+        parts.append('<p class="mb-2">' + esc(probable_line) + "</p>")
+    notes = []
+    for cruise in cruises:
+        if isinstance(cruise, dict) and isinstance(cruise.get("match_note"), str) and cruise.get("match_note").strip():
+            note = cruise["match_note"].strip()
+            if note not in notes:
+                notes.append(note)
+    for note in notes:
+        parts.append('<p class="mb-2">' + esc(note) + "</p>")
+    parts.append(
+        '<div class="table-responsive"><table class="table table-sm small bg-body border mb-2 rv-stage4-table">'
+        '<caption class="visually-hidden">Hydrostation S, BATS, Line P, HOT, and CARINA cruises linked to this ship</caption>'
+        '<thead class="table-light"><tr>'
+        '<th scope="col">Cruise</th><th scope="col">Start</th><th scope="col">End</th>'
+        '<th scope="col">Program</th><th scope="col">Match</th>'
+        "</tr></thead><tbody>"
+        + "".join(rows)
+        + "</tbody></table></div>"
+    )
+    credit = "Source: " + link(source, "CCHDO cruise list") + ". Unknown dates stay unknown. Reversed intervals stay as published."
     parts.append('<p class="small text-body-secondary mb-0">' + credit + "</p>")
     parts.append("</div></section>")
     return "".join(parts)
@@ -2300,6 +2407,9 @@ def page_html(cat: Catalog, vid: str) -> str:
     carbon_block = glodap_carina_section_html(cat, vid)
     if carbon_block:
         carbon_block = "\n" + carbon_block
+    stage4_block = stage4_section_html(cat, vid)
+    if stage4_block:
+        stage4_block = "\n" + stage4_block
 
     return f"""<!doctype html>
 <html lang="en">
@@ -2380,7 +2490,7 @@ def page_html(cat: Catalog, vid: str) -> str:
  <p class="small text-body-secondary mb-0">Registry fields filled: <strong>{filled} of {len(TIER2)}</strong> (not a check of accuracy).{src_html}</p>
  </div></section></div>
 </div>
-{schedule_block}{r2r_catalog_block}{woce_block}{repeat_block}{carbon_block}
+{schedule_block}{r2r_catalog_block}{woce_block}{repeat_block}{carbon_block}{stage4_block}
 {spec_block}
 {names_block}
 {history_block}
@@ -3148,6 +3258,24 @@ def self_test() -> int:
         check_case(
             "1991 Thompson page does not take the 1985 cruises",
             "31TTTPS24_2" not in later and "325019850504" not in later,
+        )
+    if cat.stage4:
+        vancouver = page_html(cat, "MV-1587")
+        vancouver_bit = vancouver.split('id="time-series"', 1)[-1].split("</section>", 1)[0] if 'id="time-series"' in vancouver else ""
+        check_case(
+            "Vancouver page shows Line P cruises and the 18VC code note",
+            'id="time-series"' in vancouver
+            and "18VC19730531" in vancouver_bit
+            and "18VC" in vancouver_bit
+            and "Hydrostation S, BATS, Line P, HOT, and CARINA cruises" in vancouver_bit,
+        )
+        weatherbird = page_html(cat, "MV-1133")
+        weather_bit = weatherbird.split('id="time-series"', 1)[-1].split("</section>", 1)[0] if 'id="time-series"' in weatherbird else ""
+        check_case(
+            "Weatherbird II page keeps the reversed BIOS20030122 interval",
+            "BIOS20030122" in weather_bit
+            and "2003-01-22" in weather_bit
+            and "2003-01-04" in weather_bit,
         )
 
     crumb = ld_node(atlantis, "BreadcrumbList") or {}

@@ -13092,6 +13092,30 @@
    "status_date": "2027-01-02",
    "status_source": "NERC C17 46AN",
    "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/46AN/"
+  },
+  "MV-1587": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18VV lists CCGS Vancouver as decommissioned in 1981. Nauticapedia says the ship was laid up in 1982. Those end years are not reconciled here.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 18VV, decommissioned 1981",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/"
+  },
+  "MV-1588": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18QA lists CCGS Quadra as decommissioned in 1982. Nauticapedia says weather ship service ran 1967 to 1983 and that the ship was sold out of service in 1983. Those end years are not reconciled here.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 18QA, decommissioned 1982",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/"
+  },
+  "MV-1589": {
+   "legacy_status": "out of service",
+   "status": "Retired",
+   "status_basis": "NERC C17 18SC says the weather ship was broken up in Japan in 1968. Canada.ca says it was replaced in March 1967 and broken up in Japan in 1968.",
+   "status_date": "2027-01-02",
+   "status_source": "NERC C17 18SC, broken up 1968",
+   "status_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
   }
  }
 }

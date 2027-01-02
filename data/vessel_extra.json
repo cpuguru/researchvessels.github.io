@@ -37594,7 +37594,347 @@
    ]
   },
   "MV-0101": {},
-  "MV-0866": {}
+  "MV-0866": {},
+  "MV-1587": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18VV",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/",
+     "note": "Accepted C17 code for this CCGS Vancouver hull."
+    },
+    {
+     "label": "CCHDO expocode prefix",
+     "value": "18VC",
+     "source_url": "https://cchdo.ucsd.edu/api/v1/cruise/all",
+     "note": "All 42 CCHDO Vancouver Line P expocodes use 18VC. C17 18VC is deprecated and covers multiple hulls. The conflict is recorded, not resolved."
+    },
+    {
+     "label": "Call sign",
+     "value": "CGBR",
+     "source_url": "https://www.nodc.noaa.gov/gtspp/document/codetbls/shipcode/csgn_A-J.html",
+     "note": "GTSPP maps CGBR to platform code 18VC and name VANCOUVER."
+    },
+    {
+     "label": "Canadian official number",
+     "value": "320965",
+     "source_url": "https://www.nauticapedia.ca/vessel.php?id=18662"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Build year",
+     "value": "UNCONFIRMED",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/",
+     "note": "NERC C17 18VV gives built 1965 and commissioned 1967. Nauticapedia gives built 1966 and service 1966 to 1982. The directory build year stays blank."
+    },
+    {
+     "label": "Builder",
+     "value": "Burrard Drydock, North Vancouver",
+     "source_url": "https://www.nauticapedia.ca/vessel.php?id=18662"
+    },
+    {
+     "label": "Length",
+     "value": "UNCONFIRMED",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/",
+     "note": "NERC C17 18VV gives 123.2 m. Nauticapedia gives 126.2 m. The directory length stays blank."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "5537 gross",
+     "source_url": "https://www.nauticapedia.ca/vessel.php?id=18662"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1588",
+     "text": "Sister weather ship Quadra MV-1588. Different hull.",
+     "note": "Sister ships. Do not merge."
+    }
+   ],
+   "status_note": {
+    "text": "This is the Canadian Coast Guard weather ship Vancouver that occupied Line P and Station P. CCHDO expocodes use 18VC. C17 lists 18VV for this hull and deprecated 18VC for multiple hulls. IMO is unconfirmed. Build year is UNCONFIRMED.",
+    "sources": [
+     {
+      "title": "NERC C17 18VV",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/"
+     },
+     {
+      "title": "NERC C17 18VC",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VC/"
+     },
+     {
+      "title": "Nauticapedia Vancouver",
+      "url": "https://www.nauticapedia.ca/vessel.php?id=18662"
+     },
+     {
+      "title": "GTSPP call sign table",
+      "url": "https://www.nodc.noaa.gov/gtspp/document/codetbls/shipcode/csgn_A-J.html"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 18VV",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VV/"
+    },
+    {
+     "title": "NERC C17 18VC",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18VC/"
+    },
+    {
+     "title": "Nauticapedia Vancouver",
+     "url": "https://www.nauticapedia.ca/vessel.php?id=18662"
+    },
+    {
+     "title": "GTSPP call sign table",
+     "url": "https://www.nodc.noaa.gov/gtspp/document/codetbls/shipcode/csgn_A-J.html"
+    }
+   ]
+  },
+  "MV-1588": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18QA",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/"
+    },
+    {
+     "label": "Call sign",
+     "value": "VE0MP",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/",
+     "note": "NERC C17 18QA lists VE0MP."
+    },
+    {
+     "label": "Call sign",
+     "value": "CGDN or 4YP",
+     "source_url": "https://nauticapedia.ca/vessel.php?id=21690",
+     "note": "Nauticapedia lists CGDN, or 4YP when on Station Papa. The directory call sign stays blank because the sources differ."
+    },
+    {
+     "label": "Canadian official number",
+     "value": "328071",
+     "source_url": "https://nauticapedia.ca/vessel.php?id=21690"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Build year",
+     "value": "UNCONFIRMED",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/",
+     "note": "NERC C17 18QA gives built 1966 and commissioned 1966. Nauticapedia gives built 1967 and service 1967 to 1983. The directory build year stays blank."
+    },
+    {
+     "label": "Builder",
+     "value": "Burrard Drydock, North Vancouver",
+     "source_url": "https://nauticapedia.ca/vessel.php?id=21690"
+    },
+    {
+     "label": "Length",
+     "value": "UNCONFIRMED",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/",
+     "note": "NERC C17 18QA gives 126.2 m. Nauticapedia gives 404.2 ft. The directory length stays blank."
+    },
+    {
+     "label": "Gross tonnage",
+     "value": "5536 gross",
+     "source_url": "https://nauticapedia.ca/vessel.php?id=21690"
+    }
+   ],
+   "relations": [
+    {
+     "rel": "related",
+     "id": "MV-1587",
+     "text": "Sister weather ship Vancouver MV-1587. Different hull.",
+     "note": "Sister ships. Do not merge."
+    }
+   ],
+   "status_note": {
+    "text": "This is the Canadian Coast Guard weather ship Quadra, CCHDO and C17 code 18QA. IMO is unconfirmed. Build year is UNCONFIRMED. Call signs VE0MP, CGDN, and 4YP are recorded from their sources and are not collapsed into one directory value.",
+    "sources": [
+     {
+      "title": "NERC C17 18QA",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/"
+     },
+     {
+      "title": "Nauticapedia Quadra",
+      "url": "https://nauticapedia.ca/vessel.php?id=21690"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 18QA",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18QA/"
+    },
+    {
+     "title": "Nauticapedia Quadra",
+     "url": "https://nauticapedia.ca/vessel.php?id=21690"
+    }
+   ]
+  },
+  "MV-1589": {
+   "identifiers": [
+    {
+     "label": "ICES platform code",
+     "value": "18SC",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    },
+    {
+     "label": "Call sign",
+     "value": "CGGQ",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    },
+    {
+     "label": "Canadian official number",
+     "value": "192760",
+     "source_url": "https://www.nauticapedia.ca/vessel.php?id=27396"
+    },
+    {
+     "label": "Naval pennant",
+     "value": "K325",
+     "source_url": "https://www.canada.ca/en/navy/services/history/ships-histories/st-catharines.html"
+    }
+   ],
+   "specs": [
+    {
+     "label": "Builder",
+     "value": "Yarrows, Esquimalt",
+     "source_url": "https://www.canada.ca/en/navy/services/history/ships-histories/st-catharines.html"
+    },
+    {
+     "label": "Length",
+     "value": "91.9 m",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    },
+    {
+     "label": "Built",
+     "value": "1943",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    },
+    {
+     "label": "Weather service",
+     "value": "1950 to 1967",
+     "source_url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    }
+   ],
+   "former_names": [
+    "HMCS St. Catharines"
+   ],
+   "status_note": {
+    "text": "This is the River-class frigate HMCS St. Catharines, later the Station P weather ship. CCHDO and C17 code 18SC. IMO is unconfirmed. Call sign CGGQ is from C17 and the weather ship history.",
+    "sources": [
+     {
+      "title": "NERC C17 18SC",
+      "url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+     },
+     {
+      "title": "Canada.ca HMCS St. Catharines",
+      "url": "https://www.canada.ca/en/navy/services/history/ships-histories/st-catharines.html"
+     },
+     {
+      "title": "Nauticapedia St. Catharines",
+      "url": "https://www.nauticapedia.ca/vessel.php?id=27396"
+     },
+     {
+      "title": "Weather ship history",
+      "url": "https://www.waterproperties.ca/osd_data_archive/Cruise_Data/Documents/Weathership%20History/Weather_Ships_History_02.pdf"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "NERC C17 18SC",
+     "url": "https://vocab.nerc.ac.uk/collection/C17/current/18SC/"
+    },
+    {
+     "title": "Canada.ca HMCS St. Catharines",
+     "url": "https://www.canada.ca/en/navy/services/history/ships-histories/st-catharines.html"
+    },
+    {
+     "title": "Nauticapedia St. Catharines",
+     "url": "https://www.nauticapedia.ca/vessel.php?id=27396"
+    },
+    {
+     "title": "Weather ship history",
+     "url": "https://www.waterproperties.ca/osd_data_archive/Cruise_Data/Documents/Weathership%20History/Weather_Ships_History_02.pdf"
+    }
+   ]
+  },
+  "MV-1132": {
+   "status_note": {
+    "text": "Probable identification: MV-1132 is the first BBSR Weatherbird, former Whitefoot, 65 ft, Halter Lockport hull 281, built 1970, official number 527918. No inspected document ties call sign WCX7264 directly to 527918. IMO is unconfirmed and is not stored. WOCE platform table 320G is used for both Weatherbird generations and is not unique proof.",
+    "sources": [
+     {
+      "title": "BBSR history, former Whitefoot",
+      "url": "https://www.bios.asu.edu/sites/g/files/litvpz726/files/imported-bios/biosbook-sm.pdf#page=97"
+     },
+     {
+      "title": "1983 station description",
+      "url": "https://www.vliz.be/imisdocs/publications/ocrd/270202.pdf#page=36"
+     },
+     {
+      "title": "BCO-DMO first Weatherbird service",
+      "url": "https://www.bco-dmo.org/dataset/859990/description"
+     },
+     {
+      "title": "US statute, Weatherbird official number 527918",
+      "url": "https://www.govinfo.gov/content/pkg/STATUTE-104/pdf/STATUTE-104-Pg2979.pdf#page=4"
+     },
+     {
+      "title": "Halter Lockport hull 281",
+      "url": "https://www.shipbuildinghistory.com/shipyards/small/halter-lockport.htm"
+     },
+     {
+      "title": "Federal survey, Beaufort Weatherbird work",
+      "url": "https://espis.boem.gov/final%20reports/4167.pdf#page=150"
+     }
+    ]
+   },
+   "sources": [
+    {
+     "title": "BBSR history, former Whitefoot",
+     "url": "https://www.bios.asu.edu/sites/g/files/litvpz726/files/imported-bios/biosbook-sm.pdf#page=97"
+    },
+    {
+     "title": "1983 station description",
+     "url": "https://www.vliz.be/imisdocs/publications/ocrd/270202.pdf#page=36"
+    },
+    {
+     "title": "BCO-DMO first Weatherbird service",
+     "url": "https://www.bco-dmo.org/dataset/859990/description"
+    },
+    {
+     "title": "US statute, Weatherbird official number 527918",
+     "url": "https://www.govinfo.gov/content/pkg/STATUTE-104/pdf/STATUTE-104-Pg2979.pdf#page=4"
+    },
+    {
+     "title": "Halter Lockport hull 281",
+     "url": "https://www.shipbuildinghistory.com/shipyards/small/halter-lockport.htm"
+    },
+    {
+     "title": "Federal survey, Beaufort Weatherbird work",
+     "url": "https://espis.boem.gov/final%20reports/4167.pdf#page=150"
+    }
+   ],
+   "identifiers": [
+    {
+     "label": "Official number",
+     "value": "527918",
+     "source_url": "https://www.govinfo.gov/content/pkg/STATUTE-104/pdf/STATUTE-104-Pg2979.pdf#page=4",
+     "note": "Probable. The statute lists Weatherbird as 527918. Direct connection from WCX7264 to 527918 is unconfirmed."
+    }
+   ],
+   "specs": [
+    {
+     "label": "Hull identification",
+     "value": "Probable first BBSR Weatherbird, former Whitefoot, Halter Lockport hull 281",
+     "source_url": "https://www.shipbuildinghistory.com/shipyards/small/halter-lockport.htm",
+     "note": "Probable. IMO unconfirmed."
+    }
+   ]
+  }
  },
  "platform_aliases": {
   "MV-0054": "whoi-alvin",

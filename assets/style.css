@@ -494,11 +494,12 @@ main li > a:not(.nav-link):not(.btn),main td a,main dd a{display:inline-block;pa
 @media (max-width:575.98px){
  .rv-woce-table,.rv-woce-table tbody,.rv-woce-table tr,.rv-woce-table td,
  .rv-cchdo-repeat-table,.rv-cchdo-repeat-table tbody,.rv-cchdo-repeat-table tr,.rv-cchdo-repeat-table td,
- .rv-glodap-carina-table,.rv-glodap-carina-table tbody,.rv-glodap-carina-table tr,.rv-glodap-carina-table td{display:block;width:100%}
- .rv-woce-table thead,.rv-cchdo-repeat-table thead,.rv-glodap-carina-table thead{display:none}
- .rv-woce-table tr,.rv-cchdo-repeat-table tr,.rv-glodap-carina-table tr{border-bottom:1px solid var(--bs-border-color);padding:.45rem 0}
- .rv-woce-table td,.rv-cchdo-repeat-table td,.rv-glodap-carina-table td{border:0;padding:.1rem 0;white-space:normal}
- .rv-woce-table td::before,.rv-cchdo-repeat-table td::before,.rv-glodap-carina-table td::before{content:attr(data-label);display:inline-block;min-width:5.5rem;color:var(--bs-secondary-color);font-weight:600}
+ .rv-glodap-carina-table,.rv-glodap-carina-table tbody,.rv-glodap-carina-table tr,.rv-glodap-carina-table td,
+ .rv-stage4-table,.rv-stage4-table tbody,.rv-stage4-table tr,.rv-stage4-table td{display:block;width:100%}
+ .rv-woce-table thead,.rv-cchdo-repeat-table thead,.rv-glodap-carina-table thead,.rv-stage4-table thead{display:none}
+ .rv-woce-table tr,.rv-cchdo-repeat-table tr,.rv-glodap-carina-table tr,.rv-stage4-table tr{border-bottom:1px solid var(--bs-border-color);padding:.45rem 0}
+ .rv-woce-table td,.rv-cchdo-repeat-table td,.rv-glodap-carina-table td,.rv-stage4-table td{border:0;padding:.1rem 0;white-space:normal}
+ .rv-woce-table td::before,.rv-cchdo-repeat-table td::before,.rv-glodap-carina-table td::before,.rv-stage4-table td::before{content:attr(data-label);display:inline-block;min-width:5.5rem;color:var(--bs-secondary-color);font-weight:600}
 }
 @media (max-width:420px){
  .rv-ds-chooser,.rv-ds-chips,.rv-ds-actions{max-width:100%}
