@@ -4535,13 +4535,14 @@
     {
      "expocode": "18DD20020630",
      "start": "2002-06-30",
-     "end": "2002-06-07",
+     "end": "2002-07-07",
      "lines": null,
      "confidence": "high",
      "display_ship_name": "JOHN P. TULLY",
      "probable_ship_label": null,
      "url": "https://www.oceandata.org/woce-data/cruise/18DD20020630/",
-     "index_vessel_id": "MV-0476"
+     "index_vessel_id": "MV-0476",
+     "match_note": "Line P section dates are 2002-06-30 to 2002-07-07. CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07."
     },
     {
      "expocode": "18DD20020825",
@@ -18122,6 +18123,11 @@
    "expocode": "BIOS19930309",
    "vessel_id": "MV-0177",
    "reason": "Cape Hatteras relieved Weatherbird II in early 1993."
+  },
+  {
+   "expocode": "18DD20020630",
+   "vessel_id": "MV-0476",
+   "reason": "Line P section dates are 2002-06-30 to 2002-07-07. CCHDO lists the interval reversed, 2002-06-30 to 2002-06-07."
   }
  ],
  "build_year_flags": [
